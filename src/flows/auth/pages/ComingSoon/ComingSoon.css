@@ -19,8 +19,13 @@
   margin-bottom: 28px;
 }
 
-.comingsoon-logo-tech { color: #fff; }
-.comingsoon-logo-guild { color: #4f7cff; }
+.comingsoon-logo-tech {
+  color: #fff;
+}
+
+.comingsoon-logo-guild {
+  color: #4f7cff;
+}
 
 .comingsoon-card {
   background: #fff;
