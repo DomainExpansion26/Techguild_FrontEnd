@@ -389,7 +389,7 @@
   text-align: center;
 }
 
-.tp-total-copy > span {
+.tp-total-copy>span {
   display: block;
   margin-bottom: 4px;
   color: #475569;

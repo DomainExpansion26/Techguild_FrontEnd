@@ -171,7 +171,7 @@
   box-shadow: 0 8px 18px rgba(26, 86, 219, 0.3);
 }
 
-.es-escrow-card > strong {
+.es-escrow-card>strong {
   display: block;
   margin-bottom: 7px;
   color: #0b1220;
@@ -179,7 +179,7 @@
   font-weight: 700;
 }
 
-.es-escrow-card > p {
+.es-escrow-card>p {
   margin: 0;
   color: #64748b;
   font-size: 11.5px;
@@ -424,7 +424,7 @@
   border-radius: 10px;
 }
 
-.es-project > strong {
+.es-project>strong {
   display: block;
   margin-bottom: 14px;
   color: #0b1220;
@@ -481,7 +481,7 @@
   padding: 16px 0;
 }
 
-.es-ms + .es-ms {
+.es-ms+.es-ms {
   border-top: 1px solid #f1f5f9;
 }
 

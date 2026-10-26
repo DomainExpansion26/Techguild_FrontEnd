@@ -31,7 +31,7 @@
   letter-spacing: -0.02em;
 }
 
-.vp-hero-copy > p {
+.vp-hero-copy>p {
   max-width: 520px;
   margin: 0 0 24px;
   color: #475569;
@@ -149,7 +149,7 @@
   backdrop-filter: blur(10px);
 }
 
-.vp-verify-card > h2 {
+.vp-verify-card>h2 {
   margin: 0 0 22px;
   color: #0b1220;
   font-size: 24px;
@@ -315,7 +315,7 @@
   border-radius: 14px;
 }
 
-.vp-process > h2 {
+.vp-process>h2 {
   margin: 0 0 30px;
   color: #0b1220;
   font-size: 24px;

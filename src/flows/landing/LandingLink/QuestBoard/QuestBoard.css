@@ -201,7 +201,7 @@
   gap: 12px;
 }
 
-.qb-why-item > svg {
+.qb-why-item>svg {
   flex: 0 0 auto;
   margin-top: 2px;
 }
@@ -254,7 +254,7 @@
   font-weight: 800;
 }
 
-.qb-setup > p:last-child {
+.qb-setup>p:last-child {
   max-width: 210px;
   margin: 0;
   color: #94a3b8;

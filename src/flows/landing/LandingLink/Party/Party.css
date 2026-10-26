@@ -218,7 +218,7 @@
   font-weight: 700;
 }
 
-.pt-dash-title > span {
+.pt-dash-title>span {
   display: block;
   margin-top: 1px;
   overflow: hidden;
