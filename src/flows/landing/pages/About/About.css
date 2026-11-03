@@ -1,5 +1,8 @@
+<<<<<<< HEAD
 /* 9-11-2026 */
 /* 6-11-2026 */
+=======
+>>>>>>> 8ebaa1f (updated landingPage footer)
 /* 03-11-2026 */
 /* Styles for the About page. */
 .ab-page {
@@ -8,7 +11,11 @@
   overflow-y: auto;
   background: #ffffff;
   color: #0b1220;
+<<<<<<< HEAD
   font-family: 'SF Pro Display', 'SF Pro Text', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+=======
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+>>>>>>> 8ebaa1f (updated landingPage footer)
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
@@ -25,7 +32,11 @@
 
 .ab-eyebrow {
   margin: 0 0 16px;
+<<<<<<< HEAD
   color: #103CA4;
+=======
+  color: #0062ff;
+>>>>>>> 8ebaa1f (updated landingPage footer)
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.16em;
@@ -276,7 +287,11 @@
   height: 24px;
   margin-top: 1px;
   border-radius: 50%;
+<<<<<<< HEAD
   background: #103CA4;
+=======
+  background: #0062ff;
+>>>>>>> 8ebaa1f (updated landingPage footer)
 }
 
 .ab-cta {
@@ -327,6 +342,7 @@
 }
 
 .ab-btn-primary {
+<<<<<<< HEAD
   background: #103CA4;
   color: #ffffff;
   box-shadow: 0 8px 22px rgba(16, 60, 164, 0.24);
@@ -334,19 +350,36 @@
 
 .ab-btn-primary:hover {
   background: #0C3083;
+=======
+  background: #0062ff;
+  color: #ffffff;
+  box-shadow: 0 8px 22px rgba(0, 98, 255, 0.24);
+}
+
+.ab-btn-primary:hover {
+  background: #0052d6;
+>>>>>>> 8ebaa1f (updated landingPage footer)
   color: #ffffff;
 }
 
 .ab-btn-light {
   border: 1px solid #ffffff;
   background: #ffffff;
+<<<<<<< HEAD
   color: #103CA4;
+=======
+  color: #0062ff;
+>>>>>>> 8ebaa1f (updated landingPage footer)
 }
 
 .ab-btn-light:hover {
   border-color: #dbe7ff;
   background: #f7faff;
+<<<<<<< HEAD
   color: #0C3083;
+=======
+  color: #0052d6;
+>>>>>>> 8ebaa1f (updated landingPage footer)
 }
 
 /* ---------- footer ---------- */
@@ -501,7 +534,11 @@
 }
 
 .ab-newsletter input:focus {
+<<<<<<< HEAD
   border-color: rgba(16, 60, 164, 0.7);
+=======
+  border-color: rgba(0, 98, 255, 0.7);
+>>>>>>> 8ebaa1f (updated landingPage footer)
 }
 
 .ab-newsletter button {
@@ -509,7 +546,11 @@
   padding: 0 28px;
   border: 0;
   border-radius: 10px;
+<<<<<<< HEAD
   background: #103CA4;
+=======
+  background: #0062ff;
+>>>>>>> 8ebaa1f (updated landingPage footer)
   color: #ffffff;
   font-family: inherit;
   font-size: 14px;
@@ -519,7 +560,11 @@
 }
 
 .ab-newsletter button:hover {
+<<<<<<< HEAD
   background: #0C3083;
+=======
+  background: #0052d6;
+>>>>>>> 8ebaa1f (updated landingPage footer)
 }
 
 .ab-giant {

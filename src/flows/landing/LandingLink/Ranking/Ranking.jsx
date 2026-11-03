@@ -1,11 +1,21 @@
+<<<<<<< HEAD
 // 9-11-2026
 // 03-11-2026
 // Ranking feature page explaining trust points and rank progression.
 import { useNavigate } from "react-router-dom";
+=======
+// 03-11-2026
+// Ranking feature page explaining trust points and rank progression.
+import { useDispatch } from "react-redux";
+>>>>>>> 8ebaa1f (updated landingPage footer)
 import PublicHeader from "@/flows/landing/LandingLink/PublicHeader/PublicHeader";
 import Footer from "@/flows/landing/LandingLink/Footer/Footer";
 import { PrimaryButton } from "@/Components";
 import Icon from "@/Components/icons/Icon";
+<<<<<<< HEAD
+=======
+import { showSnackbar } from "@/store";
+>>>>>>> 8ebaa1f (updated landingPage footer)
 import rankingArt from "@/assets/landing-Img/Right Hero Graphic_ Ascending Staircase Graphic.png";
 import "./Ranking.css";
 

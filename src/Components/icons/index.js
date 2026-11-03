@@ -1,4 +1,7 @@
+<<<<<<< HEAD
 
+=======
+>>>>>>> 8ebaa1f (updated landingPage footer)
 // 03-11-2026
 // Central registry mapping icon names to their SVG React components.
 import LayoutDashboard from "../../assets/icons/layout-dashboard.svg?react";
@@ -115,6 +118,10 @@ import ShoppingBag from "../../assets/icons/shopping-bag.svg?react";
 import ListFilter from "../../assets/icons/list-filter.svg?react";
 import Sparkles from "../../assets/icons/sparkles.svg?react";
 import MousePointer from "../../assets/icons/mouse-pointer.svg?react";
+<<<<<<< HEAD
+=======
+import Code from "../../assets/icons/code.svg?react";
+>>>>>>> 8ebaa1f (updated landingPage footer)
 import Server from "../../assets/icons/server.svg?react";
 import Megaphone from "../../assets/icons/megaphone.svg?react";
 import Smile from "../../assets/icons/smile.svg?react";
@@ -125,6 +132,7 @@ import Flag from "../../assets/icons/flag.svg?react";
 import RefreshCw from "../../assets/icons/refresh-cw.svg?react";
 import GraduationCap from "../../assets/icons/graduation-cap.svg?react";
 import Compass from "../../assets/icons/compass.svg?react";
+<<<<<<< HEAD
 
 // Subscription Flow icons
 import Gift from "../../assets/icons/gift.svg?react";
@@ -134,6 +142,10 @@ import Minus from "../../assets/icons/minus.svg?react";
 import Headphones from "../../assets/icons/headphones.svg?react";
 import Bot from "../../assets/icons/bot.svg?react";
 import WandSparkles from "../../assets/icons/wand-sparkles.svg?react";
+=======
+import Handshake from "../../assets/icons/handshake.svg?react";
+import ShieldCheck from "../../assets/icons/shield-check.svg?react";
+>>>>>>> 8ebaa1f (updated landingPage footer)
 
 export {
   ArrowLeft,
@@ -250,6 +262,10 @@ export {
   ListFilter,
   Sparkles,
   MousePointer,
+<<<<<<< HEAD
+=======
+  Code,
+>>>>>>> 8ebaa1f (updated landingPage footer)
   Server,
   Megaphone,
   Smile,
@@ -260,6 +276,7 @@ export {
   RefreshCw,
   GraduationCap,
   Compass,
+<<<<<<< HEAD
   Gift,
   HelpCircle,
   ChevronUp,
@@ -267,4 +284,8 @@ export {
   Headphones,
   Bot,
   WandSparkles,
+=======
+  Handshake,
+  ShieldCheck,
+>>>>>>> 8ebaa1f (updated landingPage footer)
 };

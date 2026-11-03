@@ -1,6 +1,9 @@
+<<<<<<< HEAD
 /* 25-11-2026 */
 /* 9-11-2026 */
 /* 6-11-2026 */
+=======
+>>>>>>> 8ebaa1f (updated landingPage footer)
 /* 03-11-2026 */
 /* Styles for the legal pages (Privacy Policy, Terms of Service, Security). */
 .lg-page {
@@ -9,7 +12,11 @@
   overflow-y: auto;
   background: #ffffff;
   color: #0b1220;
+<<<<<<< HEAD
   font-family: 'SF Pro Display', 'SF Pro Text', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+=======
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+>>>>>>> 8ebaa1f (updated landingPage footer)
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
@@ -89,7 +96,11 @@
 
 .lg-side {
   position: sticky;
+<<<<<<< HEAD
   top: 84px;
+=======
+  top: 24px;
+>>>>>>> 8ebaa1f (updated landingPage footer)
   padding: 12px;
   border: 1px solid #e6ebf3;
   border-radius: 12px;
@@ -576,8 +587,11 @@
     margin-left: 0;
   }
 }
+<<<<<<< HEAD
 
 @media (max-width: 767px) {
   .lg-page { height: auto; min-height: 100vh; overflow: visible; }
 }
 
+=======
+>>>>>>> 8ebaa1f (updated landingPage footer)

@@ -1,5 +1,8 @@
+<<<<<<< HEAD
 /* 9-11-2026 */
 /* 6-11-2026 */
+=======
+>>>>>>> 8ebaa1f (updated landingPage footer)
 /* 03-11-2026 */
 /* Styles for the Careers page. */
 .crd-page {
@@ -8,7 +11,11 @@
   overflow-y: auto;
   background: #ffffff;
   color: #0b1220;
+<<<<<<< HEAD
   font-family: 'SF Pro Display', 'SF Pro Text', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+=======
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+>>>>>>> 8ebaa1f (updated landingPage footer)
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
@@ -25,7 +32,11 @@
 
 .crd-eyebrow {
   margin: 0 0 14px;
+<<<<<<< HEAD
   color: #103CA4;
+=======
+  color: #0062ff;
+>>>>>>> 8ebaa1f (updated landingPage footer)
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.16em;
@@ -125,7 +136,11 @@
   margin-top: 56px;
   padding-top: 22px;
   border-top: 1px solid #e8edf5;
+<<<<<<< HEAD
   color: #103CA4;
+=======
+  color: #0062ff;
+>>>>>>> 8ebaa1f (updated landingPage footer)
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.18em;
@@ -194,7 +209,11 @@
   height: 48px;
   border-radius: 12px;
   background: #eef2fb;
+<<<<<<< HEAD
   color: #103CA4;
+=======
+  color: #0062ff;
+>>>>>>> 8ebaa1f (updated landingPage footer)
 }
 
 
@@ -204,7 +223,11 @@
   .crd-job-icon svg rect,
   .crd-job-icon svg line,
   .crd-job-icon svg polyline {
+<<<<<<< HEAD
     stroke: #103CA4;
+=======
+    stroke: #0062ff;
+>>>>>>> 8ebaa1f (updated landingPage footer)
   }
 
   .crd-job-card h3 {
@@ -248,9 +271,15 @@
   }
 
   .crd-apply:hover {
+<<<<<<< HEAD
     border-color: #103CA4;
     background: #f7faff;
     color: #103CA4;
+=======
+    border-color: #2456e6;
+    background: #f7faff;
+    color: #2456e6;
+>>>>>>> 8ebaa1f (updated landingPage footer)
   }
 
   .crd-apply:hover svg {
@@ -481,10 +510,17 @@
   .crd-resume-btn {
     flex-shrink: 0;
     padding: 9px 18px;
+<<<<<<< HEAD
     border: 1px solid #103CA4;
     border-radius: 8px;
     background: #ffffff;
     color: #103CA4;
+=======
+    border: 1px solid #0062ff;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #0062ff;
+>>>>>>> 8ebaa1f (updated landingPage footer)
     font-family: inherit;
     font-size: 13.5px;
     font-weight: 600;
@@ -519,7 +555,11 @@
     height: 48px;
     border: none;
     border-radius: 8px;
+<<<<<<< HEAD
     background: #103CA4;
+=======
+    background: #0062ff;
+>>>>>>> 8ebaa1f (updated landingPage footer)
     color: #ffffff;
     font-family: inherit;
     font-size: 15px;
@@ -529,7 +569,11 @@
   }
 
   .crd-apply-submit:hover {
+<<<<<<< HEAD
     background: #103CA4;
+=======
+    background: #2456e6;
+>>>>>>> 8ebaa1f (updated landingPage footer)
   }
 
   .crd-apply-note {

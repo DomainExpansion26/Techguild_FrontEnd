@@ -1,5 +1,8 @@
+<<<<<<< HEAD
 // 25-11-2026
 // 9-11-2026
+=======
+>>>>>>> 8ebaa1f (updated landingPage footer)
 // 03-11-2026
 // Partnership page describing partner types, benefits, and the partnership application form.
 import { useState } from "react";
@@ -154,7 +157,11 @@ function Partnership() {
 
       <main>
         <section className="pp-hero">
+<<<<<<< HEAD
           <img className="pp-hero-art" src={heroArt} alt="" aria-hidden="true" decoding="async" fetchPriority="high" />
+=======
+          <img className="pp-hero-art" src={heroArt} alt="" aria-hidden="true" />
+>>>>>>> 8ebaa1f (updated landingPage footer)
           <div className="pp-hero-overlay" />
           <div className="pp-wrap pp-hero-inner">
             <h1>
@@ -188,13 +195,21 @@ function Partnership() {
               {PARTNER_CARDS.map((card) => (
                 <article key={card.title} className="pp-partner-card">
                   <span className="pp-partner-icon">
+<<<<<<< HEAD
                     <Icon name={card.icon} size={21} color="#103CA4" />
+=======
+                    <Icon name={card.icon} size={21} color="#0062ff" />
+>>>>>>> 8ebaa1f (updated landingPage footer)
                   </span>
                   <h3>{card.title}</h3>
                   <p>{card.text}</p>
                   <a href="#partnership-inquiry" className="pp-learn">
                     Learn more
+<<<<<<< HEAD
                     <Icon name="ArrowRight" size={14} color="#103CA4" />
+=======
+                    <Icon name="ArrowRight" size={14} color="#0062ff" />
+>>>>>>> 8ebaa1f (updated landingPage footer)
                   </a>
                 </article>
               ))}
@@ -224,7 +239,11 @@ function Partnership() {
               {BENEFITS.map((benefit) => (
                 <article key={benefit.title} className="pp-benefit">
                   <span className="pp-benefit-icon">
+<<<<<<< HEAD
                     <Icon name={benefit.icon} size={20} color="#103CA4" />
+=======
+                    <Icon name={benefit.icon} size={20} color="#0062ff" />
+>>>>>>> 8ebaa1f (updated landingPage footer)
                   </span>
                   <h3>{benefit.title}</h3>
                   <p>{benefit.text}</p>
@@ -250,7 +269,11 @@ function Partnership() {
                   <span className="pp-step-num">{index + 1}</span>
                   <div className="pp-step-card">
                     <span className="pp-step-icon">
+<<<<<<< HEAD
                       <Icon name={step.icon} size={18} color="#103CA4" />
+=======
+                      <Icon name={step.icon} size={18} color="#0062ff" />
+>>>>>>> 8ebaa1f (updated landingPage footer)
                     </span>
                     <h3>{step.title}</h3>
                     <p>{step.text}</p>
@@ -275,7 +298,13 @@ function Partnership() {
               <form className="pp-form-card" onSubmit={handleSubmit}>
                 <div className="pp-form-grid">
                   <div className="pp-field">
+<<<<<<< HEAD
                     <label htmlFor="firstName">First name</label>
+=======
+                    <label htmlFor="firstName">
+                      First name<span className="pp-required">*</span>
+                    </label>
+>>>>>>> 8ebaa1f (updated landingPage footer)
                     <input
                       id="firstName"
                       name="firstName"
@@ -289,7 +318,13 @@ function Partnership() {
                   </div>
 
                   <div className="pp-field">
+<<<<<<< HEAD
                     <label htmlFor="lastName">Last name</label>
+=======
+                    <label htmlFor="lastName">
+                      Last name<span className="pp-required">*</span>
+                    </label>
+>>>>>>> 8ebaa1f (updated landingPage footer)
                     <input
                       id="lastName"
                       name="lastName"
@@ -304,7 +339,11 @@ function Partnership() {
 
                   <div className="pp-field">
                     <label htmlFor="workEmail">
+<<<<<<< HEAD
                       Email address<span className="pp-required">*</span>
+=======
+                      Work email address<span className="pp-required">*</span>
+>>>>>>> 8ebaa1f (updated landingPage footer)
                     </label>
                     <input
                       id="workEmail"
@@ -319,7 +358,13 @@ function Partnership() {
                   </div>
 
                   <div className="pp-field">
+<<<<<<< HEAD
                     <label htmlFor="contactNumber">Contact number</label>
+=======
+                    <label htmlFor="contactNumber">
+                      Contact number<span className="pp-required">*</span>
+                    </label>
+>>>>>>> 8ebaa1f (updated landingPage footer)
                     <div className="pp-phone-input">
                       <span className="pp-prefix">+91</span>
                       <input
@@ -336,7 +381,13 @@ function Partnership() {
                   </div>
 
                   <div className="pp-field pp-field-full">
+<<<<<<< HEAD
                     <label htmlFor="organizationName">Organization name</label>
+=======
+                    <label htmlFor="organizationName">
+                      Organization name<span className="pp-required">*</span>
+                    </label>
+>>>>>>> 8ebaa1f (updated landingPage footer)
                     <input
                       id="organizationName"
                       name="organizationName"
@@ -350,7 +401,13 @@ function Partnership() {
                   </div>
 
                   <div className="pp-field">
+<<<<<<< HEAD
                     <label htmlFor="organizationType">Organization type</label>
+=======
+                    <label htmlFor="organizationType">
+                      Organization type<span className="pp-required">*</span>
+                    </label>
+>>>>>>> 8ebaa1f (updated landingPage footer)
                     <select
                       id="organizationType"
                       name="organizationType"
@@ -370,7 +427,13 @@ function Partnership() {
                   </div>
 
                   <div className="pp-field">
+<<<<<<< HEAD
                     <label htmlFor="partnershipType">Type of partnership</label>
+=======
+                    <label htmlFor="partnershipType">
+                      Type of partnership<span className="pp-required">*</span>
+                    </label>
+>>>>>>> 8ebaa1f (updated landingPage footer)
                     <select
                       id="partnershipType"
                       name="partnershipType"
@@ -433,7 +496,11 @@ function Partnership() {
                 <div className="pp-contact-list">
                   <div className="pp-contact-item">
                     <span className="pp-contact-icon">
+<<<<<<< HEAD
                       <Icon name="Mail" size={18} color="#103CA4" />
+=======
+                      <Icon name="Mail" size={18} color="#0062ff" />
+>>>>>>> 8ebaa1f (updated landingPage footer)
                     </span>
                     <div>
                       <p className="pp-contact-label">Email</p>
@@ -444,7 +511,11 @@ function Partnership() {
 
                   <div className="pp-contact-item">
                     <span className="pp-contact-icon">
+<<<<<<< HEAD
                       <Icon name="Phone" size={18} color="#103CA4" />
+=======
+                      <Icon name="Phone" size={18} color="#0062ff" />
+>>>>>>> 8ebaa1f (updated landingPage footer)
                     </span>
                     <div>
                       <p className="pp-contact-label">Phone</p>
@@ -455,7 +526,11 @@ function Partnership() {
 
                   <div className="pp-contact-item">
                     <span className="pp-contact-icon">
+<<<<<<< HEAD
                       <Icon name="MapPin" size={18} color="#103CA4" />
+=======
+                      <Icon name="MapPin" size={18} color="#0062ff" />
+>>>>>>> 8ebaa1f (updated landingPage footer)
                     </span>
                     <div>
                       <p className="pp-contact-label">Our office</p>

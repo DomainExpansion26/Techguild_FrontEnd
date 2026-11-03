@@ -1,9 +1,15 @@
+<<<<<<< HEAD
 // 25-11-2026
 // 9-11-2026
 // 6-11-2026
 // 03-11-2026
 // Task Management feature page showing milestones, approvals, and project progress.
 import { useNavigate } from "react-router-dom";
+=======
+// 03-11-2026
+// Task Management feature page showing milestones, approvals, and project progress.
+import { useDispatch } from "react-redux";
+>>>>>>> 8ebaa1f (updated landingPage footer)
 import PublicHeader from "@/flows/landing/LandingLink/PublicHeader/PublicHeader";
 import Footer from "@/flows/landing/LandingLink/Footer/Footer";
 import FeatureHelp from "@/flows/landing/LandingLink/FeatureHelp/FeatureHelp";

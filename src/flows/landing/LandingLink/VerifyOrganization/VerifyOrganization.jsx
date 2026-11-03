@@ -1,8 +1,15 @@
+<<<<<<< HEAD
 // 9-11-2026
 // 6-11-2026
 // 03-11-2026
 // Organization verification page for business identity and representative checks.
 import { Link, useNavigate } from "react-router-dom";
+=======
+// 03-11-2026
+// Organization verification page for business identity and representative checks.
+import { useDispatch } from "react-redux";
+import { Link } from "react-router-dom";
+>>>>>>> 8ebaa1f (updated landingPage footer)
 import DashboardShell from "@/flows/landing/LandingLink/DashboardShell/DashboardShell";
 import Icon from "@/Components/icons/Icon";
 import "./VerifyOrganization.css";

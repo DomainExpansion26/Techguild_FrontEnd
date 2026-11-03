@@ -1,5 +1,8 @@
+<<<<<<< HEAD
 /* 9-11-2026 */
 /* 6-11-2026 */
+=======
+>>>>>>> 8ebaa1f (updated landingPage footer)
 /* 03-11-2026 */
 /* Styles for the Partnership page. */
 .pp-page {
@@ -8,7 +11,11 @@
   overflow-y: auto;
   background: #ffffff;
   color: #0b1220;
+<<<<<<< HEAD
   font-family: 'SF Pro Display', 'SF Pro Text', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+=======
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+>>>>>>> 8ebaa1f (updated landingPage footer)
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
@@ -25,7 +32,11 @@
 
 .pp-eyebrow {
   margin: 0 0 14px;
+<<<<<<< HEAD
   color: #103CA4;
+=======
+  color: #0062ff;
+>>>>>>> 8ebaa1f (updated landingPage footer)
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.16em;
@@ -114,6 +125,7 @@
 }
 
 .pp-btn-primary {
+<<<<<<< HEAD
   background: #103CA4;
   color: #ffffff;
   box-shadow: 0 8px 22px rgba(16, 60, 164, 0.24);
@@ -123,6 +135,17 @@
   background: #0C3083;
   color: #ffffff;
   box-shadow: 0 10px 26px rgba(16, 60, 164, 0.3);
+=======
+  background: #0062ff;
+  color: #ffffff;
+  box-shadow: 0 8px 22px rgba(0, 98, 255, 0.24);
+}
+
+.pp-btn-primary:hover {
+  background: #0052d6;
+  color: #ffffff;
+  box-shadow: 0 10px 26px rgba(0, 98, 255, 0.3);
+>>>>>>> 8ebaa1f (updated landingPage footer)
 }
 
 /* ---------- partner types ---------- */
@@ -188,7 +211,11 @@
   align-items: center;
   gap: 6px;
   margin-top: auto;
+<<<<<<< HEAD
   color: #103CA4;
+=======
+  color: #0062ff;
+>>>>>>> 8ebaa1f (updated landingPage footer)
   font-size: 14px;
   font-weight: 600;
   text-decoration: none;
@@ -197,7 +224,11 @@
 
 .pp-learn:hover {
   gap: 9px;
+<<<<<<< HEAD
   color: #0C3083;
+=======
+  color: #0052d6;
+>>>>>>> 8ebaa1f (updated landingPage footer)
 }
 
 /* ---------- why partner ---------- */
@@ -501,7 +532,11 @@
 
 .pp-required {
   margin-left: 2px;
+<<<<<<< HEAD
   color: #103CA4;
+=======
+  color: #0062ff;
+>>>>>>> 8ebaa1f (updated landingPage footer)
 }
 
 .pp-field input,
@@ -553,8 +588,13 @@
 .pp-field select:focus,
 .pp-field textarea:focus,
 .pp-phone-input:focus-within {
+<<<<<<< HEAD
   border-color: #103CA4;
   box-shadow: 0 0 0 3px rgba(16, 60, 164, 0.12);
+=======
+  border-color: #0062ff;
+  box-shadow: 0 0 0 3px rgba(0, 98, 255, 0.12);
+>>>>>>> 8ebaa1f (updated landingPage footer)
 }
 
 .pp-phone-input {
@@ -612,8 +652,13 @@
   padding: 0 22px;
   border: 0;
   border-radius: 8px;
+<<<<<<< HEAD
   background: #103CA4;
   box-shadow: 0 8px 22px rgba(16, 60, 164, 0.22);
+=======
+  background: #0062ff;
+  box-shadow: 0 8px 22px rgba(0, 98, 255, 0.22);
+>>>>>>> 8ebaa1f (updated landingPage footer)
   color: #ffffff;
   font-family: inherit;
   font-size: 14px;
@@ -623,8 +668,13 @@
 }
 
 .pp-submit:hover {
+<<<<<<< HEAD
   background: #0C3083;
   box-shadow: 0 10px 26px rgba(16, 60, 164, 0.28);
+=======
+  background: #0052d6;
+  box-shadow: 0 10px 26px rgba(0, 98, 255, 0.28);
+>>>>>>> 8ebaa1f (updated landingPage footer)
 }
 
 .pp-info-card {

@@ -1,6 +1,9 @@
+<<<<<<< HEAD
 // 17-11-2026
 // 9-11-2026
 // 6-11-2026
+=======
+>>>>>>> 8ebaa1f (updated landingPage footer)
 // 03-11-2026
 // Learn More About Quests page explaining how quests work for freelancers and clients.
 import { Link } from "react-router-dom";
@@ -64,7 +67,11 @@ function HelpCard({ icon, title, subtitle, points }) {
     <article className="lmq-help-card">
       <div className="lmq-help-head">
         <span className="lmq-help-icon">
+<<<<<<< HEAD
           <Icon name={icon} size={24} color="#103CA4" />
+=======
+          <Icon name={icon} size={24} color="#0062ff" />
+>>>>>>> 8ebaa1f (updated landingPage footer)
         </span>
         <div>
           <h3>{title}</h3>
@@ -92,6 +99,19 @@ export default function LearnMoreQuest() {
       <PublicHeader />
 
       <main>
+<<<<<<< HEAD
+=======
+        <div className="lmq-wrap">
+          <nav className="lmq-breadcrumb" aria-label="Breadcrumb">
+            <Link to="/">Home</Link>
+            <span aria-hidden="true">/</span>
+            <Link to="/features">Features</Link>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">Quest Board</span>
+          </nav>
+        </div>
+
+>>>>>>> 8ebaa1f (updated landingPage footer)
         <section className="lmq-hero">
           <div className="lmq-wrap lmq-hero-grid">
             <div className="lmq-hero-copy">
@@ -149,7 +169,11 @@ export default function LearnMoreQuest() {
               {FILTERS.map(({ icon, title, text }) => (
                 <article className="lmq-filter-card" key={title}>
                   <span className="lmq-filter-icon">
+<<<<<<< HEAD
                     <Icon name={icon} size={20} color="#103CA4" />
+=======
+                    <Icon name={icon} size={20} color="#0062ff" />
+>>>>>>> 8ebaa1f (updated landingPage footer)
                   </span>
                   <h3>{title}</h3>
                   <p>{text}</p>
@@ -163,7 +187,11 @@ export default function LearnMoreQuest() {
           <div className="lmq-wrap">
             <div className="lmq-cta">
               <span className="lmq-cta-icon">
+<<<<<<< HEAD
                 <Icon name="Lightbulb" size={28} color="#103CA4" />
+=======
+                <Icon name="Lightbulb" size={28} color="#0062ff" />
+>>>>>>> 8ebaa1f (updated landingPage footer)
               </span>
 
               <div className="lmq-cta-copy">
@@ -175,7 +203,11 @@ export default function LearnMoreQuest() {
                 </p>
               </div>
 
+<<<<<<< HEAD
               <Link to="/login" state={{ from: "/quest-board" }} className="lmq-cta-btn">
+=======
+              <Link to="/quest-board" className="lmq-cta-btn">
+>>>>>>> 8ebaa1f (updated landingPage footer)
                 Explore the Quest Board
                 <Icon name="ArrowRight" size={16} color="#ffffff" strokeWidth={2.2} />
               </Link>

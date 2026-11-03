@@ -1,6 +1,9 @@
+<<<<<<< HEAD
 /* 25-11-2026 */
 /* 9-11-2026 */
 /* 6-11-2026 */
+=======
+>>>>>>> 8ebaa1f (updated landingPage footer)
 /* 03-11-2026 */
 /* Styles for the Community page. */
 .cm-page {
@@ -9,7 +12,11 @@
   overflow-y: auto;
   background: #ffffff;
   color: #0b1220;
+<<<<<<< HEAD
   font-family: 'SF Pro Display', 'SF Pro Text', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+=======
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+>>>>>>> 8ebaa1f (updated landingPage footer)
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
@@ -286,7 +293,11 @@
   margin-top: 26px;
   padding: 0 22px;
   border-radius: 8px;
+<<<<<<< HEAD
   background: #103CA4;
+=======
+  background: #0062ff;
+>>>>>>> 8ebaa1f (updated landingPage footer)
   color: #ffffff;
   font-size: 14px;
   font-weight: 600;
@@ -295,7 +306,11 @@
 }
 
 .cm-guild-btn:hover {
+<<<<<<< HEAD
   background: #0C3083;
+=======
+  background: #0052d6;
+>>>>>>> 8ebaa1f (updated landingPage footer)
   color: #ffffff;
 }
 
@@ -378,7 +393,11 @@
   padding: 0 16px;
   border: 0;
   border-radius: 6px;
+<<<<<<< HEAD
   background: #103CA4;
+=======
+  background: #0062ff;
+>>>>>>> 8ebaa1f (updated landingPage footer)
   color: #ffffff;
   font-family: inherit;
   font-size: 11.5px;
@@ -588,8 +607,11 @@
     gap: 10px;
   }
 }
+<<<<<<< HEAD
 
 @media (max-width: 767px) {
   .cm-page { height: auto; min-height: 100vh; overflow: visible; }
 }
 
+=======
+>>>>>>> 8ebaa1f (updated landingPage footer)

@@ -1,5 +1,8 @@
+<<<<<<< HEAD
 /* 9-11-2026 */
 /* 6-11-2026 */
+=======
+>>>>>>> 8ebaa1f (updated landingPage footer)
 /* 03-11-2026 */
 /* Styles for the Contact Us page. */
 .ctu-page {
@@ -8,7 +11,11 @@
   overflow-y: auto;
   background: #ffffff;
   color: #0b1220;
+<<<<<<< HEAD
   font-family: 'SF Pro Display', 'SF Pro Text', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+=======
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+>>>>>>> 8ebaa1f (updated landingPage footer)
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
@@ -44,7 +51,11 @@
 
 .ctu-eyebrow {
   margin: 0 0 16px;
+<<<<<<< HEAD
   color: #103CA4;
+=======
+  color: #0062ff;
+>>>>>>> 8ebaa1f (updated landingPage footer)
   font-size: 12.5px;
   font-weight: 700;
   letter-spacing: 0.16em;
@@ -140,7 +151,11 @@
 }
 
 .ctu-field em {
+<<<<<<< HEAD
   color: #103CA4;
+=======
+  color: #2456e6;
+>>>>>>> 8ebaa1f (updated landingPage footer)
   font-style: normal;
 }
 
@@ -177,8 +192,13 @@
 
 .ctu-field input:focus,
 .ctu-field textarea:focus {
+<<<<<<< HEAD
   border-color: #103CA4;
   box-shadow: 0 0 0 3px rgba(16, 60, 164, 0.1);
+=======
+  border-color: #2456e6;
+  box-shadow: 0 0 0 3px rgba(36, 86, 230, 0.1);
+>>>>>>> 8ebaa1f (updated landingPage footer)
 }
 
 .ctu-message-field {
@@ -255,7 +275,11 @@
 
 .ctu-reach-icon svg path,
 .ctu-office-icon svg path {
+<<<<<<< HEAD
   stroke: #103CA4;
+=======
+  stroke: #2456e6;
+>>>>>>> 8ebaa1f (updated landingPage footer)
 }
 
 .ctu-reach-text strong {
@@ -277,7 +301,11 @@
 }
 
 .ctu-reach-text a:hover {
+<<<<<<< HEAD
   color: #103CA4;
+=======
+  color: #2456e6;
+>>>>>>> 8ebaa1f (updated landingPage footer)
 }
 
 .ctu-reach-text .ctu-reach-note {
@@ -376,7 +404,11 @@
 .ctu-social a:hover {
   border-color: #b9ccf4;
   background: #f5f9ff;
+<<<<<<< HEAD
   color: #103CA4;
+=======
+  color: #2456e6;
+>>>>>>> 8ebaa1f (updated landingPage footer)
 }
 
 .ctu-social .ctu-social-linkedin svg path {
