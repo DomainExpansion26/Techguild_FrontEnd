@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 // 25-11-2026
 // 9-11-2026
 // 6-11-2026
@@ -11,17 +10,6 @@
 // After signing in, the user is returned to the page they originally clicked.
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useNavigationType } from "react-router-dom";
-=======
-// 03-11-2026
-// TechGuild public landing page with hero, features, process, escrow, and FAQ sections.
-// Last Changed: 16-10-2026 - eco tiles click+hover select, ranks SS/SSS centered row, escrow all blue, learn-more Coming Soon, nav/footer logo mark, new guild card imgs, FAQ chevron icon, footer copyright
-// Last Changed: 15-10-2026 - icons #2456e6->#103CA4, sidebar 16px + stats icons, footer LinkedIn only, c4 wrapper, encoding fixed (₹ ✓ → ◆ ✦)
-// Flow: every navigation to another page (Learn more, footer links, Get Started)
-// goes to the Sign In page first. Sign In -> /login, Sign Up -> /signup.
-// After signing in, the user is returned to the page they originally clicked.
-import { useState } from "react";
-import { Link } from "react-router-dom";
->>>>>>> 8ebaa1f (updated landingPage footer)
 import Icon from "@/Components/icons/Icon";
 import Footer from "@/flows/landing/LandingLink/Footer/Footer";
 import "./LandingPage.css";
@@ -118,14 +106,11 @@ export default function LandingPage() {
   const [openFaq, setOpenFaq] = useState(null);
   const [ecoSelected, setEcoSelected] = useState(null);
   const [ecoHover, setEcoHover] = useState(null);
-<<<<<<< HEAD
 
   const goToLogin = (event) => {
     if (event) event.preventDefault();
     navigate("/login");
   };
-=======
->>>>>>> 8ebaa1f (updated landingPage footer)
 
   // Restore the landing scroll position when returning with the browser back button.
   useEffect(() => {
@@ -180,7 +165,6 @@ export default function LandingPage() {
           <a href="#home">Home</a>
           <a href="#about">About</a>
           <a href="#services">Services</a>
-<<<<<<< HEAD
           <a href="#how">How It Works</a>
           <a href="#features">Features</a>
           <a href="#ranks">Ranks</a>
@@ -191,14 +175,6 @@ export default function LandingPage() {
           {/* <Link to="/signup" className="tg-btn-primary">Sign Up</Link> */}
           <button type="button" className="tg-signin" onClick={goToLogin}>Sign In</button>
           <button type="button" className="tg-btn-primary" onClick={goToLogin}>Sign Up</button>
-=======
-          <Link to="/features/quest-board">Quests</Link>
-          <a href="#trust">Trust System</a>
-        </nav>
-        <div className="tg-nav-cta">
-          <Link to="/login" state={{ from: "/" }} className="tg-signin">Sign In</Link>
-          <Link to="/signup" className="tg-btn-primary">Sign Up</Link>
->>>>>>> 8ebaa1f (updated landingPage footer)
         </div>
       </header>
 
@@ -218,12 +194,8 @@ export default function LandingPage() {
             {/* Explore Features scrolls within the page; Get Started goes to sign up. */}
             <div className="tg-hero-actions">
               <a href="#features" className="tg-btn-white">Explore Features</a>
-<<<<<<< HEAD
               {/* <Link to="/signup" className="tg-btn-primary lg">Get Started</Link> */}
               <button type="button" className="tg-btn-primary lg" onClick={goToLogin}>Get Started</button>
-=======
-              <Link to="/signup" className="tg-btn-primary lg">Get Started</Link>
->>>>>>> 8ebaa1f (updated landingPage footer)
             </div>
           </div>
 
@@ -543,14 +515,7 @@ export default function LandingPage() {
           <h2>Your reputation is your<br />career</h2>
           <p className="tg-muted">Every successful Quest strengthens your professional reputation.</p>
           <div className="tg-rank-row">
-            {RANKS.slice(0, 7).map((x) => (
-              <div key={x.r} className={`tg-rank-card${x.active ? " active" : ""}`}>
-                <b>{x.r}</b><strong>{x.label}</strong><span>{x.sub}</span>
-              </div>
-            ))}
-          </div>
-          <div className="tg-rank-row tg-rank-row-center">
-            {RANKS.slice(7).map((x) => (
+            {RANKS.map((x) => (
               <div key={x.r} className={`tg-rank-card${x.active ? " active" : ""}`}>
                 <b>{x.r}</b><strong>{x.label}</strong><span>{x.sub}</span>
               </div>

@@ -1,9 +1,6 @@
-<<<<<<< HEAD
 /* 25-11-2026 */
 /* 9-11-2026 */
 /* 6-11-2026 */
-=======
->>>>>>> 8ebaa1f (updated landingPage footer)
 /* 03-11-2026 */
 /* Styles for the Community page. */
 .cm-page {
@@ -12,11 +9,7 @@
   overflow-y: auto;
   background: #ffffff;
   color: #0b1220;
-<<<<<<< HEAD
   font-family: 'SF Pro Display', 'SF Pro Text', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-=======
-  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
->>>>>>> 8ebaa1f (updated landingPage footer)
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
@@ -48,13 +41,11 @@
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(
-      90deg,
+    linear-gradient(90deg,
       rgba(22, 13, 7, 0.86) 0%,
       rgba(24, 14, 8, 0.66) 34%,
       rgba(25, 15, 9, 0.28) 66%,
-      rgba(25, 15, 9, 0.06) 100%
-    ),
+      rgba(25, 15, 9, 0.06) 100%),
     linear-gradient(180deg, rgba(15, 10, 6, 0.12) 0%, rgba(15, 10, 6, 0.24) 100%);
 }
 
@@ -293,11 +284,7 @@
   margin-top: 26px;
   padding: 0 22px;
   border-radius: 8px;
-<<<<<<< HEAD
   background: #103CA4;
-=======
-  background: #0062ff;
->>>>>>> 8ebaa1f (updated landingPage footer)
   color: #ffffff;
   font-size: 14px;
   font-weight: 600;
@@ -306,11 +293,7 @@
 }
 
 .cm-guild-btn:hover {
-<<<<<<< HEAD
   background: #0C3083;
-=======
-  background: #0052d6;
->>>>>>> 8ebaa1f (updated landingPage footer)
   color: #ffffff;
 }
 
@@ -393,11 +376,7 @@
   padding: 0 16px;
   border: 0;
   border-radius: 6px;
-<<<<<<< HEAD
   background: #103CA4;
-=======
-  background: #0062ff;
->>>>>>> 8ebaa1f (updated landingPage footer)
   color: #ffffff;
   font-family: inherit;
   font-size: 11.5px;
@@ -607,11 +586,11 @@
     gap: 10px;
   }
 }
-<<<<<<< HEAD
 
 @media (max-width: 767px) {
-  .cm-page { height: auto; min-height: 100vh; overflow: visible; }
+  .cm-page {
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
+  }
 }
-
-=======
->>>>>>> 8ebaa1f (updated landingPage footer)

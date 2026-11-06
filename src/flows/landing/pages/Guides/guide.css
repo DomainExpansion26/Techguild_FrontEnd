@@ -1,9 +1,6 @@
-<<<<<<< HEAD
 /* 25-11-2026 */
 /* 9-11-2026 */
 /* 6-11-2026 */
-=======
->>>>>>> 8ebaa1f (updated landingPage footer)
 /* 03-11-2026 */
 /* Styles for the Getting Started guide page. */
 .gd-page {
@@ -12,11 +9,7 @@
   overflow-y: auto;
   background: #ffffff;
   color: #0b1220;
-<<<<<<< HEAD
   font-family: 'SF Pro Display', 'SF Pro Text', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-=======
-  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
->>>>>>> 8ebaa1f (updated landingPage footer)
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
@@ -30,19 +23,11 @@
 }
 
 .gd-page .pub-cta {
-<<<<<<< HEAD
   background: #103CA4;
 }
 
 .gd-page .pub-cta:hover {
   background: #0C3083;
-=======
-  background: #103ca4;
-}
-
-.gd-page .pub-cta:hover {
-  background: #0c3083;
->>>>>>> 8ebaa1f (updated landingPage footer)
 }
 
 .gd-wrap {
@@ -88,11 +73,7 @@
 }
 
 .gd-breadcrumb a:hover {
-<<<<<<< HEAD
   color: #103CA4;
-=======
-  color: #103ca4;
->>>>>>> 8ebaa1f (updated landingPage footer)
 }
 
 .gd-hero h1 {
@@ -191,11 +172,7 @@
 
 .gd-toc {
   position: sticky;
-<<<<<<< HEAD
   top: 84px;
-=======
-  top: 28px;
->>>>>>> 8ebaa1f (updated landingPage footer)
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -214,19 +191,11 @@
 }
 
 .gd-toc a:hover {
-<<<<<<< HEAD
   color: #103CA4;
 }
 
 .gd-toc a.is-active {
   color: #103CA4;
-=======
-  color: #103ca4;
-}
-
-.gd-toc a.is-active {
-  color: #103ca4;
->>>>>>> 8ebaa1f (updated landingPage footer)
   font-weight: 700;
 }
 
@@ -238,11 +207,7 @@
   left: -19px;
   width: 2px;
   border-radius: 2px;
-<<<<<<< HEAD
   background: #103CA4;
-=======
-  background: #103ca4;
->>>>>>> 8ebaa1f (updated landingPage footer)
 }
 
 /* ---------- sections ---------- */
@@ -256,7 +221,7 @@
   scroll-margin-top: 24px;
 }
 
-.gd-section + .gd-section {
+.gd-section+.gd-section {
   padding-top: 46px;
   border-top: 1px solid #eef3fa;
 }
@@ -393,11 +358,7 @@
   width: 22px;
   height: 22px;
   border-radius: 50%;
-<<<<<<< HEAD
   background: #103CA4;
-=======
-  background: #103ca4;
->>>>>>> 8ebaa1f (updated landingPage footer)
   color: #ffffff;
   font-size: 11.5px;
   font-weight: 700;
@@ -460,22 +421,14 @@
   width: 14px;
   height: 14px;
   border-radius: 4px;
-<<<<<<< HEAD
   background: linear-gradient(135deg, #2563eb, #103CA4);
-=======
-  background: linear-gradient(135deg, #2563eb, #103ca4);
->>>>>>> 8ebaa1f (updated landingPage footer)
 }
 
 .gd-mock-btn {
   align-self: flex-start;
   padding: 7px 12px;
   border-radius: 6px;
-<<<<<<< HEAD
   background: #103CA4;
-=======
-  background: #103ca4;
->>>>>>> 8ebaa1f (updated landingPage footer)
   color: #ffffff;
   font-size: 10.5px;
   font-weight: 600;
@@ -523,11 +476,7 @@
   width: 44px;
   height: 44px;
   border-radius: 12px;
-<<<<<<< HEAD
   background: linear-gradient(135deg, #2563eb, #103CA4);
-=======
-  background: linear-gradient(135deg, #2563eb, #103ca4);
->>>>>>> 8ebaa1f (updated landingPage footer)
 }
 
 .gd-mock-mail-check {
@@ -585,11 +534,7 @@
   width: 38px;
   height: 38px;
   border-radius: 50%;
-<<<<<<< HEAD
   background: linear-gradient(135deg, #2563eb, #103CA4);
-=======
-  background: linear-gradient(135deg, #2563eb, #103ca4);
->>>>>>> 8ebaa1f (updated landingPage footer)
   flex-shrink: 0;
 }
 
@@ -785,11 +730,7 @@
   height: 46px;
   padding: 0 20px;
   border-radius: 8px;
-<<<<<<< HEAD
   background: #103CA4;
-=======
-  background: #103ca4;
->>>>>>> 8ebaa1f (updated landingPage footer)
   color: #ffffff;
   font-size: 14px;
   font-weight: 600;
@@ -799,11 +740,7 @@
 }
 
 .gd-support-btn:hover {
-<<<<<<< HEAD
   background: #0C3083;
-=======
-  background: #0c3083;
->>>>>>> 8ebaa1f (updated landingPage footer)
   color: #ffffff;
 }
 
@@ -867,11 +804,7 @@
   }
 
   .gd-toc a.is-active {
-<<<<<<< HEAD
     border-color: #103CA4;
-=======
-    border-color: #103ca4;
->>>>>>> 8ebaa1f (updated landingPage footer)
     background: #eef4ff;
   }
 
@@ -933,6 +866,7 @@
 }
 
 @media (max-width: 560px) {
+
   .gd-steps,
   .gd-explore {
     grid-template-columns: minmax(0, 1fr);
@@ -960,11 +894,11 @@
     padding: 20px 18px;
   }
 }
-<<<<<<< HEAD
 
 @media (max-width: 767px) {
-  .gd-page { height: auto; min-height: 100vh; overflow: visible; }
+  .gd-page {
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
+  }
 }
-
-=======
->>>>>>> 8ebaa1f (updated landingPage footer)

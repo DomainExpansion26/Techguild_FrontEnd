@@ -1,9 +1,6 @@
-<<<<<<< HEAD
 /* 25-11-2026 */
 /* 9-11-2026 */
 /* 6-11-2026 */
-=======
->>>>>>> 8ebaa1f (updated landingPage footer)
 /* 03-11-2026 */
 /* Styles for the Help Center page. */
 .hc-page {
@@ -12,11 +9,7 @@
   overflow-y: auto;
   background: #ffffff;
   color: #0b1220;
-<<<<<<< HEAD
   font-family: 'SF Pro Display', 'SF Pro Text', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-=======
-  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
->>>>>>> 8ebaa1f (updated landingPage footer)
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
@@ -30,19 +23,11 @@
 }
 
 .hc-page .pub-cta {
-<<<<<<< HEAD
   background: #103CA4;
 }
 
 .hc-page .pub-cta:hover {
   background: #0C3083;
-=======
-  background: #103ca4;
-}
-
-.hc-page .pub-cta:hover {
-  background: #0c3083;
->>>>>>> 8ebaa1f (updated landingPage footer)
 }
 
 .hc-wrap {
@@ -146,11 +131,7 @@
   padding: 0 20px;
   border: 0;
   border-radius: 8px;
-<<<<<<< HEAD
   background: #103CA4;
-=======
-  background: #103ca4;
->>>>>>> 8ebaa1f (updated landingPage footer)
   color: #ffffff;
   font-family: inherit;
   font-size: 15px;
@@ -160,11 +141,7 @@
 }
 
 .hc-search button:hover {
-<<<<<<< HEAD
   background: #0C3083;
-=======
-  background: #0c3083;
->>>>>>> 8ebaa1f (updated landingPage footer)
 }
 
 /* ---------- popular searches ---------- */
@@ -261,11 +238,7 @@
   margin-top: 20px;
   padding: 0 23px;
   border-radius: 8px;
-<<<<<<< HEAD
   background: #103CA4;
-=======
-  background: #103ca4;
->>>>>>> 8ebaa1f (updated landingPage footer)
   color: #ffffff;
   font-size: 15px;
   font-weight: 600;
@@ -274,11 +247,7 @@
 }
 
 .hc-support-btn:hover {
-<<<<<<< HEAD
   background: #0C3083;
-=======
-  background: #0c3083;
->>>>>>> 8ebaa1f (updated landingPage footer)
   color: #ffffff;
 }
 
@@ -483,11 +452,11 @@
     justify-content: center;
   }
 }
-<<<<<<< HEAD
 
 @media (max-width: 767px) {
-  .hc-page { height: auto; min-height: 100vh; overflow: visible; }
+  .hc-page {
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
+  }
 }
-
-=======
->>>>>>> 8ebaa1f (updated landingPage footer)

@@ -1,9 +1,6 @@
-<<<<<<< HEAD
 /* 25-11-2026 */
 /* 9-11-2026 */
 /* 6-11-2026 */
-=======
->>>>>>> 8ebaa1f (updated landingPage footer)
 /* 03-11-2026 */
 /* Styles for the GuideTopic page. */
 .gt-page {
@@ -12,11 +9,7 @@
   overflow-y: auto;
   background: #ffffff;
   color: #0b1220;
-<<<<<<< HEAD
   font-family: 'SF Pro Display', 'SF Pro Text', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-=======
-  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
->>>>>>> 8ebaa1f (updated landingPage footer)
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
@@ -30,19 +23,11 @@
 }
 
 .gt-page .pub-cta {
-<<<<<<< HEAD
   background: #103CA4;
 }
 
 .gt-page .pub-cta:hover {
   background: #0C3083;
-=======
-  background: #103ca4;
-}
-
-.gt-page .pub-cta:hover {
-  background: #0c3083;
->>>>>>> 8ebaa1f (updated landingPage footer)
 }
 
 .gt-wrap {
@@ -81,11 +66,7 @@
 }
 
 .gt-breadcrumb a:hover {
-<<<<<<< HEAD
   color: #103CA4;
-=======
-  color: #103ca4;
->>>>>>> 8ebaa1f (updated landingPage footer)
 }
 
 .gt-hero-main {
@@ -197,7 +178,7 @@
   transform: translateY(-1px);
 }
 
-.gt-card > svg {
+.gt-card>svg {
   align-self: center;
   flex-shrink: 0;
 }
@@ -210,11 +191,7 @@
   height: 38px;
   border-radius: 10px;
   background: #eef4ff;
-<<<<<<< HEAD
   color: #103CA4;
-=======
-  color: #103ca4;
->>>>>>> 8ebaa1f (updated landingPage footer)
   font-size: 12.5px;
   font-weight: 700;
   flex-shrink: 0;
@@ -290,17 +267,10 @@
   gap: 9px;
   height: 44px;
   padding: 0 18px;
-<<<<<<< HEAD
   border: 1px solid #103CA4;
   border-radius: 8px;
   background: #ffffff;
   color: #103CA4;
-=======
-  border: 1px solid #103ca4;
-  border-radius: 8px;
-  background: #ffffff;
-  color: #103ca4;
->>>>>>> 8ebaa1f (updated landingPage footer)
   font-size: 13.5px;
   font-weight: 600;
   text-decoration: none;
@@ -309,11 +279,7 @@
 }
 
 .gt-support-btn:hover {
-<<<<<<< HEAD
   background: #103CA4;
-=======
-  background: #103ca4;
->>>>>>> 8ebaa1f (updated landingPage footer)
   color: #ffffff;
 }
 
@@ -406,11 +372,11 @@
     padding: 16px;
   }
 }
-<<<<<<< HEAD
 
 @media (max-width: 767px) {
-  .gt-page { height: auto; min-height: 100vh; overflow: visible; }
+  .gt-page {
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
+  }
 }
-
-=======
->>>>>>> 8ebaa1f (updated landingPage footer)

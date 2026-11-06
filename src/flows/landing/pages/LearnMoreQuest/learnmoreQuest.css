@@ -1,8 +1,5 @@
-<<<<<<< HEAD
 /* 9-11-2026 */
 /* 6-11-2026 */
-=======
->>>>>>> 8ebaa1f (updated landingPage footer)
 /* 03-11-2026 */
 /* Styles for the Learn More About Quests page. */
 .lmq-page {
@@ -11,11 +8,7 @@
   overflow-y: auto;
   background: #ffffff;
   color: #0b1220;
-<<<<<<< HEAD
   font-family: 'SF Pro Display', 'SF Pro Text', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-=======
-  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
->>>>>>> 8ebaa1f (updated landingPage footer)
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
@@ -31,19 +24,11 @@
 }
 
 .lmq-page .pub-cta {
-<<<<<<< HEAD
   background: #103CA4;
 }
 
 .lmq-page .pub-cta:hover {
   background: #0C3083;
-=======
-  background: #103ca4;
-}
-
-.lmq-page .pub-cta:hover {
-  background: #0c3083;
->>>>>>> 8ebaa1f (updated landingPage footer)
 }
 
 /* ---------- breadcrumb ---------- */
@@ -65,11 +50,7 @@
 }
 
 .lmq-breadcrumb a:hover {
-<<<<<<< HEAD
   color: #103CA4;
-=======
-  color: #0062ff;
->>>>>>> 8ebaa1f (updated landingPage footer)
 }
 
 .lmq-breadcrumb span[aria-current="page"] {
@@ -91,11 +72,7 @@
 
 .lmq-eyebrow {
   margin: 0 0 14px;
-<<<<<<< HEAD
   color: #103CA4;
-=======
-  color: #0062ff;
->>>>>>> 8ebaa1f (updated landingPage footer)
   font-size: 11.5px;
   font-weight: 800;
   letter-spacing: 0.14em;
@@ -227,11 +204,7 @@
   margin-top: 1px;
   flex-shrink: 0;
   border-radius: 50%;
-<<<<<<< HEAD
   background: #103CA4;
-=======
-  background: #103ca4;
->>>>>>> 8ebaa1f (updated landingPage footer)
 }
 
 /* ---------- filters ---------- */
@@ -351,11 +324,7 @@
   flex-shrink: 0;
   padding: 14px 22px;
   border-radius: 8px;
-<<<<<<< HEAD
   background: #103CA4;
-=======
-  background: #103ca4;
->>>>>>> 8ebaa1f (updated landingPage footer)
   color: #ffffff;
   font-size: 14px;
   font-weight: 600;
@@ -365,11 +334,7 @@
 }
 
 .lmq-cta-btn:hover {
-<<<<<<< HEAD
   background: #0C3083;
-=======
-  background: #0c3083;
->>>>>>> 8ebaa1f (updated landingPage footer)
   color: #ffffff;
 }
 
