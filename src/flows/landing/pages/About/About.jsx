@@ -1,7 +1,4 @@
-<<<<<<< HEAD
 // 9-11-2026
-=======
->>>>>>> 8ebaa1f (updated landingPage footer)
 // 03-11-2026
 // Marketing About page describing TechGuild's purpose, approach, and ecosystem.
 import { Link } from "react-router-dom";
@@ -43,11 +40,7 @@ function About() {
 
       <main>
         <section className="ab-hero">
-<<<<<<< HEAD
           <img className="ab-hero-art" src={heroArt} alt="" aria-hidden="true" decoding="async" fetchPriority="high" />
-=======
-          <img className="ab-hero-art" src={heroArt} alt="" aria-hidden="true" />
->>>>>>> 8ebaa1f (updated landingPage footer)
           <div className="ab-sr-only">
             <h1>Building a more trusted future for professional collaboration.</h1>
             <p>
@@ -163,11 +156,7 @@ function About() {
                     Explore quests <Icon name="ArrowRight" size={16} color="#ffffff" />
                   </Link>
                   <Link to="/login" state={{ from: "/escrow" }} className="ab-btn ab-btn-light">
-<<<<<<< HEAD
                     Learn about escrow <Icon name="ArrowRight" size={16} color="#103CA4" />
-=======
-                    Learn about escrow <Icon name="ArrowRight" size={16} color="#0062ff" />
->>>>>>> 8ebaa1f (updated landingPage footer)
                   </Link>
                 </div>
               </div>

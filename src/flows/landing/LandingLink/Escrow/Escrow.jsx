@@ -1,7 +1,4 @@
-<<<<<<< HEAD
 // 9-11-2026
-=======
->>>>>>> 8ebaa1f (updated landingPage footer)
 // 03-11-2026
 // Escrow feature page explaining secure, milestone-based payments.
 import PublicHeader from "@/flows/landing/LandingLink/PublicHeader/PublicHeader";

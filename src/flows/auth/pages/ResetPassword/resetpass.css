@@ -4,9 +4,12 @@
 .resetpass-page {
   --reset-primary: #103CA4;
   --reset-ink: #000000;
-  --reset-muted: #59595d; /* sibling-frame gray, shifted for AA */
-  --reset-placeholder: #6b7280; /* sibling-frame gray, shifted for AA */
-  --reset-border: #b3b3b3; /* input stroke */
+  --reset-muted: #59595d;
+  /* sibling-frame gray, shifted for AA */
+  --reset-placeholder: #6b7280;
+  /* sibling-frame gray, shifted for AA */
+  --reset-border: #b3b3b3;
+  /* input stroke */
   --reset-error-bg: #fee2e2;
   --reset-error-text: #b91c1c;
   --reset-card-radius: 14px;
@@ -92,7 +95,8 @@
   color: var(--reset-ink);
   font-size: 14px;
   margin: 30px 0 30px 0;
-  line-height: 1.25; /* Figma: 2 lines in 34px */
+  line-height: 1.25;
+  /* Figma: 2 lines in 34px */
 }
 
 .reset-error {
@@ -119,12 +123,13 @@
   margin: 0 0 10px 0;
 }
 
-.reset-label + .reset-input-group {
+.reset-label+.reset-input-group {
   margin-top: 0;
 }
 
 .reset-form .reset-label:not(:first-of-type) {
-  margin-top: 30px; /* field frames are 76 apart with 30px gaps (223 → 329) */
+  margin-top: 30px;
+  /* field frames are 76 apart with 30px gaps (223 → 329) */
 }
 
 /* Input: 40px, radius 9, border #B3B3B3 */
@@ -139,7 +144,8 @@
 .reset-input-addon {
   padding: 0 14px;
   min-width: 44px;
-  color: #6a717d; /* lock.svg uses currentColor; sibling vector is #6A717D */
+  color: #6a717d;
+  /* lock.svg uses currentColor; sibling vector is #6A717D */
   background: #ffffff;
   border: 0;
   display: flex;
@@ -195,7 +201,8 @@
 }
 
 .reset-back-icon {
-  color: #033e8a; /* arrow-left.svg uses currentColor; Figma Vector stroke */
+  color: #033e8a;
+  /* arrow-left.svg uses currentColor; Figma Vector stroke */
   flex-shrink: 0;
 }
 
@@ -233,7 +240,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #ffffff; /* check.svg uses currentColor */
+  color: #ffffff;
+  /* check.svg uses currentColor */
   margin: 24px auto 14px;
   flex-shrink: 0;
 }
@@ -251,14 +259,16 @@
   font-size: 14px;
   font-weight: 400;
   color: var(--reset-ink);
-  max-width: 230px; /* Figma desc node is 220 wide, wraps to two lines */
+  max-width: 230px;
+  /* Figma desc node is 220 wide, wraps to two lines */
   margin: 0 auto 30px;
   line-height: 1.4;
 }
 
 .resetpass-page .auth-primary-btn.reset-submit.reset-success-btn {
   width: 100%;
-  margin-top: 0; /* desc margin-bottom carries the 30px gap */
+  margin-top: 0;
+  /* desc margin-bottom carries the 30px gap */
 }
 
 /* "Back to Home": 18 Medium #103CA4, centered, no arrow (Figma text node) */

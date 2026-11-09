@@ -5,12 +5,17 @@
   --email-primary: #103CA4;
   --email-ink: #000000;
   --email-reward-bg: #e9f0ff;
-  --email-hairline: #e5e7eb; /* card stroke */
-  --email-lock-ring: #8e8e93; /* locked circle stroke */
-  --email-lock-icon: #6a717d; /* lock.svg uses currentColor */
+  --email-hairline: #e5e7eb;
+  /* card stroke */
+  --email-lock-ring: #8e8e93;
+  /* locked circle stroke */
+  --email-lock-icon: #6a717d;
+  /* lock.svg uses currentColor */
   --email-lock-label: #5d5858;
-  --email-lock-points: #7b7474; /* passes AA per frame audit */
-  --email-line: #918d8d; /* connector lines */
+  --email-lock-points: #7b7474;
+  /* passes AA per frame audit */
+  --email-line: #918d8d;
+  /* connector lines */
   --email-error-bg: #fee2e2;
   --email-error-text: #b91c1c;
 

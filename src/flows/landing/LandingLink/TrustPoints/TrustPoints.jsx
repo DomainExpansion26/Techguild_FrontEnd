@@ -1,7 +1,4 @@
-<<<<<<< HEAD
 // 9-11-2026
-=======
->>>>>>> 8ebaa1f (updated landingPage footer)
 // 03-11-2026
 // Trust Points feature page explaining how users earn points and unlock ranks.
 import PublicHeader from "@/flows/landing/LandingLink/PublicHeader/PublicHeader";

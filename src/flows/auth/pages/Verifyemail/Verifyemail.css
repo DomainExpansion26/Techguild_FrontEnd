@@ -4,8 +4,10 @@
 .verify-page {
   --verify-primary: #103CA4;
   --verify-ink: #000000;
-  --verify-border: #b3b3b3; /* outline button stroke */
-  --verify-hairline: #e5e7eb; /* card stroke */
+  --verify-border: #b3b3b3;
+  /* outline button stroke */
+  --verify-hairline: #e5e7eb;
+  /* card stroke */
   --verify-error-bg: #fee2e2;
   --verify-error-text: #b91c1c;
   --verify-success-bg: #dcfce7;
@@ -100,7 +102,8 @@
   background: none;
   border: 0;
   padding: 0;
-  color: var(--verify-primary); /* ArrowLeft uses currentColor */
+  color: var(--verify-primary);
+  /* ArrowLeft uses currentColor */
   cursor: pointer;
   line-height: 0;
 }
@@ -149,7 +152,8 @@
   font-size: 16px;
   font-weight: 400;
   color: var(--verify-ink);
-  line-height: 1.31; /* Figma: 4 lines in 84px */
+  line-height: 1.31;
+  /* Figma: 4 lines in 84px */
   max-width: 403px;
   margin: 20px auto 0;
 }

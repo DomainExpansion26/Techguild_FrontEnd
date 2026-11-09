@@ -1776,8 +1776,8 @@ body,
   margin-bottom: 0 !important;
 }
 
-.wp-page-root .wp-scroll-area > *:last-child,
-.client-profile-page .wp-scroll-area > *:last-child {
+.wp-page-root .wp-scroll-area>*:last-child,
+.client-profile-page .wp-scroll-area>*:last-child {
   margin-bottom: 0 !important;
 }
 
@@ -2044,6 +2044,7 @@ body,
   .wp-rank-bottom {
     flex-direction: column;
   }
+
   .wp-rank-nextbox {
     flex: 1 1 auto;
     width: 100%;
@@ -2054,20 +2055,24 @@ body,
   .wp-rank-head {
     flex-direction: column;
   }
+
   .wp-rank-tasks {
     flex-direction: column;
     gap: 12px;
   }
+
   .wp-rank-divider {
     width: 100%;
     height: 1px;
     margin: 0;
   }
+
   .wp-rank-line {
     left: 20px;
     right: 20px;
     top: 22px;
   }
+
   .wp-rank-circle {
     width: 34px;
     height: 34px;
@@ -2090,6 +2095,7 @@ body,
 }
 
 @media (max-width: 1099px) {
+
   .wp-page-root .wp-identity-layout,
   .wp-identity-layout {
     flex-direction: column !important;
@@ -2712,8 +2718,13 @@ body,
 }
 
 @keyframes wpModalFadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
 }
 
 .wp-modal-card {
@@ -2730,8 +2741,15 @@ body,
 }
 
 @keyframes wpModalSlideUp {
-  from { transform: translateY(20px) scale(0.97); opacity: 0; }
-  to { transform: translateY(0) scale(1); opacity: 1; }
+  from {
+    transform: translateY(20px) scale(0.97);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
 }
 
 .wp-modal-header {
