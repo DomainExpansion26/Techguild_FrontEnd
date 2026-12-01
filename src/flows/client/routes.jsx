@@ -12,6 +12,7 @@ const ClientVerificationHub = lazy(() => import("./pages/VerificationHub/Verific
 const ClientPayouts = lazy(() => import("./pages/Payouts/Payouts"));
 const ClientNotifications = lazy(() => import("./pages/Notifications/Notifications"));
 const ClientHelpSupport = lazy(() => import("./pages/HelpSupport/HelpSupport"));
+const Subscription = lazy(() => import("@/flows/shared/settings/Subscription/Subscription"));
 const ClientSettingsWrapper = lazy(() => import("./pages/Settings/Settings"));
 
 export const clientRoutes = (
@@ -32,7 +33,7 @@ export const clientRoutes = (
     <Route path="/client-party-formation" element={<ClientActiveQuests />} />
     <Route path="/client-analytics" element={<ClientCompanyReputation />} />
     <Route path="/client-company-reputation" element={<ClientCompanyReputation />} />
-    <Route path="/client-subscription" element={<ClientVerificationHub />} />
+    <Route path="/client-subscription" element={<Subscription />} />
     <Route path="/client-verification" element={<ClientVerificationHub />} />
     <Route path="/client-verification-hub" element={<ClientVerificationHub />} />
     <Route path="/client-finance" element={<ClientPayouts />} />
@@ -57,7 +58,7 @@ export const clientRoutes = (
     <Route path="/client/party-formation" element={<ClientActiveQuests />} />
     <Route path="/client/analytics" element={<ClientCompanyReputation />} />
     <Route path="/client/company-reputation" element={<ClientCompanyReputation />} />
-    <Route path="/client/subscription" element={<ClientVerificationHub />} />
+    <Route path="/client/subscription" element={<Subscription />} />
     <Route path="/client/verification" element={<ClientVerificationHub />} />
     <Route path="/client/verification-hub" element={<ClientVerificationHub />} />
     <Route path="/client/finance" element={<ClientPayouts />} />

@@ -1,0 +1,89 @@
+.tg-accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+.tg-accordion--two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 16px;
+  align-items: start;
+}
+
+.tg-accordion-item {
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+  overflow: hidden;
+}
+
+.tg-accordion-item:hover {
+  border-color: #cbd5e1;
+}
+
+.tg-accordion-item.is-open {
+  background: #ffffff;
+  border-color: #bfdbfe;
+  box-shadow: 0 6px 18px rgba(16, 60, 164, 0.08);
+}
+
+.tg-accordion-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px 18px;
+  background: transparent;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  color: #111827;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.tg-accordion-trigger:focus-visible {
+  outline: 2px solid #103CA4;
+  outline-offset: -2px;
+}
+
+.tg-accordion-question {
+  flex: 1;
+  min-width: 0;
+}
+
+.tg-accordion-chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.tg-accordion-item.is-open .tg-accordion-chevron {
+  transform: rotate(180deg);
+}
+
+.tg-accordion-panel {
+  padding: 0 18px 16px;
+}
+
+.tg-accordion-answer {
+  padding-top: 10px;
+  border-top: 1px solid #f1f5f9;
+  color: #4b5563;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+@media (max-width: 900px) {
+  .tg-accordion--two-col {
+    grid-template-columns: 1fr;
+  }
+}

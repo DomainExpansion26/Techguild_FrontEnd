@@ -19,4 +19,5 @@ export { default as DashboardLayout } from "./Common/DashboardLayout/DashboardLa
 export { default as Stepper } from "./Stepper/Stepper";
 export { default as Popup } from "./Popup/Popup";
 export { default as Dropdown } from "./Dropdown/Dropdown";
+export { default as Accordion, AccordionItem } from "./Accordion/Accordion";
 export * from "./feedback";

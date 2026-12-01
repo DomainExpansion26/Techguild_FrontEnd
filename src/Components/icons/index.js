@@ -96,6 +96,14 @@ import GraduationCap from "../../assets/icons/graduation-cap.svg?react";
 import Compass from "../../assets/icons/compass.svg?react";
 import Handshake from "../../assets/icons/handshake.svg?react";
 import ShieldCheck from "../../assets/icons/shield-check.svg?react";
+import Gift from "../../assets/icons/gift.svg?react";
+import HelpCircle from "../../assets/icons/help-circle.svg?react";
+import ChevronUp from "../../assets/icons/chevron-up.svg?react";
+import Minus from "../../assets/icons/minus.svg?react";
+import Headphones from "../../assets/icons/headphones.svg?react";
+import Bot from "../../assets/icons/bot.svg?react";
+import Zap from "../../assets/icons/zap.svg?react";
+import WandSparkles from "../../assets/icons/wand-sparkles.svg?react";
 
 export {
   ArrowLeft,
@@ -195,5 +203,13 @@ export {
   Compass,
   Handshake,
   ShieldCheck,
+  Gift,
+  HelpCircle,
+  ChevronUp,
+  Minus,
+  Headphones,
+  Bot,
+  Zap,
+  WandSparkles,
 };
 

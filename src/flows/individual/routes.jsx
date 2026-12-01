@@ -15,6 +15,7 @@ const Earnings = lazy(() => import("./pages/Earnings/Earnings"));
 const Reviews = lazy(() => import("./pages/Reviews/Reviews"));
 const Notifications = lazy(() => import("./pages/Notifications/Notifications"));
 const HelpSupport = lazy(() => import("./pages/HelpSupport/HelpSupport"));
+const Subscription = lazy(() => import("@/flows/shared/settings/Subscription/Subscription"));
 const IndividualSettingsWrapper = lazy(() => import("./pages/Settings/Settings"));
 
 export const individualRoutes = (
@@ -37,7 +38,8 @@ export const individualRoutes = (
     <Route path="/reputation-rank" element={<ReputationRank />} />
     <Route path="/analytics" element={<ReputationRank />} />
     <Route path="/verification-hub" element={<Verification />} />
-    <Route path="/subscription" element={<Verification />} />
+    <Route path="/subscription" element={<Subscription />} />
+    <Route path="/individual/subscription" element={<Subscription />} />
     <Route path="/earnings-payouts" element={<Earnings />} />
     <Route path="/finance" element={<Earnings />} />
     <Route path="/reviews-feedback" element={<Reviews />} />
