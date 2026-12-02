@@ -1,0 +1,605 @@
+/* Notifications page styles. Keep these selectors scoped to this page. */
+
+.tg-notifications-page {
+  --tg-notif-blue: #103ca4;
+  --tg-notif-ink: #0f172a;
+  --tg-notif-muted: #64748b;
+  --tg-notif-line: #e8edf5;
+
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  overflow: hidden; /* Only the notification list scrolls. */
+  padding: 4px 4px 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Header */
+
+.tg-notifications-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.tg-notifications-title {
+  font-size: clamp(24px, 2vw, 30px);
+  font-weight: 700;
+  color: var(--tg-notif-ink);
+  line-height: 1.15;
+  margin: 0 0 4px;
+}
+
+.tg-notifications-subtitle {
+  font-size: 12px;
+  color: var(--tg-notif-muted);
+  margin: 0;
+}
+
+.tg-notifications-header-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Button sizing for this page */
+
+.tg-notif-btn.primary-btn,
+.tg-notif-btn.secondary-btn {
+  width: auto;
+  height: 30px;
+  padding: 0 14px;
+  font-size: 11px;
+  font-weight: 600;
+  border-radius: 8px;
+  gap: 6px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.tg-notif-btn.secondary-btn {
+  background: #ffffff;
+  border-color: #cfd8ea;
+  color: var(--tg-notif-blue);
+}
+
+.tg-notif-btn.secondary-btn:hover:not(:disabled) {
+  background: #f3f6fd;
+  border-color: var(--tg-notif-blue);
+  color: var(--tg-notif-blue);
+}
+
+.tg-notif-btn.secondary-btn:disabled {
+  color: #94a3b8;
+  background: #f8fafc;
+}
+
+.tg-notif-btn--lg.secondary-btn {
+  height: 34px;
+  padding: 0 16px;
+  font-size: 12px;
+}
+
+.tg-notif-btn:focus-visible,
+.tg-notifications-tab:focus-visible,
+.tg-notif-more:focus-visible,
+.tg-notif-filter input:focus-visible {
+  outline: 2px solid var(--tg-notif-blue);
+  outline-offset: 2px;
+}
+
+/* Tabs */
+
+.tg-notifications-tabs-card {
+  flex-shrink: 0;
+}
+
+.tg-notifications-tabs {
+  display: flex;
+  gap: 8px;
+  padding: 12px 16px;
+  overflow-x: auto;
+}
+
+.tg-notifications-tab {
+  border: 1px solid #dbe3f3;
+  background: #f4f7fd;
+  color: #475569;
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 5px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.tg-notifications-tab:hover {
+  border-color: var(--tg-notif-blue);
+  color: var(--tg-notif-blue);
+}
+
+.tg-notifications-tab.is-active {
+  background: var(--tg-notif-blue);
+  border-color: var(--tg-notif-blue);
+  color: #ffffff;
+}
+
+/* Main layout */
+
+.tg-notifications-body {
+  flex: 1;
+  min-height: 0; /* Allows the grid content to scroll. */
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(260px, 23vw, 320px);
+  grid-template-rows: minmax(0, 1fr);
+  gap: 18px;
+  align-items: stretch;
+}
+
+/* The notification list is the main scroll area on desktop. */
+.tg-notifications-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  /* Keeps card shadows visible. */
+  padding: 2px 8px 12px 2px;
+  scrollbar-width: thin;
+  scrollbar-color: #b9c6e4 transparent;
+}
+
+.tg-notifications-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.tg-notifications-list::-webkit-scrollbar-thumb {
+  background: #b9c6e4;
+  border-radius: 999px;
+}
+
+.tg-notifications-group-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 0 0 6px 2px;
+}
+
+/* Lets the item menu appear outside the card. */
+.tg-notifications-group-card {
+  overflow: visible !important;
+}
+
+.tg-notifications-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Notification row */
+
+.tg-notif-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  min-height: 56px;
+}
+
+.tg-notif-item + .tg-notif-item {
+  border-top: 1px solid var(--tg-notif-line);
+}
+
+.tg-notif-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.tg-notif-icon--blue {
+  background: #e6edfb;
+  color: var(--tg-notif-blue);
+}
+
+.tg-notif-icon--green {
+  background: #dcf5e6;
+  color: #16a34a;
+}
+
+.tg-notif-icon--orange {
+  background: #ffe9d6;
+  color: #ea7a1a;
+}
+
+.tg-notif-icon--purple {
+  background: #eee7fb;
+  color: #7c3aed;
+}
+
+.tg-notif-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.tg-notif-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--tg-notif-ink);
+  margin: 0 0 2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tg-notif-desc {
+  font-size: 9.5px;
+  color: var(--tg-notif-muted);
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tg-notif-item.is-read .tg-notif-title {
+  font-weight: 600;
+  color: #334155;
+}
+
+.tg-notif-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  width: 104px;
+  flex-shrink: 0;
+  font-size: 8.5px;
+  color: #6b7a90;
+  text-align: right;
+}
+
+.tg-notif-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--tg-notif-blue);
+  flex-shrink: 0;
+}
+
+.tg-notif-dot.is-hidden {
+  visibility: hidden;
+}
+
+.tg-notif-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+/* Item menu */
+
+.tg-notif-menu-wrap {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.tg-notif-more {
+  width: 26px;
+  height: 26px;
+  border: none;
+  background: transparent;
+  border-radius: 6px;
+  color: #64748b;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.tg-notif-more:hover,
+.tg-notif-more[aria-expanded="true"] {
+  background: #eef2fa;
+  color: var(--tg-notif-blue);
+}
+
+/* Closes the menu when the user clicks outside it. */
+.tg-notification-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: transparent;
+}
+
+.tg-notif-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  z-index: 41;
+  min-width: 150px;
+  padding: 6px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  box-shadow: 0 12px 28px -8px rgba(16, 60, 164, 0.25);
+  display: flex;
+  flex-direction: column;
+  outline: none;
+}
+
+.tg-notif-menu button {
+  border: none;
+  background: transparent;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 500;
+  color: #1e293b;
+  padding: 8px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.tg-notif-menu button:hover,
+.tg-notif-menu button:focus-visible {
+  background: #f1f5fb;
+  outline: none;
+}
+
+.tg-notif-menu button.is-danger {
+  color: #dc2626;
+}
+
+.tg-notif-menu button.is-danger:hover,
+.tg-notif-menu button.is-danger:focus-visible {
+  background: #fef2f2;
+}
+
+/* Empty state */
+
+.tg-notifications-empty {
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+}
+
+.tg-notifications-empty h2 {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--tg-notif-ink);
+  margin: 0;
+}
+
+.tg-notifications-empty p {
+  font-size: 12px;
+  color: var(--tg-notif-muted);
+  margin: 0;
+}
+
+/* Side panels */
+
+.tg-notifications-side {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  min-height: 0;
+  /* Stays in place while the list scrolls. */
+  overflow-y: auto;
+  padding: 2px 4px 12px 2px;
+  scrollbar-width: none;
+}
+
+.tg-notifications-side::-webkit-scrollbar {
+  display: none;
+}
+
+.tg-notifications-side > * {
+  flex-shrink: 0;
+}
+
+.tg-notifications-panel-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--tg-notif-ink);
+  margin: 0 0 12px;
+}
+
+.tg-notif-overview {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.tg-notif-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 10px 6px;
+  border-radius: 8px;
+}
+
+.tg-notif-stat-value {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.tg-notif-stat-label {
+  font-size: 8px;
+  color: #64748b;
+  white-space: nowrap;
+}
+
+.tg-notif-stat--blue {
+  background: #e6edfb;
+}
+.tg-notif-stat--blue .tg-notif-stat-value {
+  color: var(--tg-notif-ink);
+}
+
+.tg-notif-stat--red {
+  background: #fde7ea;
+}
+.tg-notif-stat--red .tg-notif-stat-value {
+  color: #e11d48;
+}
+
+.tg-notif-stat--sky {
+  background: #e3f1fc;
+}
+.tg-notif-stat--sky .tg-notif-stat-value {
+  color: #0369a1;
+}
+
+.tg-notif-stat--green {
+  background: #dff5e8;
+}
+.tg-notif-stat--green .tg-notif-stat-value {
+  color: #15803d;
+}
+
+/* Type filters */
+
+.tg-notif-filters {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tg-notif-filter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 2px;
+  font-size: 9.5px;
+  color: #334155;
+  cursor: pointer;
+}
+
+.tg-notif-filter svg {
+  color: #475569;
+  flex-shrink: 0;
+}
+
+.tg-notif-filter input {
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  accent-color: var(--tg-notif-blue);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* Caught-up message */
+
+.tg-notif-caught-up {
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+}
+
+.tg-notif-bell {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(145deg, #4f7be8, #103ca4);
+  box-shadow: 0 8px 18px rgba(16, 60, 164, 0.3);
+  margin-bottom: 4px;
+}
+
+.tg-notif-caught-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--tg-notif-ink);
+  margin: 0;
+}
+
+.tg-notif-caught-text {
+  font-size: 8.5px;
+  line-height: 1.5;
+  color: var(--tg-notif-muted);
+  margin: 0;
+  max-width: 190px;
+}
+
+/* Responsive layout */
+
+@media (max-width: 1100px) {
+  /* On smaller screens, the page scrolls instead of the inner panels. */
+  .tg-notifications-page {
+    overflow-y: auto;
+  }
+
+  .tg-notifications-body {
+    flex: none;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+  }
+
+  .tg-notifications-list,
+  .tg-notifications-side {
+    overflow: visible;
+  }
+}
+
+@media (max-width: 767px) {
+  .tg-notif-item {
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+
+  .tg-notif-text {
+    flex-basis: calc(100% - 100px);
+  }
+
+  .tg-notif-meta {
+    order: 3;
+    align-items: flex-start;
+    width: auto;
+    text-align: left;
+  }
+
+  .tg-notif-dot {
+    order: 2;
+  }
+
+  .tg-notif-actions {
+    order: 4;
+    margin-left: auto;
+  }
+
+  .tg-notif-menu-wrap {
+    order: 5;
+  }
+
+  .tg-notif-title,
+  .tg-notif-desc {
+    white-space: normal;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tg-notifications-tab,
+  .tg-notif-more {
+    transition: none;
+  }
+}
