@@ -117,16 +117,28 @@
 }
 
 .ftr-giant {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.14em;
   margin-top: 58px;
   overflow: hidden;
   color: rgba(255, 255, 255, 0.06);
-  font-size: clamp(56px, 12.4vw, 178px);
+  font-size: clamp(44px, 10.8vw, 156px);
   font-weight: 900;
   letter-spacing: -0.02em;
   line-height: 0.92;
   text-align: center;
   user-select: none;
   white-space: nowrap;
+}
+
+.ftr-giant-logo {
+  height: 1.04em;
+  width: auto;
+  display: block;
+  flex-shrink: 0;
+  opacity: 0.25;
 }
 
 .ftr-copy {
@@ -186,7 +198,7 @@
 
   .ftr-giant {
     margin-top: 44px;
-    font-size: 17vw;
+    font-size: 13vw;
   }
 }
 
