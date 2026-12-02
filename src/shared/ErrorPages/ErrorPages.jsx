@@ -5,7 +5,7 @@ import {
   SecondaryButton,
   DashboardLayout,
 } from "@/Components";
-import dashboardBg from "@/assets/dashboard.bg.png";
+import dashboardBg from "@/assets/dashboard.bg.jpg";
 import { useAuth } from "@/context/AuthContext";
 import {
   ArrowLeft,
