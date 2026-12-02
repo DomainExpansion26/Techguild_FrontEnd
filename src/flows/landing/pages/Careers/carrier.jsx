@@ -10,7 +10,7 @@ import Popup from "@/Components/Popup/Popup";
 import TextInput from "@/Components/Textinput/Textinput";
 import Dropdown from "@/Components/Dropdown/Dropdown";
 import { showSnackbar } from "@/store/slices/snackbarSlice";
-import heroArt from "@/assets/landing-Img/Group 38023.png";
+import heroArt from "@/assets/landing-Img/Group 38023.jpg";
 import "./carrier.css";
 
 const MAX_RESUME_SIZE = 10 * 1024 * 1024;
@@ -267,7 +267,7 @@ function Carrier() {
 
       <main>
         <section className="crd-hero">
-          <img className="crd-hero-art" src={heroArt} alt="" aria-hidden="true" />
+          <img className="crd-hero-art" src={heroArt} alt="" aria-hidden="true" decoding="async" fetchPriority="high" />
           <div className="crd-hero-overlay" />
           <div className="crd-wrap crd-hero-inner">
             <h1 className="crd-hero-title">

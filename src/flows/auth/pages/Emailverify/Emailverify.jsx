@@ -4,7 +4,7 @@ import { useCallback, useEffect, useReducer, useRef } from "react";
 import { useNavigate, useSearchParams, useParams, Link } from "react-router-dom";
 import SignupCard from "@/Components/SignupCard/SignupCard";
 import { Lock } from "@/Components/icons";
-import img2 from "@/assets/img2.png";
+import img2 from "@/assets/img2.jpg";
 import userIcon from "@/assets/icons/user.svg";
 import mailImage from "@/assets/mail.png";
 import "./Emailverify.css";

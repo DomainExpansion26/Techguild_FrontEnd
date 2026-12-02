@@ -14,7 +14,7 @@ import Icon from "@/Components/icons/Icon";
 import Footer from "@/flows/landing/LandingLink/Footer/Footer";
 import "./LandingPage.css";
 
-import heroBg from "@/assets/landing-Img/Frame 1707482940.png";
+import heroBg from "@/assets/landing-Img/Frame 1707482940.jpg";
 // Removed from output (AI section):
 // import aiTexture from "@/assets/landing-Img/Frame 1707482940.png";
 import questBoard from "@/assets/landing-Img/QuestBoardShot.png";
@@ -180,7 +180,7 @@ export default function LandingPage() {
 
       {/* ============ HERO ============ */}
       <section className="tg-hero" id="home">
-        <img className="tg-hero-art" src={heroBg} alt="" aria-hidden="true" />
+        <img className="tg-hero-art" src={heroBg} alt="" aria-hidden="true" decoding="async" fetchPriority="high" />
         <div className="tg-hero-glow" />
         <div className="tg-wrap tg-hero-grid">
           <div className="tg-hero-copy">

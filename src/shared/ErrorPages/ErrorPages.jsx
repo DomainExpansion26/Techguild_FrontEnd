@@ -1,3 +1,4 @@
+/* eslint-disable react-refresh/only-export-components */
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
@@ -5,7 +6,7 @@ import {
   SecondaryButton,
   DashboardLayout,
 } from "@/Components";
-import dashboardBg from "@/assets/dashboard.bg.png";
+import dashboardBg from "@/assets/dashboard.bg.jpg";
 import { useAuth } from "@/context/AuthContext";
 import {
   ArrowLeft,

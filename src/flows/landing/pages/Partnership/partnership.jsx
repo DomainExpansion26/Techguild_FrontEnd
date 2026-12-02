@@ -154,7 +154,7 @@ function Partnership() {
 
       <main>
         <section className="pp-hero">
-          <img className="pp-hero-art" src={heroArt} alt="" aria-hidden="true" />
+          <img className="pp-hero-art" src={heroArt} alt="" aria-hidden="true" decoding="async" fetchPriority="high" />
           <div className="pp-hero-overlay" />
           <div className="pp-wrap pp-hero-inner">
             <h1>

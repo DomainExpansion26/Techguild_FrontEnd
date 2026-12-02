@@ -5,7 +5,7 @@ import { useNavigate, useLocation } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import SignupCard from "@/Components/SignupCard/SignupCard";
 import { User, Building2, Briefcase, CircleCheck, Lock } from "@/Components/icons";
-import img2 from "@/assets/img2.png";
+import img2 from "@/assets/img2.jpg";
 import userIcon from "@/assets/icons/user.svg";
 import "./AccountType.css";
 import { authApi } from "@/services/api";
