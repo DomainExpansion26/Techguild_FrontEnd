@@ -2,7 +2,7 @@ import React from "react";
 import Navbar from "@/Components/Navbar/Navbar";
 import Header from "@/Components/Header/Header";
 import { useAuth } from "@/context/AuthContext";
-import dashboardBg from "@/assets/dashboard.bg.png";
+import dashboardBg from "@/assets/dashboard.bg.jpg";
 import "./dashboard-layout.css";
 
 export default function DashboardLayout({

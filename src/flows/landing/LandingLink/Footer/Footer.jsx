@@ -70,7 +70,10 @@ function Footer({ active = "" }) {
           </div>
         </div>
 
-        <div className="ftr-giant">TECHGUILD</div>
+        <div className="ftr-giant">
+          <img src={logoMark} alt="" aria-hidden="true" className="ftr-giant-logo" loading="lazy" decoding="async" />
+          <span>TECHGUILD</span>
+        </div>
         <p className="ftr-copy">© 2026 TechGuild. All rights reserved.</p>
       </div>
     </footer>

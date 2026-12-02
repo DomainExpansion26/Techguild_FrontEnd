@@ -40,7 +40,7 @@ function About() {
 
       <main>
         <section className="ab-hero">
-          <img className="ab-hero-art" src={heroArt} alt="" aria-hidden="true" />
+          <img className="ab-hero-art" src={heroArt} alt="" aria-hidden="true" decoding="async" fetchPriority="high" />
           <div className="ab-sr-only">
             <h1>Building a more trusted future for professional collaboration.</h1>
             <p>
