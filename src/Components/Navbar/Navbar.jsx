@@ -48,6 +48,7 @@ export default function Navbar({ items, userRole, activeSettingsTab, onSelectSet
   const isSettingsPath =
     currentPath.startsWith("/settings") ||
     currentPath.startsWith("/client-settings") ||
+    currentPath.startsWith("/client/settings") ||
     currentPath.startsWith("/agency/settings") ||
     currentPath.startsWith("/admin/settings");
 

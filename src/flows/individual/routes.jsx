@@ -42,7 +42,7 @@ export const individualRoutes = (
     <Route path="/my-applications" element={<Proposals />} />
     <Route path="/communication" element={<Messages />} />
     <Route path="/active-quests" element={<ActiveQuests />} />
-    <Route path="/task-management" element={<ActiveQuests />} />
+    <Route path="/individual/task-management" element={<ActiveQuests />} />
     <Route path="/party-management" element={<PartyManagement />} />
     <Route path="/party-formation" element={<PartyFormation />} />
     <Route path="/party-formation/create" element={<CreateParty />} />

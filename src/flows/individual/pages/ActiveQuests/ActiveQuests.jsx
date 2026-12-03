@@ -3,7 +3,7 @@ import React, { useState, useEffect, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import { Cards, DashboardLayout, Dropdown, Popup, PrimaryButton, SecondaryButton } from "@/Components";
 import Icon from "@/Components/icons/Icon";
-import { taskManagementApi, milestonesApi, submissionsApi } from "@/services/api";
+import { taskManagementApi, submissionsApi } from "@/services/api";
 import "./activeQuests.css";
 
 const getMilestoneSelectionKey = (milestone, index) =>
@@ -27,6 +27,15 @@ const getMilestoneStatusLabel = (status) => {
 const getMilestoneStatus = (milestone) =>
   String(milestone.status || "pending_approval").trim().toLowerCase().replaceAll(" ", "_");
 
+const getMilestoneReviewAction = (milestone) => {
+  const status = getMilestoneStatus(milestone);
+  if (status === "draft") return "send";
+  if (["revision_requested", "revision_required", "changes_requested"].includes(status)) {
+    return "resubmit";
+  }
+  return null;
+};
+
 const canSubmitMilestoneWork = (status) =>
   ["pending", "revision_required"].includes(
     String(status || "pending_approval").trim().toLowerCase().replaceAll(" ", "_"),
@@ -34,6 +43,12 @@ const canSubmitMilestoneWork = (status) =>
 
 const getUploadMilestoneId = (milestone, index) =>
   String(milestone.id || milestone._id || milestone.title || index);
+
+const MAX_MILESTONE_ATTACHMENT_BYTES = 2 * 1024 * 1024;
+const isSupportedMilestoneAttachment = (file) =>
+  file.type === "application/pdf" ||
+  file.type.startsWith("image/") ||
+  /\.(pdf|png|jpe?g|gif|webp|bmp|tiff?|svg|avif|heic|heif)$/i.test(file.name);
 
 const formatMilestoneAmount = (amount) => {
   const rawAmount = String(amount).trim();
@@ -43,6 +58,40 @@ const formatMilestoneAmount = (amount) => {
   return Number.isFinite(numericAmount)
     ? `₹${numericAmount.toLocaleString("en-IN")}`
     : rawAmount;
+};
+
+const parseBudgetAmount = (amount) => {
+  const rawAmount = String(amount ?? "").trim();
+  if (!rawAmount) return null;
+
+  const parsedAmount = Number(rawAmount.replace(/[^\d.-]/g, ""));
+  return Number.isFinite(parsedAmount) ? parsedAmount : null;
+};
+
+const getMilestoneAmountMinorUnits = (milestone) => {
+  if (milestone?.amount_minor !== null && milestone?.amount_minor !== undefined && milestone.amount_minor !== "") {
+    const amountMinor = Number(milestone.amount_minor);
+    if (Number.isFinite(amountMinor)) return Math.round(amountMinor);
+  }
+
+  const amount = parseBudgetAmount(milestone?.amount);
+  return amount === null ? 0 : Math.round(amount * 100);
+};
+
+const getRemainingBudgetMinorUnits = (quest, excludedMilestone) => {
+  const budget = parseBudgetAmount(quest?.budget_inr ?? quest?.budget);
+  if (budget === null) return null;
+
+  const excludedMilestoneId = excludedMilestone?.id || excludedMilestone?._id;
+  const allocatedBudget = (Array.isArray(quest?.milestones) ? quest.milestones : [])
+    .filter((milestone) => {
+      if (milestone === excludedMilestone) return false;
+      const milestoneId = milestone.id || milestone._id;
+      return !excludedMilestoneId || String(milestoneId) !== String(excludedMilestoneId);
+    })
+    .reduce((total, milestone) => total + getMilestoneAmountMinorUnits(milestone), 0);
+
+  return Math.round(budget * 100) - allocatedBudget;
 };
 
 const normalizeTaskManagerStatus = (status) => {
@@ -91,13 +140,11 @@ export default function ActiveQuests() {
   const [milestonePage, setMilestonePage] = useState(1);
   const [selectedUploadMilestone, setSelectedUploadMilestone] = useState(null);
   const [selectedUploadContractId, setSelectedUploadContractId] = useState("");
-  const [selectedUploadTask, setSelectedUploadTask] = useState("");
   const [selectedUploadFile, setSelectedUploadFile] = useState(null);
   const [uploadFeedback, setUploadFeedback] = useState("");
   const [uploadFeedbackType, setUploadFeedbackType] = useState("error");
-  const [loadingUploadTasks, setLoadingUploadTasks] = useState(false);
+  const [uploadingAttachment, setUploadingAttachment] = useState(false);
   const [isDraggingUpload, setIsDraggingUpload] = useState(false);
-  const [taskFileUploads, setTaskFileUploads] = useState({});
 
   // Deliverable Submission Modal State
   const [selectedMilestone, setSelectedMilestone] = useState(null);
@@ -149,13 +196,15 @@ export default function ActiveQuests() {
     fetchActiveContracts();
   }, [fetchActiveContracts]);
 
-  const getTaskUploadKey = (milestone, taskIndex) =>
-    `${milestone.id || milestone._id || milestone.title}:${taskIndex}`;
   const allMilestones = contracts.flatMap((contract) =>
     Array.isArray(contract.milestones) ? contract.milestones : [],
   );
   const selectedQuest = contracts.find((contract) => String(contract.id) === String(selectedQuestId));
   const milestones = selectedQuest?.milestones || [];
+  const remainingMilestoneBudgetMinorUnits = getRemainingBudgetMinorUnits(
+    selectedQuest,
+    editingMilestone,
+  );
   const questMilestoneEndDate = milestones
     .map((milestone) => milestone.due_date || milestone.end_date || milestone.endDate)
     .filter(Boolean)
@@ -198,8 +247,8 @@ export default function ActiveQuests() {
   const selectedMilestones = milestones.filter((milestone, index) =>
     selectedMilestoneIds.includes(getMilestoneSelectionKey(milestone, index)),
   );
-  const selectedDraftMilestones = selectedMilestones.filter((milestone) =>
-    getMilestoneStatus(milestone) === "draft",
+  const selectedMilestonesForApproval = selectedMilestones.filter((milestone) =>
+    getMilestoneReviewAction(milestone),
   );
   const uploadableContracts = contracts;
   const selectedUploadContract = uploadableContracts.find(
@@ -207,9 +256,6 @@ export default function ActiveQuests() {
   );
   const uploadableMilestones = Array.isArray(selectedUploadContract?.milestones)
     ? selectedUploadContract.milestones
-    : [];
-  const selectedUploadTaskList = Array.isArray(selectedUploadMilestone?.tasks)
-    ? selectedUploadMilestone.tasks
     : [];
   const metrics = [
     { title: "ACTIVE QUEST", value: contracts.length, description: "Projects assigned to you", icon: "Files", color: "blue" },
@@ -226,45 +272,14 @@ export default function ActiveQuests() {
     setFeedback({ type: "", text: "" });
   };
 
-  const loadUploadMilestoneTasks = async (milestone, contractId) => {
-    setLoadingUploadTasks(false);
+  const selectUploadMilestone = (milestone) => {
     setSelectedUploadMilestone(milestone);
-    setSelectedUploadTask(Array.isArray(milestone.tasks) && milestone.tasks.length ? "0" : "");
     setSelectedUploadFile(null);
     setUploadFeedback("");
     setUploadFeedbackType("error");
-
-    if (Array.isArray(milestone.tasks)) return;
-
-    const milestoneId = milestone.id || milestone._id;
-    if (!contractId || !milestoneId) {
-      setUploadFeedback("Tasks could not be loaded because this milestone is missing an ID.");
-      return;
-    }
-
-    setLoadingUploadTasks(true);
-    try {
-      const response = await taskManagementApi.getQuestMilestone(contractId, milestoneId);
-      const details = response?.milestone || response;
-      if (!Array.isArray(details?.tasks)) {
-        throw new Error("The milestone details did not include a task list.");
-      }
-
-      setSelectedUploadMilestone((current) =>
-        current && String(current.id || current._id) === String(milestoneId)
-          ? { ...current, ...details }
-          : current,
-      );
-      setSelectedUploadTask(details.tasks.length ? "0" : "");
-    } catch (err) {
-      console.error("Failed to load tasks for document upload:", err);
-      setUploadFeedback(err?.message || "Could not load milestone tasks. Please try again.");
-    } finally {
-      setLoadingUploadTasks(false);
-    }
   };
 
-  const handleOpenTaskUpload = (milestone) => {
+  const handleOpenMilestoneUpload = (milestone) => {
     const milestoneId = milestone.id || milestone._id;
     const contract = contracts.find((item) =>
       (Array.isArray(item.milestones) ? item.milestones : []).some((itemMilestone) =>
@@ -274,8 +289,10 @@ export default function ActiveQuests() {
     );
     const contractId = String(contract?.id || contract?._id || "");
     setSelectedUploadContractId(contractId);
-    setLoadingUploadTasks(false);
-    loadUploadMilestoneTasks(milestone, contractId);
+    setSelectedUploadFile(null);
+    setUploadFeedback("");
+    setUploadFeedbackType("error");
+    setSelectedUploadMilestone(milestone);
   };
 
   const handleChooseUploadFile = (file) => {
@@ -286,55 +303,52 @@ export default function ActiveQuests() {
       return;
     }
 
-    if (!/\.(xlsx|docx)$/i.test(file.name)) {
+    if (!isSupportedMilestoneAttachment(file)) {
       setSelectedUploadFile(null);
-      setUploadFeedback("Choose an .xlsx or .docx document.");
+      setUploadFeedback("Choose a PDF or image file.");
       return;
     }
 
-    if (file.size > 10 * 1024 * 1024) {
+    if (file.size > MAX_MILESTONE_ATTACHMENT_BYTES) {
       setSelectedUploadFile(null);
-      setUploadFeedback("File must be 10 MB or smaller.");
+      setUploadFeedback("File must be 2 MiB or smaller.");
       return;
     }
 
     setSelectedUploadFile(file);
   };
 
-  const handleUploadTaskFile = (event) => {
+  const handleUploadMilestoneAttachment = async (event) => {
     event.preventDefault();
-    const taskIndex = Number(selectedUploadTask);
-    if (
-      !selectedUploadMilestone ||
-      selectedUploadTask === "" ||
-      !Number.isInteger(taskIndex) ||
-      taskIndex < 0 ||
-      taskIndex >= selectedUploadTaskList.length ||
-      !selectedUploadFile
-    ) {
-      setUploadFeedback("Choose a task and a file before uploading.");
+    const questId = selectedUploadContract?.id || selectedUploadContract?._id;
+    const milestoneId = selectedUploadMilestone?.id || selectedUploadMilestone?._id;
+    if (!questId || !milestoneId || !selectedUploadFile) {
+      setUploadFeedback("Choose a milestone and a file before uploading.");
       setUploadFeedbackType("error");
       return;
     }
 
-    const task = selectedUploadTaskList[taskIndex];
-    const taskName = typeof task === "object"
-      ? task.title || task.name || `Task ${taskIndex + 1}`
-      : task;
-    const uploadKey = getTaskUploadKey(selectedUploadMilestone, taskIndex);
-
-    setTaskFileUploads((current) => ({
-      ...current,
-      [uploadKey]: {
-        fileName: selectedUploadFile.name,
-        fileSize: selectedUploadFile.size,
-        taskName,
-        uploadedAt: new Date().toISOString(),
-      },
-    }));
-    setUploadFeedback("File attached to this task for this session. Server upload API integration is still pending.");
-    setUploadFeedbackType("success");
-    setSelectedUploadFile(null);
+    const formData = new FormData();
+    formData.append("file", selectedUploadFile);
+    setUploadingAttachment(true);
+    setUploadFeedback("");
+    try {
+      const response = await taskManagementApi.uploadQuestMilestoneAttachment(
+        questId,
+        milestoneId,
+        formData,
+      );
+      const attachment = response?.attachment || response;
+      setUploadFeedback(`${attachment?.file_name || selectedUploadFile.name} uploaded to the milestone.`);
+      setUploadFeedbackType("success");
+      setSelectedUploadFile(null);
+    } catch (err) {
+      console.error("Failed to upload milestone attachment:", err);
+      setUploadFeedback(err?.message || "Could not upload the file. Please try again.");
+      setUploadFeedbackType("error");
+    } finally {
+      setUploadingAttachment(false);
+    }
   };
 
   const scrollToMilestones = () => {
@@ -492,21 +506,43 @@ export default function ActiveQuests() {
     }
 
     const milestoneId = taskManagerMilestone.id || taskManagerMilestone._id;
-    if (!milestoneId) {
-      setManagedTasksFeedback("This milestone cannot be updated because it has no ID.");
+    if (!selectedQuest?.id || !milestoneId) {
+      setManagedTasksFeedback("This milestone cannot be updated because its quest or milestone ID is missing.");
       return;
     }
+
+    const retainedTaskIds = new Set(
+      managedTasks
+        .map((task) => task.id || task._id)
+        .filter(Boolean)
+        .map(String),
+    );
+    const deleteTaskIds = (Array.isArray(taskManagerMilestone.tasks) ? taskManagerMilestone.tasks : [])
+      .map((task) => task?.id || task?._id)
+      .filter((taskId) => taskId && !retainedTaskIds.has(String(taskId)));
 
     setSavingManagedTasks(true);
     setManagedTasksFeedback("");
     try {
-      await milestonesApi.updateMilestone(milestoneId, {
+      await taskManagementApi.updateQuestMilestone(selectedQuest.id, milestoneId, {
         title: taskManagerMilestone.title,
         description: taskManagerMilestone.description,
         amount: taskManagerMilestone.amount,
         start_date: taskManagerMilestone.start_date || taskManagerMilestone.startDate,
         due_date: taskManagerMilestone.due_date || taskManagerMilestone.end_date || taskManagerMilestone.endDate,
-        tasks: managedTasks.map((task) => ({ ...task, title: task.title.trim() })),
+        due_days: taskManagerMilestone.due_days,
+        tasks: managedTasks.map((task) => ({
+          ...(task.id || task._id ? { id: task.id || task._id } : {}),
+          title: task.title.trim(),
+          ...(task.description != null ? { description: task.description } : {}),
+          ...(task.assignee_id != null ? { assignee_id: task.assignee_id } : {}),
+          ...(task.status ? { status: task.status } : {}),
+          ...(task.start_date ? { start_date: task.start_date } : {}),
+          ...((task.end_date || task.due_date)
+            ? { end_date: task.end_date || task.due_date }
+            : {}),
+        })),
+        delete_task_ids: deleteTaskIds,
       });
       setTaskManagerMilestone(null);
       await fetchActiveContracts();
@@ -526,23 +562,29 @@ export default function ActiveQuests() {
   };
 
   const handleRequestMilestoneApproval = async () => {
-    if (!selectedQuest?.id || !selectedDraftMilestones.length || submittingRoadmap) return;
+    if (!selectedQuest?.id || !selectedMilestonesForApproval.length || submittingRoadmap) return;
 
     setSubmittingRoadmap(true);
     setRoadmapFeedback({ type: "", text: "" });
     const successfulMilestoneKeys = [];
     const failedMilestones = [];
     try {
-      for (const milestone of selectedDraftMilestones) {
+      for (const milestone of selectedMilestonesForApproval) {
         const milestoneId = milestone.id || milestone._id;
         const milestoneKey = getMilestoneSelectionKey(milestone, milestones.indexOf(milestone));
         try {
           if (!milestoneId) {
             throw new Error("The milestone does not have an ID and could not be submitted.");
           }
-          await taskManagementApi.sendQuestMilestoneForReview(selectedQuest.id, milestoneId, {
-            note: "Here is the complete project roadmap. Please review.",
-          });
+          if (getMilestoneReviewAction(milestone) === "resubmit") {
+            await taskManagementApi.resubmitQuestMilestone(selectedQuest.id, milestoneId, {
+              note: "Updated milestone after requested revisions.",
+            });
+          } else {
+            await taskManagementApi.sendQuestMilestoneForReview(selectedQuest.id, milestoneId, {
+              note: "Here is the complete project roadmap. Please review.",
+            });
+          }
           successfulMilestoneKeys.push(milestoneKey);
         } catch (err) {
           console.error(`Failed to request approval for milestone "${milestone.title || milestoneId}":`, err);
@@ -559,7 +601,7 @@ export default function ActiveQuests() {
       if (successfulMilestoneKeys.length && !failedMilestones.length) {
         setRoadmapFeedback({
           type: "success",
-          text: `${successfulMilestoneKeys.length} selected draft milestone${successfulMilestoneKeys.length === 1 ? "" : "s"} sent to the client for approval.`,
+          text: `${successfulMilestoneKeys.length} selected milestone${successfulMilestoneKeys.length === 1 ? "" : "s"} sent to the client for approval.`,
         });
       } else {
         const failureSummary = failedMilestones
@@ -589,6 +631,30 @@ export default function ActiveQuests() {
     e.preventDefault();
     const activeContract = contracts.find((contract) => String(contract.id) === String(selectedQuestId));
     const tasks = milestoneForm.tasks.map((task) => task.trim()).filter(Boolean);
+    const milestoneAmount = Number(milestoneForm.amount);
+    const availableBudgetMinorUnits = getRemainingBudgetMinorUnits(activeContract, editingMilestone);
+
+    if (!Number.isFinite(milestoneAmount) || milestoneAmount < 0.01) {
+      setMilestoneFeedback({ type: "error", text: "Milestone amount must be at least ₹0.01." });
+      return;
+    }
+
+    if (availableBudgetMinorUnits === null) {
+      setMilestoneFeedback({
+        type: "error",
+        text: "The quest budget could not be verified. Refresh the quest and try again.",
+      });
+      return;
+    }
+
+    const milestoneAmountMinorUnits = Math.round(milestoneAmount * 100);
+    if (milestoneAmountMinorUnits > availableBudgetMinorUnits) {
+      setMilestoneFeedback({
+        type: "error",
+        text: `This milestone exceeds the remaining quest budget of ₹${Math.max(0, availableBudgetMinorUnits / 100).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}.`,
+      });
+      return;
+    }
 
     if (!editingMilestone && tasks.length === 0) {
       setMilestoneFeedback({ type: "error", text: "Add at least one task for this milestone." });
@@ -610,7 +676,7 @@ export default function ActiveQuests() {
       title: milestoneForm.title.trim(),
       tasks,
       description: milestoneForm.description.trim(),
-      amount: Number(milestoneForm.amount),
+      amount: milestoneAmount,
       start_date: startDate,
       due_date: dueDate,
     };
@@ -642,7 +708,7 @@ export default function ActiveQuests() {
         setEditingMilestone(null);
         setMilestoneForm({ title: "", tasks: [""], description: "", amount: "", startDate: "", endDate: "" });
         await fetchActiveContracts();
-        setMilestoneSuccessMessage("Milestone updated successfully.");
+        setMilestoneSuccessMessage("Milestone updated. Select it and request client approval when you are ready.");
         setMilestoneCreatedSuccessfully(true);
       } catch (err) {
         console.error("Failed to update milestone:", err);
@@ -719,7 +785,9 @@ export default function ActiveQuests() {
   const uploadPage = (
     <Popup
       open={Boolean(selectedUploadMilestone)}
-      onClose={() => setSelectedUploadMilestone(null)}
+      onClose={() => {
+        if (!uploadingAttachment) setSelectedUploadMilestone(null);
+      }}
       title="Upload Your Files"
       overlayClassName="task-milestone-popup-overlay"
       cardClassName="task-upload-popup"
@@ -734,14 +802,14 @@ export default function ActiveQuests() {
               (item) => String(item.id || item._id) === event.target.value,
             );
             const firstAvailableMilestone = contract?.milestones?.[0];
-            const contractId = String(contract?.id || contract?._id || "");
             setSelectedUploadContractId(event.target.value);
+            setSelectedUploadFile(null);
+            setUploadFeedback("");
+            setUploadFeedbackType("error");
             if (firstAvailableMilestone) {
-              loadUploadMilestoneTasks(firstAvailableMilestone, contractId);
+              selectUploadMilestone(firstAvailableMilestone);
             } else {
               setSelectedUploadMilestone(null);
-              setSelectedUploadTask("");
-              setSelectedUploadFile(null);
             }
           }}
           options={uploadableContracts.map((contract) => ({
@@ -750,7 +818,7 @@ export default function ActiveQuests() {
           }))}
           placeholder="Select an active quest"
           required
-          disabled={loadingUploadTasks}
+          disabled={uploadingAttachment}
         />
         <Dropdown
           label="Select the milestone"
@@ -764,9 +832,7 @@ export default function ActiveQuests() {
             const milestone = uploadableMilestones.find(
               (item, index) => getUploadMilestoneId(item, index) === event.target.value,
             );
-            if (milestone) {
-              loadUploadMilestoneTasks(milestone, selectedUploadContractId);
-            }
+            if (milestone) selectUploadMilestone(milestone);
           }}
           options={uploadableMilestones.map((milestone, index) => ({
             value: getUploadMilestoneId(milestone, index),
@@ -774,28 +840,11 @@ export default function ActiveQuests() {
           }))}
           placeholder="Select a milestone"
           required
-          disabled={loadingUploadTasks || !uploadableMilestones.length}
+          disabled={uploadingAttachment || !uploadableMilestones.length}
         />
       </div>
 
-      <form className="task-file-upload-form" onSubmit={handleUploadTaskFile}>
-        <Dropdown
-          label="Select the task for this document"
-          value={selectedUploadTask}
-          onChange={(event) => {
-            setSelectedUploadTask(event.target.value);
-            setUploadFeedback("");
-            setUploadFeedbackType("error");
-          }}
-          options={selectedUploadTaskList.map((task, index) => ({
-            value: String(index),
-            label: typeof task === "object" ? task.title || task.name || `Task ${index + 1}` : task,
-          }))}
-          placeholder={loadingUploadTasks ? "Loading tasks..." : "Select a task"}
-          containerClassName="task-file-upload-task-dropdown"
-          required
-          disabled={loadingUploadTasks || !selectedUploadTaskList.length}
-        />
+      <form className="task-file-upload-form" onSubmit={handleUploadMilestoneAttachment}>
         <label
           className={`task-file-dropzone ${isDraggingUpload ? "is-dragging" : ""}`}
           htmlFor="task-file-upload-input"
@@ -816,30 +865,38 @@ export default function ActiveQuests() {
             ? `${(selectedUploadFile.size / 1024 / 1024).toFixed(2)} MB`
             : "or"}</span>
           <span className="task-file-browse-button">Browse Files</span>
-          <small>.xlsx, .docx | Max 10 MB</small>
+          <small>PDF or image | Max 2 MiB</small>
           <input
             id="task-file-upload-input"
             type="file"
-            accept=".xlsx,.docx"
-            onChange={(event) => handleChooseUploadFile(event.target.files?.[0])}
+            accept="application/pdf,image/*"
+            onChange={(event) => {
+              handleChooseUploadFile(event.target.files?.[0]);
+              event.target.value = "";
+            }}
           />
         </label>
         {uploadFeedback && (
-          <p className={`task-file-upload-feedback ${uploadFeedbackType === "success" ? "is-success" : ""}`} role={uploadFeedbackType === "success" || loadingUploadTasks ? "status" : "alert"}>
+          <p className={`task-file-upload-feedback ${uploadFeedbackType === "success" ? "is-success" : ""}`} role={uploadFeedbackType === "success" ? "status" : "alert"}>
             {uploadFeedback}
           </p>
         )}
-        {loadingUploadTasks && <p className="task-file-upload-note" role="status">Loading milestone tasks…</p>}
         <p className="task-file-upload-note">
-          The API is not connected yet. This records the file name in this page only; the document is not sent to a server.
+          The file will be uploaded to the selected milestone as a deliverable attachment.
         </p>
         <div className="task-upload-form-actions">
-          <SecondaryButton type="button" onClick={() => setSelectedUploadMilestone(null)}>Cancel</SecondaryButton>
+          <SecondaryButton
+            type="button"
+            onClick={() => setSelectedUploadMilestone(null)}
+            disabled={uploadingAttachment}
+          >
+            Cancel
+          </SecondaryButton>
           <PrimaryButton
             type="submit"
-            disabled={loadingUploadTasks || !selectedUploadFile || selectedUploadTask === "" || !selectedUploadTaskList.length}
+            disabled={uploadingAttachment || !selectedUploadFile}
           >
-            Upload <Icon name="Upload" size={14} />
+            {uploadingAttachment ? "Uploading…" : "Upload"} <Icon name="Upload" size={14} />
           </PrimaryButton>
         </div>
       </form>
@@ -1090,12 +1147,11 @@ export default function ActiveQuests() {
                     const status = getMilestoneStatus(milestone);
                     const tasks = Array.isArray(milestone.tasks) ? milestone.tasks : [];
                     const progressValue = Number(milestone.progress);
-                    const completedTaskCount = tasks.reduce((count, task, taskIndex) => {
+                    const completedTaskCount = tasks.reduce((count, task) => {
                       const taskStatus = typeof task === "object"
                         ? String(task.status || "").toLowerCase()
                         : "";
                       return count + (
-                        taskFileUploads[getTaskUploadKey(milestone, taskIndex)] ||
                         ["completed", "complete", "approved"].includes(taskStatus) ||
                         task?.is_completed
                           ? 1
@@ -1172,7 +1228,7 @@ export default function ActiveQuests() {
                               className="task-milestone-file-button"
                               aria-label={`Upload a document for ${milestone.title || `milestone ${rowNumber}`}`}
                               title="Upload a document for this milestone"
-                              onClick={() => handleOpenTaskUpload(milestone)}
+                              onClick={() => handleOpenMilestoneUpload(milestone)}
                             >
                               <Icon name="Upload" size={15} />
                               <span>Upload Document</span>
@@ -1278,12 +1334,12 @@ export default function ActiveQuests() {
               <PrimaryButton
                 type="button"
                 className="task-small-button"
-                disabled={!selectedDraftMilestones.length || submittingRoadmap}
+                disabled={!selectedMilestonesForApproval.length || submittingRoadmap}
                 onClick={() => setShowRoadmapConfirmation(true)}
               >
                 {submittingRoadmap
                   ? "Requesting Approval..."
-                  : `Request Client Approval${selectedDraftMilestones.length ? ` (${selectedDraftMilestones.length})` : ""}`}
+                  : `Request Client Approval${selectedMilestonesForApproval.length ? ` (${selectedMilestonesForApproval.length})` : ""}`}
                 {!submittingRoadmap && <Icon name="ArrowRight" size={14} />}
               </PrimaryButton>
             </div>
@@ -1416,13 +1472,22 @@ export default function ActiveQuests() {
               <input
                 id="task-milestone-amount"
                 type="number"
-                min="0"
+                min="0.01"
                 step="0.01"
+                max={remainingMilestoneBudgetMinorUnits === null || remainingMilestoneBudgetMinorUnits < 1
+                  ? undefined
+                  : Math.max(0, remainingMilestoneBudgetMinorUnits / 100).toFixed(2)}
                 value={milestoneForm.amount}
                 onChange={(e) => setMilestoneForm((form) => ({ ...form, amount: e.target.value }))}
                 placeholder="Enter amount"
                 required
               />
+              {remainingMilestoneBudgetMinorUnits !== null && (
+                <small>
+                  Remaining quest budget: ₹{Math.max(0, remainingMilestoneBudgetMinorUnits / 100)
+                    .toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                </small>
+              )}
             </div>
 
             <div className="task-form-field task-form-description">
@@ -1514,12 +1579,9 @@ export default function ActiveQuests() {
                 </thead>
                 <tbody>
                   {taskPopupMilestone.tasks.map((task, index) => {
-                    const taskFile = taskFileUploads[getTaskUploadKey(taskPopupMilestone, index)];
-                    const taskStatus = taskFile
-                      ? "completed"
-                      : String(typeof task === "object" ? task?.status || "pending" : "pending")
-                        .toLowerCase()
-                        .replaceAll(" ", "_");
+                    const taskStatus = String(typeof task === "object" ? task?.status || "pending" : "pending")
+                      .toLowerCase()
+                      .replaceAll(" ", "_");
                     const taskName = typeof task === "object"
                       ? task?.title || task?.name || `Task ${index + 1}`
                       : task || `Task ${index + 1}`;
@@ -1669,7 +1731,7 @@ export default function ActiveQuests() {
               Send Milestones for Approval
             </span>
           )}
-          subtitle={`You are about to send ${selectedDraftMilestones.length} selected draft milestone${selectedDraftMilestones.length === 1 ? "" : "s"}${selectedQuest?.title ? ` from ${selectedQuest.title}` : ""} to the client for approval. Continue?`}
+          subtitle={`You are about to send ${selectedMilestonesForApproval.length} selected milestone${selectedMilestonesForApproval.length === 1 ? "" : "s"}${selectedQuest?.title ? ` from ${selectedQuest.title}` : ""} to the client for approval. Continue?`}
           showCloseButton={false}
           closeOnBackdrop={!submittingRoadmap}
           closeOnEsc={!submittingRoadmap}
@@ -1690,7 +1752,7 @@ export default function ActiveQuests() {
             <PrimaryButton
               type="button"
               onClick={handleRequestMilestoneApproval}
-              disabled={!selectedDraftMilestones.length || submittingRoadmap}
+              disabled={!selectedMilestonesForApproval.length || submittingRoadmap}
             >
               <Icon name="ArrowRight" size={15} />
               {submittingRoadmap ? "Sending..." : "Confirm & Send"}

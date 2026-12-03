@@ -76,7 +76,7 @@ const INITIAL_NOTIFICATIONS = [
     time: "1 hour ago",
     source: "Task Management",
     read: false,
-    actions: [{ label: "View Task", to: "/task-management" }],
+    actions: [{ label: "View Task", to: "/individual/task-management" }],
   },
   {
     id: 4,
@@ -170,7 +170,7 @@ const INITIAL_NOTIFICATIONS = [
     time: "2 days ago",
     source: "Task Management",
     read: false,
-    actions: [{ label: "View Task", to: "/task-management" }],
+    actions: [{ label: "View Task", to: "/individual/task-management" }],
   },
   {
     id: 11,

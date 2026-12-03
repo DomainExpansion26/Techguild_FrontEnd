@@ -11,8 +11,8 @@ export const taskManagementApi = {
     apiClient.get(ENDPOINTS.QUESTS.MY_WORK, { params }),
   getQuest: (questId) =>
     apiClient.get(ENDPOINTS.QUESTS.DETAIL(questId)),
-  acceptQuest: (questId, data = {}) =>
-    apiClient.post(ENDPOINTS.QUESTS.ACCEPT(questId), data),
+  acceptQuest: (questId, applicationId) =>
+    apiClient.post(ENDPOINTS.QUESTS.ACCEPT_APPLICATION(questId, applicationId)),
   getQuestApplications: (questId, params = {}) =>
     apiClient.get(ENDPOINTS.QUESTS.APPLICATIONS(questId), { params }),
   acceptQuestApplication: (questId, applicationId) =>
@@ -43,6 +43,8 @@ export const taskManagementApi = {
     apiClient.get(ENDPOINTS.QUESTS.MILESTONE(questId, milestoneId)),
   updateQuestMilestone: (questId, milestoneId, data) =>
     apiClient.patch(ENDPOINTS.QUESTS.MILESTONE(questId, milestoneId), data),
+  uploadQuestMilestoneAttachment: (questId, milestoneId, formData) =>
+    apiClient.upload(ENDPOINTS.QUESTS.UPLOAD_MILESTONE_ATTACHMENT(questId, milestoneId), formData),
   approveQuestMilestone: (questId, milestoneId, data = {}) =>
     apiClient.post(ENDPOINTS.QUESTS.APPROVE_MILESTONE(questId, milestoneId), data),
   fundQuestMilestone: (questId, milestoneId, data) =>

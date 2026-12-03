@@ -1573,23 +1573,6 @@
   padding: 0 10px;
 }
 
-.task-file-upload-task-dropdown .dropdown-label {
-  color: #344055;
-  font-size: 0.76rem;
-  font-weight: 700;
-}
-
-.task-file-upload-task-dropdown .dropdown-wrapper {
-  min-height: 42px;
-  height: 42px;
-  border-color: #dce3ee;
-  border-radius: 8px;
-}
-
-.task-file-upload-task-dropdown .dropdown-select {
-  font-size: 0.75rem;
-}
-
 .task-file-dropzone {
   display: flex;
   width: min(100%, 620px);
