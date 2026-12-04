@@ -25,7 +25,7 @@ export default function Reviews() {
             type="button"
             className="btn btn-primary px-4 py-2 rounded-3 fw-medium"
             style={{ backgroundColor: "#103CA4", border: "none" }}
-            onClick={() => navigate("/projects")}
+            onClick={() => navigate("/quest-board")}
           >
             Explore Quests & Projects →
           </button>

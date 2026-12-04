@@ -28,6 +28,7 @@ export const adminRoutes = (
     <Route path="/admin/analytics" element={<AdminAnalytics />} />
     <Route path="/admin/cms" element={<AdminCms />} />
     <Route path="/admin/settings" element={<AdminSettings />} />
+    <Route path="/admin/settings/:tab" element={<AdminSettings />} />
   </Route>
 );
 

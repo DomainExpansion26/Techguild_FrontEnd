@@ -20,6 +20,7 @@ export const agencyRoutes = (
     <Route path="/agency/payments" element={<AgencyPayments />} />
     <Route path="/agency/reports" element={<AgencyReports />} />
     <Route path="/agency/settings" element={<AgencySettings />} />
+    <Route path="/agency/settings/:tab" element={<AgencySettings />} />
   </Route>
 );
 
