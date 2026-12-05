@@ -14,6 +14,7 @@ const ClientNotifications = lazy(() => import("./pages/Notifications/Notificatio
 const ClientHelpSupport = lazy(() => import("./pages/HelpSupport/HelpSupport"));
 const ClientSettingsWrapper = lazy(() => import("./pages/Settings/Settings"));
 const GuildHall = lazy(() => import("../shared/GuildHall/GuildHall"));
+const Client_TM = lazy(() => import("./pages/Taskmanagement/1_Client_TM"));
 
 export const clientRoutes = (
   <>
@@ -31,7 +32,7 @@ export const clientRoutes = (
     {/* Semantic menu paths (parallel to Individual); implementation paths kept as aliases */}
     <Route path="/client-communication" element={<ClientApplications />} />
     <Route path="/client-applications" element={<ClientApplications />} />
-    <Route path="/client-task-management" element={<ClientActiveQuests />} />
+    <Route path="/client-task-management" element={<Client_TM />} />
     <Route path="/client-active-quests" element={<ClientActiveQuests />} />
     <Route path="/client-party-formation" element={<ClientActiveQuests />} />
     <Route path="/client-analytics" element={<ClientCompanyReputation />} />
@@ -64,7 +65,7 @@ export const clientRoutes = (
     <Route path="/client/projects/:questId" element={<ClientQuestBoard />} />
     <Route path="/client/communication" element={<ClientApplications />} />
     <Route path="/client/applications" element={<ClientApplications />} />
-    <Route path="/client/task-management" element={<ClientActiveQuests />} />
+    <Route path="/client/task-management" element={<Client_TM />} />
     <Route path="/client/active-quests" element={<ClientActiveQuests />} />
     <Route path="/client/party-formation" element={<ClientActiveQuests />} />
     <Route path="/client/analytics" element={<ClientCompanyReputation />} />
@@ -79,6 +80,7 @@ export const clientRoutes = (
     <Route path="/client/help-support" element={<ClientHelpSupport />} />
     <Route path="/client/settings" element={<ClientSettingsWrapper />} />
     <Route path="/client/settings/:tab" element={<ClientSettingsWrapper />} />
+    <Route path="/client/taskmanagement" element={<Client_TM />} />
   </>
 );
 

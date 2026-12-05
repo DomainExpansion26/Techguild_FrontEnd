@@ -1,3 +1,4 @@
+// 9-11-2026
 import React from "react";
 import { useNavigate } from "react-router-dom";
 import { DashboardLayout, Cards } from "@/Components";
@@ -23,8 +24,8 @@ export default function Reviews() {
           <button
             type="button"
             className="btn btn-primary px-4 py-2 rounded-3 fw-medium"
-            style={{ backgroundColor: "#103ca4", border: "none" }}
-            onClick={() => navigate("/projects")}
+            style={{ backgroundColor: "#103CA4", border: "none" }}
+            onClick={() => navigate("/quest-board")}
           >
             Explore Quests & Projects →
           </button>

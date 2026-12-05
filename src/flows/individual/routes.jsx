@@ -25,6 +25,7 @@ const Reviews = lazy(() => import("./pages/Reviews/Reviews"));
 const GuildHall = lazy(() => import("../shared/GuildHall/GuildHall"));
 const Notifications = lazy(() => import("./pages/Notifications/Notifications"));
 const HelpSupport = lazy(() => import("./pages/HelpSupport/HelpSupport"));
+const Subscription = lazy(() => import("@/flows/shared/settings/Subscription/Subscription"));
 const IndividualSettingsWrapper = lazy(() => import("./pages/Settings/Settings"));
 
 export const individualRoutes = (
@@ -41,7 +42,7 @@ export const individualRoutes = (
     <Route path="/my-applications" element={<Proposals />} />
     <Route path="/communication" element={<Messages />} />
     <Route path="/active-quests" element={<ActiveQuests />} />
-    <Route path="/task-management" element={<ActiveQuests />} />
+    <Route path="/individual/task-management" element={<ActiveQuests />} />
     <Route path="/party-management" element={<PartyManagement />} />
     <Route path="/party-formation" element={<PartyFormation />} />
     <Route path="/party-formation/create" element={<CreateParty />} />
@@ -68,8 +69,10 @@ export const individualRoutes = (
     <Route path="/party-formation/member" element={<PartyMember />} />
     <Route path="/reputation-rank" element={<ReputationRank />} />
     <Route path="/analytics" element={<ReputationRank />} />
+    <Route path="/rank-progression" element={<ReputationRank />} />
     <Route path="/verification-hub" element={<Verification />} />
-    <Route path="/subscription" element={<Verification />} />
+    <Route path="/subscription" element={<Subscription />} />
+    <Route path="/individual/subscription" element={<Subscription />} />
     <Route path="/earnings-payouts" element={<Earnings />} />
     <Route path="/finance" element={<Earnings />} />
     <Route path="/reviews-feedback" element={<Reviews />} />
@@ -89,6 +92,8 @@ export const individualRoutes = (
     <Route path="/individual/proposals" element={<Proposals />} />
     <Route path="/individual/active-quests" element={<ActiveQuests />} />
     <Route path="/individual/party" element={<PartyManagement />} />
+    <Route path="/individual/reputation-rank" element={<ReputationRank />} />
+    <Route path="/individual/rank-progression" element={<ReputationRank />} />
     <Route path="/individual/earnings" element={<Earnings />} />
     <Route path="/individual/reviews" element={<Reviews />} />
     <Route path="/individual/guild-hall" element={<GuildHall />} />
