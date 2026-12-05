@@ -16,7 +16,7 @@ const ComingSoon = lazy(() => import("./pages/ComingSoon/ComingSoon"));
 // TEMPORARY (revert to go live): when true, /login + /signup render a
 // "Coming Soon" placeholder instead of the real auth forms.
 // Set to false to restore the real Sign In / Sign Up pages — no other change needed.
-const AUTH_COMING_SOON = true;
+const AUTH_COMING_SOON = false;
 
 export const authRoutes = (
   <>

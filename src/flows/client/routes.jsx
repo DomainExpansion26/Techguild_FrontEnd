@@ -15,6 +15,7 @@ const ClientHelpSupport = lazy(() => import("./pages/HelpSupport/HelpSupport"));
 const Subscription = lazy(() => import("@/flows/shared/settings/Subscription/Subscription"));
 const ClientSettingsWrapper = lazy(() => import("./pages/Settings/Settings"));
 const GuildHall = lazy(() => import("../shared/GuildHall/GuildHall"));
+const Client_TM = lazy(() => import("./pages/Taskmanagement/1_Client_TM"));
 
 export const clientRoutes = (
   <>
@@ -80,6 +81,7 @@ export const clientRoutes = (
     <Route path="/client/help-support" element={<ClientHelpSupport />} />
     <Route path="/client/settings" element={<ClientSettingsWrapper />} />
     <Route path="/client/settings/:tab" element={<ClientSettingsWrapper />} />
+    <Route path="/client/taskmanagement" element={<Client_TM />} />
   </>
 );
 

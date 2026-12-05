@@ -2,15 +2,14 @@
   "compilerOptions": {
     "target": "ES2022",
     "module": "ESNext",
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
     "jsx": "react-jsx",
-    "baseUrl": ".",
     "paths": {
-      "@/*": ["src/*"],
-      "@/services/*": ["src/services/*"],
-      "@/Services/*": ["src/services/*"],
-      "@/components/*": ["src/Components/*"],
-      "@/Components/*": ["src/Components/*"]
+      "@/*": ["./src/*"],
+      "@/services/*": ["./src/services/*"],
+      "@/Services/*": ["./src/services/*"],
+      "@/components/*": ["./src/Components/*"],
+      "@/Components/*": ["./src/Components/*"]
     },
     "allowJs": true,
     "checkJs": false,

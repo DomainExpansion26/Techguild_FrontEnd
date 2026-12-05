@@ -21,6 +21,12 @@ export const milestonesApi = {
     return apiClient.get(ENDPOINTS.MILESTONES.CONTRACT(contractId));
   },
 
+  getMilestonesByQuest: async (questId) => {
+    return apiClient.get(
+      `/v1/client/task-management/quests/${encodeURIComponent(questId)}/milestones`
+    );
+  },
+
   // Get milestone by ID
   getMilestoneById: async (id) => {
     return apiClient.get(ENDPOINTS.MILESTONES.DETAIL(id));
