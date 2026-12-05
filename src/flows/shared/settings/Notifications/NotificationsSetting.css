@@ -3,43 +3,21 @@
    font stack 'SF Pro' → 'Inter' fallback, exact sizes / colors / spacing. */
 
 /* ===========================================================
-   Page container  (cards stacked with 20px gap like the panel)
-   =========================================================== */
-/* ===========================================================
    Layout gap (moved out of the inline style on DashboardLayout)
    =========================================================== */
 .dashboard-layout.notifications-layout {
   gap: 12px;
 }
 
+/* ===========================================================
+   Page container  (cards stacked with 12px gap like the panel)
+   =========================================================== */
 .notifications-settings-container {
   max-width: none;
   gap: 12px;
   padding-bottom: 0;
 
   font-family: "SF Pro", "Inter", system-ui, sans-serif;
-}
-
-/* Page title: 30px / 700 / -0.45px / #111827 */
-.notifications-settings-container .settings-page-title {
-  font-family: inherit;
-  font-size: 30px;
-  font-weight: 700;
-  line-height: 30px;
-  letter-spacing: -0.45px;
-  color: #111827;
-  margin: 0 0 4px 0;
-}
-
-/* Subtitle: 14px / 400 / #6b7280 */
-.notifications-settings-container .settings-page-subtitle {
-  font-family: inherit;
-  font-size: 14px;
-  font-weight: 400;
-  line-height: 19.5px;
-  letter-spacing: -0.08px;
-  color: #6b7280;
-  margin: 0;
 }
 
 /* ===========================================================
@@ -65,17 +43,6 @@
   justify-content: space-between;
   align-items: flex-start;
   width: 100%;
-}
-
-/* Section title: 24px / 600 / #111827 */
-.notifications-settings-section .settings-section-title {
-  font-family: inherit;
-  font-size: 24px;
-  font-weight: 600;
-  line-height: 22.5px;
-  letter-spacing: -0.23px;
-  color: #111827;
-  margin: 0;
 }
 
 /* ===========================================================
@@ -119,6 +86,11 @@
   width: 100%;
   padding: 11px 0;
   border-bottom: 1px solid #f3f4f6;
+}
+
+.notifications-list-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
 }
 
 /* Item title: 14px / 500 / #111827 */

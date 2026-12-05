@@ -1,12 +1,14 @@
+// 25-11-2026
+// 9-11-2026
+// 6-11-2026
 // 03-11-2026
 // Task Management feature page showing milestones, approvals, and project progress.
-import { useDispatch } from "react-redux";
+import { useNavigate } from "react-router-dom";
 import PublicHeader from "@/flows/landing/LandingLink/PublicHeader/PublicHeader";
 import Footer from "@/flows/landing/LandingLink/Footer/Footer";
 import FeatureHelp from "@/flows/landing/LandingLink/FeatureHelp/FeatureHelp";
 import PrimaryButton from "@/Components/Button/Primarybutton";
 import Icon from "@/Components/icons/Icon";
-import { showSnackbar } from "@/store/slices/snackbarSlice";
 import "./TaskManagement.css";
 
 const NAV = ["Dashboard", "My Quests", "Task Management", "Communication", "Finance", "Guild Hall", "Rank Progression", "Subscription", "Settings"];
@@ -72,7 +74,7 @@ function TaskDashboard() {
           ))}
         </aside>
 
-        <div className="tm-main">
+        <div className="tm-dash-main">
           <div className="tm-head">
             <div>
               <strong>Task Management</strong>
@@ -114,7 +116,7 @@ function TaskDashboard() {
             <div className="tm-ms-list">
               {MILESTONES.map((m) => (
                 <div className="tm-ms" key={m.title}>
-                  <Icon name="ClipboardList" size={12} color="#0062FF" />
+                  <Icon name="ClipboardList" size={12} color="#103CA4" />
                   <strong>{m.title}</strong>
                   <span className={`tm-status ${m.tone}`}>{m.status}</span>
                   <span>{m.due}</span>
@@ -131,10 +133,10 @@ function TaskDashboard() {
 }
 
 export default function TaskManagement() {
-  const dispatch = useDispatch();
+  const navigate = useNavigate();
 
-  const comingSoon = () => {
-    dispatch(showSnackbar({ message: "Coming Soon", type: "info" }));
+  const goToLogin = () => {
+    navigate("/login");
   };
 
   return (
@@ -142,14 +144,6 @@ export default function TaskManagement() {
       <PublicHeader />
 
       <main className="tm-main">
-        <nav className="tm-crumb" aria-label="Breadcrumb">
-          <span>Home</span>
-          <Icon name="ChevronRight" size={11} color="#94a3b8" />
-          <span>Features</span>
-          <Icon name="ChevronRight" size={11} color="#94a3b8" />
-          <span className="on">Task Management</span>
-        </nav>
-
         <section className="tm-hero">
           <div className="tm-hero-copy">
             <p className="tm-eyebrow">FEATURE</p>
@@ -164,7 +158,7 @@ export default function TaskManagement() {
               create milestones and tasks for the project, and send them to the client for approval. Clients can
               review, approve and track the progress — all in one place.
             </p>
-            <PrimaryButton className="tm-cta" onClick={comingSoon}>
+            <PrimaryButton className="tm-cta" onClick={goToLogin}>
               Explore Task Management
             </PrimaryButton>
           </div>

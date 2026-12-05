@@ -1,3 +1,5 @@
+/* 9-11-2026 */
+/* 6-11-2026 */
 .dash-workspace .dash-content {
   flex: 1 1 auto;
   min-height: 0;
@@ -7,7 +9,7 @@
   width: 100%;
   padding: 26px 4px 0;
   color: #0b1220;
-  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-family: "SF Pro Display", "SF Pro Text", "Inter", system-ui, -apple-system, sans-serif;
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
@@ -76,7 +78,7 @@
 }
 
 .dash-btn-primary {
-  background: #0062ff;
+  background: #103CA4;
   color: #ffffff;
   box-shadow: 0 8px 18px rgba(16, 60, 164, 0.22);
 }
@@ -87,7 +89,7 @@
 
 .dash-btn-white {
   background: #ffffff;
-  color: #0062ff;
+  color: #103CA4;
   border-color: #d9e3f5;
 }
 
