@@ -680,16 +680,25 @@ export default function QuestBoard() {
         {/* ============ 3 · DETAILS ============ */}
         {step === "details" && (
           <>
+            <nav className="ind-qb-crumb ind-qb-details-crumb" aria-label="Breadcrumb">
+              <button type="button" className="ind-qb-crumb-link" onClick={() => setStep("list")}>
+                Quest Board
+              </button>
+              <span className="ind-qb-crumb-sep" aria-hidden="true">&gt;</span>
+              <span className="current">Quest Details</span>
+            </nav>
             {detailLoading && <p className="ind-qb-center-muted">Loading latest quest details…</p>}
             <div className="ind-qb-details-grid">
               {/* Top — single full-width card like Figma (hero left + budget panel right) */}
               <div className="ind-qb-card ind-qb-top-card">
                 <div className="ind-qb-top-left">
                   <span className="ind-qb-mini">{detailType.toUpperCase()}</span>
-                  <h1 className="ind-qb-h1 sm">{activeQuest.title || "Quest"}</h1>
-                  <p className="ind-qb-detail-desc">{activeQuest.desc || detailQuest.description || ""}</p>
+                  <h1 className="ind-qb-h1 sm">{detailQuest.title || activeQuest.title || "Quest"}</h1>
+                  <p className="ind-qb-detail-desc">
+                    {(detailQuest.description || activeQuest.desc || "").split(/\n{2,}/)[0]}
+                  </p>
                   <p className="ind-qb-detail-meta">
-                    <span><Icon name="Clock" size={ICON_SIZES.XS} color="#6b7280" /> Posted {timeAgo(detailQuest.published_at || detailQuest.created_at)}</span>
+                    <span><Icon name="Clock" size={ICON_SIZES.XS} color="#6b7280" /> Posted {timeAgo(detailQuest.published_at || detailQuest.created_at || activeQuest.raw?.published_at)}</span>
                     <span><Icon name="Eye" size={ICON_SIZES.XS} color="#6b7280" /> Views: {detailQuest.views_count ?? activeQuest.viewsCount ?? 0}</span>
                     <span><Icon name="Users" size={ICON_SIZES.XS} color="#6b7280" /> Applicants: {detailQuest.applicants_count ?? activeQuest.applicantsCount ?? 0}</span>
                   </p>
@@ -703,11 +712,23 @@ export default function QuestBoard() {
                   <span className="ind-qb-muted sm">{activeQuest.type || "Fixed Price"}</span>
                   <div className="ind-qb-budget-grid">
                     <div><span className="ind-qb-budget-label">Timeline</span><strong>{detailQuest.timeline_days ? `${detailQuest.timeline_days} Days` : activeQuest.dur || "—"}</strong></div>
-                    <div><span className="ind-qb-budget-label">Deadline</span><strong>{deadlineFrom(detailQuest.published_at || detailQuest.created_at, detailQuest.timeline_days)}</strong></div>
+                    <div>
+                      <span className="ind-qb-budget-label">Deadline</span>
+                      <strong>
+                        {(detailQuest.deadline || detailQuest.deadline_at || detailQuest.due_date)
+                          ? formatDate(detailQuest.deadline || detailQuest.deadline_at || detailQuest.due_date)
+                          : deadlineFrom(detailQuest.published_at || detailQuest.created_at || activeQuest.raw?.published_at, detailQuest.timeline_days || activeQuest.raw?.timeline_days)}
+                      </strong>
+                    </div>
                   </div>
                   <div className="ind-qb-actions ind-qb-budget-actions">
                     <PrimaryButton text="Apply to Quest" onClick={() => openApply(selected)} className="ind-qb-primary ind-qb-budget-apply" />
-                    <button type="button" className="ind-qb-bookmark-btn" aria-label="Save quest" onClick={() => toggleSave(selected?.id)}>
+                    <button
+                      type="button"
+                      className={`ind-qb-bookmark-btn ${detailSaved ? "on" : ""}`}
+                      aria-label="Save quest"
+                      onClick={() => toggleSave(selected?.id)}
+                    >
                       <Icon name="Bookmark" size={ICON_SIZES.MD} color={detailSaved ? "#0f3d9e" : "#111827"} strokeWidth={1.8} />
                     </button>
                   </div>
@@ -715,24 +736,49 @@ export default function QuestBoard() {
               </div>
               <Cards shadow="none" className="ind-qb-card ind-qb-about-card">
                 <h3 className="ind-qb-h3">About This Quest</h3>
-                {(activeQuest.desc || detailQuest.description || "No description provided.").split(/\n{2,}/).map((para, i) => (
+                {(detailQuest.description || activeQuest.desc || "No description provided.").split(/\n{2,}/).map((para, i) => (
                   <p key={i} className="ind-qb-muted ind-qb-about-text">{para}</p>
                 ))}
               </Cards>
               <Cards shadow="none" className="ind-qb-card ind-qb-client-card">
                 <span className="cap ind-qb-client-cap">ABOUT THE CLIENT</span>
                 <div className="ind-qb-me ind-qb-client-me">
-                  <span className="ind-qb-tn">{(detailQuest.client_name || activeQuest.client || "C").slice(0, 2).toUpperCase()}</span>
+                  <span className="ind-qb-tn">
+                    {(detailQuest.client_name || activeQuest.client || "C").slice(0, 2).toUpperCase()}
+                    {(detailQuest.client_logo || activeQuest.clientLogo) && (
+                      <img
+                        src={detailQuest.client_logo || activeQuest.clientLogo}
+                        alt={detailQuest.client_name || activeQuest.client || "Client"}
+                        onError={(e) => { e.currentTarget.style.display = "none"; }}
+                      />
+                    )}
+                  </span>
                   <div className="ind-qb-client-info">
                     <strong>{detailQuest.client_name || activeQuest.client || "Client"} <Icon name="BadgeCheckFill" size={ICON_SIZES.XS} color="#16a34a" /></strong>
-                    <span className="ind-qb-muted sm ind-qb-loc"><Icon name="MapPin" size={12} color="#6b7280" /> {detailQuest.industry || detailQuest.category || "TechGuild Client"}</span>
+                    <span className="ind-qb-muted sm ind-qb-loc"><Icon name="MapPin" size={12} color="#6b7280" /> {detailQuest.client_location || detailQuest.industry || detailQuest.category || "TechGuild Client"}</span>
                   </div>
                 </div>
                 <div className="ind-qb-client-stats">
-                  <div><span>Required Rank</span><strong className="blue">{detailQuest.required_min_rank || activeQuest.rank || "—"}</strong></div>
-                  <div><span>Milestones</span><strong>{detailMilestones.length || detailQuest.milestone_count || activeQuest.milestoneCount || 0}</strong></div>
-                  <div><span>Applicants</span><strong>{detailQuest.applicants_count ?? activeQuest.applicantsCount ?? 0}</strong></div>
-                  <div><span>Views</span><strong>{detailQuest.views_count ?? activeQuest.viewsCount ?? 0}</strong></div>
+                  {detailQuest.client_trust != null ? (
+                    <div><span>Trust Score</span><strong className="green">{detailQuest.client_trust}%</strong></div>
+                  ) : (
+                    <div><span>Required Rank</span><strong className="blue">{detailQuest.required_min_rank || activeQuest.rank || "—"}</strong></div>
+                  )}
+                  {detailQuest.client_completed_quests != null ? (
+                    <div><span>Completed</span><strong>{detailQuest.client_completed_quests}</strong></div>
+                  ) : (
+                    <div><span>Milestones</span><strong>{detailMilestones.length || detailQuest.milestone_count || activeQuest.milestoneCount || 0}</strong></div>
+                  )}
+                  {detailQuest.client_on_time_payment != null ? (
+                    <div><span>On-time payment</span><strong>{detailQuest.client_on_time_payment}%</strong></div>
+                  ) : (
+                    <div><span>Applicants</span><strong>{detailQuest.applicants_count ?? activeQuest.applicantsCount ?? 0}</strong></div>
+                  )}
+                  {detailQuest.client_rating != null ? (
+                    <div><span>Avg Rating</span><strong className="amber">{detailQuest.client_rating} <Icon name="Star" size={12} color="#f59e0b" /></strong></div>
+                  ) : (
+                    <div><span>Views</span><strong>{detailQuest.views_count ?? activeQuest.viewsCount ?? 0}</strong></div>
+                  )}
                 </div>
                 <SecondaryButton text="View Client Profile" onClick={() => {}} className="ind-qb-outline block ind-qb-client-btn" />
               </Cards>
