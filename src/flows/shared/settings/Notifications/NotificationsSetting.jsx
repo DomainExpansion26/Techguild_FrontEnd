@@ -1,65 +1,121 @@
-// Modules/Individual/Screen/Pages/Settings/Notifications/Notifications.jsx
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useLocation } from "react-router-dom";
 import { DashboardLayout, Cards, Toggle } from "@/Components";
 import "../settings.css";
 import "./NotificationsSetting.css";
 
-export default function Notifications() {
-  // Initial data matching screenshot
-  const initialSections = [
-    {
-      title: "Project & Work",
-      items: [
-        { label: "New project invites", desc: "When a client invites you to a project", email: true, push: true },
-        { label: "Proposal accepted", desc: "When a client accepts your proposal", email: true, push: true },
-        { label: "Project milestones", desc: "Reminders for upcoming deliverables", email: true, push: false },
-        { label: "Contract signed", desc: "When a client signs a new contract", email: true, push: true },
-      ],
-    },
-    {
-      title: "Messages",
-      items: [
-        { label: "New messages", desc: "When someone sends you a message", email: false, push: true },
-        { label: "Message mentions", desc: "When you are @mentioned", email: true, push: true },
-      ],
-    },
-    {
-      title: "Payments",
-      items: [
-        { label: "Payment received", desc: "When a payment is processed", email: true, push: true },
-        { label: "Invoice reminders", desc: "7 and 1 day before invoice due", email: true, push: false },
-        { label: "Payout status updates", desc: "When your payout is initiated or complete", email: true, push: true },
-      ],
-    },
-    {
-      title: "Reviews & Trust",
-      items: [
-        { label: "New review received", desc: "When a client leaves a review", email: true, push: true },
-        { label: "Trust Points updates", desc: "When you earn or lose Trust Points", email: false, push: true },
-      ],
-    },
-    {
-      title: "Marketing",
-      items: [
-        { label: "Product updates & tips", desc: "New features and platform improvements", email: true, push: false },
-        { label: "Weekly digest", desc: "Weekly summary of your account activity", email: true, push: false },
-      ],
-    },
-  ];
+const INDIVIDUAL_SECTIONS = [
+  {
+    title: "Project & Work",
+    items: [
+      { label: "New project invites", desc: "When a client invites you to a project", email: true, push: true },
+      { label: "Proposal accepted", desc: "When a client accepts your proposal", email: true, push: true },
+      { label: "Project milestones", desc: "Reminders for upcoming deliverables", email: true, push: false },
+      { label: "Contract signed", desc: "When a client signs a new contract", email: true, push: true },
+    ],
+  },
+  {
+    title: "Messages",
+    items: [
+      { label: "New messages", desc: "When someone sends you a message", email: false, push: true },
+      { label: "Message mentions", desc: "When you are @mentioned", email: true, push: true },
+    ],
+  },
+  {
+    title: "Payments",
+    items: [
+      { label: "Payment received", desc: "When a payment is processed", email: true, push: true },
+      { label: "Invoice reminders", desc: "7 and 1 day before invoice due", email: true, push: false },
+      { label: "Payout status updates", desc: "When your payout is initiated or complete", email: true, push: true },
+    ],
+  },
+  {
+    title: "Reviews & Trust",
+    items: [
+      { label: "New review received", desc: "When a client leaves a review", email: true, push: true },
+      { label: "Trust Points updates", desc: "When you earn or lose Trust Points", email: false, push: true },
+    ],
+  },
+  {
+    title: "Marketing",
+    items: [
+      { label: "Product updates & tips", desc: "New features and platform improvements", email: true, push: false },
+      { label: "Weekly digest", desc: "Weekly summary of your account activity", email: true, push: false },
+    ],
+  },
+];
 
-  const [sections, setSections] = useState(initialSections);
+const CLIENT_SECTIONS = [
+  {
+    title: "Project & Work",
+    items: [
+      { label: "Proposal accepted", desc: "When you accept a freelancer/agency proposal", email: true, push: true },
+      { label: "Project milestones", desc: "Reminders for upcoming deliverables they need to review/approve", email: true, push: false },
+      { label: "Contract signed", desc: "When a freelancer/agency signs the contract", email: true, push: true },
+    ],
+  },
+  {
+    title: "Messages",
+    items: [
+      { label: "New messages", desc: "When freelancer/agency sends updates", email: true, push: true },
+      { label: "Message mentions", desc: "When Freelancers/agency are @mentioned in quest chat.", email: true, push: false },
+    ],
+  },
+  {
+    title: "Payments",
+    items: [
+      { label: "Payment Released Status", desc: "When funds are released from escrow to the freelancer/agency.", email: true, push: true },
+      { label: "Upcoming Invoice Reminders", desc: "Get notified 7 days and 1 day before an invoice is due for payment", email: true, push: false },
+      { label: "Invoice Payment Confirmation", desc: "Receive confirmation once you've successfully paid an invoice.", email: true, push: false },
+    ],
+  },
+  {
+    title: "Reviews & Trust",
+    items: [
+      { label: "New review received", desc: "When freelancer/agency reviews you.", email: true, push: true },
+      { label: "Trust Points updates", desc: "When you earn or lose Trust Points", email: true, push: false },
+    ],
+  },
+  {
+    title: "Marketing",
+    items: [
+      { label: "Product updates & tips", desc: "New features and platform improvements", email: true, push: true },
+      { label: "Weekly digest", desc: "Summary of project activity, milestones pending, payments made.", email: true, push: false },
+    ],
+  },
+];
+
+export default function Notifications() {
+  const { pathname } = useLocation();
+  const isClient = pathname.startsWith("/client");
+
+  const [sections, setSections] = useState(() =>
+    isClient ? CLIENT_SECTIONS : INDIVIDUAL_SECTIONS
+  );
+
+  useEffect(() => {
+    setSections(isClient ? CLIENT_SECTIONS : INDIVIDUAL_SECTIONS);
+  }, [isClient]);
 
   const handleToggle = (sectionIdx, itemIdx, type) => {
-    const updatedSections = [...sections];
-    updatedSections[sectionIdx].items[itemIdx][type] = !updatedSections[sectionIdx].items[itemIdx][type];
-    setSections(updatedSections);
+    setSections((prev) =>
+      prev.map((section, sIdx) =>
+        sIdx !== sectionIdx
+          ? section
+          : {
+              ...section,
+              items: section.items.map((item, iIdx) =>
+                iIdx !== itemIdx ? item : { ...item, [type]: !item[type] }
+              ),
+            }
+      )
+    );
   };
 
   return (
     <DashboardLayout containerClass="settings-layout-collapsed-nav notifications-layout">
       <div className="settings-scroll-area">
         <div className="settings-container notifications-settings-container">
-
           {/* Header */}
           <div className="settings-header">
             <h1 className="settings-page-title">Notifications</h1>
@@ -72,11 +128,10 @@ export default function Notifications() {
           {sections.map((section, sIdx) => (
             <Cards
               variant="base"
-              key={sIdx}
+              key={section.title}
               className="settings-section notifications-settings-section"
               padding="24px 28px"
             >
-
               {/* Section title + Email/Push column headers on the same row */}
               <div className="settings-section-header notifications-card-header">
                 <h2 className="settings-section-title">{section.title}</h2>
@@ -90,7 +145,7 @@ export default function Notifications() {
               <div className="settings-list-container">
                 {section.items.map((item, iIdx) => (
                   <div
-                    key={iIdx}
+                    key={item.label}
                     className="notifications-list-item settings-list-item"
                   >
                     <div>
@@ -118,7 +173,6 @@ export default function Notifications() {
               </div>
             </Cards>
           ))}
-
         </div>
       </div>
     </DashboardLayout>

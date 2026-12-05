@@ -661,6 +661,7 @@ export default function Profile() {
       <TextInput
         label={WIZARD_STRINGS.LABELS.FULL_NAME}
         placeholder={WIZARD_STRINGS.PLACEHOLDERS.FULL_NAME}
+        maxLength={500}
         value={formData.fullName}
         error={errors.fullName}
         onChange={(e) => updateField("fullName", e.target.value)}

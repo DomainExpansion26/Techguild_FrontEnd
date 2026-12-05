@@ -6,18 +6,36 @@
   gap: 12px;
 }
 
+.profile-settings-layout .settings-scroll-area {
+  overflow-y: visible;
+  padding: 8px 24px 12px;
+}
+
 .profile-settings-container {
   max-width: none;
-  gap: 12px;
-  padding-bottom: 0;
+  gap: 10px;
+  padding: 0;
+}
+
+.profile-settings-container .settings-header {
+  margin-bottom: 2px;
 }
 
 .profile-settings-section {
-  gap: 28px;
+  padding: 16px 24px !important;
+  gap: 10px;
 }
 
 .profile-settings-section .settings-form-grid {
-  row-gap: 18px;
+  row-gap: 8px;
+}
+
+.profile-settings-section .settings-input {
+  height: 38px;
+}
+
+.profile-settings-section .settings-divider {
+  margin: 0;
 }
 
 /* ===========================================================
@@ -96,6 +114,13 @@
 
 .profile-settings-section .primary-btn:active:not(:disabled) {
   background-color: #0c2b7a;
+}
+
+.profile-settings-section .settings-photo-actions {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
 }
 
 .profile-upload-button,
@@ -196,11 +221,13 @@
 }
 
 .profile-verify-icon.verified {
-  color: #12b76a;
+  fill: #12b76a;
+  color: #ffffff;
 }
 
 .profile-verify-icon.pending {
-  color: #f79009;
+  fill: #f79009;
+  color: #ffffff;
 }
 
 .profile-verify-label {

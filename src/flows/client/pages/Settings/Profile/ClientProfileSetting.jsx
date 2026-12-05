@@ -1,7 +1,7 @@
 // [TechGuild Update: 21-09-2026] Client profile settings & getMyProfile sync
 import React, { useCallback, useState, useEffect, useRef } from "react";
 import { useDispatch } from "react-redux";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import {
   Upload,
   CheckCircle2,
@@ -53,9 +53,14 @@ function VerifiedStep({ label, verified }) {
 
 export default function ClientProfileSetting() {
   const dispatch = useDispatch();
+  const { pathname } = useLocation();
   const navigate = useNavigate();
   const { user, updateUser } = useAuth();
   const fileInputRef = useRef(null);
+
+  const settingsBasePath = pathname.startsWith("/client-settings")
+    ? "/client-settings"
+    : "/client/settings";
 
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -139,10 +144,21 @@ export default function ClientProfileSetting() {
   };
 
   const handleSaveChanges = async () => {
+    const trimmedName = companyName.trim();
+    if (!trimmedName) {
+      dispatch(
+        showSnackbar({
+          message: "Company name is required.",
+          type: "error",
+        })
+      );
+      return;
+    }
+
     setSaving(true);
     try {
       await profileApi.saveClientProfile({
-        company_name: companyName,
+        company_name: trimmedName,
         industry,
         logo_url: logoUrl || "",
         show_trust_points: showTrustPoints,
@@ -150,9 +166,10 @@ export default function ClientProfileSetting() {
         project_types: ["fixed", "milestone"],
       }, true);
 
+      setCompanyName(trimmedName);
       updateUser({
-        name: companyName,
-        avatar: logoUrl || companyName.charAt(0).toUpperCase(),
+        name: trimmedName,
+        avatar: logoUrl || trimmedName.charAt(0).toUpperCase(),
       });
 
       dispatch(showSnackbar({
@@ -161,7 +178,8 @@ export default function ClientProfileSetting() {
       }));
     } catch (err) {
       console.error("Failed to save client profile:", err);
-      updateUser({ name: companyName });
+      setCompanyName(trimmedName);
+      updateUser({ name: trimmedName });
       dispatch(showSnackbar({
         message: err?.message || "Company profile saved locally.",
         type: "info",
@@ -173,10 +191,6 @@ export default function ClientProfileSetting() {
 
   const verifiedCount = Object.values(verification).filter(Boolean).length;
   const verifiedPercent = Math.round((verifiedCount / 3) * 100);
-
-  const initials = companyName
-    ? companyName.split(" ").map((n) => n[0]).join("").slice(0, 2).toUpperCase()
-    : "C";
 
   return (
     <DashboardLayout activeSettingsTab="profile" containerClass="profile-settings-layout">
@@ -190,7 +204,7 @@ export default function ClientProfileSetting() {
             {loading && <p className="settings-caption text-primary">Loading company profile...</p>}
           </header>
 
-          <Cards className="settings-section profile-settings-section" padding="32px">
+          <Cards className="settings-section profile-settings-section">
             <div className="settings-section-header">
               <h2 className="settings-section-title">Personal Information</h2>
               <p className="settings-section-desc">
@@ -201,12 +215,12 @@ export default function ClientProfileSetting() {
             <div className="settings-form-grid">
               <Field label="Logo" className="pt-2">
                 <div className="settings-photo-container">
-                  <div
-                    className="settings-avatar-large"
-                    style={logoUrl ? { backgroundImage: `url(${logoUrl})`, backgroundSize: "cover", color: "transparent" } : {}}
-                  >
-                    {!logoUrl && initials}
-                  </div>
+                  {logoUrl && (
+                    <div
+                      className="settings-avatar-large"
+                      style={{ backgroundImage: `url(${logoUrl})`, backgroundSize: "cover", color: "transparent" }}
+                    />
+                  )}
                   <input
                     type="file"
                     ref={fileInputRef}
@@ -288,19 +302,25 @@ export default function ClientProfileSetting() {
                     <VerifiedStep label="Phone Verified" verified={verification.phone} />
                     <span className="profile-verify-connector" />
                     <span className="profile-verify-step">
-                      <AlertCircle size={16} className="profile-verify-icon pending" />
+                      {verification.kyc ? (
+                        <CheckCircle2 size={16} className="profile-verify-icon verified" />
+                      ) : (
+                        <AlertCircle size={16} className="profile-verify-icon pending" />
+                      )}
                       <span className="profile-verify-label">KYC/ID Verification</span>
                       {!verification.kyc && (
                         <span className="profile-verify-not">Not Verified</span>
                       )}
                     </span>
-                    <button
-                      type="button"
-                      className="profile-verify-now"
-                      onClick={() => navigate("/client/settings/account-security")}
-                    >
-                      Verify Now
-                    </button>
+                    {!verification.kyc && (
+                      <button
+                        type="button"
+                        className="profile-verify-now"
+                        onClick={() => navigate(`${settingsBasePath}/account-security`)}
+                      >
+                        Verify Now
+                      </button>
+                    )}
                   </div>
 
                   <div className="profile-verification-banner">
@@ -346,7 +366,7 @@ export default function ClientProfileSetting() {
             <button
               type="button"
               className="settings-btn-primary"
-              onClick={() => navigate("/client/settings/account-security")}
+              onClick={() => navigate(`${settingsBasePath}/account-security`)}
             >
               Next
             </button>
