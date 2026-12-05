@@ -13,8 +13,8 @@ export const setAccountType = async ({ account_type, token } = {}) => {
 };
 
 // 2. CHANGE PASSWORD (POST /auth/change-password)
-export const changePassword = async ({ old_password, new_password }) => {
-  return apiClient.post(ENDPOINTS.AUTH.CHANGE_PASSWORD, { old_password, new_password });
+export const changePassword = async ({ old_password, new_password, confirm_password }) => {
+  return apiClient.post(ENDPOINTS.AUTH.CHANGE_PASSWORD, { old_password, new_password, confirm_password});
 };
 
 // 3. FORGOT PASSWORD (POST /auth/forgot-password)

@@ -1,11 +1,5 @@
-/* privacy.css */
-
 /* ===========================================================
    Layout (matches ProfileSetting alignment)
-   =========================================================== */
-
-/* ===========================================================
-   Layout gap (moved out of the inline style on DashboardLayout)
    =========================================================== */
 .dashboard-layout.privacy-layout {
   gap: 12px;
@@ -18,23 +12,106 @@
 }
 
 .privacy-settings-section {
-  gap: 28px;
+  gap: 16px;
+  overflow: visible !important;
 }
 
 .privacy-settings-section .settings-section-header {
   width: 100%;
 }
 
+.privacy-list-container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.privacy-list-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 14px 0;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.privacy-list-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.privacy-item-title {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 19.5px;
+  letter-spacing: -0.08px;
+  color: #111827;
+}
+
+.privacy-item-desc {
+  margin-top: 2px;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16.5px;
+  letter-spacing: 0.06px;
+  color: #999ca4;
+}
+
+/* Client "Profile visible to" popover menu */
+.privacy-visibility-dropdown {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.privacy-visibility-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 30;
+  min-width: 240px;
+  padding: 6px 0;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(17, 24, 39, 0.1);
+  display: flex;
+  flex-direction: column;
+}
+
+.privacy-visibility-option {
+  width: 100%;
+  padding: 10px 16px;
+  border: none;
+  background: transparent;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 400;
+  color: #111827;
+  cursor: pointer;
+}
+
+.privacy-visibility-option:hover,
+.privacy-visibility-option.active {
+  background-color: #f3f4f6;
+  font-weight: 500;
+}
+
+.privacy-download-row {
+  padding-top: 8px;
+}
+
 /* ===========================================================
    Buttons (10px radius to match Settings design system)
    =========================================================== */
-
 .privacy-settings-section .btn-light {
   border-radius: 10px !important;
 }
 
 .privacy-settings-section .secondary-btn {
   width: fit-content;
+  min-width: 96px;
   flex: none;
   height: auto;
   padding: 8px 24px;
@@ -59,9 +136,12 @@
   border-color: #dee2e6;
 }
 
-
 @media (max-width: 768px) {
   .privacy-settings-container {
     gap: 12px;
+  }
+
+  .privacy-list-item {
+    gap: 16px;
   }
 }

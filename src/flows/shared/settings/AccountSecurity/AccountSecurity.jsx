@@ -75,13 +75,14 @@ export default function AccountSecurity() {
   const twoFactorEnabled = Boolean(user?.two_factor_enabled);
   const [smsBackup, setSmsBackup] = useState(false);
   const [email, setEmail] = useState(user?.email || "arjun.mehta@gmail.com");
+  const [emailError, setEmailError] = useState("");
   const emailTouchedRef = useRef(false);
   const [currentPassword, setCurrentPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [showCurrentPassword, setShowCurrentPassword] = useState(false);
   const [passwordLoading, setPasswordLoading] = useState(false);
-  const [passwordError, setPasswordError] = useState("");
+  const [passwordErrors, setPasswordErrors] = useState({});
 
   // Auth session can resolve after mount on fresh reload — fill the email
   // then, unless the user already typed something.
@@ -92,33 +93,36 @@ export default function AccountSecurity() {
   }, [user?.email]);
 
   const handleUpdatePassword = async () => {
-    setPasswordError("");
+    const errors = {};
 
-    if (!currentPassword) {
-      const msg = "Current password is required.";
-      setPasswordError(msg);
-      dispatch(showSnackbar({ message: msg, type: "error" }));
-      return;
+    // 1. Validate current password
+    if (!currentPassword.trim()) {
+      errors.currentPassword = "Current password is required.";
     }
 
-    if (!newPassword) {
-      const msg = "New password is required.";
-      setPasswordError(msg);
-      dispatch(showSnackbar({ message: msg, type: "error" }));
-      return;
+    // 2. Validate new password
+    if (!newPassword.trim()) {
+      errors.newPassword = "New password is required.";
+    } else if (newPassword === currentPassword) {
+      errors.newPassword = "New password must be different from current password.";
+    } else if (newPassword.length < 8) {
+      errors.newPassword = "New password must be at least 8 characters.";
     }
 
-    if (newPassword.length < 8) {
-      const msg = "New password must be at least 8 characters.";
-      setPasswordError(msg);
-      dispatch(showSnackbar({ message: msg, type: "error" }));
-      return;
+    // 3. Validate confirm password
+    if (!confirmPassword.trim()) {
+      errors.confirmPassword = "Please confirm your new password.";
+    } else if (newPassword !== confirmPassword) {
+      errors.confirmPassword =
+      "New password and confirmation password do not match.";
     }
 
-    if (newPassword !== confirmPassword) {
-      const msg = "New password and confirmation password do not match.";
-      setPasswordError(msg);
-      dispatch(showSnackbar({ message: msg, type: "error" }));
+    // 4. Store field errors
+    setPasswordErrors(errors);
+
+    if (Object.keys(errors).length > 0) {
+      const firstError = Object.values(errors)[0];
+      dispatch(showSnackbar({ message: firstError, type: "error" }));
       return;
     }
 
@@ -128,11 +132,13 @@ export default function AccountSecurity() {
       const res = await authApi.changePassword({
         old_password: currentPassword,
         new_password: newPassword,
+        confirm_password: confirmPassword,
       });
 
       setCurrentPassword("");
       setNewPassword("");
       setConfirmPassword("");
+      setPasswordErrors({});
 
       dispatch(
         showSnackbar({
@@ -142,11 +148,19 @@ export default function AccountSecurity() {
       );
     } catch (err) {
       const errorMsg = err?.message || "Failed to update password.";
-      setPasswordError(errorMsg);
       dispatch(showSnackbar({ message: errorMsg, type: "error" }));
     } finally {
       setPasswordLoading(false);
     }
+  };
+
+  const handleChangeEmailClick = () => {
+    dispatch(
+      showSnackbar({
+        message: "Email change is coming soon.",
+        type: "info",
+      })
+    );
   };
 
   const handleSignOut = async () => {
@@ -220,13 +234,27 @@ export default function AccountSecurity() {
                 <div className="account-security-inline-control">
                   <TextInput
                     value={email}
+                    maxLength={100}
+                    disabled
+                    error={emailError}
                     onChange={(e) => {
                       emailTouchedRef.current = true;
-                      setEmail(e.target.value);
+                      const value = e.target.value;
+                      setEmail(value);
+
+                      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                      if (value && !emailPattern.test(value)) {
+                          setEmailError("Enter a valid email address");
+                      } else {
+                          setEmailError("");
+                      }
                     }}
                     className="settings-input account-security-email-input"
                   />
-                  <SecondaryButton text="Change Email" />
+                  <SecondaryButton 
+                    text="Change Email"
+                    onClick={handleChangeEmailClick}
+                   />
                 </div>
               </div>
             </div>
@@ -252,7 +280,11 @@ export default function AccountSecurity() {
                   <TextInput
                     type={showCurrentPassword ? "text" : "password"}
                     value={currentPassword}
-                    onChange={(e) => setCurrentPassword(e.target.value)}
+                    error={passwordErrors.currentPassword}
+                    onChange={(e) => {
+                      setCurrentPassword(e.target.value);
+                      setPasswordErrors((prev) => ({ ...prev, currentPassword: "",}));
+                    }}
                     className="settings-input"
                   />
                   <button
@@ -283,7 +315,11 @@ export default function AccountSecurity() {
                 <TextInput
                   type="password"
                   value={newPassword}
-                  onChange={(e) => setNewPassword(e.target.value)}
+                  error={passwordErrors.newPassword}
+                  onChange={(e) => {
+                    setNewPassword(e.target.value);
+                    setPasswordErrors((prev) => ({ ...prev, newPassword: "" }));
+                  }}
                   className="settings-input"
                 />
               </div>
@@ -294,16 +330,15 @@ export default function AccountSecurity() {
                 <TextInput
                   type="password"
                   value={confirmPassword}
-                  onChange={(e) => setConfirmPassword(e.target.value)}
+                  error={passwordErrors.confirmPassword}
+                  onChange={(e) => {
+                    setConfirmPassword(e.target.value);
+                    setPasswordErrors((prev) => ({ ...prev, confirmPassword: "" }));
+                  }}
                   className="settings-input"
                 />
               </div>
             </div>
-            {passwordError && (
-              <div className="account-security-error mt-2 mb-2 text-danger small" role="alert">
-                {passwordError}
-              </div>
-            )}
             <div className="account-security-actions">
               <PrimaryButton
                 text={passwordLoading ? "Updating Password..." : "Update Password"}
