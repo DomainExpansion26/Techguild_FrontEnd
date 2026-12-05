@@ -1,0 +1,672 @@
+
+/* =========================
+   Main Page
+========================= */
+
+.help-support-page {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  gap:24px;
+  
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  box-sizing: border-box;
+  color: #111827;
+  padding:30px
+}
+
+.help-support-heading {
+  margin: 0 0 4px;
+  font-family: "SF Pro", sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 28px;
+  letter-spacing: -0.2px;
+  color: #111827;
+}
+
+.help-support-subtitle {
+  margin: 0 0 24px;
+  font-family: "SF Pro", sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 21px;
+  color: #6b7280;
+}
+
+/* =========================
+   Contact Support Form
+========================= */
+
+.contact-support-card {
+  width: 100%;
+  max-width: 1056px;
+  min-height: 355px;
+  margin: 0 auto 24px;
+  padding: 24px;
+  box-sizing: border-box;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 1px 2px 0 #0000000a;
+}
+
+.contact-support-section{
+  display: flex;
+  flex-direction: column;
+  gap:20px
+}
+.contact-support-title {
+  margin: 0 0 24px;
+  font-family: "SF Pro", sans-serif;
+  font-size: 15px;
+  font-weight: 590;
+  line-height: 22.5px;
+  letter-spacing: -0.23px;
+  color: #111827;
+}
+
+.support-form {
+  width: 100%;
+}
+
+.support-form-row {
+  display: grid;
+  grid-template-columns: 100px minmax(0, 1fr);
+  column-gap: 16px;
+  align-items: start;
+  margin-bottom: 16px;
+}
+
+.support-form-label {
+  display: block;
+  margin: 0;
+  padding: 7px 0 0;
+  font-family: "SF Pro", sans-serif;
+  font-size: 13px;
+  font-weight: 510;
+  line-height: 19.5px;
+  letter-spacing: -0.08px;
+  color: #111827;
+}
+
+.support-form-field {
+  width: 100%;
+  max-width: 536px;
+  min-width: 0;
+}
+
+.support-form-control {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #fff;
+  color: #111827;
+  font-family: "SF Pro", sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 19.5px;
+  letter-spacing: -0.08px;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.support-dashboard-title{
+   font-family: SF Pro;
+font-weight: 590;
+font-style: Semibold;
+font-size: 15px;
+
+line-height: 100%;
+letter-spacing: 0px;
+
+}
+
+.support-ticket-table-header th{
+font-family: SF Pro;
+font-weight: 590;
+font-style: Semibold;
+font-size: 13px;
+
+line-height: 100%;
+letter-spacing: 0%;
+vertical-align: bottom;
+
+
+}
+.support-form-control::placeholder {
+  color: #9ca3af;
+  opacity: 1;
+}
+
+.support-form-control:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.support-subject-input {
+  height: 36px;
+}
+
+.support-description-input {
+  min-height: 100px;
+  resize: none;
+}
+
+/* File Attachment */
+
+.support-attachment-control {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.support-hidden-file-input {
+  display: none;
+}
+
+.support-attach-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 36px;
+  max-width: 280px;
+  padding: 0 13px;
+  border: 1px solid #e5e7eb;
+  border-radius: 9px;
+  background: #fff;
+  color: #4b5563;
+  font-family: "SF Pro", sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  cursor: pointer;
+  box-shadow: 0 1px 2px 0 #0000000a;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.support-attach-button:hover {
+  background: #f9fafb;
+  border-color: #d1d5db;
+}
+
+.support-attach-plus {
+  color: #6b7280;
+  font-size: 18px;
+  font-weight: 300;
+  line-height: 1;
+}
+
+.support-selected-file {
+  display: block;
+  max-width: 250px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #4b5563;
+  font-family: "SF Pro", sans-serif;
+  font-size: 12px;
+}
+
+.support-remove-button {
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #6b7280;
+  font-family: "SF Pro", sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.support-remove-button:disabled {
+  color: #b8bbc2;
+  cursor: not-allowed;
+}
+
+.support-remove-button:not(:disabled):hover {
+  color: #dc2626;
+}
+
+/* Send Ticket Button */
+
+
+
+.support-submit-row {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  width: 100%;
+  margin-top: 20px;
+}
+
+.support-submit-wrapper {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  width: fit-content;
+  flex: 0 0 auto;
+}
+
+.support-submit-wrapper button {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: max-content;
+  padding: 8px 16px;
+  flex: 0 0 auto !important;
+  white-space: nowrap;
+}
+
+/* =========================
+   Frequently Asked Questions
+========================= */
+
+.faq-heading {
+  margin: 0 0 18px;
+  color: #111827;
+  font-family: "SF Pro", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 20px;
+  letter-spacing: -0.1px;
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.faq-item {
+  width: 100%;
+  max-width: 794px;
+  min-height: 38px;
+  overflow: hidden;
+  box-sizing: border-box;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #fafbfc;
+}
+
+.faq-question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 36px;
+  padding: 8px 12px;
+  box-sizing: border-box;
+  border: none;
+  background: transparent;
+  color: #4b5563;
+  text-align: left;
+  font-family: "SF Pro", sans-serif;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 16px;
+  cursor: pointer;
+}
+
+.faq-question span {
+  flex: 1;
+}
+
+.faq-question:hover {
+  background: #f3f4f6;
+}
+
+.faq-answer {
+  padding: 8px 12px;
+  border-top: 1px solid #e5e7eb;
+  background: #fafbfc;
+  color: #4b5563;
+  font-family: "SF Pro", sans-serif;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 16px;
+}
+
+/* =========================
+   Support Tickets Dashboard
+========================= */
+
+.support-dashboard-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(260px, 1fr);
+  gap: 16px;
+  align-items: stretch;
+  margin-top: 24px;
+}
+
+.support-dashboard-grid > *,
+.support-dashboard-sidebar > * {
+  min-width: 0;
+}
+
+.support-dashboard-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.support-dashboard-title {
+  margin: 0 0 20px;
+  color: #111827;
+  font-family: "SF Pro", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+/* Tickets Table */
+
+.support-ticket-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.support-ticket-table {
+  width: 100%;
+  border-collapse: collapse;
+  color: #111827;
+  font-family: "SF Pro", sans-serif;
+  font-size: 11px;
+}
+
+.support-ticket-table th {
+  padding: 12px 8px 16px;
+  border-bottom: 1px solid #dedfe5;
+  text-align: left;
+  white-space: nowrap;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.support-ticket-table td {
+  padding: 13px 8px;
+  border-bottom: 1px solid #dedfe5;
+  vertical-align: middle;
+}
+
+.support-ticket-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Ticket Status Badges */
+
+.support-status-badge {
+  display: inline-block;
+  padding: 4px 7px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.support-status-resolved {
+  color: #23966a;
+  background: #e7f6ef;
+  border: 1px solid #c8ead9;
+}
+
+.support-status-pending {
+  color: #c88916;
+  background: #fff5e5;
+  border: 1px solid #f3dfbd;
+}
+
+.support-status-closed {
+  color: #c74747;
+  background: #fcecec;
+  border: 1px solid #f0d0d0;
+}
+
+/* View Ticket Button */
+
+.support-view-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: none;
+  border-radius: 9px;
+  background: #e2e7f5;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.support-view-button:hover {
+  background: #d2daf0;
+}
+
+/* =========================
+   Live Chat
+========================= */
+
+.support-card-divider {
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.support-dashboard-description {
+  margin: 0 0 14px;
+  color: #4b5563;
+  font-family: "SF Pro", sans-serif;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 17px;
+}
+
+.support-chat-button-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+}
+
+.support-chat-button-wrapper button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 122px !important;
+  height: 36px;
+  min-width: 122px;
+  padding: 8px 18px;
+  box-sizing: border-box;
+  border-radius: 7px;
+  flex: 0 0 122px;
+}
+
+/* =========================
+   Emergency Contact
+========================= */
+
+.support-emergency-phone {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #111827;
+  font-family: "SF Pro", sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  text-decoration: none;
+  height:50px
+}
+
+.support-emergency-phone:hover {
+  color: #244b9b;
+}
+
+/* =========================
+   Responsive Layout
+========================= */
+
+@media (max-width: 768px) {
+  .support-dashboard-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .support-dashboard-sidebar {
+    gap: 16px;
+  }
+}
+
+@media (max-width: 600px) {
+  .help-support-page {
+    padding: 16px;
+  }
+
+  .contact-support-card {
+    min-height: auto;
+    padding: 18px 16px;
+  }
+
+  .support-form-row {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 6px;
+    margin-bottom: 16px;
+  }
+
+  .support-form-label {
+    padding-top: 0;
+  }
+
+  .support-form-field {
+    max-width: none;
+  }
+
+  .support-submit-row {
+    margin-top: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .support-ticket-table th,
+  .support-ticket-table td {
+    padding-right: 5px;
+    padding-left: 5px;
+  }
+}
+
+
+
+/* Feedback & Suggestions */
+.feedback-card {
+   margin-top: 24px;
+}
+
+.feedback-heading {
+  margin: 0 0 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e5e7eb;
+  color: #111827;
+  font-family: "SF Pro", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.feedback-form {
+  width: 100%;
+}
+
+.feedback-rating-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.feedback-rating-label {
+  color: #4b5563;
+  font-family: "SF Pro", sans-serif;
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.feedback-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.feedback-star {
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #d1d5db;
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.feedback-star.active {
+  color: #f59e0b;
+}
+
+.feedback-star:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.feedback-textarea {
+  display: block;
+  width: 100%;
+  min-height: 90px;
+  padding: 10px 12px;
+  box-sizing: border-box;
+  resize: none;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: transparent;
+  color: #111827;
+  font-family: "SF Pro", sans-serif;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 17px;
+  outline: none;
+}
+
+.feedback-textarea::placeholder {
+  color: #9ca3af;
+  opacity: 1;
+}
+
+.feedback-textarea:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.feedback-submit-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 10px;
+}
+
+.feedback-submit-row button {
+  width: auto !important;
+  min-width: 74px;
+  min-height: 30px;
+  padding: 6px 18px;
+  flex: 0 0 auto;
+}
+
+@media (max-width: 480px) {
+  .feedback-rating-row {
+    flex-wrap: wrap;
+  }
+}
