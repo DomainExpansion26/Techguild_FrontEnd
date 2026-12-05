@@ -23,7 +23,7 @@ import {
   clearPendingRedirect,
 } from "@/utils/postLoginRoute";
 import { prefetchPostLogin } from "@/app/prefetch";
-import authBg from "@/assets/img1.jpg";
+import authBg from "@/assets/img1.png";
 import "./TwoFactor.css";
 
 const { AUTHENTICATOR, RECOVERY } = APP_CONFIG.AUTH.TWO_FA_CODE_LENGTHS;

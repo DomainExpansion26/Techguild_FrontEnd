@@ -1,20 +1,26 @@
+
 /* 9-11-2026 */
+
+/* BUG 10 FIX: Keep header elements aligned consistently */
 .header-card {
   flex-shrink: 0;
 }
 
 .header {
-  height: clamp(48px, 4.5vh, 68px);
+  box-sizing: border-box;
+  min-height: 64px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 clamp(16px, 1.8vw, 34px);
+  gap: 24px;
+  padding: 0 24px;
 }
 
 .header-actions {
   display: flex;
   align-items: center;
   gap: 8px;
+  flex-shrink: 0;
 }
 
 .icon-btn {
@@ -58,8 +64,10 @@
   }
 
   .header {
+    min-height: 0;
     height: auto;
     padding: 0;
+    gap: 0;
   }
 
   .header-actions {

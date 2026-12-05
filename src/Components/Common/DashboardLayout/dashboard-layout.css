@@ -15,7 +15,7 @@
   gap: clamp(16px, 1.6vw, 32px);
   overflow: hidden;
   background-color: #dbe4fb;
-  background-image: url('../../../assets/dashboard.bg.jpg');
+  background-image: url('../../../assets/dashboard.bg.png');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;

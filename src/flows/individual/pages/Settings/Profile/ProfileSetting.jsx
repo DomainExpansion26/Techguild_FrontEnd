@@ -31,6 +31,8 @@ export default function ProfileSetting() {
   const [fullName, setFullName] = useState("");
   const [username, setUsername] = useState("");
   const [headline, setHeadline] = useState("");
+  // BUG 03 FIX: Store the selected experience level
+const [experienceLevel, setExperienceLevel] = useState("");
   const [location, setLocation] = useState("");
   const [timezone, setTimezone] = useState("");
   const [languages, setLanguages] = useState("");
@@ -57,6 +59,12 @@ export default function ProfileSetting() {
 
       if (profile) {
         apply("headline", setHeadline, profile.headline);
+        // BUG 03 FIX: Fetch saved experience level from backend
+apply(
+  "experienceLevel",
+  setExperienceLevel,
+  profile.experience_level || profile.experience
+);
         apply("bio", setBio, profile.bio);
         apply("website", setWebsite, profile.portfolio_url);
         apply("avatarUrl", setAvatarUrl, profile.avatar_url);
@@ -173,13 +181,16 @@ export default function ProfileSetting() {
       await profileApi.saveIndividualProfile(
         {
           headline,
-          bio,
-          portfolio_url: website,
+  // BUG 03 FIX: Save selected experience level
+  experience_level: experienceLevel,
+  bio,
+  portfolio_url: website,
           timezone,
           preferred_language: languages,
           city,
           country,
-          availability: isAvailable ? "available" : "unavailable",
+          // BUG 03 FIX: Use availability values accepted by backend
+availability: isAvailable ? "full-time" : "contract",
         },
         true
       );
@@ -352,6 +363,27 @@ export default function ProfileSetting() {
                   placeholder="Professional Headline"
                 />
               </div>
+              {/* BUG 03 FIX: Add Experience Level to Settings Profile */}
+<div className="settings-label">
+  <div>Experience Level</div>
+</div>
+<div>
+  <select
+    id="experienceLevel"
+    className="form-control"
+    value={experienceLevel}
+    onChange={(e) => {
+      markTouched("experienceLevel");
+      setExperienceLevel(e.target.value);
+    }}
+  >
+    <option value="">Select Experience Level</option>
+    <option value="junior">Entry Level (0-2 years)</option>
+    <option value="mid">Mid Level (3-5 years)</option>
+    <option value="senior">Senior (5-8 years)</option>
+    <option value="lead">Expert / Lead (8+ years)</option>
+  </select>
+</div>
               <div className="settings-label">
                 <div>Username</div>
                 <p className="settings-caption">techguild.com/u/{username || "username"}</p>

@@ -1,3 +1,4 @@
+
 import React from 'react';
 import BaseCard from './BaseCard';
 import Icon from '@/Components/icons/Icon';
@@ -6,12 +7,23 @@ import { ICON_SIZES } from '@/constants/sizes';
 
 function renderBadgeIcon(icon, defaultSize = ICON_SIZES.XS) {
   if (!icon) return null;
+
   if (React.isValidElement(icon)) {
     return icon;
   }
+
   if (typeof icon === 'string') {
-    return <Icon name={icon} size={defaultSize} strokeWidth={2.5} className="trust-badge-icon" />;
+    return (
+      <Icon
+        name={icon}
+        size={defaultSize}
+        strokeWidth={2.5}
+        className="trust-badge-icon"
+        color={icon === 'CheckCircle2' ? '#16a34a' : undefined}
+      />
+    );
   }
+
   return null;
 }
 
@@ -22,7 +34,8 @@ export default function TrustCard({
   unit = APP_STRINGS.CARDS.TRUST.DEFAULT_UNIT,
   rank = APP_STRINGS.CARDS.TRUST.DEFAULT_RANK,
   badgeText = APP_STRINGS.CARDS.TRUST.DEFAULT_BADGE,
-  badgeIcon = 'Verified',
+  /* BUG 08 FIX: Use the green verification icon */
+  badgeIcon = 'CheckCircle2',
   description = APP_STRINGS.CARDS.TRUST.DEFAULT_DESC,
   linkText = APP_STRINGS.CARDS.TRUST.DEFAULT_LINK_TEXT,
   linkHref = '#trust-history',
@@ -48,7 +61,7 @@ export default function TrustCard({
     >
       <div className="trust-card-inner">
         {title && <h4 className="trust-card-title">{title}</h4>}
-        
+
         <div className="trust-card-value-container">
           <span className="trust-card-value">{displayPoints}</span>
           {unit && <span className="trust-card-unit">{unit}</span>}

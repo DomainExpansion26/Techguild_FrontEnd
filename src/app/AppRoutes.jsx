@@ -1,28 +1,31 @@
+// 6-11-2026
 import { Suspense } from "react";
-import { Route, Routes } from "react-router-dom";
+import { Routes, Route } from "react-router-dom";
 import { LoadingSpinner, NotFound } from "@/Components/feedback";
+import { AuthGuard } from "@/permissions";
 
 import { authRoutes } from "@/flows/auth/routes";
 import { landingRoutes } from "@/flows/landing/routes";
-import { adminRoutes } from "@/flows/admin/routes";
-import { agencyRoutes } from "@/flows/agency/routes";
-import { clientRoutes } from "@/flows/client/routes";
 import { individualRoutes } from "@/flows/individual/routes";
-import { AuthGuard } from "@/permissions";
+import { clientRoutes } from "@/flows/client/routes";
+import { agencyRoutes } from "@/flows/agency/routes";
+import { adminRoutes } from "@/flows/admin/routes";
 
 export default function AppRoutes() {
   return (
     <Suspense fallback={<LoadingSpinner fullScreen text="Loading TechGuild..." />}>
       <Routes>
+        {/* Landing is served at "/" (see landingRoutes) — entry flow: Landing -> Sign In (Coming Soon) */}
+
+        {/* Public Marketing & Landing Flow */}
         {landingRoutes}
 
+        {/* Authentication Flow */}
         {authRoutes}
 
+        {/* Protected Role-Based Flows (Requires Active Session) */}
         <Route element={<AuthGuard />}>
           {individualRoutes}
-        </Route>
-
-        <Route element={<AuthGuard />}>
           {clientRoutes}
           {agencyRoutes}
           {adminRoutes}

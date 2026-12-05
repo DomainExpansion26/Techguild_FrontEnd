@@ -6,12 +6,13 @@ import { ENDPOINTS } from "./endpoints";
  * automatic token refresh on 401 expiration, and comprehensive error normalization.
  */
 
-// Base URL configurable via environment variables with fallback to documented production URL
-export const BASE_URL =
+// Development requests use Vite's same-origin proxy; production calls the API directly.
+const configuredBaseUrl =
   import.meta.env.VITE_API_BASE_URL ||
   import.meta.env.VITE_API_URL ||
   import.meta.env.NEXT_PUBLIC_API_URL ||
   "https://techguild-backend.onrender.com";
+export const BASE_URL = import.meta.env.DEV ? "" : configuredBaseUrl;
 
 export class ApiError extends Error {
   constructor(message, status, data) {
@@ -159,7 +160,11 @@ axiosInstance.interceptors.response.use(
       throw new ApiError("Request timed out. Please check your connection and try again.", 408, null);
     }
 
-    throw new ApiError(error.message || "Network error. Please check your connection.", 0, null);
+    throw new ApiError(
+      "Unable to reach the API server. Check the configured API URL, backend availability, and CORS settings.",
+      0,
+      null
+    );
   }
 );
 

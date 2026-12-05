@@ -52,9 +52,12 @@
 }
 
 /* ===== Page-scoped logo size ===== */
+
+
+/* BUG 01 FIX: Match shared TechGuild logo typography on Sign Up */
 .signup-page .brand {
-  font-size: 28px;
-  font-weight: 600;
+  font-size: 21px;
+  font-weight: 700;
   margin: 0 0 10px 0;
 }
 

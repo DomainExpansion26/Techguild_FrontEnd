@@ -1,5 +1,5 @@
 // [TechGuild Update: 21-09-2026] Client profile settings & getMyProfile sync
-import React, { useCallback, useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, useCallback } from "react";
 import { useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import {
@@ -83,11 +83,12 @@ export default function ClientProfileSetting() {
       if (client.industry) setIndustry(client.industry);
       if (client.logo_url) setLogoUrl(client.logo_url);
 
-      setVerification({
-        email: client.email_verified ?? profile.email_verified ?? true,
-        phone: client.phone_verified ?? profile.phone_verified ?? true,
-        kyc: client.kyc_verified ?? profile.kyc_verified ?? false,
-      });
+      /* BUG 07 FIX: Read email verification from the actual API response */
+setVerification({
+  email: res?.user?.email_verified ?? client.email_verified ?? profile.email_verified ?? false,
+  phone: client.phone_verified ?? profile.phone_verified ?? false,
+  kyc: client.kyc_verified ?? profile.kyc_verified ?? false,
+});
 
       if (typeof client.show_trust_points === "boolean") {
         setShowTrustPoints(client.show_trust_points);

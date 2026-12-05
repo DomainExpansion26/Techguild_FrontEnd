@@ -3,16 +3,13 @@ import { ENDPOINTS } from "@/services/api/endpoints";
 
 export const milestonesApi = {
   // Create milestone
-  createMilestone: async ({ contract_id, title, description, amount, tasks, start_date, due_date, status }) => {
+  createMilestone: async ({ contract_id, title, description, amount, due_date }) => {
     return apiClient.post(ENDPOINTS.MILESTONES.BASE, {
       contract_id,
       title,
       description,
       amount,
-      tasks,
-      start_date,
       due_date,
-      status,
     });
   },
 
@@ -27,15 +24,12 @@ export const milestonesApi = {
   },
 
   // Update milestone
-  updateMilestone: async (id, { title, description, amount, tasks, start_date, due_date, status }) => {
+  updateMilestone: async (id, { title, description, amount, due_date }) => {
     return apiClient.put(ENDPOINTS.MILESTONES.DETAIL(id), {
       title,
       description,
       amount,
-      tasks,
-      start_date,
       due_date,
-      status,
     });
   },
 

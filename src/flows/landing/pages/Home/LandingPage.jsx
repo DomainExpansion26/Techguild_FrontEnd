@@ -14,7 +14,7 @@ import Icon from "@/Components/icons/Icon";
 import Footer from "@/flows/landing/LandingLink/Footer/Footer";
 import "./LandingPage.css";
 
-import heroBg from "@/assets/landing-Img/Frame 1707482940.jpg";
+import heroBg from "@/assets/landing-Img/Frame 1707482940.png";
 // Removed from output (AI section):
 // import aiTexture from "@/assets/landing-Img/Frame 1707482940.png";
 import questBoard from "@/assets/landing-Img/QuestBoardShot.png";
@@ -180,7 +180,7 @@ export default function LandingPage() {
 
       {/* ============ HERO ============ */}
       <section className="tg-hero" id="home">
-        <img className="tg-hero-art" src={heroBg} alt="" aria-hidden="true" decoding="async" fetchPriority="high" />
+        <img className="tg-hero-art" src={heroBg} alt="" aria-hidden="true" />
         <div className="tg-hero-glow" />
         <div className="tg-wrap tg-hero-grid">
           <div className="tg-hero-copy">
@@ -447,7 +447,8 @@ export default function LandingPage() {
               <p className="tg-verified">✓ Verified Client · Rank A · Trust 92%</p>
               <div className="tg-counts"><span>18 Applicants</span><i>·</i><span>245 Views</span></div>
             </div>
-            <Link to="/signup" className="tg-btn-primary full">Explore Quest Board <span aria-hidden="true">→</span></Link>
+            Explore: "Coming Soon" message only, no navigation.
+            <Link to="/signup" onClick={handleComingSoon} className="tg-btn-primary full">Explore Quest Board <span aria-hidden="true">→</span></Link>
           </div>
           <div className="tg-browser">
             <div className="tg-browser-bar"><span className="dot r" /><span className="dot y" /><span className="dot g" /><span className="tg-url">✓ techguild.io/quests</span></div>
@@ -515,7 +516,14 @@ export default function LandingPage() {
           <h2>Your reputation is your<br />career</h2>
           <p className="tg-muted">Every successful Quest strengthens your professional reputation.</p>
           <div className="tg-rank-row">
-            {RANKS.map((x) => (
+            {RANKS.slice(0, 7).map((x) => (
+              <div key={x.r} className={`tg-rank-card${x.active ? " active" : ""}`}>
+                <b>{x.r}</b><strong>{x.label}</strong><span>{x.sub}</span>
+              </div>
+            ))}
+          </div>
+          <div className="tg-rank-row tg-rank-row-center">
+            {RANKS.slice(7).map((x) => (
               <div key={x.r} className={`tg-rank-card${x.active ? " active" : ""}`}>
                 <b>{x.r}</b><strong>{x.label}</strong><span>{x.sub}</span>
               </div>

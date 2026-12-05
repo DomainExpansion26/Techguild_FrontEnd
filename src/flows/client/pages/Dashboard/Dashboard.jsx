@@ -1,5 +1,5 @@
+// [TechGuild Update: 30-09-2026] Reduced card stagger delays 0.1-0.4s -> 0.03-0.09s so styled content appears instantly (end state unchanged).
 import React from "react";
-import { useNavigate } from "react-router-dom";
 import {
   DashboardLayout,
   Cards,
@@ -9,7 +9,6 @@ import {
 import "./client-dashboard.css";
 
 export default function Dashboard() {
-  const navigate = useNavigate();
   return (
     <DashboardLayout mainWorkspaceClass="client-dashboard-workspace">
       <div className="client-dashboard-content">
@@ -23,17 +22,18 @@ export default function Dashboard() {
           </div>
 
           <div className="trust-points-wrapper">
-            <Cards
-              variant="trust"
-              title="Trust Points"
-              points={10}
-              rank="Rank F"
-              badgeText="Email Verified"
-              description="Trust Points increase as you complete your profile, finish projects, and receive client reviews."
-              linkText="View Trust History"
-            />
+           <Cards
+  variant="trust"
+  title="Trust Points"
+  points={10}
+  rank="Rank F"
+  badgeText="Email Verified"
+  badgeIcon="CheckCircle2"
+  description="Trust Points increase as you complete your profile, finish projects, and receive client reviews."
+  linkText="View Trust History"
+/>
           </div>
-
+F
         </section>
 
 
@@ -49,7 +49,7 @@ export default function Dashboard() {
               title="You haven't posted any Quests yet."
               description="Post your Quests to receive applications from top agencies and freelancers."
               buttonText="+ Post Your First Quest"
-              onButtonClick={() => navigate("/client-quest-board")}
+              onButtonClick={() => { }}
             />
           </div>
 
