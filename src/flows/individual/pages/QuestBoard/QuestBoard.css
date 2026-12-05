@@ -505,27 +505,28 @@ button.ind-qb-skill { cursor: pointer; }
 .ind-qb-clear-filters:hover { color: #111827; }
 
 /* ---- Sort ---- */
-.ind-qb-sort-drawer { width: min(360px, 92vw); }
+.ind-qb-sort-drawer { width: min(344px, 92vw); }
 .ind-qb-sort-body { padding: 20px 20px 18px !important; }
 .ind-qb-sort-title { font-size: 14px; font-weight: 700; color: #111827; display: block; }
-.ind-qb-sort-sub { margin: 4px 0 12px !important; font-size: 13px !important; color: #4b5563 !important; }
+.ind-qb-sort-sub { margin: 4px 0 12px !important; font-size: 12.5px !important; color: #4b5563 !important; }
 .ind-qb-sort-divider { height: 1px; background: #eef1f5; margin: 0 -20px; }
-.ind-qb-sort-list { display: grid; gap: 2px; padding: 10px 0; }
+.ind-qb-sort-list { display: grid; gap: 4px; padding: 12px 0; }
 .ind-qb-range { width: 100%; accent-color: var(--qb-blue); }
 .ind-qb-checkline { display: flex; gap: 8px; font-size: 12.5px; padding: 4px 0; cursor: pointer; }
 .ind-qb-checkline.between { justify-content: space-between; }
-.ind-qb-sort { width: 100%; text-align: left; background: #fff; border: 1px solid transparent; border-radius: 10px; padding: 12px; display: flex; align-items: flex-start; gap: 12px; cursor: pointer; margin-bottom: 0; transition: border-color .15s, background .15s, box-shadow .15s; }
-.ind-qb-sort.on { border: 1.2px solid #2f6bff; background: #eef4ff; box-shadow: 0 1px 8px rgba(47,107,255,0.10); }
+.ind-qb-sort { width: 100%; text-align: left; background: #fff; border: 1px solid transparent; border-radius: 10px; padding: 12px 14px; display: flex; align-items: flex-start; gap: 12px; cursor: pointer; margin-bottom: 0; transition: border-color .15s, background .15s, box-shadow .15s; }
+.ind-qb-sort:hover:not(.on) { background: #f8fafc; border-color: #e2e8f0; }
+.ind-qb-sort.on { border: 1.5px solid #2563eb; background: #eff6ff; box-shadow: 0 2px 8px rgba(37,99,235,0.08); }
 .ind-qb-sort-ic { flex: none; width: 22px; height: 22px; display: inline-flex; align-items: center; justify-content: center; margin-top: 1px; }
 .ind-qb-emergency-mark { font-size: 20px; font-weight: 800; color: #d92d20; line-height: 1; }
 .ind-qb-sort-text { flex: 1 1 auto; min-width: 0; }
-.ind-qb-sort-text strong { display: block; font-size: 13.5px; font-weight: 500; color: #111827; line-height: 1.3; }
-.ind-qb-sort-text strong.active-t { color: #1e5eff; font-weight: 600; }
-.ind-qb-sort-text em { font-style: normal; font-size: 12.5px; color: #4b5563; display: block; margin-top: 2px; line-height: 1.45; }
+.ind-qb-sort-text strong { display: block; font-size: 13.5px; font-weight: 600; color: #111827; line-height: 1.3; }
+.ind-qb-sort-text strong.active-t { color: #1d4ed8; font-weight: 600; }
+.ind-qb-sort-text em { font-style: normal; font-size: 12px; color: #4b5563; display: block; margin-top: 2px; line-height: 1.45; }
 .ind-qb-sort-check { flex: none; margin-top: 2px; display: inline-flex; }
-.ind-qb-sort-foot { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 14px 2px 4px; }
-.ind-qb-sort-note { font-size: 12.5px; font-style: italic; color: #4b5563; line-height: 1.45; flex: 1; }
-.ind-qb-sort-reset { background: none; border: none; cursor: pointer; font-size: 12.5px; font-weight: 600; color: #1e5eff; text-align: right; line-height: 1.35; padding: 0; white-space: nowrap; }
+.ind-qb-sort-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 0 4px; }
+.ind-qb-sort-note { font-size: 12px; font-style: italic; color: #4b5563; line-height: 1.45; flex: 1; }
+.ind-qb-sort-reset { background: none; border: none; cursor: pointer; font-size: 12.5px; font-weight: 600; color: #1d4ed8; text-align: right; line-height: 1.35; padding: 0; white-space: nowrap; }
 .ind-qb-modal-scrim { padding: 16px; overflow: hidden; }
 .ind-qb-modal { background: #ffffff; border-radius: 16px; max-width: 536px; width: calc(100vw - 32px); max-height: calc(100vh - 24px); height: auto; overflow: hidden; padding: 0; display: flex; flex-direction: column; scrollbar-width: none; -ms-overflow-style: none; border: 1px solid #e8edf5; box-shadow: 0 18px 48px rgba(15,23,42,0.20); }
 .ind-qb-modal::-webkit-scrollbar, .ind-qb-modal-body::-webkit-scrollbar, .ind-qb-modal textarea::-webkit-scrollbar { display: none; width: 0 !important; height: 0 !important; }
