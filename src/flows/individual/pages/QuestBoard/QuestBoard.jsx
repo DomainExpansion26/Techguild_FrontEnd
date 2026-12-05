@@ -15,7 +15,6 @@ import "./QuestBoard.css";
 
 const PAGE_SIZE = 12;
 
-const PROFILE_FALLBACK = { rank: "Rank F", trust: "96%", skills: 8, quests: 12, strength: 92 };
 const TRUST_RANKS = ["F", "E", "D", "C", "B", "A", "S", "SS", "SSS"];
 const TRUST_RANK_MIN = { F: 0, E: 100, D: 250, C: 500, B: 1000, A: 2000, S: 5000, SS: 10000, SSS: 20000 };
 
@@ -460,6 +459,12 @@ export default function QuestBoard() {
     null;
   const rawRank = user?.rank || individualProfile?.rank || summaryProfile.rank || computedRank;
   const profileRank = `Rank ${String(rawRank).replace(/^rank\s*/i, "")}`;
+  const currentRankCode = String(rawRank || "F").replace(/^rank\s*/i, "").toUpperCase();
+  const currentRankIdx = TRUST_RANKS.indexOf(currentRankCode);
+  const nextRankCode =
+    currentRankIdx >= 0 && currentRankIdx < TRUST_RANKS.length - 1
+      ? TRUST_RANKS[currentRankIdx + 1]
+      : currentRankCode;
   const trustScoreValue = pickNumber(
     summaryProfile.trust_score,
     individualProfile?.trust_score,
@@ -498,12 +503,21 @@ export default function QuestBoard() {
     return (summary?.recent_applications || []).map((application) => {
       const statusKey = String(application.status || "applied").toLowerCase().replace(/\s+/g, "_");
       const meta = APPLICATION_STATUS_META[statusKey] || APPLICATION_STATUS_META.applied;
+      const questTypeLabel = application.quest_type
+        ? `${QUEST_TYPE_META[application.quest_type]?.label || "Standard"} Quest`
+        : "Quest Application";
+      const skills = Array.isArray(application.skills)
+        ? application.skills.map((s) => (typeof s === "string" ? s : s?.name)).filter(Boolean).slice(0, 3)
+        : [];
       return {
         id: application.quest_id,
         title: application.quest_title || "Quest",
-        tag1: "Quest Application",
+        questType: questTypeLabel,
+        clientRank: application.client_rank ? `Rank ${application.client_rank} Client` : null,
+        tag1: questTypeLabel,
         tag2: application.budget_inr != null ? formatINR(application.budget_inr) : "",
         meta: application.applied_at ? `Applied ${formatDate(application.applied_at)}` : "",
+        skills,
         status: meta.label,
         tone: meta.tone,
         note: meta.note,
@@ -820,7 +834,7 @@ export default function QuestBoard() {
           <>
             <div className="ind-qb-home-head">
               <div>
-                <h1 className="ind-qb-h1">Good morning, {profileName.split(/\s+/)[0]}</h1>
+                <h1 className="ind-qb-h1">Quest Board</h1>
                 <p className="ind-qb-muted">Here&apos;s what&apos;s happening with your quests and applications.</p>
               </div>
               <PrimaryButton
@@ -846,15 +860,32 @@ export default function QuestBoard() {
                   <div className="ind-qb-row ind-qb-updates-head">
                     <div><h3 className="ind-qb-h3">Application Updates <em className="ind-qb-recent-pill">{recentApplications.length} Recent</em></h3>
                       <p className="ind-qb-muted sm">Real-time status of your recently submitted proposals</p></div>
-                    <button type="button" className="ind-qb-arrow-link" aria-label="See all">→</button>
+                    <button type="button" className="ind-qb-arrow-link" aria-label="See all" onClick={() => navigate("/my-applications")}>→</button>
                   </div>
                   {recentApplications.length === 0 ? (
                     <p className="ind-qb-center-muted">No applications yet. Explore the Quest Board to get started.</p>
                   ) : recentApplications.map((a) => (
                     <div key={a.id || a.title} className="ind-qb-app">
-                      <div className="ind-qb-row ind-qb-app-top"><strong className="ind-qb-app-title">{a.title}</strong><span className={`ind-qb-status ${a.tone}`}><i /> {a.status}</span></div>
-                      <p className="ind-qb-app-tags">{a.tag1}{a.tag2 ? ` · ${a.tag2}` : ""}</p>
-                      <p className="ind-qb-app-meta">{a.meta}</p>
+                      <div className="ind-qb-row ind-qb-app-top">
+                        <div className="ind-qb-app-head-left">
+                          <strong className="ind-qb-app-title">{a.title}</strong>
+                          <span className="ind-qb-app-tags">{a.questType}</span>
+                          {a.clientRank && (
+                            <span className="ind-qb-app-rank">
+                              <Icon name="BadgeCheckFill" size={11} color="#2563eb" /> {a.clientRank}
+                            </span>
+                          )}
+                        </div>
+                        <span className={`ind-qb-status ${a.tone}`}><i /> {a.status}</span>
+                      </div>
+                      <p className="ind-qb-app-meta">{a.meta}{a.tag2 ? ` · ${a.tag2}` : ""}</p>
+                      {a.skills.length > 0 && (
+                        <div className="ind-qb-app-skills">
+                          {a.skills.map((skill, idx) => (
+                            <span key={skill} className={`ind-qb-app-skill ${idx === 0 ? "tint-purple" : ""}`}>{skill}</span>
+                          ))}
+                        </div>
+                      )}
                       <div className="ind-qb-row ind-qb-app-foot">
                         <p className={`ind-qb-muted sm ind-qb-app-note ${a.primary ? "green" : ""}`}><Icon name={a.noteIcon} size={12} color={a.noteColor} /> {a.note}</p>
                         <div className="ind-qb-app-btns">
@@ -866,12 +897,15 @@ export default function QuestBoard() {
                   ))}
                 </Cards>
                 <Cards shadow="none" className="ind-qb-card ind-qb-rec-card">
-                  <div className="ind-qb-row"><div><h3 className="ind-qb-h3">Recommended Quests</h3><p className="ind-qb-muted sm">Opportunities matching your skills and experience.</p></div><button type="button" className="ind-qb-link" onClick={() => setStep("list")}>View Quest Board →</button></div>
+                  <div className="ind-qb-row ind-qb-rec-head">
+                    <div><h3 className="ind-qb-h3">Recommended Quests</h3><p className="ind-qb-muted sm">Opportunities matching your skills and experience.</p></div>
+                    <button type="button" className="ind-qb-link inline" onClick={() => setStep("list")}>View Quest Board →</button>
+                  </div>
                   {recommendedQuests.length === 0 ? (
                     <p className="ind-qb-center-muted">No recommendations yet. Explore the Quest Board to get matched.</p>
                   ) : recommendedQuests.map((r) => (
                     <div key={r.id} className="ind-qb-rec">
-                      <div className="ind-qb-rec-left"><strong>{r.title} {r.matchPercent != null && <em className="green">{r.matchPercent}% Match</em>}</strong><p className="ind-qb-rec-meta"><span className="ind-qb-verified-text">Verified Client</span> · Rank {r.rank} · <span className="ind-qb-budget-text">{r.budget}</span> <span className="ind-qb-time-text">{r.dur}</span></p>{r.skills.length > 0 && <div className="ind-qb-skills ind-qb-rec-skills">{r.skills.map((s) => <span key={s} className="ind-qb-rec-skill">{s}</span>)}</div>}</div>
+                      <div className="ind-qb-rec-left"><strong>{r.title} {r.matchPercent != null && <em className="green">{r.matchPercent}% Match</em>}</strong><p className="ind-qb-rec-meta"><span className="ind-qb-verified-text">Verified Client</span> · Rank {r.rank} · <span className="ind-qb-budget-text">{r.budget}</span> <span className="ind-qb-time-text">{r.dur}</span></p>{r.skills.length > 0 && <div className="ind-qb-skills ind-qb-rec-skills">{r.skills.slice(0, 3).map((s) => <span key={s} className="ind-qb-rec-skill">{s}</span>)}</div>}</div>
                       <SecondaryButton text="View Quest" onClick={() => openDetails(r)} className="ind-qb-mini-btn ind-qb-rec-btn" />
                     </div>
                   ))}
@@ -879,17 +913,22 @@ export default function QuestBoard() {
               </div>
               <div className="ind-qb-col ind-qb-home-side">
                 <Cards shadow="none" className="ind-qb-card ind-qb-profile-card">
-                  <div className="ind-qb-row"><span className="cap ind-qb-side-cap">YOUR GUILD PROFILE</span><Icon name="Settings" size={14} color="#9ca3af" /></div>
-                  <div className="ind-qb-me"><span className="ind-qb-avatar ind-qb-avatar-blue">{profileInitials}</span><div><strong>{profileRank} Specialist <Icon name="BadgeCheckFill" size={12} color="#16a34a" /></strong><span className="ind-qb-muted sm">Top 5% Guild Performance</span></div></div>
-                  <div className="ind-qb-profile-stats">
-                    <div><span>Trust Score</span><strong>{PROFILE_FALLBACK.trust}</strong></div>
-                    <div><span>Profile Strength</span><strong>{PROFILE_FALLBACK.strength}%</strong></div>
-                    <div><span>Skills Verified</span><strong>{PROFILE_FALLBACK.skills}</strong></div>
-                    <div><span>Quests Done</span><strong>{PROFILE_FALLBACK.quests}</strong></div>
+                  <div className="ind-qb-row">
+                    <span className="cap ind-qb-side-cap">YOUR GUILD PROFILE</span>
+                    <button type="button" className="ind-qb-icon-link" aria-label="Settings" onClick={() => navigate("/settings")}>
+                      <Icon name="Settings" size={14} color="#9ca3af" />
+                    </button>
                   </div>
-                  <div className="ind-qb-strength-top"><span>Next Milestone: Rank 5</span><em>{PROFILE_FALLBACK.strength}%</em></div>
-                  <div className="ind-qb-bar"><i style={{ width: `${PROFILE_FALLBACK.strength}%` }} /></div>
-                  <SecondaryButton text="View Profile" onClick={() => {}} className="ind-qb-outline block" />
+                  <div className="ind-qb-me"><span className="ind-qb-avatar ind-qb-avatar-blue">{profileInitials}</span><div><strong>{profileRank} Specialist <Icon name="BadgeCheckFill" size={12} color="#2563eb" /></strong><span className="ind-qb-muted sm">Guild Performance Overview</span></div></div>
+                  <div className="ind-qb-profile-stats">
+                    <div><span>Trust Score</span><strong>{formatTrustScore(trustScoreValue)}</strong></div>
+                    <div><span>Profile Strength</span><strong>{profileStrength}%</strong></div>
+                    <div><span>Skills Verified</span><strong>{skillsVerified}</strong></div>
+                    <div><span>Quests Done</span><strong>{questsCompleted}</strong></div>
+                  </div>
+                  <div className="ind-qb-strength-top"><span>Next Milestone: Rank {nextRankCode}</span><em>{profileStrength}%</em></div>
+                  <div className="ind-qb-bar"><i style={{ width: `${profileStrength}%` }} /></div>
+                  <SecondaryButton text="View Profile" onClick={() => navigate("/whole-profile")} className="ind-qb-outline block" />
                 </Cards>
                 <Cards shadow="none" className="ind-qb-card ind-qb-activity-card">
                   <span className="cap ind-qb-side-cap">QUEST ACTIVITY</span>
@@ -903,7 +942,7 @@ export default function QuestBoard() {
                     </div>
                   ))}
                   </div>
-                  <button type="button" className="ind-qb-activity-log" onClick={() => {}}>View complete activity log <span>›</span></button>
+                  <button type="button" className="ind-qb-activity-log" onClick={() => navigate("/my-applications")}>View complete activity log <span>›</span></button>
                 </Cards>
               </div>
             </div>
