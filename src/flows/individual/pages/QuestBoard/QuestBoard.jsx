@@ -148,6 +148,13 @@ function mapQuest(q) {
   const skills = Array.isArray(q?.skills)
     ? q.skills.map((skill) => (typeof skill === "string" ? skill : skill?.name)).filter(Boolean)
     : [];
+  const skillToneByType =
+    q?.quest_type === "emergency"
+      ? "purple"
+      : q?.quest_type === "long_term"
+      ? "green"
+      : "blue";
+  const deadlineValue = q?.deadline || q?.deadline_at || q?.due_date;
 
   return {
     id: q?.id,
@@ -156,19 +163,20 @@ function mapQuest(q) {
     title: q?.title || "Untitled Quest",
     desc: q?.description || "",
     budget: formatINR(q?.budget_inr),
-    type: "Fixed Price",
+    type: q?.budget_type_label || q?.payment_type || "Fixed Price",
     dur: q?.timeline_days ? `${q.timeline_days} Days` : "—",
-    date: formatDate(q?.published_at || q?.created_at),
+    date: deadlineValue ? formatDate(deadlineValue) : formatDate(q?.published_at || q?.created_at),
     asap: q?.quest_type === "emergency",
     skills,
-    skillTone: "blue",
+    skillTone: skillToneByType,
     match: q?.match_percentage ? `Recommended for Your Party • ${q.match_percentage}% Match` : null,
     matchPercent: q?.match_percentage ?? null,
     squad: q?.quest_type === "multi_skill",
     client: q?.client_name || "Client",
+    clientLogo: q?.client_logo || q?.company_logo || null,
     rank: q?.client_rank || q?.required_min_rank || "F",
     rankTone: rankTone(q?.client_rank || q?.required_min_rank),
-    trust: q?.client_rank ? `Rank ${q.client_rank} Client` : "Verified Client",
+    trust: q?.client_trust != null ? `${q.client_trust}% Trust` : (q?.client_rank ? `Rank ${q.client_rank} Client` : "Verified Client"),
     count: `${q?.milestone_count ?? 0} Milestones`,
     apps: `${q?.applicants_count ?? 0} Applicants`,
     views: `${q?.views_count ?? 0} Views`,
@@ -184,6 +192,9 @@ function mapQuest(q) {
 
 /* ---------------- small pieces (same file, imported via composition) ---------------- */
 function QuestCard({ q, onView, onApply, onSave }) {
+  const visibleSkills = q.skills.slice(0, 3);
+  const extraSkillCount = Math.max(0, q.skills.length - 3);
+
   return (
     <Cards variant="base" shadow="none" className="ind-qb-card ind-qb-quest">
       <div className="ind-qb-quest-top">
@@ -201,8 +212,11 @@ function QuestCard({ q, onView, onApply, onSave }) {
           ? <span className="asap"><Icon name="TriangleAlert" size={ICON_SIZES.XS} color="#d92d20" /> ASAP</span>
           : <span><Icon name="Calendar" size={ICON_SIZES.XS} color="#6b7280" /> {q.date}</span>}
       </p>
-      {q.skills.length > 0 && (
-        <div className="ind-qb-skills">{q.skills.map((s) => <span key={s} className={`ind-qb-skill ${q.skillTone}`}>{s}</span>)}</div>
+      {visibleSkills.length > 0 && (
+        <div className="ind-qb-skills">
+          {visibleSkills.map((s) => <span key={s} className={`ind-qb-skill ${q.skillTone}`}>{s}</span>)}
+          {extraSkillCount > 0 && <span className="ind-qb-skill ind-qb-skill-more">+{extraSkillCount} more</span>}
+        </div>
       )}
       {q.match && (
         <p className="ind-qb-match">
@@ -211,9 +225,12 @@ function QuestCard({ q, onView, onApply, onSave }) {
         </p>
       )}
       <div className="ind-qb-client">
-        <span className="ind-qb-logo">{q.client.slice(0, 1)}</span>
+        <span className="ind-qb-logo">
+          {q.client.slice(0, 1)}
+          {q.clientLogo && <img src={q.clientLogo} alt={q.client} onError={(e) => { e.currentTarget.style.display = "none"; }} />}
+        </span>
         <div className="ind-qb-client-text">
-          <strong>{q.client} <Icon name="BadgeCheckFill" size={ICON_SIZES.XS} color="#16a34a" /> <em className={q.rankTone || "rk-blue"}>RANK {q.rank}</em></strong>
+          <strong>{q.client} <Icon name="BadgeCheckFill" size={ICON_SIZES.XS} color="#2563eb" /> <em className={q.rankTone || "rk-blue"}>RANK {q.rank}</em></strong>
           <span className="ind-qb-muted sm">{q.trust} &nbsp; {q.count}</span>
         </div>
       </div>
@@ -623,7 +640,7 @@ export default function QuestBoard() {
               <div><h1 className="ind-qb-h1">Available Quests</h1>
                 <p className="ind-qb-muted">Discover {totalQuests ? `${totalQuests} ` : ""}high-stakes engineering projects matching your party's specialization.</p></div>
               <div className="ind-qb-tools">
-                <SecondaryButton text="Filter" icon={<Icon name="Filter" size={ICON_SIZES.MD} />} iconPosition="left" onClick={() => { setFilterOpen(true); setSortOpen(false); }} className="ind-qb-tool" />
+                <SecondaryButton text="Filter" icon={<Icon name="ListFilter" size={ICON_SIZES.MD} />} iconPosition="left" onClick={() => { setFilterOpen(true); setSortOpen(false); }} className="ind-qb-tool" />
                 <SecondaryButton text={`Sort: ${sortButtonLabel}`} icon={<Icon name="ChevronDown" size={ICON_SIZES.MD} />} iconPosition="right" onClick={() => { setSortOpen(true); setFilterOpen(false); }} className="ind-qb-tool" />
               </div>
             </div>
