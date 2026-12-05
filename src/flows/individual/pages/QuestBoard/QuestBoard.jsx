@@ -969,9 +969,13 @@ export default function QuestBoard() {
                 value={budgetVal}
                 min={5000}
                 max={500000}
+                style={{ "--range-pct": `${((budgetVal - 5000) / (500000 - 5000)) * 100}%` }}
                 onChange={(e) => setBudgetVal(Number(e.target.value))}
               />
-              <div className="ind-qb-budget-labels"><span>₹5,000</span><span>₹500,000+</span></div>
+              <div className="ind-qb-budget-labels">
+                <span>₹5,000</span>
+                <span>{budgetVal >= 500000 ? "₹500,000+" : formatINR(budgetVal)}</span>
+              </div>
 
               <span className="ind-qb-filter-cap">REQUIRED SKILLS</span>
               <div className="ind-qb-skill-search">
@@ -1024,7 +1028,12 @@ export default function QuestBoard() {
                   ["Long-term", "#7c3aed"],
                   ["Multi-skill", "#0d9488"],
                 ].map(([t, dot]) => (
-                  <button key={t} type="button" className="ind-qb-qtype-row" onClick={() => setQuestType(t)}>
+                  <button
+                    key={t}
+                    type="button"
+                    className="ind-qb-qtype-row"
+                    onClick={() => setQuestType((prev) => (prev === t ? "" : t))}
+                  >
                     <span className={questType === t ? "ind-qb-qtype-name on" : "ind-qb-qtype-name"}>{t}</span>
                     <span className="ind-qb-qtype-dot" style={{ background: dot }} />
                   </button>

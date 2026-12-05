@@ -474,32 +474,35 @@ button.ind-qb-skill { cursor: pointer; }
 .ind-qb-drawer > div { padding: 16px; }
 
 /* ---- Filter ---- */
-.ind-qb-filter-body { padding: 18px 18px 20px !important; }
+.ind-qb-filter-drawer { width: min(344px, 92vw); }
+.ind-qb-filter-body { padding: 18px 20px 22px !important; }
 .ind-qb-filter-cap { display: block; font-size: 10.5px; font-weight: 700; letter-spacing: 0.09em; color: #6b7280; margin: 18px 0 10px; }
 .ind-qb-filter-cap:first-child { margin-top: 2px; }
-.ind-qb-budget-range { width: 100%; appearance: none; -webkit-appearance: none; height: 3px; border-radius: 999px; background: linear-gradient(to right, #0f3d9e 0%, #0f3d9e 100%, #e5e7eb 100%, #e5e7eb 100%); outline: none; margin: 6px 0 8px; }
-.ind-qb-budget-range::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 3px solid #0f3d9e; cursor: pointer; box-shadow: 0 1px 4px rgba(15,61,158,0.3); }
-.ind-qb-budget-range::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; background: #fff; border: 3px solid #0f3d9e; cursor: pointer; }
+.ind-qb-budget-range { width: 100%; appearance: none; -webkit-appearance: none; height: 3px; border-radius: 999px; background: linear-gradient(to right, #1d4ed8 0%, #1d4ed8 var(--range-pct, 100%), #e5e7eb var(--range-pct, 100%), #e5e7eb 100%); outline: none; margin: 6px 0 8px; }
+.ind-qb-budget-range::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 3px solid #1d4ed8; cursor: pointer; box-shadow: 0 1px 4px rgba(29,78,216,0.3); }
+.ind-qb-budget-range::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; background: #fff; border: 3px solid #1d4ed8; cursor: pointer; }
 .ind-qb-budget-labels { display: flex; justify-content: space-between; font-size: 11px; font-weight: 600; color: #111827; margin-bottom: 2px; }
-.ind-qb-skill-search { display: flex; align-items: center; gap: 8px; background: #fff; border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 0 14px; height: 40px; margin-bottom: 10px; transition: border-color 0.2s, box-shadow 0.2s; }
-.ind-qb-skill-search:focus-within { outline: none; border-color: #103CA4; box-shadow: 0 0 0 3px rgba(16,60,164,0.15); }
+.ind-qb-skill-search { display: flex; align-items: center; gap: 8px; background: #f3f4f6; border: 1px solid #e5e7eb; border-radius: 8px; padding: 0 12px; height: 36px; margin-bottom: 10px; transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s; }
+.ind-qb-skill-search:focus-within { outline: none; background: #fff; border-color: #103CA4; box-shadow: 0 0 0 3px rgba(16,60,164,0.12); }
 .ind-qb-skill-search input { flex: 1; border: none; background: transparent; outline: none; font-size: 12px; color: #111827; height: 100%; }
 .ind-qb-skill-search input::placeholder { color: #9ca3af; }
 .ind-qb-filter-skills { display: flex; flex-wrap: wrap; gap: 8px; }
-.ind-qb-fskill { font-size: 11.5px; font-weight: 500; padding: 6px 14px; border-radius: 999px; border: 1px solid #e5e7eb; background: #fff; color: #374151; cursor: pointer; line-height: 1.2; }
-.ind-qb-fskill.on { background: #1e5eff; border-color: #1e5eff; color: #fff; font-weight: 600; }
-.ind-qb-timeline-list { display: grid; gap: 12px; }
+.ind-qb-fskill { font-size: 12px; font-weight: 500; padding: 6px 13px; border-radius: 999px; border: 1px solid #d1d5db; background: #fff; color: #374151; cursor: pointer; line-height: 1.2; transition: all 0.15s ease; }
+.ind-qb-fskill:hover:not(.on) { border-color: #93c5fd; }
+.ind-qb-fskill.on { background: #1d4ed8; border-color: #1d4ed8; color: #fff; font-weight: 600; }
+.ind-qb-timeline-list { display: grid; gap: 11px; }
 .ind-qb-timeline-row { display: flex; align-items: center; gap: 10px; background: none; border: none; cursor: pointer; padding: 0; font-size: 13px; color: #1f2937; text-align: left; }
-.ind-qb-checkbox { width: 18px; height: 18px; border-radius: 5px; border: 1.5px solid #d1d5db; background: #fff; display: inline-flex; align-items: center; justify-content: center; flex: none; }
-.ind-qb-checkbox.on { background: #1e5eff; border-color: #1e5eff; }
-.ind-qb-qtype-list { display: grid; gap: 16px; padding: 2px 0; }
+.ind-qb-checkbox { width: 17px; height: 17px; border-radius: 5px; border: 1.5px solid #cbd5e1; background: #fff; display: inline-flex; align-items: center; justify-content: center; flex: none; }
+.ind-qb-checkbox.on { background: #1d4ed8; border-color: #1d4ed8; }
+.ind-qb-qtype-list { display: grid; gap: 14px; padding: 2px 0; }
 .ind-qb-qtype-row { display: flex; align-items: center; justify-content: space-between; background: none; border: none; cursor: pointer; padding: 0; }
-.ind-qb-qtype-name { font-size: 13.5px; color: #1f2937; }
+.ind-qb-qtype-name { font-size: 13px; color: #1f2937; }
 .ind-qb-qtype-name.on { font-weight: 700; color: #111827; }
-.ind-qb-qtype-dot { width: 8px; height: 8px; border-radius: 50%; flex: none; margin-right: 6px; }
+.ind-qb-qtype-dot { width: 8px; height: 8px; border-radius: 50%; flex: none; margin-right: 4px; }
 .ind-qb-rankbox { display: inline-flex; width: 30px; height: 30px; border: 1px solid #e0d4fc; background: #faf5ff; border-radius: 6px; align-items: center; justify-content: center; font-weight: 700; font-size: 12px; color: #7c3aed; }
-.ind-qb-root .primary-btn.ind-qb-apply-filters { width: 100%; height: 44px; border-radius: 8px; font-size: 13.5px; font-weight: 700; background: #0f3d9e; border-color: #0f3d9e; margin-top: 22px; }
-.ind-qb-clear-filters { display: block; margin: 14px auto 0; background: none; border: none; font-size: 13px; font-weight: 500; color: #4b5563; cursor: pointer; }
+.ind-qb-root .primary-btn.ind-qb-apply-filters { width: 100%; height: 42px; border-radius: 8px; font-size: 13px; font-weight: 600; background: #103CA4; border-color: #103CA4; margin-top: 22px; }
+.ind-qb-clear-filters { display: block; margin: 14px auto 0; background: none; border: none; font-size: 13px; font-weight: 500; color: #374151; cursor: pointer; }
+.ind-qb-clear-filters:hover { color: #111827; }
 
 /* ---- Sort ---- */
 .ind-qb-sort-drawer { width: min(360px, 92vw); }
