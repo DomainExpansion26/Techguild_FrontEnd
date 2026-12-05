@@ -1,9 +1,10 @@
+// 9-11-2026
 // [TechGuild Update: 30-09-2026] Bg uses existing img2.png (no visual change).
 import { useEffect, useReducer, useState, useCallback } from "react";
 import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import SignupCard from "@/Components/SignupCard/SignupCard";
 import { ArrowLeft } from "@/Components/icons";
-import img2 from "@/assets/img2.png";
+import img2 from "@/assets/img2.jpg";
 import userIcon from "@/assets/icons/user.svg";
 import mailCommentIcon from "@/assets/mail-comment.png";
 import "./Verifyemail.css";
@@ -248,7 +249,7 @@ export default function VerifyEmail() {
             <button
               type="button"
               className="btn btn-sm btn-link text-decoration-none"
-              style={{ color: "#103ca4", fontWeight: 600, fontSize: "13px" }}
+              style={{ color: "#103CA4", fontWeight: 600, fontSize: "13px" }}
               disabled={checking}
               onClick={() => checkVerifiedStatus(true)}
             >

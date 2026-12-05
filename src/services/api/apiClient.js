@@ -6,12 +6,16 @@ import { ENDPOINTS } from "./endpoints";
  * automatic token refresh on 401 expiration, and comprehensive error normalization.
  */
 
-// Base URL configurable via environment variables with fallback to documented production URL
-export const BASE_URL =
+// Use Vite's same-origin proxy in development; direct browser calls to the API
+// can be blocked by CORS when the backend does not allow the local dev origin.
+const configuredBaseUrl =
   import.meta.env.VITE_API_BASE_URL ||
   import.meta.env.VITE_API_URL ||
-  import.meta.env.NEXT_PUBLIC_API_URL ||
-  "https://techguild-backend.onrender.com";
+  import.meta.env.NEXT_PUBLIC_API_URL;
+export const BASE_URL =
+  import.meta.env.DEV
+    ? ""
+    : configuredBaseUrl || "https://techguild-backend.onrender.com";
 
 export class ApiError extends Error {
   constructor(message, status, data) {
