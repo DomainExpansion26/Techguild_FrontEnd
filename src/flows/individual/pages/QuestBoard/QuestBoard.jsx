@@ -1067,17 +1067,36 @@ export default function QuestBoard() {
             </div>
             <div className="ind-qb-modal-body">
               <div className="ind-qb-apply-sum">
-                <div className="ind-qb-apply-sum-left">
-                  <strong>{selected?.title || "Quest"}</strong>
-                  <span className="ind-qb-apply-meta"><em className="ind-qb-mini-pill">{detailType} Quest</em> <span className="ind-qb-apply-days"><Icon name="Clock" size={12} color="#6b7280" /> {selected?.dur || "—"}</span></span>
-                  <span className="ind-qb-apply-client">
-                    <span className="ind-qb-apply-logo">{(selected?.client || "C").slice(0, 1)}</span>
-                    <span>{selected?.client || "Client"}</span>
-                    <span className="ind-qb-verified"><Icon name="BadgeCheckFill" size={12} color="#16a34a" /> Verified Client</span>
-                    <span className="ind-qb-rank-a">· Rank {selected?.rank || "—"}</span>
-                  </span>
+                <div className="ind-qb-apply-sum-top">
+                  <div className="ind-qb-apply-sum-left">
+                    <strong>{selected?.title || "Quest"}</strong>
+                    <span className="ind-qb-apply-meta">
+                      <em className="ind-qb-mini-pill">{detailType} Quest</em>
+                      <span className="ind-qb-apply-days"><Icon name="Clock" size={12} color="#6b7280" /> {selected?.dur || "—"}</span>
+                    </span>
+                  </div>
+                  <strong className="blue ind-qb-apply-budget">{selected?.budget || "—"}</strong>
                 </div>
-                <strong className="blue ind-qb-apply-budget">{selected?.budget || "—"}</strong>
+                <div className="ind-qb-apply-client">
+                  <span className="ind-qb-apply-logo">
+                    {(selected?.client || "C").slice(0, 1)}
+                    {selected?.clientLogo && (
+                      <img
+                        src={selected.clientLogo}
+                        alt={selected?.client || "Client"}
+                        onError={(e) => { e.currentTarget.style.display = "none"; }}
+                      />
+                    )}
+                  </span>
+                  <div className="ind-qb-apply-client-meta">
+                    <span className="ind-qb-apply-client-name">{selected?.client || "Client"}</span>
+                    <div className="ind-qb-apply-client-badges">
+                      <span className="ind-qb-verified"><Icon name="BadgeCheckFill" size={12} color="#16a34a" /> Verified Client</span>
+                      <span className="ind-qb-dot" aria-hidden="true">·</span>
+                      <span className="ind-qb-rank-a">Rank {selected?.rank || "—"}</span>
+                    </div>
+                  </div>
+                </div>
               </div>
               <label className="ind-qb-field-label">Your Application <span>Tell the client why you're a strong fit.</span></label>
               <div className="ind-qb-textarea-wrap">
