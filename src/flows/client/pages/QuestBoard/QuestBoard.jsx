@@ -572,7 +572,7 @@ export default function QuestBoard() {
       setTimelineDays(String(questData.timeline_days));
     }
     setSelectedQuestType(mappedQuestType);
-    setDraftQuestId(keepId ? questData.id || questData.quest_id || null : null);
+    setDraftQuestId(keepId ? questData.id || questData.quest_id || viewedQuestId || null : null);
     setTouched({});
   };
 
@@ -1062,16 +1062,18 @@ export default function QuestBoard() {
                       </div>
                     </div>
                     <div className="vq-bottom-right">
-                      <button
-                        type="button"
-                        className="vq-edit-btn"
-                        onClick={() => {
-                          populateFormFromQuest(q, { keepId: true });
-                          goToStep(1);
-                        }}
-                      >
-                        {viewQuestStrings.BOTTOM_BAR.EDIT_QUEST}
-                      </button>
+                      {String(q.status || "").toLowerCase() === "draft" && (
+                        <button
+                          type="button"
+                          className="vq-edit-btn"
+                          onClick={() => {
+                            populateFormFromQuest(q, { keepId: true });
+                            goToStep(1);
+                          }}
+                        >
+                          {viewQuestStrings.BOTTOM_BAR.EDIT_QUEST}
+                        </button>
+                      )}
                       <button
                         type="button"
                         className="vq-workspace-btn"
