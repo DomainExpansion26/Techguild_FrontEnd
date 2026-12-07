@@ -57,6 +57,7 @@ export default function ChangePaymentMethodModal({
   open,
   onClose,
   initialMethod = "card",
+  scope = "individual",
   onMethodVerified,
 }) {
   const dispatch = useDispatch();
@@ -65,6 +66,7 @@ export default function ChangePaymentMethodModal({
   const [step, setStep] = useState("form"); // "form" | "verify" | "success" | "error"
   const [errors, setErrors] = useState({});
   const [busy, setBusy] = useState(false);
+  const [statusNote, setStatusNote] = useState("");
 
   // Card fields
   const [cardName, setCardName] = useState("");
@@ -91,6 +93,7 @@ export default function ChangePaymentMethodModal({
     setStep("form");
     setErrors({});
     setBusy(false);
+    setStatusNote("");
     setCardName("");
     setCardNumber("");
     setCvc("");
@@ -105,9 +108,13 @@ export default function ChangePaymentMethodModal({
     setIfscCode("");
   }, [open, initialMethod]);
 
-  // 90-second approval window for UPI verification
+  // 90-second approval window for UPI verification; timeout triggers error screen per QA spec
   useEffect(() => {
-    if (!open || method !== "upi" || step !== "verify" || upiSecondsLeft <= 0) {
+    if (!open || method !== "upi" || step !== "verify") {
+      return;
+    }
+    if (upiSecondsLeft <= 0) {
+      setStep("error");
       return;
     }
     const timer = setInterval(() => {
@@ -164,19 +171,34 @@ export default function ChangePaymentMethodModal({
     return Object.keys(nextErrors).length === 0;
   };
 
+  const buildVerificationPayload = () => {
+    const cardDigits = cardNumber.replace(/\D/g, "");
+    return {
+      method,
+      card: {
+        cardName: cardName.trim(),
+        last4: cardDigits.slice(-4),
+        expiry,
+        rememberCard,
+      },
+      upi: { upiId: upiId.trim() },
+      bank: {
+        accountHolder: accountHolder.trim(),
+        accountNumber: accountNumber.replace(/\D/g, ""),
+        ifscCode: ifscCode.trim().toUpperCase(),
+      },
+    };
+  };
+
   // Step 1 -> Step 2: validate inputs and initiate verification via payoutMethodApi
   const handleSaveAndVerify = async (e) => {
     e?.preventDefault();
     if (!validateForm()) return;
 
     setBusy(true);
+    setStatusNote("");
     try {
-      await payoutMethodApi.initiateVerification({
-        method,
-        card: { cardName, cardNumber, cvc, expiry, rememberCard },
-        upi: { upiId },
-        bank: { accountHolder, accountNumber, ifscCode },
-      });
+      await payoutMethodApi.initiateVerification(buildVerificationPayload());
 
       if (method === "card") {
         setOtp(Array(OTP_LENGTH).fill(""));
@@ -186,7 +208,8 @@ export default function ChangePaymentMethodModal({
         setUpiSecondsLeft(90);
       }
       setStep("verify");
-    } catch {
+    } catch (err) {
+      setStatusNote(err?.message || "");
       setStep("error");
     } finally {
       setBusy(false);
@@ -201,47 +224,62 @@ export default function ChangePaymentMethodModal({
     }
 
     setBusy(true);
+    setStatusNote("");
     try {
       const result = await payoutMethodApi.verifyMethod({
-        method,
-        card: { cardName, cardNumber, cvc, expiry, rememberCard },
-        upi: { upiId },
-        bank: { accountHolder, accountNumber, ifscCode },
+        ...buildVerificationPayload(),
         otpCode: otp.join(""),
         upiSecondsLeft,
+        scope,
       });
 
       if (!result.verified) {
+        setStatusNote(result.message || "");
         setStep("error");
         return;
       }
 
       onMethodVerified?.(result.methodRecord);
+      const successMsg = result.message || "Payment method verified and updated.";
+      setStatusNote(result.live ? successMsg : "");
       dispatch(
         showSnackbar({
-          message: "Payment method verified and updated.",
+          message: successMsg,
           type: "success",
         })
       );
       setStep("success");
-    } catch {
+    } catch (err) {
+      setStatusNote(err?.message || "");
       setStep("error");
     } finally {
       setBusy(false);
     }
   };
 
-  // Bank returns to form so user can fix account/IFSC details; Card & UPI retry verification
-  const handleRetry = () => {
-    if (method === "card") {
-      setOtp(Array(OTP_LENGTH).fill(""));
-      setOtpError(false);
-      setStep("verify");
-    } else if (method === "upi") {
-      setUpiSecondsLeft(90);
-      setStep("verify");
-    } else {
+  // Bank returns to form so user can fix account/IFSC details; Card & UPI re-initiate verification
+  const handleRetry = async () => {
+    if (method === "bank") {
+      setStatusNote("");
       setStep("form");
+      return;
+    }
+    setBusy(true);
+    setStatusNote("");
+    try {
+      await payoutMethodApi.initiateVerification(buildVerificationPayload());
+      if (method === "card") {
+        setOtp(Array(OTP_LENGTH).fill(""));
+        setOtpError(false);
+      } else if (method === "upi") {
+        setUpiSecondsLeft(90);
+      }
+      setStep("verify");
+    } catch (err) {
+      setStatusNote(err?.message || "");
+      setStep("error");
+    } finally {
+      setBusy(false);
     }
   };
 
@@ -313,18 +351,20 @@ export default function ChangePaymentMethodModal({
           text="Cancel"
           className="cpm-btn-secondary"
           onClick={onClose}
+          disabled={busy}
         />
         <PrimaryButton
-          text="Retry Verification"
+          text={busy ? "Retrying..." : "Retry Verification"}
           className="cpm-btn-primary"
           onClick={handleRetry}
+          disabled={busy}
         />
       </div>
     );
   }
 
   const last4Bank = accountNumber.replace(/\D/g, "").slice(-4);
-  const statusMessage =
+  const defaultStatusMessage =
     step === "success"
       ? method === "card"
         ? "Your card has been verified successfully."
@@ -336,11 +376,14 @@ export default function ChangePaymentMethodModal({
         : method === "upi"
           ? "Please check your UPI app and try again."
           : "We couldn't verify your account. Please check details and try again";
+  const statusMessage = statusNote || defaultStatusMessage;
 
   return (
     <Popup
       open={open}
-      onClose={onClose}
+      onClose={() => {
+        if (!busy) onClose();
+      }}
       title={title}
       subtitle={subtitle}
       footer={footer}
@@ -474,21 +517,28 @@ export default function ChangePaymentMethodModal({
           {method === "bank" && (
             <div className="cpm-fields">
               <TextInput
-                label="Account Number"
-                placeholder="e.g., 123456789012"
-                value={accountNumber}
-                error={errors.accountNumber}
+                label="Account Holder Name"
+                placeholder="e.g., Arjun Mehta"
+                value={accountHolder}
+                error={errors.accountHolder}
                 required
-                inputMode="numeric"
-                maxLength={18}
+                maxLength={100}
                 onChange={(e) => {
-                setAccountNumber(e.target.value.replace(/\D/g, "").slice(0, 18));
-                    setErrors((p) => ({ ...p, accountNumber: "" }));
+                  const val = e.target.value;
+                  setAccountHolder(val);
+                  if (val && !NAME_REGEX.test(val)) {
+                    setErrors((p) => ({
+                      ...p,
+                      accountHolder: "Name can only contain letters and spaces.",
+                    }));
+                  } else {
+                    setErrors((p) => ({ ...p, accountHolder: "" }));
+                  }
                 }}
               />
               <TextInput
                 label="Account Number"
-                placeholder="2345 - 4567 - 8754 - 2345"
+                placeholder="e.g., 123456789012"
                 value={accountNumber}
                 error={errors.accountNumber}
                 required

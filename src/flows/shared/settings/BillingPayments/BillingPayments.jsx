@@ -1,5 +1,6 @@
 // Modules/Individual/Screen/Pages/Settings/BillingPayments/BillingPayments.jsx
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useLocation } from "react-router-dom";
 import {
   DashboardLayout,
   Cards,
@@ -7,6 +8,7 @@ import {
   TextInput,
   Dropdown,
 } from "@/Components";
+import { payoutMethodApi } from "@/services/api";
 import ChangePaymentMethodModal from "./ChangePaymentMethodModal";
 import "../settings.css";
 import "./BillingPayments.css";
@@ -22,13 +24,28 @@ const PAYOUT_SCHEDULE_OPTIONS = [
 const GSTIN_REGEX = /^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][1-9A-Z]Z[0-9A-Z]$/;
 
 export default function BillingPayments() {
-  // TODO: Hydrate activeMethod from payoutMethodApi once GET endpoint exists
+  const { pathname } = useLocation();
+  const scope = pathname.startsWith("/client") ? "client" : "individual";
+
   const [activeMethod, setActiveMethod] = useState(null);
   const [changeModalOpen, setChangeModalOpen] = useState(false);
   const [payoutSchedule, setPayoutSchedule] = useState("");
   const [scheduleError, setScheduleError] = useState("");
   const [taxId, setTaxId] = useState("29AABCU9603R1ZM");
   const [taxIdError, setTaxIdError] = useState("");
+
+  useEffect(() => {
+    let active = true;
+    payoutMethodApi.getSettings(scope).then((settings) => {
+      if (!active || !settings) return;
+      setActiveMethod(settings.activeMethod || null);
+      setPayoutSchedule(settings.payoutSchedule || "");
+      setTaxId(settings.taxId || "29AABCU9603R1ZM");
+    });
+    return () => {
+      active = false;
+    };
+  }, [scope]);
 
   const handleScheduleChange = (e) => {
     const value = e.target.value;
@@ -41,6 +58,7 @@ export default function BillingPayments() {
 
     setScheduleError("");
     setPayoutSchedule(value);
+    payoutMethodApi.updateSettings({ payoutSchedule: value }, scope);
   };
 
   const handleTaxIdChange = (e) => {
@@ -55,7 +73,13 @@ export default function BillingPayments() {
       setTaxIdError("Enter a valid 15-character GSTIN (e.g., 29AABCU9603R1ZM).");
     } else {
       setTaxIdError("");
+      payoutMethodApi.updateSettings({ taxId: value }, scope);
     }
+  };
+
+  const handleMethodVerified = (newRecord) => {
+    setActiveMethod(newRecord);
+    payoutMethodApi.saveActiveMethod(newRecord, scope);
   };
 
   return (
@@ -191,7 +215,8 @@ export default function BillingPayments() {
         open={changeModalOpen}
         onClose={() => setChangeModalOpen(false)}
         initialMethod={activeMethod?.category || "card"}
-        onMethodVerified={(newRecord) => setActiveMethod(newRecord)}
+        scope={scope}
+        onMethodVerified={handleMethodVerified}
       />
     </DashboardLayout>
   );
