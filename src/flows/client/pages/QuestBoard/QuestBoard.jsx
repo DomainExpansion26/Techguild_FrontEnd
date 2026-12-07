@@ -111,6 +111,25 @@ export default function QuestBoard() {
   const step4Strings = createStrings.STEP_4; // Publish
   const viewQuestStrings = qbStrings.VIEW_QUEST_DETAIL;
 
+  const complexityTitle =
+    createStrings.ESSENTIALS_CARD.COMPLEXITIES.find((c) => c.ID === selectedComplexity)?.TITLE ||
+    selectedComplexity;
+  const questTypeTitle =
+    step2Strings.QUEST_TYPE_SECTION.TYPES.find((t) => t.id === selectedQuestType)?.title ||
+    selectedQuestType;
+  const trimmedBudget = budgetVal.trim();
+  const formattedBudget = trimmedBudget
+    ? trimmedBudget.startsWith("₹")
+      ? trimmedBudget
+      : `₹${trimmedBudget}`
+    : "";
+  const trimmedTimeline = timelineDays.trim();
+  const formattedTimeline = trimmedTimeline
+    ? /days?/i.test(trimmedTimeline)
+      ? trimmedTimeline
+      : `${trimmedTimeline} Days`
+    : "";
+
   const handlePublish = () => {
     goToStep(4);
   };
@@ -770,7 +789,7 @@ export default function QuestBoard() {
                         {createStrings.SUMMARY_CARD.FIELDS.PROJECT_TITLE}
                       </div>
                       <div className="qc-summary-val">
-                        {createStrings.SUMMARY_CARD.FIELDS.PENDING}
+                        {questTitle.trim() || createStrings.SUMMARY_CARD.FIELDS.PENDING}
                       </div>
                     </div>
 
@@ -780,7 +799,7 @@ export default function QuestBoard() {
                           {createStrings.SUMMARY_CARD.FIELDS.CATEGORY}
                         </div>
                         <div className="qc-summary-val">
-                          {createStrings.SUMMARY_CARD.FIELDS.PENDING}
+                          {selectedCategory || createStrings.SUMMARY_CARD.FIELDS.PENDING}
                         </div>
                       </div>
                       <div className="qc-summary-group">
@@ -788,7 +807,7 @@ export default function QuestBoard() {
                           {createStrings.SUMMARY_CARD.FIELDS.BUDGET}
                         </div>
                         <div className="qc-summary-val">
-                          {createStrings.SUMMARY_CARD.FIELDS.PENDING}
+                          {formattedBudget || createStrings.SUMMARY_CARD.FIELDS.PENDING}
                         </div>
                       </div>
                       <div className="qc-summary-group">
@@ -796,7 +815,7 @@ export default function QuestBoard() {
                           {createStrings.SUMMARY_CARD.FIELDS.TIMELINE}
                         </div>
                         <div className="qc-summary-val">
-                          {createStrings.SUMMARY_CARD.FIELDS.PENDING}
+                          {formattedTimeline || createStrings.SUMMARY_CARD.FIELDS.PENDING}
                         </div>
                       </div>
                       <div className="qc-summary-group">
@@ -804,7 +823,7 @@ export default function QuestBoard() {
                           {createStrings.SUMMARY_CARD.FIELDS.TYPE}
                         </div>
                         <div className="qc-summary-val">
-                          {createStrings.SUMMARY_CARD.FIELDS.PENDING}
+                          {questTypeTitle || createStrings.SUMMARY_CARD.FIELDS.PENDING}
                         </div>
                       </div>
                     </div>
@@ -991,7 +1010,7 @@ export default function QuestBoard() {
                         {step2Strings.SUMMARY_CARD.FIELDS.PROJECT_TITLE}
                       </div>
                       <div style={{ fontSize: "12.5px", fontWeight: 700, color: "#111827" }}>
-                        {step2Strings.SUMMARY_CARD.DEFAULT_PROJECT_TITLE}
+                        {questTitle.trim() || step2Strings.SUMMARY_CARD.FIELDS.PENDING}
                       </div>
                     </div>
 
@@ -1001,7 +1020,7 @@ export default function QuestBoard() {
                           {step2Strings.SUMMARY_CARD.FIELDS.CATEGORY}
                         </div>
                         <div style={{ fontSize: "12px", fontWeight: 700, color: "#111827" }}>
-                          {step2Strings.SUMMARY_CARD.DEFAULT_CATEGORY}
+                          {selectedCategory || step2Strings.SUMMARY_CARD.FIELDS.PENDING}
                         </div>
                       </div>
                       <div className="qc-summary-group">
@@ -1009,7 +1028,7 @@ export default function QuestBoard() {
                           {step2Strings.SUMMARY_CARD.FIELDS.BUDGET}
                         </div>
                         <div className="qc-summary-val">
-                          {step2Strings.SUMMARY_CARD.FIELDS.PENDING}
+                          {formattedBudget || step2Strings.SUMMARY_CARD.FIELDS.PENDING}
                         </div>
                       </div>
                       <div className="qc-summary-group">
@@ -1017,7 +1036,7 @@ export default function QuestBoard() {
                           {step2Strings.SUMMARY_CARD.FIELDS.TIMELINE}
                         </div>
                         <div className="qc-summary-val">
-                          {step2Strings.SUMMARY_CARD.FIELDS.PENDING}
+                          {formattedTimeline || step2Strings.SUMMARY_CARD.FIELDS.PENDING}
                         </div>
                       </div>
                       <div className="qc-summary-group">
@@ -1080,15 +1099,15 @@ export default function QuestBoard() {
                     <div className="qc-review-fields-grid">
                       <div>
                         <div className="qc-review-field-label">{step3Strings.BASIC_INFO_CARD.FIELDS.QUEST_TITLE_LABEL}</div>
-                        <div className="qc-review-field-val bold">{step3Strings.BASIC_INFO_CARD.FIELDS.QUEST_TITLE_VAL}</div>
+                        <div className="qc-review-field-val bold">{questTitle.trim() || createStrings.SUMMARY_CARD.FIELDS.PENDING}</div>
                       </div>
                       <div>
                         <div className="qc-review-field-label">{step3Strings.BASIC_INFO_CARD.FIELDS.CATEGORY_LABEL}</div>
-                        <div className="qc-review-field-val bold">{step3Strings.BASIC_INFO_CARD.FIELDS.CATEGORY_VAL}</div>
+                        <div className="qc-review-field-val bold">{selectedCategory || createStrings.SUMMARY_CARD.FIELDS.PENDING}</div>
                       </div>
                       <div>
                         <div className="qc-review-field-label">{step3Strings.BASIC_INFO_CARD.FIELDS.SCOPE_LABEL}</div>
-                        <div className="qc-review-field-val bold">{step3Strings.BASIC_INFO_CARD.FIELDS.SCOPE_VAL}</div>
+                        <div className="qc-review-field-val bold">{complexityTitle || createStrings.SUMMARY_CARD.FIELDS.PENDING}</div>
                       </div>
                       <div>
                         <div className="qc-review-field-label">{step3Strings.BASIC_INFO_CARD.FIELDS.INDUSTRY_LABEL}</div>
@@ -1099,8 +1118,7 @@ export default function QuestBoard() {
                     <div className="qc-review-desc-group">
                       <div className="qc-review-field-label">{step3Strings.BASIC_INFO_CARD.FIELDS.DESCRIPTION_LABEL}</div>
                       <div className="qc-review-desc-text">
-                        {step3Strings.BASIC_INFO_CARD.FIELDS.DESCRIPTION_VAL}{" "}
-                        <span className="qc-review-view-more">{step3Strings.BASIC_INFO_CARD.FIELDS.VIEW_MORE}</span>
+                        {questDesc.trim() || "No description provided."}
                       </div>
                     </div>
                   </Cards>
@@ -1127,15 +1145,15 @@ export default function QuestBoard() {
                     <div className="qc-review-4col-grid">
                       <div>
                         <div className="qc-review-field-label">{step3Strings.BUDGET_TIMELINE_CARD.FIELDS.TOTAL_BUDGET_LABEL}</div>
-                        <div className="qc-review-field-val blue-large">{step3Strings.BUDGET_TIMELINE_CARD.FIELDS.TOTAL_BUDGET_VAL}</div>
+                        <div className="qc-review-field-val blue-large">{formattedBudget || createStrings.SUMMARY_CARD.FIELDS.PENDING}</div>
                       </div>
                       <div>
                         <div className="qc-review-field-label">{step3Strings.BUDGET_TIMELINE_CARD.FIELDS.TIMELINE_LABEL}</div>
-                        <div className="qc-review-field-val bold">{step3Strings.BUDGET_TIMELINE_CARD.FIELDS.TIMELINE_VAL}</div>
+                        <div className="qc-review-field-val bold">{formattedTimeline || createStrings.SUMMARY_CARD.FIELDS.PENDING}</div>
                       </div>
                       <div>
                         <div className="qc-review-field-label">{step3Strings.BUDGET_TIMELINE_CARD.FIELDS.TYPE_LABEL}</div>
-                        <div className="qc-review-field-val bold">{step3Strings.BUDGET_TIMELINE_CARD.FIELDS.TYPE_VAL}</div>
+                        <div className="qc-review-field-val bold">{questTypeTitle || createStrings.SUMMARY_CARD.FIELDS.PENDING}</div>
                       </div>
                       <div>
                         <div className="qc-review-field-label">{step3Strings.BUDGET_TIMELINE_CARD.FIELDS.REC_RANK_LABEL}</div>
@@ -1151,13 +1169,13 @@ export default function QuestBoard() {
                     <Cards shadow="none" className="qc-card qc-preview-card">
                       <div className="qc-preview-top-row">
                         <div className="qc-preview-badges">
-                          <span className="qc-preview-quest-badge">{step3Strings.PREVIEW_SECTION.BADGE_QUEST}</span>
+                          <span className="qc-preview-quest-badge">{`${questTypeTitle} Quest`}</span>
                           <span className="qc-rank-a-badge">{step3Strings.PREVIEW_SECTION.BADGE_RANK}</span>
                         </div>
-                        <div className="qc-preview-price">{step3Strings.PREVIEW_SECTION.PRICE}</div>
+                        <div className="qc-preview-price">{formattedBudget || createStrings.SUMMARY_CARD.FIELDS.PENDING}</div>
                       </div>
 
-                      <h3 className="qc-preview-title">{step3Strings.PREVIEW_SECTION.PROJECT_TITLE}</h3>
+                      <h3 className="qc-preview-title">{questTitle.trim() || createStrings.SUMMARY_CARD.FIELDS.PENDING}</h3>
 
                       <div className="qc-preview-tags-row">
                         {step3Strings.PREVIEW_SECTION.TAGS.map((t, idx) => (
@@ -1181,7 +1199,7 @@ export default function QuestBoard() {
 
                         <div className="qc-preview-duration-col">
                           <span className="qc-preview-duration-label">{step3Strings.PREVIEW_SECTION.DURATION_LABEL}</span>
-                          <span className="qc-preview-duration-val">{step3Strings.PREVIEW_SECTION.DURATION_VAL}</span>
+                          <span className="qc-preview-duration-val">{formattedTimeline || createStrings.SUMMARY_CARD.FIELDS.PENDING}</span>
                         </div>
                       </div>
                     </Cards>
@@ -1229,7 +1247,7 @@ export default function QuestBoard() {
                         {step3Strings.SUMMARY_CARD.FIELDS.PROJECT_TITLE}
                       </div>
                       <div style={{ fontSize: "12.5px", fontWeight: 700, color: "#111827" }}>
-                        {step3Strings.SUMMARY_CARD.DEFAULT_PROJECT_TITLE}
+                        {questTitle.trim() || createStrings.SUMMARY_CARD.FIELDS.PENDING}
                       </div>
                     </div>
 
@@ -1239,7 +1257,7 @@ export default function QuestBoard() {
                           {step3Strings.SUMMARY_CARD.FIELDS.CATEGORY}
                         </div>
                         <div style={{ fontSize: "12px", fontWeight: 700, color: "#111827" }}>
-                          {step3Strings.SUMMARY_CARD.DEFAULT_CATEGORY}
+                          {selectedCategory || createStrings.SUMMARY_CARD.FIELDS.PENDING}
                         </div>
                       </div>
                       <div className="qc-summary-group">
@@ -1247,7 +1265,7 @@ export default function QuestBoard() {
                           {step3Strings.SUMMARY_CARD.FIELDS.BUDGET}
                         </div>
                         <div style={{ fontSize: "12px", fontWeight: 700, color: "#111827" }}>
-                          {step3Strings.SUMMARY_CARD.DEFAULT_BUDGET}
+                          {formattedBudget || createStrings.SUMMARY_CARD.FIELDS.PENDING}
                         </div>
                       </div>
                       <div className="qc-summary-group">
@@ -1255,7 +1273,7 @@ export default function QuestBoard() {
                           {step3Strings.SUMMARY_CARD.FIELDS.TIMELINE}
                         </div>
                         <div style={{ fontSize: "12px", fontWeight: 700, color: "#111827" }}>
-                          {step3Strings.SUMMARY_CARD.DEFAULT_TIMELINE}
+                          {formattedTimeline || createStrings.SUMMARY_CARD.FIELDS.PENDING}
                         </div>
                       </div>
                     </div>
@@ -1287,22 +1305,30 @@ export default function QuestBoard() {
                   <Cards shadow="none" className="qc-card qc-details-summary-card">
                     <div className="qc-details-header-row">
                       <div>
-                        <h3 className="qc-details-title">{step4Strings.QUEST_DETAILS_CARD.TITLE}</h3>
+                        <h3 className="qc-details-title">{questTitle.trim() || step4Strings.QUEST_DETAILS_CARD.TITLE}</h3>
                         <span className="qc-details-ref">{step4Strings.QUEST_DETAILS_CARD.REF}</span>
                       </div>
                       <div className="qc-details-badge-group">
-                        <span className="qc-details-category">{step4Strings.QUEST_DETAILS_CARD.CATEGORY}</span>
+                        <span className="qc-details-category">{selectedCategory || step4Strings.QUEST_DETAILS_CARD.CATEGORY}</span>
                         <span className="qc-funded-badge">{step4Strings.QUEST_DETAILS_CARD.FUNDED_BADGE}</span>
                       </div>
                     </div>
 
                     <div className="qc-details-metrics-grid">
-                      {step4Strings.QUEST_DETAILS_CARD.METRICS.map((m, idx) => (
-                        <div key={idx} className="qc-metric-box">
-                          <span className="qc-metric-label">{m.label}</span>
-                          <span className={`qc-metric-val ${m.isGreen ? "green" : ""}`}>{m.value}</span>
-                        </div>
-                      ))}
+                      {step4Strings.QUEST_DETAILS_CARD.METRICS.map((m, idx) => {
+                        const metricValue =
+                          m.label === "BUDGET"
+                            ? formattedBudget || m.value
+                            : m.label === "TIMELINE"
+                              ? formattedTimeline || m.value
+                              : m.value;
+                        return (
+                          <div key={idx} className="qc-metric-box">
+                            <span className="qc-metric-label">{m.label}</span>
+                            <span className={`qc-metric-val ${m.isGreen ? "green" : ""}`}>{metricValue}</span>
+                          </div>
+                        );
+                      })}
                     </div>
                   </Cards>
 
