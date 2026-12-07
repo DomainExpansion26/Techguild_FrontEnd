@@ -441,10 +441,10 @@ export const APP_STRINGS = {
         ACTIONS_CARD: {
           TITLE: "ACTIONS",
           ITEMS: [
-            { icon: "Eye", label: "View My Quest" },
-            { icon: "UserRoundCog", label: "Manage Applications" },
-            { icon: "Share2", label: "Share Quest" },
-            { icon: "Copy", label: "Duplicate Quest" },
+            { id: "view-quest", icon: "Eye", label: "View My Quest" },
+            { id: "manage-applications", icon: "UserRoundCog", label: "Manage Applications", route: "/client-applications" },
+            { id: "share-quest", icon: "Share2", label: "Share Quest" },
+            { id: "duplicate-quest", icon: "Copy", label: "Duplicate Quest" },
           ],
         },
         PRO_TIP_CARD: {

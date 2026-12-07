@@ -67,7 +67,7 @@ export default function QuestBoard() {
     }
   }
 
-  const [showPublishedSnackbar, setShowPublishedSnackbar] = useState(true);
+  const [showPublishedSnackbar, setShowPublishedSnackbar] = useState(false);
   const [isSnackbarClosing, setIsSnackbarClosing] = useState(false);
 
   const goToStep = (stepNum) => {
@@ -79,8 +79,8 @@ export default function QuestBoard() {
     navigate(basePath);
   };
 
-  const goToViewQuest = (id = "TQ-2023-9842") => {
-    navigate(`${basePath}/view/${id}`);
+  const goToViewQuest = (id = "TQ-2023-9842", state) => {
+    navigate(`${basePath}/view/${id}`, state ? { state } : undefined);
   };
 
   const handleCloseSnackbar = () => {
@@ -115,16 +115,32 @@ export default function QuestBoard() {
     goToStep(4);
   };
 
+  const resetForm = () => {
+    setQuestTitle("Enterprise-Grade Multi-Tenant Dashboard");
+    setQuestDesc("");
+    setSelectedCategory("Full-Stack Web Development");
+    setSelectedComplexity("intermediate");
+    setBudgetVal("₹ 75,000");
+    setSelectedRange("medium");
+    setTimelineDays("20");
+    setSelectedQuestType("standard");
+  };
+
   useEffect(() => {
-    if (isViewingQuest) {
+    if (isViewingQuest && location.state?.justPublished) {
       setShowPublishedSnackbar(true);
       setIsSnackbarClosing(false);
-      const timer = setTimeout(() => {
-        handleCloseSnackbar();
-      }, 5000);
-      return () => clearTimeout(timer);
+      navigate(location.pathname, { replace: true, state: {} });
     }
-  }, [isViewingQuest]);
+  }, [isViewingQuest, location.pathname, location.state, navigate]);
+
+  useEffect(() => {
+    if (!showPublishedSnackbar) return;
+    const timer = setTimeout(() => {
+      handleCloseSnackbar();
+    }, 5000);
+    return () => clearTimeout(timer);
+  }, [showPublishedSnackbar]);
 
   useEffect(() => {
     const scrollToTop = () => {
@@ -1364,13 +1380,13 @@ export default function QuestBoard() {
                     <div className="qc-actions-list">
                       {step4Strings.ACTIONS_CARD.ITEMS.map((act, idx) => (
                         <div
-                          key={idx}
+                          key={act.id || idx}
                           className="qc-action-row-item"
                           onClick={() => {
-                            if (act.icon === "Eye") {
-                              goToViewQuest(activeQuestId || "TQ-2023-9842");
-                            } else if (act.icon === "UserCheck") {
-                              navigate("/client-applications");
+                            if (act.id === "view-quest") {
+                              goToViewQuest(activeQuestId || "TQ-2023-9842", { justPublished: true });
+                            } else if (act.id === "manage-applications" && act.route) {
+                              navigate(act.route);
                             }
                           }}
                         >
@@ -1407,7 +1423,7 @@ export default function QuestBoard() {
                   <button
                     type="button"
                     className="qc-published-view-btn"
-                    onClick={() => goToViewQuest(activeQuestId || "TQ-2023-9842")}
+                    onClick={() => goToViewQuest(activeQuestId || "TQ-2023-9842", { justPublished: true })}
                   >
                     <Icon name="Eye" size={ICON_SIZES.MD} color="#ffffff" stroke="#ffffff" />
                     <span>{step4Strings.BOTTOM_BAR.VIEW_QUEST}</span>
@@ -1424,7 +1440,10 @@ export default function QuestBoard() {
                 <button
                   type="button"
                   className="qc-published-create-btn"
-                  onClick={() => goToStep(1)}
+                  onClick={() => {
+                    resetForm();
+                    goToStep(1);
+                  }}
                 >
                   <span>{step4Strings.BOTTOM_BAR.CREATE_ANOTHER}</span>
                 </button>
