@@ -3949,7 +3949,6 @@
 .qb-mq-search:focus-visible,
 .qb-mq-sort:focus-visible,
 .qb-mq-action-btn:focus-visible,
-.qb-mq-load-more-btn:focus-visible,
 .qb-modal-btn:focus-visible {
   outline: 2px solid #103ca4;
   outline-offset: 2px;
@@ -4146,25 +4145,6 @@
   color: #b91c1c;
 }
 
-.qb-mq-load-more-row {
-  display: flex;
-  justify-content: center;
-  margin-top: 16px;
-}
-
-.qb-mq-load-more-btn {
-  height: 38px;
-  padding: 0 20px;
-  border-radius: 8px;
-  border: 1px solid #cbd5e1;
-  background: #ffffff;
-  color: #103ca4;
-  font: inherit;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
 .qb-modal-backdrop {
   position: fixed;
   inset: 0;
@@ -4265,7 +4245,6 @@
   .qb-mq-search,
   .qb-mq-sort,
   .qb-mq-action-btn,
-  .qb-mq-load-more-btn,
   .qb-modal-btn {
     width: 100%;
   }

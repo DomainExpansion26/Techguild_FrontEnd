@@ -1,5 +1,5 @@
 // 03-11-2026
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, useCallback } from "react";
 import { useNavigate, useParams, useLocation } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import { DashboardLayout, PrimaryButton, Stepper, Cards } from "@/Components";
@@ -98,7 +98,8 @@ export default function QuestBoard() {
     navigate(basePath);
   };
 
-  const goToViewQuest = (id = "TQ-2023-9842", state) => {
+  const goToViewQuest = (id, state) => {
+    if (!id) return;
     navigate(`${basePath}/view/${id}`, state ? { state } : undefined);
   };
 
@@ -693,7 +694,7 @@ export default function QuestBoard() {
     return () => clearTimeout(timer);
   }, [questSearchInput]);
 
-  const fetchMyQuests = async () => {
+  const fetchMyQuests = useCallback(async () => {
     const reqId = ++myQuestsRequestIdRef.current;
     setMyQuestsLoading(true);
     setMyQuestsError(null);
@@ -733,13 +734,12 @@ export default function QuestBoard() {
         setMyQuestsLoading(false);
       }
     }
-  };
+  }, [questStatusTab, questSort]);
 
   useEffect(() => {
     if (isViewingQuest || isCreating) return;
     fetchMyQuests();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isViewingQuest, isCreating, questStatusTab, questSort, myQuestsRefreshKey]);
+  }, [isViewingQuest, isCreating, fetchMyQuests, myQuestsRefreshKey]);
 
   const closeCancelModal = () => {
     setCancelModalQuest(null);
@@ -1592,7 +1592,6 @@ export default function QuestBoard() {
                             year: "numeric",
                           })
                         : "—";
-                      const canEdit = statusKey === "draft";
                       const canCancel =
                         Boolean(statusKey) &&
                         !["cancelled", "completed", "closed"].includes(statusKey);
@@ -1618,18 +1617,6 @@ export default function QuestBoard() {
                                 onClick={() => goToViewQuest(itemQuestId)}
                               >
                                 View
-                              </button>
-                            )}
-                            {canEdit && (
-                              <button
-                                type="button"
-                                className="qb-mq-action-btn"
-                                onClick={() => {
-                                  populateFormFromQuest(item, { keepId: true });
-                                  goToStep(1);
-                                }}
-                              >
-                                Edit
                               </button>
                             )}
                             {canCancel && itemQuestId && (
