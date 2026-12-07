@@ -6741,35 +6741,29 @@
 .ctm-milestones-approved .ctm-milestone-table th:nth-child(1),
 .ctm-milestones-approved .ctm-milestone-table td:nth-child(1) { width: 4%; }
 .ctm-milestones-approved .ctm-milestone-table th:nth-child(2),
-.ctm-milestones-approved .ctm-milestone-table td:nth-child(2) { width: 12%; }
+.ctm-milestones-approved .ctm-milestone-table td:nth-child(2) { width: 19%; }
 .ctm-milestones-approved .ctm-milestone-table th:nth-child(3),
-.ctm-milestones-approved .ctm-milestone-table td:nth-child(3) {
-  width: 16%;
-  text-align: center;
-}
+.ctm-milestones-approved .ctm-milestone-table td:nth-child(3) { width: 11%; }
 .ctm-milestones-approved .ctm-milestone-table th:nth-child(4),
-.ctm-milestones-approved .ctm-milestone-table td:nth-child(4) { width: 11%; }
+.ctm-milestones-approved .ctm-milestone-table td:nth-child(4) { width: 10%; }
 .ctm-milestones-approved .ctm-milestone-table th:nth-child(5),
 .ctm-milestones-approved .ctm-milestone-table td:nth-child(5) { width: 11%; }
 .ctm-milestones-approved .ctm-milestone-table th:nth-child(6),
-.ctm-milestones-approved .ctm-milestone-table td:nth-child(6) { width: 11%; }
+.ctm-milestones-approved .ctm-milestone-table td:nth-child(6) { width: 12%; }
 .ctm-milestones-approved .ctm-milestone-table th:nth-child(7),
 .ctm-milestones-approved .ctm-milestone-table td:nth-child(7) { width: 8%; }
 .ctm-milestones-approved .ctm-milestone-table th:last-child,
-.ctm-milestones-approved .ctm-milestone-table td:last-child { width: 27%; }
+.ctm-milestones-approved .ctm-milestone-table td:last-child { width: 25%; }
 .ctm-milestones-approved .ctm-milestone-table th:nth-child(7),
 .ctm-milestones-approved .ctm-milestone-table td:nth-child(7) { text-align: center; }
 .ctm-milestones-approved .ctm-milestone-table th:last-child { text-align: center; }
 
 .ctm-milestones-approved .ctm-table-status {
   min-height: 23px;
-  max-width: 100%;
   padding: 2px 7px;
   border-radius: 5px;
   font-size: 10px;
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .ctm-milestones-approved .ctm-status-completed {

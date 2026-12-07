@@ -604,6 +604,9 @@
 }
 
 @media (max-width: 767px) {
-  .gh-page { height: auto; min-height: 100vh; overflow: visible; }
+  .gh-page {
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
+  }
 }
-

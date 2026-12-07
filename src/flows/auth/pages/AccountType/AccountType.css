@@ -20,7 +20,8 @@
   --acct-primary: #103CA4;
   --acct-primary-hover: #0c3188;
   --acct-card-border: #e7ebf2;
-  --acct-icon-bg: #e1ebff; /* Figma icon badge (77px circle), distinct from hairlines */
+  --acct-icon-bg: #e1ebff;
+  /* Figma icon badge (77px circle), distinct from hairlines */
   --acct-error-bg: #fee2e2;
   --acct-error-ink: #b91c1c;
   --acct-radius-card: 12px;
@@ -119,7 +120,8 @@
   max-height: 94vh !important;
   overflow-y: auto !important;
 
-  padding: 48px 32px 32px !important; /* Figma 50/30 snapped to grid */
+  padding: 48px 32px 32px !important;
+  /* Figma 50/30 snapped to grid */
   background: rgba(255, 255, 255, 0.55) !important;
   border-radius: 20px !important;
   border: 1px solid rgba(255, 255, 255, 0.7) !important;
@@ -133,7 +135,8 @@
 }
 
 .account-container h2 {
-  font-size: 32px; /* Figma 36 Bold snapped to scale */
+  font-size: 32px;
+  /* Figma 36 Bold snapped to scale */
   font-weight: 700;
   color: var(--acct-ink);
   margin-top: 0;
@@ -143,7 +146,8 @@
 }
 
 .subtitle {
-  font-size: 14px; /* Figma 16 Regular snapped to app subtitle scale */
+  font-size: 14px;
+  /* Figma 16 Regular snapped to app subtitle scale */
   color: var(--acct-body);
   margin-top: 0;
   margin-bottom: 24px;
@@ -166,7 +170,8 @@
   display: flex;
   flex-direction: row;
   align-items: stretch;
-  gap: 24px; /* Figma 30 snapped to 8pt grid */
+  gap: 24px;
+  /* Figma 30 snapped to 8pt grid */
 }
 
 .account-card {
@@ -180,7 +185,8 @@
   text-align: center;
   gap: 0;
 
-  padding: 16px 16px 20px; /* Figma 14/24 snapped */
+  padding: 16px 16px 20px;
+  /* Figma 14/24 snapped */
 
   border: 1px solid var(--acct-card-border);
   border-radius: var(--acct-radius-card);
@@ -244,20 +250,23 @@
 
 .account-info h3 {
   margin: 0 0 4px 0;
-  font-size: 20px; /* Figma 24 Bold, scaled to card width */
+  font-size: 20px;
+  /* Figma 24 Bold, scaled to card width */
   font-weight: 700;
   color: var(--acct-ink);
   line-height: 1.25;
 }
 
 .account-card.active .account-info h3 {
-  color: var(--acct-primary); /* Figma: selected title turns blue */
+  color: var(--acct-primary);
+  /* Figma: selected title turns blue */
 }
 
 .desc {
   margin-top: 0;
   margin-bottom: 12px;
-  font-size: 13px; /* Figma 14 snapped */
+  font-size: 13px;
+  /* Figma 14 snapped */
   color: var(--acct-body);
   line-height: 1.4;
 }
@@ -268,7 +277,8 @@
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 8px; /* Figma 8.00 */
+  gap: 8px;
+  /* Figma 8.00 */
   align-items: flex-start;
 }
 
@@ -276,7 +286,8 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 12px; /* Figma 12 Regular */
+  font-size: 12px;
+  /* Figma 12 Regular */
   color: var(--acct-body);
   line-height: 1.35;
 }
@@ -341,7 +352,8 @@
 
   border-radius: var(--acct-radius-btn);
 
-  font-size: 14px; /* Figma 14 Semibold */
+  font-size: 14px;
+  /* Figma 14 Semibold */
   font-weight: 600;
 
   cursor: pointer;
@@ -380,7 +392,8 @@
   justify-content: center;
   gap: 6px;
   margin: 16px 0 0 0;
-  font-size: 12px; /* Figma 10 raised for readability */
+  font-size: 12px;
+  /* Figma 10 raised for readability */
   color: var(--acct-muted);
   line-height: 1.4;
 }

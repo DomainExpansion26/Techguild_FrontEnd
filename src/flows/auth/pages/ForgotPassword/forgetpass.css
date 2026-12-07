@@ -4,10 +4,14 @@
 .forgetpass-page {
   --forget-primary: #103CA4;
   --forget-ink: #000000;
-  --forget-muted: #59595d; /* Figma #79797D, shifted for AA (was 4.33:1) */
-  --forget-placeholder: #6b7280; /* Figma #8E8E93, shifted for AA (was 3.26:1) */
-  --forget-border: #b3b3b3; /* input + social stroke */
-  --forget-divider: #7e8a7d; /* OR divider lines */
+  --forget-muted: #59595d;
+  /* Figma #79797D, shifted for AA (was 4.33:1) */
+  --forget-placeholder: #6b7280;
+  /* Figma #8E8E93, shifted for AA (was 3.26:1) */
+  --forget-border: #b3b3b3;
+  /* input + social stroke */
+  --forget-divider: #7e8a7d;
+  /* OR divider lines */
   --forget-error-bg: #fee2e2;
   --forget-error-text: #b91c1c;
   --forget-card-radius: 14px;
@@ -140,7 +144,8 @@
 .forget-input-addon {
   padding: 0 14px;
   min-width: 44px;
-  color: #6a717d; /* mail.svg uses currentColor; Figma vector is #6A717D */
+  color: #6a717d;
+  /* mail.svg uses currentColor; Figma vector is #6A717D */
 }
 
 .forget-input-group .form-control {

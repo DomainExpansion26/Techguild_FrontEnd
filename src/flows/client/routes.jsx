@@ -33,7 +33,7 @@ export const clientRoutes = (
     {/* Semantic menu paths (parallel to Individual); implementation paths kept as aliases */}
     <Route path="/client-communication" element={<ClientApplications />} />
     <Route path="/client-applications" element={<ClientApplications />} />
-    <Route path="/client-task-management" element={<ClientActiveQuests />} />
+    <Route path="/client-task-management" element={<Client_TM />} />
     <Route path="/client-active-quests" element={<ClientActiveQuests />} />
     <Route path="/client-party-formation" element={<ClientActiveQuests />} />
     <Route path="/client-analytics" element={<ClientCompanyReputation />} />
@@ -66,7 +66,7 @@ export const clientRoutes = (
     <Route path="/client/projects/:questId" element={<ClientQuestBoard />} />
     <Route path="/client/communication" element={<ClientApplications />} />
     <Route path="/client/applications" element={<ClientApplications />} />
-    <Route path="/client/task-management" element={<ClientActiveQuests />} />
+    <Route path="/client/task-management" element={<Client_TM />} />
     <Route path="/client/active-quests" element={<ClientActiveQuests />} />
     <Route path="/client/party-formation" element={<ClientActiveQuests />} />
     <Route path="/client/analytics" element={<ClientCompanyReputation />} />

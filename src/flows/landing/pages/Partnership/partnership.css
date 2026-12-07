@@ -642,7 +642,7 @@
   line-height: 1.2;
 }
 
-.pp-info-card > p {
+.pp-info-card>p {
   margin: 0 0 28px;
   color: #5b6b82;
   font-size: 14.5px;
@@ -724,7 +724,7 @@
   line-height: 1.16;
 }
 
-.pp-cta-panel > p:not(.pp-eyebrow) {
+.pp-cta-panel>p:not(.pp-eyebrow) {
   max-width: 680px;
   margin: 0 auto 28px;
   color: #5b6b82;

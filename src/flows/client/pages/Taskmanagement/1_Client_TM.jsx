@@ -137,6 +137,15 @@ async function getClientQuests() {
 	return toArray(response, ["quests", "items"]);
 }
 
+async function fetchQuestMilestones(questId) {
+	if (typeof milestonesApi.getMilestonesByQuest === "function") {
+		return milestonesApi.getMilestonesByQuest(questId);
+	}
+	return apiClient.get(
+		`/v1/client/task-management/quests/${encodeURIComponent(questId)}/milestones`
+	);
+}
+
 async function fetchTaskManagementMetrics() {
 	const response = await apiClient.get("/v1/client/task-management/metrics");
 	const data = response?.data ?? response;
@@ -694,7 +703,7 @@ export function ApprovedMilestones_TM({ quest, milestones: milestoneData, active
 	const handleRefreshMilestones = async () => {
 		if (previewOnly || !quest?.id) return;
 		try {
-			const response = await milestonesApi.getMilestonesByQuest(quest.id);
+			const response = await fetchQuestMilestones(quest.id);
 			const data = response?.data ?? response;
 			const questMilestones = Array.isArray(data?.milestones)
 				? data.milestones
@@ -978,7 +987,7 @@ export function ActiveQuest_TM({
 		setIsLocalReviewOpen(false);
 		setIsReviewLoading(true);
 		try {
-			const response = await milestonesApi.getMilestonesByQuest(quest.id);
+			const response = await fetchQuestMilestones(quest.id);
 			if (requestId !== milestoneRequestId.current) return;
 			const data = response?.data ?? response;
 			const questMilestones = Array.isArray(data?.milestones) ? data.milestones : Array.isArray(data) ? data : [];
@@ -1184,7 +1193,7 @@ export function ActiveQuest_TM({
 			];
 			if (selectedQuest?.id) {
 				tasks.push(
-					milestonesApi.getMilestonesByQuest(selectedQuest.id).then((response) => {
+					fetchQuestMilestones(selectedQuest.id).then((response) => {
 						const data = response?.data ?? response;
 						const questMilestones = Array.isArray(data?.milestones)
 							? data.milestones

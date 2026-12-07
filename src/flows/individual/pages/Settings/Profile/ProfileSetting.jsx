@@ -28,6 +28,7 @@ export default function ProfileSetting() {
   const [uploadingPhoto, setUploadingPhoto] = useState(false);
 
   // Form State
+  const [errors, setErrors] = useState({});
   const [fullName, setFullName] = useState("");
   const [username, setUsername] = useState("");
   const [headline, setHeadline] = useState("");
@@ -165,7 +166,40 @@ export default function ProfileSetting() {
     dispatch(showSnackbar({ message: "Profile photo removed.", type: "info" }));
   };
 
+  const validateProfile = () => {
+    const newErrors = {};
+
+    // 1. Full Name validation
+    const trimmedName = fullName.trim();
+    if (!trimmedName) {
+      newErrors.fullName = "Enter your full name";
+    } else if (!/^[A-Za-z]+(?: [A-Za-z]+)*$/.test(trimmedName)) {
+      newErrors.fullName = "Use letters and spaces only";
+    } else if (trimmedName.length > 500) {
+      newErrors.fullName = "Full name cannot exceed 500 characters";
+    }
+
+    // 2. Professional Headline validation
+    const trimmedHeadline = headline.trim();
+    if (trimmedHeadline.length > 500) {
+    newErrors.headline = "Headline cannot exceed 500 characters";
+    } else if (!/^[A-Za-z0-9 ., '&()/-]*$/.test(trimmedHeadline)) {
+      newErrors.headline = "Special characters are not allowed";
+    }
+
+    // 3. Website / Portfolio validation
+    const trimmedWebsite = website.trim();
+    const urlPattern = /^(https?:\/\/)?(www\.)?([a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}(:\d+)?(\/[^\s]*)?$/;
+    if (trimmedWebsite && !urlPattern.test(trimmedWebsite)) {
+      newErrors.website = "Enter a valid website URL";
+    }
+
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
+
   const handleSaveChanges = async () => {
+    if (!validateProfile()) return;
     setSaving(true);
     try {
       const [city = "", country = ""] = location.split(",").map((s) => s.trim());
@@ -270,9 +304,22 @@ export default function ProfileSetting() {
                 <TextInput
                   id="fullName"
                   value={fullName}
+                  maxLength={500}
+                  error={errors.fullName || ""}
                   onChange={(e) => {
                     markTouched("fullName");
                     setFullName(e.target.value);
+                    if (!/^[A-Za-z ]*$/.test(e.target.value)) { 
+                      setErrors((prev) => ({ 
+                        ...prev, 
+                        fullName: "Use letters and spaces only" 
+                      }));
+                    } else {
+                      setErrors((prev) => ({ 
+                        ...prev, 
+                        fullName: "" 
+                      }));
+                    }
                   }}
                   placeholder="Full Name"
                 />
@@ -345,9 +392,22 @@ export default function ProfileSetting() {
                 <TextInput
                   id="headline"
                   value={headline}
+                  maxLength={500}
+                  error={errors.headline || ""}
                   onChange={(e) => {
                     markTouched("headline");
                     setHeadline(e.target.value);
+                    if (!/^[A-Za-z0-9 ., '&()/-]*$/.test(e.target.value)) {
+                      setErrors((prev) => ({
+                        ...prev,
+                        headline: "Special characters are not allowed",
+                      }));
+                    } else {
+                      setErrors((prev) => ({
+                        ...prev,
+                        headline: "",
+                      }));
+                    }
                   }}
                   placeholder="Professional Headline"
                 />
@@ -417,9 +477,22 @@ export default function ProfileSetting() {
                 <TextInput
                   id="website"
                   value={website}
+                  error={errors.website || ""}
                   onChange={(e) => {
                     markTouched("website");
                     setWebsite(e.target.value);
+                    const urlPattern = /^(https?:\/\/)?(www\.)?([a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}(:\d+)?(\/[^\s]*)?$/;
+                    if (e.target.value.trim() && !urlPattern.test(e.target.value.trim())) {
+                      setErrors((prev) => ({
+                        ...prev,
+                        website: "Enter a valid website URL",
+                      }));
+                    } else {
+                      setErrors((prev) => ({
+                        ...prev,
+                        website: "",
+                      }));
+                    }
                   }}
                   placeholder="Website / Portfolio"
                 />

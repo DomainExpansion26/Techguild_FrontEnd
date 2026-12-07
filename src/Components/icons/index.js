@@ -1,4 +1,3 @@
-
 // 03-11-2026
 // Central registry mapping icon names to their SVG React components.
 import LayoutDashboard from "../../assets/icons/layout-dashboard.svg?react";

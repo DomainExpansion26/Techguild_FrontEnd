@@ -140,10 +140,8 @@
 }
 .account-security-password-visibility {
   position: absolute;
-  top: 0;
-  bottom: 0;
+  top: 9px;
   right: 8px;
-  margin: auto 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;

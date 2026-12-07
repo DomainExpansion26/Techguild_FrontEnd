@@ -221,7 +221,7 @@
   scroll-margin-top: 24px;
 }
 
-.gd-section + .gd-section {
+.gd-section+.gd-section {
   padding-top: 46px;
   border-top: 1px solid #eef3fa;
 }
@@ -866,6 +866,7 @@
 }
 
 @media (max-width: 560px) {
+
   .gd-steps,
   .gd-explore {
     grid-template-columns: minmax(0, 1fr);
@@ -895,6 +896,9 @@
 }
 
 @media (max-width: 767px) {
-  .gd-page { height: auto; min-height: 100vh; overflow: visible; }
+  .gd-page {
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
+  }
 }
-

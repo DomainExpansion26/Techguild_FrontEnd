@@ -209,10 +209,10 @@
   margin: 0;
 }
 
-.lg-lead + .lg-cards,
-.lg-lead + .lg-callout,
-.lg-lead + .lg-contact,
-.lg-lead + .lg-check-grid {
+.lg-lead+.lg-cards,
+.lg-lead+.lg-callout,
+.lg-lead+.lg-contact,
+.lg-lead+.lg-check-grid {
   margin-top: 14px;
 }
 
@@ -342,7 +342,7 @@
   margin: 0;
 }
 
-.lg-callout-body p + p {
+.lg-callout-body p+p {
   margin-top: 4px;
 }
 
@@ -578,6 +578,9 @@
 }
 
 @media (max-width: 767px) {
-  .lg-page { height: auto; min-height: 100vh; overflow: visible; }
+  .lg-page {
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
+  }
 }
-

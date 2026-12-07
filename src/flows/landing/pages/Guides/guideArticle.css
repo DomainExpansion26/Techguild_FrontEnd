@@ -469,7 +469,7 @@
   list-style: none;
 }
 
-.fg-check-line + .fg-check-line {
+.fg-check-line+.fg-check-line {
   margin-top: 9px;
 }
 
@@ -832,7 +832,7 @@
   font-weight: 700;
 }
 
-.fg-applicant-info > span {
+.fg-applicant-info>span {
   display: block;
   color: #94a3b8;
   font-size: 8.5px;
@@ -1055,6 +1055,7 @@
 /* ---------- responsive ---------- */
 
 @media (max-width: 1080px) {
+
   .fg-page .pub-header-inner,
   .fg-wrap {
     padding-left: 28px;
@@ -1244,6 +1245,9 @@
 }
 
 @media (max-width: 767px) {
-  .fg-page { height: auto; min-height: 100vh; overflow: visible; }
+  .fg-page {
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
+  }
 }
-

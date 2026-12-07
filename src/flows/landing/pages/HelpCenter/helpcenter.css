@@ -454,6 +454,9 @@
 }
 
 @media (max-width: 767px) {
-  .hc-page { height: auto; min-height: 100vh; overflow: visible; }
+  .hc-page {
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
+  }
 }
-

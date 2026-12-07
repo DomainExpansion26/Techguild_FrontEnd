@@ -2,7 +2,7 @@ import React, { useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { DashboardLayout, Cards, PrimaryButton, SecondaryButton } from "@/Components";
 import Icon from "@/Components/icons/Icon";
-import "./notifications.css";
+import "./Notifications.css";
 
 // using dummy data (according to Figma design) till the backend is ready — search TODO(API) to swap these out
 

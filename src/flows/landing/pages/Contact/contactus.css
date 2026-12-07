@@ -26,14 +26,12 @@
 .ctu-top {
   padding: 64px 0 96px;
   background:
-    linear-gradient(
-      180deg,
+    linear-gradient(180deg,
       #fbfdff 0%,
       #eef5fe 18%,
       #ecf3fd 30%,
       #f7faff 52%,
-      #ffffff 72%
-    );
+      #ffffff 72%);
 }
 
 /* ---------- hero ---------- */
@@ -131,7 +129,7 @@
   margin-bottom: 17px;
 }
 
-.ctu-field > span {
+.ctu-field>span {
   display: block;
   margin-bottom: 8px;
   color: #0b1220;
@@ -267,7 +265,7 @@
 }
 
 .ctu-reach-text a,
-.ctu-reach-text > span {
+.ctu-reach-text>span {
   display: block;
   color: #5b6b82;
   font-size: 13px;
@@ -464,4 +462,3 @@
     padding: 22px;
   }
 }
-
