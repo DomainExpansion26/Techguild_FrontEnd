@@ -123,6 +123,8 @@ export default function QuestBoard() {
   const titleInputRef = useRef(null);
   const descInputRef = useRef(null);
   const categoryRef = useRef(null);
+  const categoryContainerRef = useRef(null);
+  const categoryOptionRefs = useRef([]);
   const complexityRef = useRef(null);
   const budgetInputRef = useRef(null);
   const timelineInputRef = useRef(null);
@@ -639,6 +641,106 @@ export default function QuestBoard() {
       clearTimeout(coldStartTimer);
     };
   }, [isViewingQuest, viewedQuestId, questRetryCount]);
+
+  useEffect(() => {
+    if (!categoryDropdownOpen) return;
+    const handleOutsideClick = (e) => {
+      if (categoryContainerRef.current && !categoryContainerRef.current.contains(e.target)) {
+        setCategoryDropdownOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleOutsideClick);
+    return () => document.removeEventListener("mousedown", handleOutsideClick);
+  }, [categoryDropdownOpen]);
+
+  const openCategoryMenuAndFocus = (targetIndex) => {
+    const opts = createStrings.ESSENTIALS_CARD.CATEGORY_OPTIONS;
+    const currentIdx = opts.indexOf(selectedCategory);
+    const idx =
+      typeof targetIndex === "number"
+        ? Math.max(0, Math.min(opts.length - 1, targetIndex))
+        : currentIdx >= 0
+          ? currentIdx
+          : 0;
+    setCategoryDropdownOpen(true);
+    requestAnimationFrame(() => {
+      categoryOptionRefs.current[idx]?.focus();
+    });
+  };
+
+  const handleCategoryTriggerKeyDown = (e) => {
+    const opts = createStrings.ESSENTIALS_CARD.CATEGORY_OPTIONS;
+    const currentIdx = opts.indexOf(selectedCategory);
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      if (!categoryDropdownOpen) {
+        openCategoryMenuAndFocus(currentIdx >= 0 ? currentIdx : 0);
+      } else {
+        categoryOptionRefs.current[(currentIdx + 1) % opts.length]?.focus();
+      }
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      if (!categoryDropdownOpen) {
+        openCategoryMenuAndFocus(currentIdx >= 0 ? currentIdx : opts.length - 1);
+      } else {
+        categoryOptionRefs.current[(currentIdx - 1 + opts.length) % opts.length]?.focus();
+      }
+    } else if (e.key === "Home") {
+      e.preventDefault();
+      openCategoryMenuAndFocus(0);
+    } else if (e.key === "End") {
+      e.preventDefault();
+      openCategoryMenuAndFocus(opts.length - 1);
+    } else if (e.key === "Escape" && categoryDropdownOpen) {
+      e.preventDefault();
+      setCategoryDropdownOpen(false);
+      categoryRef.current?.focus();
+    }
+  };
+
+  const handleCategoryOptionKeyDown = (e, idx) => {
+    const opts = createStrings.ESSENTIALS_CARD.CATEGORY_OPTIONS;
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      categoryOptionRefs.current[(idx + 1) % opts.length]?.focus();
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      categoryOptionRefs.current[(idx - 1 + opts.length) % opts.length]?.focus();
+    } else if (e.key === "Home") {
+      e.preventDefault();
+      categoryOptionRefs.current[0]?.focus();
+    } else if (e.key === "End") {
+      e.preventDefault();
+      categoryOptionRefs.current[opts.length - 1]?.focus();
+    } else if (e.key === "Escape") {
+      e.preventDefault();
+      setCategoryDropdownOpen(false);
+      categoryRef.current?.focus();
+    } else if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      setSelectedCategory(opts[idx]);
+      setCategoryDropdownOpen(false);
+      categoryRef.current?.focus();
+    }
+  };
+
+  const handleRadioGroupKeyDown = (e, items, currentIndex, onSelect) => {
+    let nextIdx = null;
+    if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+      nextIdx = (currentIndex + 1) % items.length;
+    } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+      nextIdx = (currentIndex - 1 + items.length) % items.length;
+    } else if (e.key === "Home") {
+      nextIdx = 0;
+    } else if (e.key === "End") {
+      nextIdx = items.length - 1;
+    }
+    if (nextIdx === null) return;
+    e.preventDefault();
+    const radios = e.currentTarget.parentElement?.querySelectorAll('[role="radio"]');
+    onSelect(items[nextIdx], nextIdx);
+    radios?.[nextIdx]?.focus();
+  };
 
   useEffect(() => {
     if (isViewingQuest && location.state?.justPublished) {
@@ -1276,6 +1378,8 @@ export default function QuestBoard() {
                       <input
                         ref={titleInputRef}
                         type="text"
+                        aria-invalid={Boolean(titleError)}
+                        aria-describedby={titleError ? "qc-title-error" : undefined}
                         className={`qc-text-input ${
                           titleError
                             ? "error"
@@ -1303,7 +1407,7 @@ export default function QuestBoard() {
                       ) : null}
                     </div>
                     {titleError ? (
-                      <p className="qc-error-msg">{titleError}</p>
+                      <p id="qc-title-error" role="alert" className="qc-error-msg">{titleError}</p>
                     ) : !step1Errors.title ? (
                       <p className="qc-helper-msg">{createStrings.ESSENTIALS_CARD.TITLE_VALID_MSG}</p>
                     ) : null}
@@ -1319,6 +1423,8 @@ export default function QuestBoard() {
                     </div>
                     <textarea
                       ref={descInputRef}
+                      aria-invalid={Boolean(descError)}
+                      aria-describedby={descError ? "qc-desc-error" : undefined}
                       className={`qc-textarea ${descError ? "error" : ""}`}
                       value={questDesc}
                       maxLength={createStrings.ESSENTIALS_CARD.DESC_MAX_LEN}
@@ -1330,35 +1436,45 @@ export default function QuestBoard() {
                       placeholder={createStrings.ESSENTIALS_CARD.DESC_PLACEHOLDER}
                     />
                     {descError ? (
-                      <p className="qc-error-msg">{descError}</p>
+                      <p id="qc-desc-error" role="alert" className="qc-error-msg">{descError}</p>
                     ) : (
                       <p className="qc-hint-msg">{createStrings.ESSENTIALS_CARD.DESC_HINT}</p>
                     )}
                   </div>
 
                   {/* Field 3: Category */}
-                  <div className="qc-field-group" style={{ position: "relative" }}>
-                    <label className="qc-label" style={{ display: "block", marginBottom: "6px" }}>
+                  <div ref={categoryContainerRef} className="qc-field-group" style={{ position: "relative" }}>
+                    <label id="qc-category-label" className="qc-label" style={{ display: "block", marginBottom: "6px" }}>
                       {createStrings.ESSENTIALS_CARD.CATEGORY_LABEL}
                     </label>
-                    <div
+                    <button
                       ref={categoryRef}
-                      tabIndex={-1}
+                      type="button"
                       className="qc-select-box"
+                      aria-labelledby="qc-category-label"
+                      aria-haspopup="listbox"
+                      aria-expanded={categoryDropdownOpen}
+                      aria-controls="qc-category-listbox"
+                      aria-invalid={Boolean(categoryError)}
+                      aria-describedby={categoryError ? "qc-category-error" : undefined}
                       onClick={() => {
                         markFieldTouched("category");
                         setCategoryDropdownOpen((prev) => !prev);
                       }}
+                      onKeyDown={handleCategoryTriggerKeyDown}
                     >
-                      <div className="qc-select-left">
+                      <span className="qc-select-left">
                         <Icon name="Layers" size={ICON_SIZES.DEFAULT} color="#475569" />
                         <span>{selectedCategory}</span>
-                      </div>
+                      </span>
                       <Icon name="ChevronDown" size={ICON_SIZES.MD} color="#64748b" />
-                    </div>
+                    </button>
 
                     {categoryDropdownOpen && (
                       <div
+                        id="qc-category-listbox"
+                        role="listbox"
+                        aria-labelledby="qc-category-label"
                         style={{
                           position: "absolute",
                           top: "100%",
@@ -1374,48 +1490,75 @@ export default function QuestBoard() {
                           overflowY: "auto",
                         }}
                       >
-                        {createStrings.ESSENTIALS_CARD.CATEGORY_OPTIONS.map((cat, idx) => (
-                          <div
-                            key={idx}
-                            style={{
-                              padding: "10px 14px",
-                              fontSize: "13px",
-                              cursor: "pointer",
-                              backgroundColor: selectedCategory === cat ? "#f0f5ff" : "transparent",
-                              color: selectedCategory === cat ? "#103ca4" : "#111827",
-                              fontWeight: selectedCategory === cat ? 600 : 400,
-                            }}
-                            onClick={() => {
-                              setSelectedCategory(cat);
-                              setCategoryDropdownOpen(false);
-                            }}
-                          >
-                            {cat}
-                          </div>
-                        ))}
+                        {createStrings.ESSENTIALS_CARD.CATEGORY_OPTIONS.map((cat, idx) => {
+                          const isCatSelected = selectedCategory === cat;
+                          return (
+                            <button
+                              key={idx}
+                              ref={(el) => {
+                                categoryOptionRefs.current[idx] = el;
+                              }}
+                              type="button"
+                              role="option"
+                              aria-selected={isCatSelected}
+                              className={`qc-category-option ${isCatSelected ? "selected" : ""}`}
+                              onClick={() => {
+                                setSelectedCategory(cat);
+                                setCategoryDropdownOpen(false);
+                                categoryRef.current?.focus();
+                              }}
+                              onKeyDown={(e) => handleCategoryOptionKeyDown(e, idx)}
+                            >
+                              {cat}
+                            </button>
+                          );
+                        })}
                       </div>
                     )}
                     {categoryError && (
-                      <p className="qc-error-msg">{categoryError}</p>
+                      <p id="qc-category-error" role="alert" className="qc-error-msg">{categoryError}</p>
                     )}
                   </div>
 
                   {/* Field 4: Project Complexity */}
                   <div className="qc-field-group" style={{ marginTop: "20px" }}>
-                    <label className="qc-label" style={{ display: "block", marginBottom: "12px" }}>
+                    <label id="qc-complexity-label" className="qc-label" style={{ display: "block", marginBottom: "12px" }}>
                       {createStrings.ESSENTIALS_CARD.COMPLEXITY_LABEL}
                     </label>
-                    <div ref={complexityRef} tabIndex={-1} className="qc-complexity-grid">
-                      {createStrings.ESSENTIALS_CARD.COMPLEXITIES.map((item) => {
+                    <div
+                      ref={complexityRef}
+                      tabIndex={-1}
+                      role="radiogroup"
+                      aria-labelledby="qc-complexity-label"
+                      aria-invalid={Boolean(complexityError)}
+                      aria-describedby={complexityError ? "qc-complexity-error" : undefined}
+                      className="qc-complexity-grid"
+                    >
+                      {createStrings.ESSENTIALS_CARD.COMPLEXITIES.map((item, idx) => {
                         const isSelected = selectedComplexity === item.ID;
                         return (
-                          <div
+                          <button
                             key={item.ID}
+                            type="button"
+                            role="radio"
+                            aria-checked={isSelected}
+                            tabIndex={isSelected ? 0 : -1}
                             className={`qc-complexity-card ${isSelected ? "selected" : ""}`}
                             onClick={() => {
                               setSelectedComplexity(item.ID);
                               setTouched((prev) => ({ ...prev, complexity: false }));
                             }}
+                            onKeyDown={(e) =>
+                              handleRadioGroupKeyDown(
+                                e,
+                                createStrings.ESSENTIALS_CARD.COMPLEXITIES,
+                                idx,
+                                (nextItem) => {
+                                  setSelectedComplexity(nextItem.ID);
+                                  setTouched((prev) => ({ ...prev, complexity: false }));
+                                }
+                              )
+                            }
                           >
                             <div className="qc-complexity-icon">
                               <Icon
@@ -1426,12 +1569,12 @@ export default function QuestBoard() {
                             </div>
                             <h4 className="qc-complexity-title">{item.TITLE}</h4>
                             <p className="qc-complexity-desc">{item.DESCRIPTION}</p>
-                          </div>
+                          </button>
                         );
                       })}
                     </div>
                     {complexityError && (
-                      <p className="qc-error-msg">{complexityError}</p>
+                      <p id="qc-complexity-error" role="alert" className="qc-error-msg">{complexityError}</p>
                     )}
                   </div>
                 </Cards>
@@ -1535,6 +1678,8 @@ export default function QuestBoard() {
                       ref={budgetInputRef}
                       type="text"
                       inputMode="numeric"
+                      aria-invalid={Boolean(budgetError)}
+                      aria-describedby={budgetError ? "qc-budget-error" : undefined}
                       className={`qc-budget-input ${budgetError ? "error" : ""}`}
                       value={budgetVal}
                       onChange={(e) => {
@@ -1545,29 +1690,44 @@ export default function QuestBoard() {
                       onBlur={() => markFieldTouched("budget")}
                     />
                     {budgetError && (
-                      <p className="qc-error-msg">{budgetError}</p>
+                      <p id="qc-budget-error" role="alert" className="qc-error-msg">{budgetError}</p>
                     )}
 
                     {/* Estimated Budget Range Box */}
                     <div className="qc-range-box">
-                      <div className="qc-range-title">
+                      <div id="qc-range-label" className="qc-range-title">
                         {step2Strings.BUDGET_SECTION.RANGE_TITLE}
                       </div>
-                      <div className="qc-range-grid">
-                        {step2Strings.BUDGET_SECTION.RANGES.map((item) => {
+                      <div role="radiogroup" aria-labelledby="qc-range-label" className="qc-range-grid">
+                        {step2Strings.BUDGET_SECTION.RANGES.map((item, idx) => {
                           const isSel = selectedRange === item.id;
                           return (
-                            <div
+                            <button
                               key={item.id}
+                              type="button"
+                              role="radio"
+                              aria-checked={isSel}
+                              tabIndex={isSel ? 0 : -1}
                               className={`qc-range-item ${isSel ? "selected" : ""}`}
                               onClick={() => {
                                 setSelectedRange(item.id);
                                 setTouched((prev) => ({ ...prev, budget: false }));
                               }}
+                              onKeyDown={(e) =>
+                                handleRadioGroupKeyDown(
+                                  e,
+                                  step2Strings.BUDGET_SECTION.RANGES,
+                                  idx,
+                                  (nextItem) => {
+                                    setSelectedRange(nextItem.id);
+                                    setTouched((prev) => ({ ...prev, budget: false }));
+                                  }
+                                )
+                              }
                             >
                               <div className="qc-range-item-title">{item.title}</div>
                               <div className="qc-range-item-sub">{item.range}</div>
-                            </div>
+                            </button>
                           );
                         })}
                       </div>
@@ -1592,6 +1752,8 @@ export default function QuestBoard() {
                         ref={timelineInputRef}
                         type="text"
                         inputMode="numeric"
+                        aria-invalid={Boolean(timelineError)}
+                        aria-describedby={timelineError ? "qc-timeline-error" : undefined}
                         className={`qc-timeline-input ${timelineError ? "error" : ""}`}
                         value={timelineDays}
                         onChange={(e) => {
@@ -1605,25 +1767,47 @@ export default function QuestBoard() {
                       </div>
                     </div>
                     {timelineError && (
-                      <p className="qc-error-msg">{timelineError}</p>
+                      <p id="qc-timeline-error" role="alert" className="qc-error-msg">{timelineError}</p>
                     )}
 
                     {/* Day Pill Chips */}
-                    <div className="qc-chips-row">
+                    <div
+                      role="radiogroup"
+                      aria-label={step2Strings.TIMELINE_SECTION.LABEL}
+                      className="qc-chips-row"
+                    >
                       {step2Strings.TIMELINE_SECTION.DAY_OPTIONS.map((opt, idx) => {
                         const num = opt.split(" ")[0];
                         const isSel = timelineDays === num;
+                        const hasMatchingChip = step2Strings.TIMELINE_SECTION.DAY_OPTIONS.some(
+                          (o) => o.split(" ")[0] === timelineDays
+                        );
                         return (
-                          <div
+                          <button
                             key={idx}
+                            type="button"
+                            role="radio"
+                            aria-checked={isSel}
+                            tabIndex={isSel || (!hasMatchingChip && idx === 0) ? 0 : -1}
                             className={`qc-day-chip ${isSel ? "selected" : ""}`}
                             onClick={() => {
                               setTimelineDays(num);
                               setTouched((prev) => ({ ...prev, timeline: false }));
                             }}
+                            onKeyDown={(e) =>
+                              handleRadioGroupKeyDown(
+                                e,
+                                step2Strings.TIMELINE_SECTION.DAY_OPTIONS,
+                                idx,
+                                (nextOpt) => {
+                                  setTimelineDays(nextOpt.split(" ")[0]);
+                                  setTouched((prev) => ({ ...prev, timeline: false }));
+                                }
+                              )
+                            }
                           >
                             {opt}
-                          </div>
+                          </button>
                         );
                       })}
                     </div>
@@ -1643,21 +1827,44 @@ export default function QuestBoard() {
 
                   {/* Section 3: Quest Type */}
                   <div>
-                    <h3 className="qc-section-heading">
+                    <h3 id="qc-quest-type-label" className="qc-section-heading">
                       {step2Strings.QUEST_TYPE_SECTION.TITLE}
                     </h3>
 
-                    <div ref={questTypeRef} tabIndex={-1} className="qc-type-grid">
-                      {step2Strings.QUEST_TYPE_SECTION.TYPES.map((t) => {
+                    <div
+                      ref={questTypeRef}
+                      tabIndex={-1}
+                      role="radiogroup"
+                      aria-labelledby="qc-quest-type-label"
+                      aria-invalid={Boolean(questTypeError)}
+                      aria-describedby={questTypeError ? "qc-quest-type-error" : undefined}
+                      className="qc-type-grid"
+                    >
+                      {step2Strings.QUEST_TYPE_SECTION.TYPES.map((t, idx) => {
                         const isSel = selectedQuestType === t.id;
                         return (
-                          <div
+                          <button
                             key={t.id}
+                            type="button"
+                            role="radio"
+                            aria-checked={isSel}
+                            tabIndex={isSel ? 0 : -1}
                             className={`qc-type-card ${isSel ? "selected" : ""}`}
                             onClick={() => {
                               setSelectedQuestType(t.id);
                               setTouched((prev) => ({ ...prev, questType: false }));
                             }}
+                            onKeyDown={(e) =>
+                              handleRadioGroupKeyDown(
+                                e,
+                                step2Strings.QUEST_TYPE_SECTION.TYPES,
+                                idx,
+                                (nextType) => {
+                                  setSelectedQuestType(nextType.id);
+                                  setTouched((prev) => ({ ...prev, questType: false }));
+                                }
+                              )
+                            }
                           >
                             <div className="qc-type-card-top">
                               <div className={`qc-type-icon-box ${t.id === "emergency" ? "emergency" : t.id === "long-term" ? "longterm" : "standard"}`}>
@@ -1678,12 +1885,12 @@ export default function QuestBoard() {
                             </div>
                             <h4 className="qc-type-title">{t.title}</h4>
                             <p className="qc-type-desc">{t.description}</p>
-                          </div>
+                          </button>
                         );
                       })}
                     </div>
                     {questTypeError && (
-                      <p className="qc-error-msg">{questTypeError}</p>
+                      <p id="qc-quest-type-error" role="alert" className="qc-error-msg">{questTypeError}</p>
                     )}
                   </div>
                 </Cards>
@@ -2108,8 +2315,9 @@ export default function QuestBoard() {
                     <h4 className="qc-side-header-title">{step4Strings.ACTIONS_CARD.TITLE}</h4>
                     <div className="qc-actions-list">
                       {step4Strings.ACTIONS_CARD.ITEMS.map((act, idx) => (
-                        <div
+                        <button
                           key={act.id || idx}
+                          type="button"
                           className="qc-action-row-item"
                           onClick={() => {
                             if (act.id === "view-quest") {
@@ -2130,7 +2338,7 @@ export default function QuestBoard() {
                             <span>{act.label}</span>
                           </div>
                           <Icon name="ChevronRight" size={ICON_SIZES.XS} color="#94a3b8" />
-                        </div>
+                        </button>
                       ))}
                     </div>
                   </Cards>

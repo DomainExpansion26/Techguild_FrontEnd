@@ -721,9 +721,36 @@
   align-items: center;
   justify-content: space-between;
   background: #ffffff;
+  font: inherit;
+  color: inherit;
+  text-align: left;
   cursor: pointer;
   box-sizing: border-box;
   user-select: none;
+}
+
+.qc-category-option {
+  width: 100%;
+  border: none;
+  background: transparent;
+  padding: 10px 14px;
+  font: inherit;
+  font-size: 13px;
+  color: #111827;
+  text-align: left;
+  cursor: pointer;
+  display: block;
+  box-sizing: border-box;
+}
+
+.qc-category-option:hover {
+  background-color: #f8fafc;
+}
+
+.qc-category-option.selected {
+  background-color: #f0f5ff;
+  color: #103ca4;
+  font-weight: 600;
 }
 
 .qc-select-left {
@@ -742,12 +769,17 @@
 }
 
 .qc-complexity-card {
+  width: 100%;
   border: 2px solid #C3C5D8 !important;
   border-radius: 10px;
   padding: 16px 14px;
   min-height: 125px;
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  font: inherit;
+  color: inherit;
   background: #ffffff !important;
   background-color: #ffffff !important;
   cursor: pointer;
@@ -1144,11 +1176,14 @@
 }
 
 .qc-range-item {
+  width: 100%;
   border: 2px solid #e2e8f0;
   border-radius: 10px;
   padding: 12px 14px;
   text-align: center;
   background: #ffffff;
+  font: inherit;
+  color: inherit;
   cursor: pointer;
   user-select: none;
   box-sizing: border-box;
@@ -1240,6 +1275,7 @@
   border-radius: 9999px;
   border: 2px solid #cbd5e1;
   background: #ffffff;
+  font: inherit;
   font-size: 12px;
   font-weight: 600;
   color: #475569;
@@ -1274,10 +1310,14 @@
 }
 
 .qc-type-card {
+  width: 100%;
   border: 2px solid #e2e8f0;
   border-radius: 10px;
   padding: 18px 16px 20px 16px;
   background: #ffffff;
+  font: inherit;
+  color: inherit;
+  text-align: left;
   cursor: pointer;
   display: flex;
   flex-direction: column;
@@ -2772,6 +2812,12 @@
 }
 
 .qc-action-row-item {
+  width: 100%;
+  border: none;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  text-align: left;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -3890,4 +3936,15 @@
   .qc-skills-add-btn {
     width: 100%;
   }
+}
+
+.qc-select-box:focus-visible,
+.qc-category-option:focus-visible,
+.qc-complexity-card:focus-visible,
+.qc-range-item:focus-visible,
+.qc-day-chip:focus-visible,
+.qc-type-card:focus-visible,
+.qc-action-row-item:focus-visible {
+  outline: 2px solid #103ca4;
+  outline-offset: 2px;
 }
