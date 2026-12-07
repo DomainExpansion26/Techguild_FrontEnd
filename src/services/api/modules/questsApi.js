@@ -8,6 +8,11 @@ export const questsApi = {
     return apiClient.get(ENDPOINTS.QUESTS.BASE, { params });
   },
 
+  // List logged-in client's own quests (currently backed by task-management active quests)
+  getClientQuests: async (params = {}) => {
+    return apiClient.get(ENDPOINTS.CLIENT_TASK_MANAGEMENT.ACTIVE_QUESTS, { params });
+  },
+
   // Create a quest draft (client only)
   createQuest: async (questData) => {
     return apiClient.post(ENDPOINTS.QUESTS.BASE, questData);

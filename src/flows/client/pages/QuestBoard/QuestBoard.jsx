@@ -34,20 +34,19 @@ const questSlugStepMap = {
 };
 
 const MY_QUEST_STATUS_TABS = [
-  { label: "All", value: "" },
-  { label: "Draft", value: "draft" },
-  { label: "Open", value: "open" },
-  { label: "In Progress", value: "in_progress" },
+  { label: "All", value: "all" },
+  { label: "Active", value: "active" },
   { label: "Completed", value: "completed" },
-  { label: "Cancelled", value: "cancelled" },
+  { label: "Closed", value: "closed" },
 ];
 
 const MY_QUEST_SORT_OPTIONS = [
-  { label: "Newest", value: "newest" },
-  { label: "Budget: High to Low", value: "budget_desc" },
-  { label: "Budget: Low to High", value: "budget_asc" },
-  { label: "Emergency First", value: "emergency_first" },
+  { label: "Newest", value: "default" },
+  { label: "Due Soon", value: "due_soon" },
+  { label: "Priority", value: "priority" },
 ];
+
+const fetchClientQuestsList = (params) => questsApi.getClientQuests(params);
 
 export default function QuestBoard() {
   const navigate = useNavigate();
@@ -140,15 +139,12 @@ export default function QuestBoard() {
   // Screen 1 (My Quests) State
   const [myQuests, setMyQuests] = useState([]);
   const [myQuestsLoading, setMyQuestsLoading] = useState(false);
-  const [myQuestsLoadingMore, setMyQuestsLoadingMore] = useState(false);
   const [myQuestsError, setMyQuestsError] = useState(null);
   const [myQuestsColdStart, setMyQuestsColdStart] = useState(false);
-  const [myQuestsHasMore, setMyQuestsHasMore] = useState(false);
-  const [myQuestsCursor, setMyQuestsCursor] = useState(null);
-  const [questStatusTab, setQuestStatusTab] = useState("");
+  const [questStatusTab, setQuestStatusTab] = useState("all");
   const [questSearchInput, setQuestSearchInput] = useState("");
   const [debouncedQuestSearch, setDebouncedQuestSearch] = useState("");
-  const [questSort, setQuestSort] = useState("newest");
+  const [questSort, setQuestSort] = useState("default");
   const [myQuestsRefreshKey, setMyQuestsRefreshKey] = useState(0);
   const [cancelModalQuest, setCancelModalQuest] = useState(null);
   const [cancelReason, setCancelReason] = useState("");
@@ -697,25 +693,10 @@ export default function QuestBoard() {
     return () => clearTimeout(timer);
   }, [questSearchInput]);
 
-  const getCurrentClientId = () => {
-    try {
-      const raw = localStorage.getItem("techguild_user");
-      if (!raw) return null;
-      const parsed = JSON.parse(raw);
-      return parsed?.id || parsed?.user_id || null;
-    } catch {
-      return null;
-    }
-  };
-
-  const fetchMyQuests = async ({ cursor = null, append = false } = {}) => {
+  const fetchMyQuests = async () => {
     const reqId = ++myQuestsRequestIdRef.current;
-    if (append) {
-      setMyQuestsLoadingMore(true);
-    } else {
-      setMyQuestsLoading(true);
-      setMyQuestsError(null);
-    }
+    setMyQuestsLoading(true);
+    setMyQuestsError(null);
     setMyQuestsColdStart(false);
 
     const coldStartTimer = setTimeout(() => {
@@ -726,14 +707,11 @@ export default function QuestBoard() {
 
     try {
       const params = {
-        limit: 10,
+        status: questStatusTab,
         sort: questSort,
       };
-      if (questStatusTab) params.status = questStatusTab;
-      if (debouncedQuestSearch) params.search = debouncedQuestSearch;
-      if (cursor) params.cursor = cursor;
 
-      const res = await questsApi.getQuests(params);
+      const res = await fetchClientQuestsList(params);
       if (myQuestsRequestIdRef.current !== reqId) return;
 
       const list = Array.isArray(res?.quests)
@@ -743,36 +721,25 @@ export default function QuestBoard() {
           : Array.isArray(res?.data)
             ? res.data
             : [];
-      const currentClientId = getCurrentClientId();
-      const filteredList = currentClientId
-        ? list.filter((q) => !q.client_id || q.client_id === currentClientId)
-        : list;
 
-      setMyQuests((prev) => (append ? [...prev, ...filteredList] : filteredList));
-      setMyQuestsHasMore(Boolean(res?.has_more && res?.next_cursor));
-      setMyQuestsCursor(res?.next_cursor || null);
+      setMyQuests(list);
     } catch (err) {
       if (myQuestsRequestIdRef.current !== reqId) return;
-      if (!append) {
-        setMyQuestsError(err?.message || "Failed to load quests.");
-      } else {
-        dispatch(showSnackbar({ message: err?.message || "Failed to load more quests.", type: "error" }));
-      }
+      setMyQuestsError(err?.message || "Failed to load quests.");
     } finally {
       clearTimeout(coldStartTimer);
       if (myQuestsRequestIdRef.current === reqId) {
         setMyQuestsColdStart(false);
         setMyQuestsLoading(false);
-        setMyQuestsLoadingMore(false);
       }
     }
   };
 
   useEffect(() => {
     if (isViewingQuest || isCreating) return;
-    fetchMyQuests({ append: false });
+    fetchMyQuests();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isViewingQuest, isCreating, questStatusTab, debouncedQuestSearch, questSort, myQuestsRefreshKey]);
+  }, [isViewingQuest, isCreating, questStatusTab, questSort, myQuestsRefreshKey]);
 
   const closeCancelModal = () => {
     setCancelModalQuest(null);
@@ -828,8 +795,9 @@ export default function QuestBoard() {
     if (!cancelModalQuest || isCancellingQuest) return;
     setIsCancellingQuest(true);
     try {
+      const targetId = cancelModalQuest.quest_id || cancelModalQuest.id;
       const payload = cancelReason.trim() ? { reason: cancelReason.trim() } : {};
-      await questsApi.rejectQuest(cancelModalQuest.id, payload);
+      await questsApi.rejectQuest(targetId, payload);
       dispatch(showSnackbar({ message: "Quest cancelled successfully.", type: "success" }));
       closeCancelModal();
       setMyQuestsRefreshKey((k) => k + 1);
@@ -1523,7 +1491,7 @@ export default function QuestBoard() {
                   const isActive = questStatusTab === tab.value;
                   return (
                     <button
-                      key={tab.value || "all"}
+                      key={tab.value}
                       type="button"
                       role="tab"
                       aria-selected={isActive}
@@ -1535,69 +1503,102 @@ export default function QuestBoard() {
                   );
                 })}
               </div>
+              <p className="qb-hint-msg" style={{ marginTop: "-6px", marginBottom: "14px" }}>
+                Draft quests are not listed here yet.
+              </p>
 
-              {myQuestsLoading ? (
-                <div className="vq-state-card">
-                  <h3 className="vq-state-title">Loading your quests...</h3>
-                  <p className="vq-state-desc">Fetching your quest list.</p>
-                  {myQuestsColdStart && (
-                    <p className="qc-cold-start-msg">{createStrings.ACTIONS.COLD_START_NOTICE}</p>
-                  )}
-                </div>
-              ) : myQuestsError ? (
-                <div className="vq-state-card">
-                  <h3 className="vq-state-title">Unable to Load Quests</h3>
-                  <p className="vq-state-desc">{myQuestsError}</p>
-                  <button
-                    type="button"
-                    className="qb-mq-action-btn primary"
-                    onClick={() => setMyQuestsRefreshKey((k) => k + 1)}
-                  >
-                    Retry
-                  </button>
-                </div>
-              ) : myQuests.length === 0 ? (
-                <div className="vq-state-card">
-                  <h3 className="vq-state-title">You have no quests yet</h3>
-                  <p className="vq-state-desc">
-                    {questStatusTab || debouncedQuestSearch
-                      ? "No quests match your current filter or search."
-                      : "Create your first quest to start receiving proposals from verified talent."}
-                  </p>
-                  <button
-                    type="button"
-                    className="qb-mq-action-btn primary"
-                    onClick={handleStartCreating}
-                  >
-                    Create Quest
-                  </button>
-                </div>
-              ) : (
-                <>
+              {(() => {
+                const visibleQuests = debouncedQuestSearch
+                  ? myQuests.filter((q) =>
+                      String(q.title || "")
+                        .toLowerCase()
+                        .includes(debouncedQuestSearch.toLowerCase())
+                    )
+                  : myQuests;
+
+                if (myQuestsLoading) {
+                  return (
+                    <div className="vq-state-card">
+                      <h3 className="vq-state-title">Loading your quests...</h3>
+                      <p className="vq-state-desc">Fetching your quest list.</p>
+                      {myQuestsColdStart && (
+                        <p className="qc-cold-start-msg">{createStrings.ACTIONS.COLD_START_NOTICE}</p>
+                      )}
+                    </div>
+                  );
+                }
+                if (myQuestsError) {
+                  return (
+                    <div className="vq-state-card">
+                      <h3 className="vq-state-title">Unable to Load Quests</h3>
+                      <p className="vq-state-desc">{myQuestsError}</p>
+                      <button
+                        type="button"
+                        className="qb-mq-action-btn primary"
+                        onClick={() => setMyQuestsRefreshKey((k) => k + 1)}
+                      >
+                        Retry
+                      </button>
+                    </div>
+                  );
+                }
+                if (visibleQuests.length === 0) {
+                  return (
+                    <div className="vq-state-card">
+                      <h3 className="vq-state-title">You have no quests yet</h3>
+                      <p className="vq-state-desc">
+                        {questStatusTab !== "all" || debouncedQuestSearch
+                          ? "No quests match your current filter or search."
+                          : "Create your first quest to start receiving proposals from verified talent."}
+                      </p>
+                      <button
+                        type="button"
+                        className="qb-mq-action-btn primary"
+                        onClick={handleStartCreating}
+                      >
+                        Create Quest
+                      </button>
+                    </div>
+                  );
+                }
+
+                return (
                   <div className="qb-mq-list">
-                    {myQuests.map((item) => {
+                    {visibleQuests.map((item) => {
+                      const itemQuestId = item.quest_id || item.id;
                       const statusKey = String(item.status || "").toLowerCase();
-                      const statusLabel = statusKey
-                        ? statusKey.replace(/_/g, " ")
-                        : "unknown";
+                      const statusLabel = statusKey ? statusKey.replace(/_/g, " ") : "unknown";
+                      const budgetValNum =
+                        item.budget != null
+                          ? Number(item.budget)
+                          : item.budget_inr != null
+                            ? Number(item.budget_inr)
+                            : null;
                       const budgetText =
-                        item.budget_inr != null
-                          ? `₹${Math.round(Number(item.budget_inr)).toLocaleString("en-IN")}`
+                        budgetValNum != null && Number.isFinite(budgetValNum)
+                          ? `₹${Math.round(budgetValNum).toLocaleString("en-IN")}`
                           : "—";
                       const timelineText =
-                        item.timeline_days != null ? `${item.timeline_days} Days` : "—";
-                      const createdText = item.created_at
-                        ? new Date(item.created_at).toLocaleDateString("en-US", {
+                        item.days_left != null
+                          ? `${item.days_left} Days left`
+                          : item.timeline_days != null
+                            ? `${item.timeline_days} Days`
+                            : "—";
+                      const dateSource = item.starts_on || item.created_at;
+                      const dateText = dateSource
+                        ? new Date(dateSource).toLocaleDateString("en-US", {
                             month: "short",
                             day: "numeric",
                             year: "numeric",
                           })
                         : "—";
                       const canEdit = statusKey === "draft";
-                      const canCancel = statusKey !== "cancelled" && statusKey !== "completed";
+                      const canCancel =
+                        Boolean(statusKey) &&
+                        !["cancelled", "completed", "closed"].includes(statusKey);
 
                       return (
-                        <div key={item.id} className="qb-mq-card">
+                        <div key={itemQuestId} className="qb-mq-card">
                           <div className="qb-mq-card-main">
                             <div className="qb-mq-card-top">
                               <h3 className="qb-mq-card-title">{item.title || "Untitled Quest"}</h3>
@@ -1606,17 +1607,19 @@ export default function QuestBoard() {
                             <div className="qb-mq-meta">
                               <span>Budget: {budgetText}</span>
                               <span>Timeline: {timelineText}</span>
-                              <span>Created: {createdText}</span>
+                              <span>Starts: {dateText}</span>
                             </div>
                           </div>
                           <div className="qb-mq-actions">
-                            <button
-                              type="button"
-                              className="qb-mq-action-btn primary"
-                              onClick={() => goToViewQuest(item.id)}
-                            >
-                              View
-                            </button>
+                            {itemQuestId && (
+                              <button
+                                type="button"
+                                className="qb-mq-action-btn primary"
+                                onClick={() => goToViewQuest(itemQuestId)}
+                              >
+                                View
+                              </button>
+                            )}
                             {canEdit && (
                               <button
                                 type="button"
@@ -1629,7 +1632,7 @@ export default function QuestBoard() {
                                 Edit
                               </button>
                             )}
-                            {canCancel && (
+                            {canCancel && itemQuestId && (
                               <button
                                 type="button"
                                 className="qb-mq-action-btn danger"
@@ -1646,21 +1649,8 @@ export default function QuestBoard() {
                       );
                     })}
                   </div>
-
-                  {myQuestsHasMore && myQuestsCursor && (
-                    <div className="qb-mq-load-more-row">
-                      <button
-                        type="button"
-                        className="qb-mq-load-more-btn"
-                        disabled={myQuestsLoadingMore}
-                        onClick={() => fetchMyQuests({ cursor: myQuestsCursor, append: true })}
-                      >
-                        {myQuestsLoadingMore ? "Loading..." : "Load More"}
-                      </button>
-                    </div>
-                  )}
-                </>
-              )}
+                );
+              })()}
             </section>
 
             {cancelModalQuest && (
@@ -1684,6 +1674,7 @@ export default function QuestBoard() {
                     className="qb-modal-input"
                     aria-label="Cancellation reason (optional)"
                     placeholder="Reason for cancellation (optional)"
+                    maxLength={1000}
                     value={cancelReason}
                     onChange={(e) => setCancelReason(e.target.value)}
                     disabled={isCancellingQuest}
