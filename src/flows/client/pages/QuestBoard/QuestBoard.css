@@ -3797,3 +3797,97 @@
 .vq-workspace-btn:hover {
   background: #0d3188;
 }
+
+@media (max-width: 1024px) {
+  .qc-review-4col-grid,
+  .qc-details-metrics-grid,
+  .qc-whats-next-grid,
+  .vq-metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .vq-main-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .qc-review-field-val,
+  .qc-review-desc-text,
+  .qc-preview-title,
+  .qc-details-title,
+  .vq-title,
+  .vq-overview-desc,
+  .vq-bottom-title,
+  .vq-state-title,
+  .vq-state-desc {
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 640px) {
+  .qc-review-4col-grid,
+  .qc-details-metrics-grid,
+  .qc-whats-next-grid,
+  .vq-metrics-grid,
+  .qc-review-fields-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .qc-published-bottom-bar,
+  .vq-bottom-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .vq-bottom-bar {
+    padding: 14px 16px;
+  }
+
+  .qc-published-left-actions,
+  .vq-bottom-right {
+    flex-direction: column;
+    width: 100%;
+    gap: 10px;
+  }
+
+  .qc-published-view-btn,
+  .qc-published-dash-btn,
+  .qc-published-create-btn,
+  .vq-edit-btn,
+  .vq-workspace-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .vq-header-row,
+  .qc-details-header-row,
+  .qc-preview-top-row,
+  .qc-preview-bottom-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .vq-header-right {
+    align-items: flex-start;
+  }
+
+  .vq-state-card {
+    padding: 28px 16px;
+  }
+
+  .vq-snackbar {
+    min-width: 0;
+    left: 16px;
+    right: 16px;
+    max-width: none;
+  }
+
+  .qc-skills-input-wrapper {
+    min-width: 0;
+  }
+
+  .qc-skills-add-btn {
+    width: 100%;
+  }
+}
