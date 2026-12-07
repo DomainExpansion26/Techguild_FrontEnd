@@ -6,6 +6,7 @@ import Icon from "@/Components/icons/Icon";
 import WalletSvg from "@/assets/icons/wallet.svg?react";
 import { INDIVIDUAL_FINANCE_SUBMENU_ITEMS } from "@/constants/navigation";
 import { ICON_SIZES } from "@/constants/sizes";
+import { triggerReceiptDownload } from "@/services/api";
 import "./earnings.css";
 
 /* Local icon wrapper — finance flow only (shared Components left untouched).
@@ -586,12 +587,18 @@ const TXN_DETAIL = {
 
 function TxnDetailPanel({ txnId, onBack, flash }) {
   const d = TXN_DETAIL;
-  void txnId;
+  const targetTxnId = txnId || d.id;
+
+  const handleDownloadReceipt = () => {
+    triggerReceiptDownload({ ...d, id: targetTxnId }, "seller");
+    flash("Receipt download started.");
+  };
+
   return (
     <div className="ind-finance-inner txn-detail-page">
       <div className="ind-fin-head">
         <div><h1 className="ind-fin-title">Transaction Details</h1><p className="ind-fin-sub">View complete information about this transaction.</p></div>
-        <button type="button" className="ind-outline-btn" onClick={() => flash("Receipt download started.")}><FinIcon name="Download" size={ICON_SIZES.XS} color="#1D4ED8" stroke="#1D4ED8" fill="none" /> Download Receipt</button>
+        <button type="button" className="ind-outline-btn" onClick={handleDownloadReceipt}><FinIcon name="Download" size={ICON_SIZES.XS} color="#1D4ED8" stroke="#1D4ED8" fill="none" /> Download Receipt</button>
       </div>
       <div className="txn-detail-grid">
         <div className="ind-card txn-info">

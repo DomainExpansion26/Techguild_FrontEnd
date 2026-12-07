@@ -6,6 +6,12 @@ import Icon from "@/Components/icons/Icon";
 import { FINANCE_SUBMENU_ITEMS } from "@/constants/navigation";
 import { ICON_SIZES } from "@/constants/sizes";
 import { showSnackbar } from "@/store";
+import {
+  openRazorpayCheckout,
+  payoutMethodApi,
+  razorpayPaymentsApi,
+  triggerReceiptDownload,
+} from "@/services/api";
 import "./Payouts.css";
 
 /* Icon tones follow the client-profile pattern (whole_Profile hiringStats):
@@ -637,6 +643,10 @@ function buildTxnDetail(t) {
 }
 
 function TxnDetail({ detail, onBack }) {
+  const handleDownloadReceipt = () => {
+    triggerReceiptDownload(detail, "customer");
+  };
+
   return (
     <div className="txn-detail-wrap">
       <div className="txn-detail-title-row">
@@ -644,7 +654,7 @@ function TxnDetail({ detail, onBack }) {
           <h1 className="finance-title txn-detail-title">Transaction Details</h1>
           <p className="txn-subtitle">View complete information about this transaction.</p>
         </div>
-        <button type="button" className="txn-outline-btn">
+        <button type="button" className="txn-outline-btn" onClick={handleDownloadReceipt}>
           <Icon name="Download" size={ICON_SIZES.SM} color="#1D4ED8" stroke="#1D4ED8" fill="none" />
           Download Receipt
         </button>
@@ -1634,7 +1644,7 @@ export default function Payouts() {
     }
   };
 
-  const handleBankVerify = () => {
+  const handleBankVerify = async () => {
     const ctx = verifyCtx;
     setVerifyCtx(null);
     const stored = ctx.bankId ? banks.find((b) => b.id === ctx.bankId) : null;
@@ -1654,6 +1664,14 @@ export default function Payouts() {
       return;
     }
     if (ctx.payload) {
+      await payoutMethodApi.initiateVerification({
+        method: "bank",
+        bank: {
+          accountHolder: ctx.payload.bank,
+          accountNumber: ctx.payload.number,
+          ifscCode: ctx.payload.ifsc,
+        },
+      });
       const last4 = ctx.payload.number.replace(/\D/g, "").slice(-4);
       setBanks((prev) => [
         ...prev,
@@ -1679,6 +1697,11 @@ export default function Payouts() {
 
   const handleAddSave = (payload) => {
     setAddTab(null);
+    if (payload.kind === "upi") {
+      payoutMethodApi.initiateVerification({ method: "upi", upi: { upiId: payload.handle } });
+    } else if (payload.kind === "card") {
+      payoutMethodApi.initiateVerification({ method: "card", card: { cardName: payload.title } });
+    }
     startVerify({ kind: payload.kind, payload, bankId: null });
   };
 
@@ -1697,12 +1720,57 @@ export default function Payouts() {
     setChooseOpen(true);
   };
 
-  const handleReviewContinue = () => {
+  const handleReviewContinue = async () => {
     const method = [...banks, ...upis].find((x) => x.id === chosenId);
     setReviewOpen(false);
+    let snackMessage = `Milestone payment initiated with ${method ? method.bank || method.handle : "selected method"}.`;
+    let snackType = "success";
+
+    try {
+      if (pendingPay?.questId && pendingPay?.milestoneId) {
+        const res = await razorpayPaymentsApi.fundMilestone(
+          pendingPay.questId,
+          pendingPay.milestoneId,
+          { payment_method_id: method?.id }
+        );
+        const fundData = res?.data || res;
+        if (
+          fundData?.provider_order_id &&
+          (fundData?.client_key_id || import.meta.env.VITE_RAZORPAY_KEY_ID)
+        ) {
+          const checkoutRes = await openRazorpayCheckout({
+            keyId: fundData.client_key_id,
+            orderId: fundData.provider_order_id,
+            amountPaise: fundData.client_charged_minor,
+            currency: fundData.currency || "INR",
+            description: `${pendingPay?.project} · ${pendingPay?.milestone}`,
+          });
+          const confirmRes = await razorpayPaymentsApi.confirmMilestoneFunding(
+            pendingPay.questId,
+            pendingPay.milestoneId,
+            {
+              razorpay_order_id: checkoutRes.razorpay_order_id,
+              razorpay_payment_id: checkoutRes.razorpay_payment_id,
+              razorpay_signature: checkoutRes.razorpay_signature,
+            }
+          );
+          snackMessage =
+            confirmRes?.message ||
+            "Milestone funded successfully. Funds held in escrow.";
+        } else if (fundData?.message) {
+          snackMessage = fundData.message;
+        }
+      }
+    } catch (err) {
+      if (err?.status && err.status !== 404 && err.status !== 501) {
+        snackMessage = err.message || "Payment failed. Please try again.";
+        snackType = "error";
+      }
+    }
+
     dispatch(showSnackbar({
-      message: `Milestone payment initiated with ${method ? method.bank || method.handle : "selected method"}.`,
-      type: "success",
+      message: snackMessage,
+      type: snackType,
     }));
   };
 
