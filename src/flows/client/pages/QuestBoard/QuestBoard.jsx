@@ -53,18 +53,21 @@ export default function QuestBoard() {
   let isCreating = false;
   let isViewingQuest = false;
   let currentStep = 1;
+  let viewedQuestId = null;
 
   if (isCreateRoute) {
     isCreating = true;
     currentStep = questSlugStepMap[rawParam] || 1;
   } else if (isViewRoute) {
     isViewingQuest = true;
+    viewedQuestId = rawParam || null;
   } else if (rawParam) {
     if (questSlugStepMap[rawParam]) {
       isCreating = true;
       currentStep = questSlugStepMap[rawParam];
     } else {
       isViewingQuest = true;
+      viewedQuestId = rawParam;
     }
   }
 
@@ -110,6 +113,13 @@ export default function QuestBoard() {
   const [draftQuestId, setDraftQuestId] = useState(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showColdStartMsg, setShowColdStartMsg] = useState(false);
+
+  // Screen 3 (View Quest Detail) Fetch State
+  const [viewedQuest, setViewedQuest] = useState(null);
+  const [isLoadingQuest, setIsLoadingQuest] = useState(false);
+  const [questLoadError, setQuestLoadError] = useState(null);
+  const [showDetailColdStart, setShowDetailColdStart] = useState(false);
+  const [questRetryCount, setQuestRetryCount] = useState(0);
   const titleInputRef = useRef(null);
   const descInputRef = useRef(null);
   const categoryRef = useRef(null);
@@ -526,6 +536,110 @@ export default function QuestBoard() {
     setTouched({});
   };
 
+  const populateFormFromQuest = (questData, { keepId = false } = {}) => {
+    if (!questData) {
+      if (!keepId) setDraftQuestId(null);
+      setTouched({});
+      return;
+    }
+
+    const rupees =
+      questData.budget_inr != null
+        ? Number(questData.budget_inr)
+        : questData.budget_minor != null
+          ? Number(questData.budget_minor) / 100
+          : null;
+    const complexityVal = String(questData.complexity || "").toLowerCase();
+    const mappedComplexity = ["beginner", "intermediate", "advanced", "enterprise"].includes(complexityVal)
+      ? complexityVal
+      : "intermediate";
+    const rawQuestType = String(questData.quest_type || "").toLowerCase();
+    const mappedQuestType =
+      rawQuestType === "long_term"
+        ? "long-term"
+        : ["standard", "emergency", "long-term"].includes(rawQuestType)
+          ? rawQuestType
+          : "standard";
+
+    setQuestTitle(questData.title || "");
+    setQuestDesc(questData.description || "");
+    if (questData.category) setSelectedCategory(questData.category);
+    setSelectedComplexity(mappedComplexity);
+    if (rupees != null && Number.isFinite(rupees)) {
+      setBudgetVal(`₹ ${Math.round(rupees).toLocaleString("en-IN")}`);
+    }
+    if (questData.timeline_days != null) {
+      setTimelineDays(String(questData.timeline_days));
+    }
+    setSelectedQuestType(mappedQuestType);
+    setDraftQuestId(keepId ? questData.id || questData.quest_id || null : null);
+    setTouched({});
+  };
+
+  const handleShareQuest = async (targetQuestId) => {
+    const shareUrl = targetQuestId
+      ? `${window.location.origin}${basePath}/view/${targetQuestId}`
+      : window.location.href;
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      dispatch(showSnackbar({ message: "Quest link copied to clipboard!", type: "success" }));
+    } catch {
+      dispatch(showSnackbar({ message: "Could not copy quest link.", type: "error" }));
+    }
+  };
+
+  const handleDuplicateQuest = (sourceQuest = null) => {
+    populateFormFromQuest(sourceQuest, { keepId: false });
+    goToStep(1);
+  };
+
+  useEffect(() => {
+    if (!isViewingQuest) return;
+
+    let cancelled = false;
+    setViewedQuest(null);
+    setQuestLoadError(null);
+    setShowDetailColdStart(false);
+
+    if (!viewedQuestId) {
+      setIsLoadingQuest(false);
+      setQuestLoadError({ status: 404, message: "Quest not found." });
+      return;
+    }
+
+    setIsLoadingQuest(true);
+    const coldStartTimer = setTimeout(() => {
+      if (!cancelled) setShowDetailColdStart(true);
+    }, 5000);
+
+    questsApi
+      .getQuestById(viewedQuestId)
+      .then((res) => {
+        if (cancelled) return;
+        const questData = res?.quest || res?.data || res;
+        setViewedQuest(questData);
+      })
+      .catch((err) => {
+        if (cancelled) return;
+        setQuestLoadError({
+          status: err?.status || 0,
+          message: err?.message || "Failed to load quest details.",
+        });
+      })
+      .finally(() => {
+        clearTimeout(coldStartTimer);
+        if (!cancelled) {
+          setShowDetailColdStart(false);
+          setIsLoadingQuest(false);
+        }
+      });
+
+    return () => {
+      cancelled = true;
+      clearTimeout(coldStartTimer);
+    };
+  }, [isViewingQuest, viewedQuestId, questRetryCount]);
+
   useEffect(() => {
     if (isViewingQuest && location.state?.justPublished) {
       setShowPublishedSnackbar(true);
@@ -645,229 +759,332 @@ export default function QuestBoard() {
              SCREEN 3: VIEW MY QUEST (LIVE DETAILS)
              ========================================== */
           <div className="vq-container">
-            {/* Header Row: Title, Subtitle, and Published Pill */}
-            <div className="vq-header-row">
-              <div className="vq-header-left">
-                <h1 className="vq-title">{viewQuestStrings.HEADER.TITLE}</h1>
-                <p className="vq-subtitle">{viewQuestStrings.HEADER.SUBTITLE}</p>
+            {isLoadingQuest ? (
+              <div className="vq-state-card">
+                <h2 className="vq-state-title">Loading quest details...</h2>
+                <p className="vq-state-desc">Fetching the latest quest information.</p>
+                {showDetailColdStart && (
+                  <p className="qc-cold-start-msg">{createStrings.ACTIONS.COLD_START_NOTICE}</p>
+                )}
               </div>
-              <div className="vq-header-right">
-                <div className="vq-published-pill">
-                  <span>{viewQuestStrings.HEADER.BADGE}</span>
-                  <Icon name="CircleCheck" size={ICON_SIZES.XS} strokeWidth={2.2} color="#16A34A" stroke="#16A34A" />
+            ) : questLoadError ? (
+              <div className="vq-state-card">
+                <h2 className="vq-state-title">
+                  {questLoadError.status === 404 ? "Quest Not Found" : "Unable to Load Quest"}
+                </h2>
+                <p className="vq-state-desc">{questLoadError.message}</p>
+                <div className="vq-bottom-right">
+                  {questLoadError.status !== 404 && (
+                    <button
+                      type="button"
+                      className="vq-workspace-btn"
+                      onClick={() => setQuestRetryCount((c) => c + 1)}
+                    >
+                      Retry
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    className="vq-edit-btn"
+                    onClick={goToOverview}
+                  >
+                    Back to Quest Board
+                  </button>
                 </div>
-                <span className="vq-published-time">{viewQuestStrings.HEADER.BADGE_SUB}</span>
               </div>
-            </div>
+            ) : (() => {
+              const q = viewedQuest || {};
+              const questBudgetRupees =
+                q.budget_inr != null
+                  ? Number(q.budget_inr)
+                  : q.budget_minor != null
+                    ? Number(q.budget_minor) / 100
+                    : null;
+              const questBudgetText =
+                questBudgetRupees != null && Number.isFinite(questBudgetRupees)
+                  ? `₹${Math.round(questBudgetRupees).toLocaleString("en-IN")}`
+                  : viewQuestStrings.ESCROW_CARD.AMOUNT;
+              const questTimelineText =
+                q.timeline_days != null ? `${q.timeline_days} Days` : viewQuestStrings.METRICS[2].value;
+              const rawStatus = q.status ? String(q.status) : viewQuestStrings.HEADER.BADGE;
+              const questStatusText = rawStatus.charAt(0).toUpperCase() + rawStatus.slice(1).replace(/_/g, " ");
+              const questDateSource = q.published_at || q.created_at;
+              const questDateText = questDateSource
+                ? new Date(questDateSource).toLocaleDateString("en-US", {
+                    month: "short",
+                    day: "numeric",
+                    year: "numeric",
+                  })
+                : viewQuestStrings.HEADER.BADGE_SUB;
+              const questSkills =
+                Array.isArray(q.skills) && q.skills.length > 0
+                  ? q.skills.map((sk) => (typeof sk === "string" ? sk : sk?.name)).filter(Boolean)
+                  : q.category
+                    ? [q.category]
+                    : viewQuestStrings.OVERVIEW_CARD.SKILLS;
+              const milestonesCount = Array.isArray(q.milestones)
+                ? `${q.milestones.length} Total`
+                : viewQuestStrings.METRICS[3].value;
+              const escrowStatusText =
+                typeof q.is_escrow_funded === "boolean"
+                  ? q.is_escrow_funded
+                    ? "Escrow Funded"
+                    : "Escrow Pending"
+                  : viewQuestStrings.ESCROW_CARD.STATUS;
+              const dynamicMetrics = [
+                { label: "QUEST STATUS", value: questStatusText, isLive: true, dot: true },
+                { label: "ESCROW SECURED", value: questBudgetText, isBlue: true },
+                { label: "TIMELINE", value: questTimelineText },
+                { label: "MILESTONES", value: milestonesCount },
+              ];
 
-            {/* 4 Metric Cards Row */}
-            <div className="vq-metrics-grid">
-              {viewQuestStrings.METRICS.map((m, idx) => (
-                <Cards key={idx} shadow="none" className="vq-metric-card">
-                  <span className="vq-metric-label">{m.label}</span>
-                  <div className="vq-metric-value-row">
-                    {m.dot && <span className="vq-metric-dot" />}
-                    <span className={`vq-metric-value ${m.isBlue ? "blue" : ""}`}>{m.value}</span>
-                  </div>
-                </Cards>
-              ))}
-            </div>
-
-            {/* 2-Column Main Content Grid */}
-            <div className="vq-main-grid">
-              {/* Left Column */}
-              <div className="vq-left-col">
-                {/* Card 1: Quest Overview */}
-                <Cards shadow="none" className="vq-card">
-                  <div className="vq-card-header">
-                    <h3 className="vq-card-title">{viewQuestStrings.OVERVIEW_CARD.TITLE}</h3>
-                    <button type="button" className="vq-link-btn">
-                      <span>{viewQuestStrings.OVERVIEW_CARD.VIEW_DETAILS}</span>
-                      <Icon name="ArrowRight" size={ICON_SIZES.XS} color="#103ca4" />
-                    </button>
-                  </div>
-                  <p className="vq-overview-desc">{viewQuestStrings.OVERVIEW_CARD.DESCRIPTION}</p>
-
-                  <div className="vq-skills-section">
-                    <span className="vq-section-caption">{viewQuestStrings.OVERVIEW_CARD.SKILLS_LABEL}</span>
-                    <div className="vq-skills-wrap">
-                      {viewQuestStrings.OVERVIEW_CARD.SKILLS.map((sk, idx) => (
-                        <span key={idx} className="vq-skill-tag">{sk}</span>
-                      ))}
+              return (
+                <>
+                  {/* Header Row: Title, Subtitle, and Published Pill */}
+                  <div className="vq-header-row">
+                    <div className="vq-header-left">
+                      <h1 className="vq-title">{q.title || viewQuestStrings.HEADER.TITLE}</h1>
+                      <p className="vq-subtitle">{viewQuestStrings.HEADER.SUBTITLE}</p>
+                    </div>
+                    <div className="vq-header-right">
+                      <div className="vq-published-pill">
+                        <span>{questStatusText}</span>
+                        <Icon name="CircleCheck" size={ICON_SIZES.XS} strokeWidth={2.2} color="#16A34A" stroke="#16A34A" />
+                      </div>
+                      <span className="vq-published-time">
+                        {questDateSource ? `Created ${questDateText}` : viewQuestStrings.HEADER.BADGE_SUB}
+                      </span>
                     </div>
                   </div>
 
-                  <div className="vq-timeline-footer">
-                    <Icon name="Calendar" size={ICON_SIZES.SM} color="#64748b" />
-                    <span>{viewQuestStrings.OVERVIEW_CARD.TIMELINE_LABEL}</span>
-                  </div>
-                </Cards>
-
-                {/* Card 2: Milestone Progress */}
-                <Cards shadow="none" className="vq-card">
-                  <div className="vq-card-header">
-                    <h3 className="vq-card-title">{viewQuestStrings.MILESTONE_PROGRESS_CARD.TITLE}</h3>
-                    <span className="vq-completed-badge">{viewQuestStrings.MILESTONE_PROGRESS_CARD.COMPLETED_TEXT}</span>
-                  </div>
-
-                  <div className="vq-milestones-empty-state">
-                    <div className="vq-milestone-lock-circle">
-                      <Icon name="Lock" size={ICON_SIZES.MD} color="#475569" strokeWidth={1.8} />
-                    </div>
-                    <div className="vq-milestones-empty-title">
-                      {viewQuestStrings.MILESTONE_PROGRESS_CARD.EMPTY_TITLE}
-                    </div>
-                    <div className="vq-milestones-empty-status">
-                      {viewQuestStrings.MILESTONE_PROGRESS_CARD.EMPTY_STATUS}
-                    </div>
+                  {/* 4 Metric Cards Row */}
+                  <div className="vq-metrics-grid">
+                    {dynamicMetrics.map((m, idx) => (
+                      <Cards key={idx} shadow="none" className="vq-metric-card">
+                        <span className="vq-metric-label">{m.label}</span>
+                        <div className="vq-metric-value-row">
+                          {m.dot && <span className="vq-metric-dot" />}
+                          <span className={`vq-metric-value ${m.isBlue ? "blue" : ""}`}>{m.value}</span>
+                        </div>
+                      </Cards>
+                    ))}
                   </div>
 
-                  <div className="vq-milestone-breakdown-row">
-                    <button type="button" className="vq-link-btn">
-                      <span>{viewQuestStrings.MILESTONE_PROGRESS_CARD.VIEW_BREAKDOWN}</span>
-                      <Icon name="ArrowRight" size={ICON_SIZES.XS} color="#103ca4" />
-                    </button>
-                  </div>
-                </Cards>
+                  {/* 2-Column Main Content Grid */}
+                  <div className="vq-main-grid">
+                    {/* Left Column */}
+                    <div className="vq-left-col">
+                      {/* Card 1: Quest Overview */}
+                      <Cards shadow="none" className="vq-card">
+                        <div className="vq-card-header">
+                          <h3 className="vq-card-title">{viewQuestStrings.OVERVIEW_CARD.TITLE}</h3>
+                        </div>
+                        <p className="vq-overview-desc">{q.description || viewQuestStrings.OVERVIEW_CARD.DESCRIPTION}</p>
 
-                {/* Card 3: Recent Activity */}
-                <Cards shadow="none" className="vq-card">
-                  <h3 className="vq-card-title" style={{ marginBottom: "16px" }}>
-                    {viewQuestStrings.RECENT_ACTIVITY_CARD.TITLE}
-                  </h3>
-                  <div className="vq-activity-timeline">
-                    {viewQuestStrings.RECENT_ACTIVITY_CARD.ACTIVITIES.map((act, idx) => (
-                      <div key={idx} className="vq-activity-item">
-                        <div className="vq-activity-dot-col">
-                          <div className={`vq-activity-dot-disc ${act.type}`}>
-                            <div className={`vq-activity-dot-inner ${act.type}`} />
+                        <div className="vq-skills-section">
+                          <span className="vq-section-caption">{viewQuestStrings.OVERVIEW_CARD.SKILLS_LABEL}</span>
+                          <div className="vq-skills-wrap">
+                            {questSkills.map((sk, idx) => (
+                              <span key={idx} className="vq-skill-tag">{sk}</span>
+                            ))}
                           </div>
-                          {idx < viewQuestStrings.RECENT_ACTIVITY_CARD.ACTIVITIES.length - 1 && (
-                            <div className="vq-activity-connector" />
-                          )}
                         </div>
-                        <div className="vq-activity-text">
-                          <span className="vq-activity-title">{act.title}</span>
-                          <span className="vq-activity-time">{act.subtitle}</span>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </Cards>
-              </div>
 
-              {/* Right Column */}
-              <div className="vq-right-col">
-                {/* Card 1: Escrow & Payments */}
-                <Cards shadow="none" className="vq-card">
-                  <div className="vq-card-header">
-                    <h3 className="vq-card-title">{viewQuestStrings.ESCROW_CARD.TITLE}</h3>
-                    <Icon name="Wallet" size={ICON_SIZES.DEFAULT} color="#94a3b8" />
-                  </div>
-                  <div className="vq-escrow-amount">{viewQuestStrings.ESCROW_CARD.AMOUNT}</div>
-                  <div className="vq-escrow-funded-row">
-                    <Icon name="CircleCheckFill" size={ICON_SIZES.XS} color="#16A34A" />
-                    <span>{viewQuestStrings.ESCROW_CARD.STATUS}</span>
-                  </div>
-                  <div className="vq-escrow-callout">
-                    <Icon name="CircleAlert" size={ICON_SIZES.SM} color="#3b82f6" style={{ flexShrink: 0, marginTop: "2px" }} />
-                    <p className="vq-escrow-callout-text">{viewQuestStrings.ESCROW_CARD.INFO_TEXT}</p>
-                  </div>
-                  <button type="button" className="vq-link-btn">
-                    <span>{viewQuestStrings.ESCROW_CARD.VIEW_DETAILS}</span>
-                    <Icon name="ArrowRight" size={ICON_SIZES.XS} color="#103ca4" />
-                  </button>
-                </Cards>
-
-                {/* Card 2: Status Checklist */}
-                <Cards shadow="none" className="vq-card">
-                  <h3 className="vq-card-title" style={{ marginBottom: "16px" }}>
-                    {viewQuestStrings.STATUS_CHECKLIST_CARD.TITLE}
-                  </h3>
-                  <div className="vq-checklist">
-                    {viewQuestStrings.STATUS_CHECKLIST_CARD.ITEMS.map((item, idx) => (
-                      <div key={idx} className="vq-checklist-row">
-                        <div className="vq-checklist-icon-col">
-                          {item.status === "completed" && (
-                            <div className="vq-checklist-completed-circle">
-                              <Icon name="Check" size={ICON_SIZES.MICRO} strokeWidth={2.8} color="#ffffff" stroke="#ffffff" />
-                            </div>
-                          )}
-                          {item.status === "in_progress" && (
-                            <div className="vq-checklist-progress-ring">
-                              <div className="vq-checklist-progress-center" />
-                            </div>
-                          )}
-                          {item.status === "pending" && (
-                            <div className="vq-checklist-pending-circle" />
-                          )}
-                          {idx < viewQuestStrings.STATUS_CHECKLIST_CARD.ITEMS.length - 1 && (
-                            <div className={`vq-checklist-connector ${item.status === "completed" ? "completed" : ""}`} />
-                          )}
-                        </div>
-                        <div className="vq-checklist-text">
-                          <span className={`vq-checklist-name ${item.status}`}>
-                            {item.title}
+                        <div className="vq-timeline-footer">
+                          <Icon name="Calendar" size={ICON_SIZES.SM} color="#64748b" />
+                          <span>
+                            {q.timeline_days != null
+                              ? `Expected Timeline: ${questTimelineText}${questDateSource ? ` (Created ${questDateText})` : ""}`
+                              : viewQuestStrings.OVERVIEW_CARD.TIMELINE_LABEL}
                           </span>
-                          {item.subtitle && (
-                            <span className="vq-checklist-sub">{item.subtitle}</span>
-                          )}
                         </div>
-                      </div>
-                    ))}
-                  </div>
-                </Cards>
+                      </Cards>
 
-                {/* Card 3: Communication */}
-                <Cards shadow="none" className="vq-card">
-                  <div className="vq-comm-header">
-                    <div className="vq-comm-icon-box">
-                      <Icon name="MessageSquare" size={ICON_SIZES.DEFAULT} color="#6B38D4" stroke="#6B38D4" />
+                      {/* Card 2: Milestone Progress */}
+                      <Cards shadow="none" className="vq-card">
+                        <div className="vq-card-header">
+                          <h3 className="vq-card-title">{viewQuestStrings.MILESTONE_PROGRESS_CARD.TITLE}</h3>
+                          <span className="vq-completed-badge">{viewQuestStrings.MILESTONE_PROGRESS_CARD.COMPLETED_TEXT}</span>
+                        </div>
+
+                        <div className="vq-milestones-empty-state">
+                          <div className="vq-milestone-lock-circle">
+                            <Icon name="Lock" size={ICON_SIZES.MD} color="#475569" strokeWidth={1.8} />
+                          </div>
+                          <div className="vq-milestones-empty-title">
+                            {Array.isArray(q.milestones) && q.milestones.length > 0
+                              ? `${q.milestones.length} milestone(s) configured`
+                              : viewQuestStrings.MILESTONE_PROGRESS_CARD.EMPTY_TITLE}
+                          </div>
+                          <div className="vq-milestones-empty-status">
+                            {viewQuestStrings.MILESTONE_PROGRESS_CARD.EMPTY_STATUS}
+                          </div>
+                        </div>
+
+                        <div className="vq-milestone-breakdown-row">
+                          <button
+                            type="button"
+                            className="vq-link-btn"
+                            onClick={() => navigate("/client-task-management")}
+                          >
+                            <span>{viewQuestStrings.MILESTONE_PROGRESS_CARD.VIEW_BREAKDOWN}</span>
+                            <Icon name="ArrowRight" size={ICON_SIZES.XS} color="#103ca4" />
+                          </button>
+                        </div>
+                      </Cards>
+
+                      {/* Card 3: Recent Activity (static — no API source) */}
+                      <Cards shadow="none" className="vq-card">
+                        <h3 className="vq-card-title" style={{ marginBottom: "16px" }}>
+                          {viewQuestStrings.RECENT_ACTIVITY_CARD.TITLE}
+                        </h3>
+                        <div className="vq-activity-timeline">
+                          {viewQuestStrings.RECENT_ACTIVITY_CARD.ACTIVITIES.map((act, idx) => (
+                            <div key={idx} className="vq-activity-item">
+                              <div className="vq-activity-dot-col">
+                                <div className={`vq-activity-dot-disc ${act.type}`}>
+                                  <div className={`vq-activity-dot-inner ${act.type}`} />
+                                </div>
+                                {idx < viewQuestStrings.RECENT_ACTIVITY_CARD.ACTIVITIES.length - 1 && (
+                                  <div className="vq-activity-connector" />
+                                )}
+                              </div>
+                              <div className="vq-activity-text">
+                                <span className="vq-activity-title">{act.title}</span>
+                                <span className="vq-activity-time">{act.subtitle}</span>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </Cards>
                     </div>
-                    <h3 className="vq-card-title">{viewQuestStrings.COMMUNICATION_CARD.TITLE}</h3>
+
+                    {/* Right Column */}
+                    <div className="vq-right-col">
+                      {/* Card 1: Escrow & Payments */}
+                      <Cards shadow="none" className="vq-card">
+                        <div className="vq-card-header">
+                          <h3 className="vq-card-title">{viewQuestStrings.ESCROW_CARD.TITLE}</h3>
+                          <Icon name="Wallet" size={ICON_SIZES.DEFAULT} color="#94a3b8" />
+                        </div>
+                        <div className="vq-escrow-amount">{questBudgetText}</div>
+                        <div className="vq-escrow-funded-row">
+                          <Icon name="CircleCheckFill" size={ICON_SIZES.XS} color="#16A34A" />
+                          <span>{escrowStatusText}</span>
+                        </div>
+                        <div className="vq-escrow-callout">
+                          <Icon name="CircleAlert" size={ICON_SIZES.SM} color="#3b82f6" style={{ flexShrink: 0, marginTop: "2px" }} />
+                          <p className="vq-escrow-callout-text">{viewQuestStrings.ESCROW_CARD.INFO_TEXT}</p>
+                        </div>
+                        <button
+                          type="button"
+                          className="vq-link-btn"
+                          onClick={() => navigate("/client-payouts")}
+                        >
+                          <span>{viewQuestStrings.ESCROW_CARD.VIEW_DETAILS}</span>
+                          <Icon name="ArrowRight" size={ICON_SIZES.XS} color="#103ca4" />
+                        </button>
+                      </Cards>
+
+                      {/* Card 2: Status Checklist (static — no API source) */}
+                      <Cards shadow="none" className="vq-card">
+                        <h3 className="vq-card-title" style={{ marginBottom: "16px" }}>
+                          {viewQuestStrings.STATUS_CHECKLIST_CARD.TITLE}
+                        </h3>
+                        <div className="vq-checklist">
+                          {viewQuestStrings.STATUS_CHECKLIST_CARD.ITEMS.map((item, idx) => (
+                            <div key={idx} className="vq-checklist-row">
+                              <div className="vq-checklist-icon-col">
+                                {item.status === "completed" && (
+                                  <div className="vq-checklist-completed-circle">
+                                    <Icon name="Check" size={ICON_SIZES.MICRO} strokeWidth={2.8} color="#ffffff" stroke="#ffffff" />
+                                  </div>
+                                )}
+                                {item.status === "in_progress" && (
+                                  <div className="vq-checklist-progress-ring">
+                                    <div className="vq-checklist-progress-center" />
+                                  </div>
+                                )}
+                                {item.status === "pending" && (
+                                  <div className="vq-checklist-pending-circle" />
+                                )}
+                                {idx < viewQuestStrings.STATUS_CHECKLIST_CARD.ITEMS.length - 1 && (
+                                  <div className={`vq-checklist-connector ${item.status === "completed" ? "completed" : ""}`} />
+                                )}
+                              </div>
+                              <div className="vq-checklist-text">
+                                <span className={`vq-checklist-name ${item.status}`}>
+                                  {item.title}
+                                </span>
+                                {item.subtitle && (
+                                  <span className="vq-checklist-sub">{item.subtitle}</span>
+                                )}
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </Cards>
+
+                      {/* Card 3: Communication */}
+                      <Cards shadow="none" className="vq-card">
+                        <div className="vq-comm-header">
+                          <div className="vq-comm-icon-box">
+                            <Icon name="MessageSquare" size={ICON_SIZES.DEFAULT} color="#6B38D4" stroke="#6B38D4" />
+                          </div>
+                          <h3 className="vq-card-title">{viewQuestStrings.COMMUNICATION_CARD.TITLE}</h3>
+                        </div>
+                        <p className="vq-comm-sub">{viewQuestStrings.COMMUNICATION_CARD.SUBTITLE}</p>
+
+                        <div className="vq-unread-box">
+                          <span className="vq-unread-label">{viewQuestStrings.COMMUNICATION_CARD.UNREAD_LABEL}</span>
+                          <span className="vq-unread-count">{viewQuestStrings.COMMUNICATION_CARD.UNREAD_COUNT}</span>
+                        </div>
+
+                        <button
+                          type="button"
+                          className="vq-open-chat-btn"
+                          onClick={() => navigate("/client-communication")}
+                        >
+                          <span>{viewQuestStrings.COMMUNICATION_CARD.CHAT_BTN}</span>
+                          <Icon name="ArrowRight" size={ICON_SIZES.XS} />
+                        </button>
+                      </Cards>
+                    </div>
                   </div>
-                  <p className="vq-comm-sub">{viewQuestStrings.COMMUNICATION_CARD.SUBTITLE}</p>
 
-                  <div className="vq-unread-box">
-                    <span className="vq-unread-label">{viewQuestStrings.COMMUNICATION_CARD.UNREAD_LABEL}</span>
-                    <span className="vq-unread-count">{viewQuestStrings.COMMUNICATION_CARD.UNREAD_COUNT}</span>
+                  {/* Bottom Sticky Action Bar */}
+                  <div className="vq-bottom-bar">
+                    <div className="vq-bottom-left">
+                      <span className="vq-bottom-title">{q.title || viewQuestStrings.BOTTOM_BAR.TITLE}</span>
+                      <div className="vq-bottom-status">
+                        <span className="vq-bottom-dot" />
+                        <span>{questStatusText}</span>
+                      </div>
+                    </div>
+                    <div className="vq-bottom-right">
+                      <button
+                        type="button"
+                        className="vq-edit-btn"
+                        onClick={() => {
+                          populateFormFromQuest(q, { keepId: true });
+                          goToStep(1);
+                        }}
+                      >
+                        {viewQuestStrings.BOTTOM_BAR.EDIT_QUEST}
+                      </button>
+                      <button
+                        type="button"
+                        className="vq-workspace-btn"
+                        onClick={() => navigate("/client-active-quests")}
+                      >
+                        <span>{viewQuestStrings.BOTTOM_BAR.VIEW_WORKSPACE}</span>
+                        <Icon name="ArrowRight" size={ICON_SIZES.XS} />
+                      </button>
+                    </div>
                   </div>
-
-                  <button type="button" className="vq-open-chat-btn">
-                    <span>{viewQuestStrings.COMMUNICATION_CARD.CHAT_BTN}</span>
-                    <Icon name="ArrowRight" size={ICON_SIZES.XS} />
-                  </button>
-                </Cards>
-              </div>
-            </div>
-
-            {/* Bottom Sticky Action Bar */}
-            <div className="vq-bottom-bar">
-              <div className="vq-bottom-left">
-                <span className="vq-bottom-title">{viewQuestStrings.BOTTOM_BAR.TITLE}</span>
-                <div className="vq-bottom-status">
-                  <span className="vq-bottom-dot" />
-                  <span>{viewQuestStrings.BOTTOM_BAR.STATUS}</span>
-                </div>
-              </div>
-              <div className="vq-bottom-right">
-                <button
-                  type="button"
-                  className="vq-edit-btn"
-                  onClick={() => goToStep(1)}
-                >
-                  {viewQuestStrings.BOTTOM_BAR.EDIT_QUEST}
-                </button>
-                <button
-                  type="button"
-                  className="vq-workspace-btn"
-                  onClick={() => navigate("/client-active-quests")}
-                >
-                  <span>{viewQuestStrings.BOTTOM_BAR.VIEW_WORKSPACE}</span>
-                  <Icon name="ArrowRight" size={ICON_SIZES.XS} />
-                </button>
-              </div>
-            </div>
+                </>
+              );
+            })()}
           </div>
         ) : !isCreating ? (
           /* ==========================================
@@ -969,9 +1186,10 @@ export default function QuestBoard() {
                   </div>
                   <p className="qb-need-help-desc">{qbStrings.HELP_CARD.DESCRIPTION}</p>
                   <a
-                    href="#help"
+                    href="/client-help-support"
                     onClick={(e) => {
                       e.preventDefault();
+                      navigate("/client-help-support");
                     }}
                     className="qb-contact-link"
                   >
@@ -1898,6 +2116,10 @@ export default function QuestBoard() {
                               }
                             } else if (act.id === "manage-applications" && act.route) {
                               navigate(act.route);
+                            } else if (act.id === "share-quest") {
+                              handleShareQuest(draftQuestId);
+                            } else if (act.id === "duplicate-quest") {
+                              handleDuplicateQuest();
                             }
                           }}
                         >
@@ -1918,10 +2140,9 @@ export default function QuestBoard() {
                       <span className="qc-pro-tip-title">{step4Strings.PRO_TIP_CARD.TITLE}</span>
                     </div>
                     <p className="qc-pro-tip-desc">{step4Strings.PRO_TIP_CARD.DESCRIPTION}</p>
-                    <a href="#tips" className="qc-pro-tip-link">
+                    <span className="qc-pro-tip-link">
                       <span>{step4Strings.PRO_TIP_CARD.LINK_TEXT}</span>
-                      <Icon name="ExternalLink" size={ICON_SIZES.XS} color="#103ca4" />
-                    </a>
+                    </span>
                   </Cards>
                 </div>
               </div>
