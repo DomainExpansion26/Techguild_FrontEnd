@@ -1,0 +1,266 @@
+.cpm-popup {
+  border-radius: 16px !important;
+  padding: 28px 32px !important;
+  gap: 20px !important;
+}
+
+.cpm-popup .popup-header {
+  padding-bottom: 14px;
+  border-bottom: 1px solid #e5e7eb;
+  gap: 6px;
+}
+
+.cpm-popup .popup-title {
+  font-size: 20px;
+  line-height: 28px;
+}
+
+.cpm-popup--otp .popup-header {
+  border-bottom: none;
+  padding-bottom: 4px;
+}
+
+.cpm-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.cpm-method-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.cpm-method-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 16px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  color: #374151;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.cpm-method-tab:hover {
+  border-color: #93c5fd;
+}
+
+.cpm-method-tab.active {
+  border: 1.5px solid #103ca4;
+  color: #103ca4;
+  box-shadow: 0 2px 8px rgba(16, 60, 164, 0.08);
+}
+
+.cpm-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.cpm-fields .text-input-label {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.cpm-fields .text-input-wrapper {
+  height: 44px;
+}
+
+.cpm-two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.cpm-card-brands {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cpm-brand-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 6px;
+  border: 1px solid #e5e7eb;
+  border-radius: 4px;
+  background: #f9fafb;
+}
+
+.cpm-dot-red,
+.cpm-dot-amber {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.cpm-dot-red {
+  background: #eb001b;
+}
+
+.cpm-dot-amber {
+  background: #f79e1b;
+  margin-left: -4px;
+  opacity: 0.9;
+}
+
+.cpm-checkbox-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #374151;
+  cursor: pointer;
+  user-select: none;
+}
+
+.cpm-checkbox-row input {
+  accent-color: #103ca4;
+  width: 14px;
+  height: 14px;
+}
+
+.cpm-helper-text {
+  margin: -6px 0 0;
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.cpm-otp-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0 6px;
+}
+
+.cpm-inline-error {
+  margin: 0;
+  font-size: 12px;
+  color: #dc2626;
+}
+
+.cpm-verify-info-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 0;
+}
+
+.cpm-verify-status-line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #1f2937;
+  text-align: center;
+}
+
+.cpm-status-green-icon {
+  color: #16a34a;
+  flex-shrink: 0;
+}
+
+.cpm-info-box {
+  width: 100%;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cpm-info-box p {
+  margin: 0;
+  font-size: 12.5px;
+  color: #4b5563;
+  line-height: 1.5;
+}
+
+.cpm-status-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 18px 8px 10px;
+}
+
+.cpm-status-circle {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+}
+
+.cpm-status-circle.success {
+  background-color: #16a34a;
+}
+
+.cpm-status-circle.error {
+  background-color: #dc2626;
+}
+
+.cpm-status-message {
+  margin: 0;
+  font-size: 14px;
+  color: #374151;
+  text-align: center;
+}
+
+.cpm-footer-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  width: 100%;
+}
+
+.cpm-footer-actions .cpm-btn-secondary {
+  width: 100%;
+  height: 44px;
+  border-radius: 8px;
+  border: none;
+  background: #e8efff;
+  color: #103ca4;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.cpm-footer-actions .cpm-btn-secondary:hover:not(:disabled) {
+  background: #dbe6fe;
+  color: #103ca4;
+}
+
+.cpm-footer-actions .cpm-btn-primary {
+  width: 100%;
+  height: 44px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+@media (max-width: 576px) {
+  .cpm-popup {
+    padding: 22px 18px !important;
+  }
+
+  .cpm-two-col {
+    grid-template-columns: 1fr;
+  }
+}

@@ -11,3 +11,4 @@ export { submissionsApi, default as submissions } from "./submissionsApi";
 export { teamsApi, default as teams } from "./teamsApi";
 export { verificationApi, default as verification } from "./verificationApi";
 export { taskManagementApi, default as taskManagement } from "./taskManagementApi";
+export { payoutMethodApi, default as payoutMethod } from "./payoutMethodApi";
