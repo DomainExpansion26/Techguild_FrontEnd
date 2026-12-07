@@ -11,3 +11,16 @@ export { submissionsApi, default as submissions } from "./submissionsApi";
 export { teamsApi, default as teams } from "./teamsApi";
 export { verificationApi, default as verification } from "./verificationApi";
 export { taskManagementApi, default as taskManagement } from "./taskManagementApi";
+export { payoutMethodApi, default as payoutMethod } from "./payoutMethodApi";
+export {
+  razorpayPaymentsApi,
+  default as razorpayPayments,
+  IS_RAZORPAY_API_ENABLED,
+  RazorpayCheckoutError,
+  PAYMENT_STATES,
+  SETTLEMENT_STATES,
+  KYC_STATUSES,
+  loadRazorpayCheckout,
+  openRazorpayCheckout,
+  triggerReceiptDownload,
+} from "./razorpayPaymentsApi";

@@ -1,59 +1,17 @@
 // Modules/Individual/Screen/Pages/Settings/BillingPayments/BillingPayments.jsx
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useLocation } from "react-router-dom";
 import {
   DashboardLayout,
   Cards,
   SecondaryButton,
-  PrimaryButton,
   TextInput,
   Dropdown,
-  Popup,
 } from "@/Components";
+import { payoutMethodApi } from "@/services/api";
+import ChangePaymentMethodModal from "./ChangePaymentMethodModal";
 import "../settings.css";
 import "./BillingPayments.css";
-
-const PAYOUT_METHODS = [
-  {
-    id: "sbi-4821",
-    category: "bank",
-    badge: "Bank",
-    title: "SBI Bank",
-    displayValue: "SBI — ••••••4821",
-    subtitle: "A/C ••4821 · IFSC SBIN0001234 · Arjun Mehta",
-    primary: true,
-    verified: true,
-  },
-  {
-    id: "hdfc-4821",
-    category: "bank",
-    badge: "Bank",
-    title: "HDFC Bank",
-    displayValue: "HDFC — ••••••4821",
-    subtitle: "A/C ••4821 · IFSC HDFC0001234 · Arjun Mehta",
-    primary: false,
-    verified: true,
-  },
-  {
-    id: "icici-9034",
-    category: "bank",
-    badge: "Bank",
-    title: "ICICI Bank",
-    displayValue: "ICICI — ••••••9034",
-    subtitle: "A/C ••9034 · IFSC ICIC0000789 · Arjun Mehta",
-    primary: false,
-    verified: false,
-  },
-  {
-    id: "upi-arjun",
-    category: "upi",
-    badge: "UPI",
-    title: "arjun@okhdfc",
-    displayValue: "arjun@okhdfc",
-    subtitle: "UPI · arjun@okhdfc",
-    primary: false,
-    verified: true,
-  },
-];
 
 const PAYOUT_SCHEDULE_OPTIONS = [
   { value: "project_completion", label: "After project completion" },
@@ -62,50 +20,66 @@ const PAYOUT_SCHEDULE_OPTIONS = [
   { value: "monthly", label: "Monthly" },
 ];
 
+// Standard 15-character Indian GSTIN format
+const GSTIN_REGEX = /^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][1-9A-Z]Z[0-9A-Z]$/;
+
 export default function BillingPayments() {
-  const [methods, setMethods] = useState(PAYOUT_METHODS);
-  const [activeMethodId, setActiveMethodId] = useState("sbi-4821");
-  const [selectedMethodId, setSelectedMethodId] = useState("sbi-4821");
-  const [changeMethodOpen, setChangeMethodOpen] = useState(false);
+  const { pathname } = useLocation();
+  const scope = pathname.startsWith("/client") ? "client" : "individual";
+
+  const [activeMethod, setActiveMethod] = useState(null);
+  const [changeModalOpen, setChangeModalOpen] = useState(false);
   const [payoutSchedule, setPayoutSchedule] = useState("");
   const [scheduleError, setScheduleError] = useState("");
   const [taxId, setTaxId] = useState("29AABCU9603R1ZM");
+  const [taxIdError, setTaxIdError] = useState("");
 
-  const activeMethod = methods.find((item) => item.id === activeMethodId) || methods[0];
-  const selectedMethod = methods.find((item) => item.id === selectedMethodId);
-  const bankAccounts = methods.filter((item) => item.category === "bank");
-  const upiIds = methods.filter((item) => item.category === "upi");
-
-  const handleVerifyMethod = (e, id) => {
-    e.stopPropagation();
-    setMethods((prev) =>
-      prev.map((item) => (item.id === id ? { ...item, verified: true } : item))
-    );
-    setSelectedMethodId(id);
-  };
-
-  const handleConfirmPayoutMethod = () => {
-    if (!selectedMethod || !selectedMethod.verified) return;
-    setMethods((prev) =>
-      prev.map((item) => ({ ...item, primary: item.id === selectedMethod.id }))
-    );
-    setActiveMethodId(selectedMethod.id);
-    setChangeMethodOpen(false);
-  };
+  useEffect(() => {
+    let active = true;
+    payoutMethodApi.getSettings(scope).then((settings) => {
+      if (!active || !settings) return;
+      setActiveMethod(settings.activeMethod || null);
+      setPayoutSchedule(settings.payoutSchedule || "");
+      setTaxId(settings.taxId || "29AABCU9603R1ZM");
+    });
+    return () => {
+      active = false;
+    };
+  }, [scope]);
 
   const handleScheduleChange = (e) => {
     const value = e.target.value;
     const isValid = PAYOUT_SCHEDULE_OPTIONS.some((opt) => opt.value === value);
 
     if (!value || !isValid) {
-      setScheduleError(
-        "Invalid payout schedule. Please select a valid schedule option."
-      );
+      setScheduleError("Invalid payout schedule. Please select a valid schedule option.");
       return;
     }
 
     setScheduleError("");
     setPayoutSchedule(value);
+    payoutMethodApi.updateSettings({ payoutSchedule: value }, scope);
+  };
+
+  const handleTaxIdChange = (e) => {
+    const value = e.target.value.toUpperCase().slice(0, 15);
+    setTaxId(value);
+
+    if (!value.trim()) {
+      setTaxIdError("GST / Tax ID is required.");
+    } else if (!/^[A-Z0-9]+$/.test(value)) {
+      setTaxIdError("GST / Tax ID can only contain letters and numbers.");
+    } else if (value.length < 15 || !GSTIN_REGEX.test(value)) {
+      setTaxIdError("Enter a valid 15-character GSTIN (e.g., 29AABCU9603R1ZM).");
+    } else {
+      setTaxIdError("");
+      payoutMethodApi.updateSettings({ taxId: value }, scope);
+    }
+  };
+
+  const handleMethodVerified = (newRecord) => {
+    setActiveMethod(newRecord);
+    payoutMethodApi.saveActiveMethod(newRecord, scope);
   };
 
   return (
@@ -114,7 +88,6 @@ export default function BillingPayments() {
     >
       <div className="settings-scroll-area">
         <div className="settings-container billing-settings-container">
-          {/* Header */}
           <div className="settings-header">
             <h1 className="settings-page-title">Billing & Payments</h1>
             <p className="settings-page-subtitle">
@@ -122,9 +95,6 @@ export default function BillingPayments() {
             </p>
           </div>
 
-          {/* ===========================================================
-              SECTION 1: PAYOUT SETTINGS
-              =========================================================== */}
           <Cards
             variant="base"
             className="settings-section billing-settings-section"
@@ -138,7 +108,6 @@ export default function BillingPayments() {
             </div>
 
             <div className="settings-form-grid">
-              {/* Payout Method */}
               <div className="settings-label">
                 <div>Payout Method</div>
                 <p className="settings-caption">
@@ -151,33 +120,32 @@ export default function BillingPayments() {
                   <TextInput
                     type="text"
                     readOnly
+                    placeholder="No payout method added"
                     className="payout-method-container"
                     containerClassName="payout-method-wrap"
                     leftIcon={
-                      <span className="bank-badge-sbi">
-                        {activeMethod.badge}
-                      </span>
+                      activeMethod ? (
+                        <span className="bank-badge-sbi">
+                          {activeMethod.badge}
+                        </span>
+                      ) : null
                     }
                     rightIcon={
-                      activeMethod.primary ? (
+                      activeMethod?.primary ? (
                         <span className="text-success small fw-bold">
                           Primary
                         </span>
                       ) : null
                     }
-                    value={activeMethod.displayValue}
+                    value={activeMethod?.displayValue || ""}
                   />
                   <SecondaryButton
                     text="Change"
-                    onClick={() => {
-                      setSelectedMethodId(activeMethodId);
-                      setChangeMethodOpen(true);
-                    }}
+                    onClick={() => setChangeModalOpen(true)}
                   />
                 </div>
               </div>
 
-              {/* Payout Schedule */}
               <div className="settings-label">
                 <div>Payout Schedule</div>
                 <p className="settings-caption">
@@ -201,8 +169,7 @@ export default function BillingPayments() {
                   className="billing-schedule-dropdown"
                 />
               </div>
-              
-              {/* GST / Tax ID */}
+
               <div className="settings-label">
                 <div>GST / Tax ID</div>
                 <p className="settings-caption">
@@ -213,16 +180,15 @@ export default function BillingPayments() {
                 <TextInput
                   type="text"
                   className="settings-input"
+                  maxLength={15}
                   value={taxId}
-                  onChange={(e) => setTaxId(e.target.value)}
+                  error={taxIdError}
+                  onChange={handleTaxIdChange}
                 />
               </div>
             </div>
           </Cards>
 
-          {/* ===========================================================
-              SECTION 2: BILLING HISTORY
-              =========================================================== */}
           <Cards
             variant="base"
             className="settings-section billing-settings-section"
@@ -235,7 +201,6 @@ export default function BillingPayments() {
               </p>
             </div>
 
-            {/* Empty state to match the screenshot card area */}
             <div className="py-5 d-flex justify-content-center align-items-center">
               <p className="text-muted small mb-0">
                 No billing history available yet.
@@ -244,105 +209,15 @@ export default function BillingPayments() {
           </Cards>
         </div>
       </div>
-      <Popup
-        open={changeMethodOpen}
-        onClose={() => setChangeMethodOpen(false)}
-        title="Change Payment Method :"
-        headerClassName="payout-popup-header"
-        titleClassName="payout-popup-title"
-        cardClassName="payout-popup-card"
-        footerClassName="payout-popup-footer"
-        footer={
-          <PrimaryButton
-            text="Continue"
-            className="payout-popup-continue"
-            disabled={!selectedMethod || !selectedMethod.verified}
-            onClick={handleConfirmPayoutMethod}
-          />
-        }
-      >
-        <div className="payout-popup-sections">
-          {[
-            { heading: "Bank Accounts", items: bankAccounts },
-            { heading: "UPI IDs", items: upiIds },
-          ].map(({ heading, items }) => (
-            <div key={heading} className="payout-popup-group">
-              <h3 className="payout-popup-group-title">{heading}</h3>
-              <div className="payout-popup-list">
-                {items.map((method) => {
-                  const isSelected = selectedMethodId === method.id;
-                  return (
-                    <div
-                      key={method.id}
-                      role="radio"
-                      aria-checked={isSelected}
-                      tabIndex={0}
-                      className={`payout-option-card ${isSelected ? "is-selected" : ""} ${!method.verified ? "is-unverified" : ""}`.trim()}
-                      onClick={() =>
-                        method.verified && setSelectedMethodId(method.id)
-                      }
-                      onKeyDown={(e) => {
-                        if (
-                          (e.key === "Enter" || e.key === " ") &&
-                          method.verified
-                        ) {
-                          e.preventDefault();
-                          setSelectedMethodId(method.id);
-                        }
-                      }}
-                    >
-                      <div className="payout-option-left">
-                        <span
-                          className={`payout-option-radio ${isSelected ? "is-checked" : ""}`.trim()}
-                        />
-                        <span
-                          className={`payout-option-icon ${method.category === "upi" ? "is-upi" : ""}`.trim()}
-                        >
-                          {method.badge}
-                        </span>
-                        <div>
-                          <div className="payout-option-title">
-                            {method.title}
-                          </div>
-                          <div className="payout-option-subtitle">
-                            {method.subtitle}
-                          </div>
-                        </div>
-                      </div>
-                      <div className="payout-option-badges">
-                        {method.primary && (
-                          <span className="payout-badge payout-badge--primary">
-                            Primary
-                          </span>
-                        )}
-                        {method.verified ? (
-                          <span className="payout-badge payout-badge--verified">
-                            Verified
-                          </span>
-                        ) : (
-                          <>
-                            <span className="payout-badge payout-badge--unverified">
-                              Unverified
-                            </span>
-                            <button
-                              type="button"
-                              className="payout-verify-btn"
-                              onClick={(e) => handleVerifyMethod(e, method.id)}
-                            >
-                              Verify
-                            </button>
-                          </>
-                        )}
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          ))}
-        </div>
-      </Popup>
+
+      {/* 12-screen Card / UPI / Bank verification modal */}
+      <ChangePaymentMethodModal
+        open={changeModalOpen}
+        onClose={() => setChangeModalOpen(false)}
+        initialMethod={activeMethod?.category || "card"}
+        scope={scope}
+        onMethodVerified={handleMethodVerified}
+      />
     </DashboardLayout>
   );
 }
-
