@@ -33,6 +33,22 @@ const questSlugStepMap = {
   "4": 4,
 };
 
+const MY_QUEST_STATUS_TABS = [
+  { label: "All", value: "" },
+  { label: "Draft", value: "draft" },
+  { label: "Open", value: "open" },
+  { label: "In Progress", value: "in_progress" },
+  { label: "Completed", value: "completed" },
+  { label: "Cancelled", value: "cancelled" },
+];
+
+const MY_QUEST_SORT_OPTIONS = [
+  { label: "Newest", value: "newest" },
+  { label: "Budget: High to Low", value: "budget_desc" },
+  { label: "Budget: Low to High", value: "budget_asc" },
+  { label: "Emergency First", value: "emergency_first" },
+];
+
 export default function QuestBoard() {
   const navigate = useNavigate();
   const dispatch = useDispatch();
@@ -120,6 +136,26 @@ export default function QuestBoard() {
   const [questLoadError, setQuestLoadError] = useState(null);
   const [showDetailColdStart, setShowDetailColdStart] = useState(false);
   const [questRetryCount, setQuestRetryCount] = useState(0);
+
+  // Screen 1 (My Quests) State
+  const [myQuests, setMyQuests] = useState([]);
+  const [myQuestsLoading, setMyQuestsLoading] = useState(false);
+  const [myQuestsLoadingMore, setMyQuestsLoadingMore] = useState(false);
+  const [myQuestsError, setMyQuestsError] = useState(null);
+  const [myQuestsColdStart, setMyQuestsColdStart] = useState(false);
+  const [myQuestsHasMore, setMyQuestsHasMore] = useState(false);
+  const [myQuestsCursor, setMyQuestsCursor] = useState(null);
+  const [questStatusTab, setQuestStatusTab] = useState("");
+  const [questSearchInput, setQuestSearchInput] = useState("");
+  const [debouncedQuestSearch, setDebouncedQuestSearch] = useState("");
+  const [questSort, setQuestSort] = useState("newest");
+  const [myQuestsRefreshKey, setMyQuestsRefreshKey] = useState(0);
+  const [cancelModalQuest, setCancelModalQuest] = useState(null);
+  const [cancelReason, setCancelReason] = useState("");
+  const [isCancellingQuest, setIsCancellingQuest] = useState(false);
+  const myQuestsRequestIdRef = useRef(0);
+  const cancelModalRef = useRef(null);
+  const cancelTriggerRef = useRef(null);
   const titleInputRef = useRef(null);
   const descInputRef = useRef(null);
   const categoryRef = useRef(null);
@@ -515,6 +551,7 @@ export default function QuestBoard() {
       }
 
       dispatch(showSnackbar({ message: "Quest published successfully!", type: "success" }));
+      setMyQuestsRefreshKey((k) => k + 1);
       goToStep(4);
     } catch (err) {
       handleBackendError(err, "Failed to publish quest. Please try again.");
@@ -652,6 +689,156 @@ export default function QuestBoard() {
     document.addEventListener("mousedown", handleOutsideClick);
     return () => document.removeEventListener("mousedown", handleOutsideClick);
   }, [categoryDropdownOpen]);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedQuestSearch(questSearchInput.trim());
+    }, 400);
+    return () => clearTimeout(timer);
+  }, [questSearchInput]);
+
+  const getCurrentClientId = () => {
+    try {
+      const raw = localStorage.getItem("techguild_user");
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      return parsed?.id || parsed?.user_id || null;
+    } catch {
+      return null;
+    }
+  };
+
+  const fetchMyQuests = async ({ cursor = null, append = false } = {}) => {
+    const reqId = ++myQuestsRequestIdRef.current;
+    if (append) {
+      setMyQuestsLoadingMore(true);
+    } else {
+      setMyQuestsLoading(true);
+      setMyQuestsError(null);
+    }
+    setMyQuestsColdStart(false);
+
+    const coldStartTimer = setTimeout(() => {
+      if (myQuestsRequestIdRef.current === reqId) {
+        setMyQuestsColdStart(true);
+      }
+    }, 5000);
+
+    try {
+      const params = {
+        limit: 10,
+        sort: questSort,
+      };
+      if (questStatusTab) params.status = questStatusTab;
+      if (debouncedQuestSearch) params.search = debouncedQuestSearch;
+      if (cursor) params.cursor = cursor;
+
+      const res = await questsApi.getQuests(params);
+      if (myQuestsRequestIdRef.current !== reqId) return;
+
+      const list = Array.isArray(res?.quests)
+        ? res.quests
+        : Array.isArray(res?.items)
+          ? res.items
+          : Array.isArray(res?.data)
+            ? res.data
+            : [];
+      const currentClientId = getCurrentClientId();
+      const filteredList = currentClientId
+        ? list.filter((q) => !q.client_id || q.client_id === currentClientId)
+        : list;
+
+      setMyQuests((prev) => (append ? [...prev, ...filteredList] : filteredList));
+      setMyQuestsHasMore(Boolean(res?.has_more && res?.next_cursor));
+      setMyQuestsCursor(res?.next_cursor || null);
+    } catch (err) {
+      if (myQuestsRequestIdRef.current !== reqId) return;
+      if (!append) {
+        setMyQuestsError(err?.message || "Failed to load quests.");
+      } else {
+        dispatch(showSnackbar({ message: err?.message || "Failed to load more quests.", type: "error" }));
+      }
+    } finally {
+      clearTimeout(coldStartTimer);
+      if (myQuestsRequestIdRef.current === reqId) {
+        setMyQuestsColdStart(false);
+        setMyQuestsLoading(false);
+        setMyQuestsLoadingMore(false);
+      }
+    }
+  };
+
+  useEffect(() => {
+    if (isViewingQuest || isCreating) return;
+    fetchMyQuests({ append: false });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isViewingQuest, isCreating, questStatusTab, debouncedQuestSearch, questSort, myQuestsRefreshKey]);
+
+  const closeCancelModal = () => {
+    setCancelModalQuest(null);
+    setCancelReason("");
+    requestAnimationFrame(() => {
+      cancelTriggerRef.current?.focus();
+    });
+  };
+
+  useEffect(() => {
+    if (!cancelModalQuest) return;
+    const modalEl = cancelModalRef.current;
+    const getFocusable = () =>
+      modalEl
+        ? Array.from(
+            modalEl.querySelectorAll(
+              'button:not([disabled]), input:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+            )
+          )
+        : [];
+
+    requestAnimationFrame(() => {
+      const focusable = getFocusable();
+      focusable[0]?.focus();
+    });
+
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape" && !isCancellingQuest) {
+        e.preventDefault();
+        closeCancelModal();
+        return;
+      }
+      if (e.key === "Tab") {
+        const focusable = getFocusable();
+        if (focusable.length === 0) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [cancelModalQuest, isCancellingQuest]);
+
+  const handleConfirmCancelQuest = async () => {
+    if (!cancelModalQuest || isCancellingQuest) return;
+    setIsCancellingQuest(true);
+    try {
+      const payload = cancelReason.trim() ? { reason: cancelReason.trim() } : {};
+      await questsApi.rejectQuest(cancelModalQuest.id, payload);
+      dispatch(showSnackbar({ message: "Quest cancelled successfully.", type: "success" }));
+      closeCancelModal();
+      setMyQuestsRefreshKey((k) => k + 1);
+    } catch (err) {
+      dispatch(showSnackbar({ message: err?.message || "Failed to cancel quest.", type: "error" }));
+    } finally {
+      setIsCancellingQuest(false);
+    }
+  };
 
   const openCategoryMenuAndFocus = (targetIndex) => {
     const opts = createStrings.ESSENTIALS_CARD.CATEGORY_OPTIONS;
@@ -1302,6 +1489,226 @@ export default function QuestBoard() {
                 </Cards>
               </div>
             </div>
+
+            {/* My Quests Section */}
+            <section className="qb-my-quests-section" aria-labelledby="qb-my-quests-heading">
+              <div className="qb-mq-header">
+                <h2 id="qb-my-quests-heading" className="qb-mq-title">My Quests</h2>
+                <div className="qb-mq-controls">
+                  <input
+                    type="search"
+                    className="qb-mq-search"
+                    aria-label="Search quests by title"
+                    placeholder="Search quests..."
+                    value={questSearchInput}
+                    onChange={(e) => setQuestSearchInput(e.target.value)}
+                  />
+                  <select
+                    className="qb-mq-sort"
+                    aria-label="Sort quests"
+                    value={questSort}
+                    onChange={(e) => setQuestSort(e.target.value)}
+                  >
+                    {MY_QUEST_SORT_OPTIONS.map((opt) => (
+                      <option key={opt.value} value={opt.value}>
+                        {opt.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+
+              <div className="qb-mq-tabs" role="tablist" aria-label="Filter quests by status">
+                {MY_QUEST_STATUS_TABS.map((tab) => {
+                  const isActive = questStatusTab === tab.value;
+                  return (
+                    <button
+                      key={tab.value || "all"}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      className={`qb-mq-tab ${isActive ? "active" : ""}`}
+                      onClick={() => setQuestStatusTab(tab.value)}
+                    >
+                      {tab.label}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {myQuestsLoading ? (
+                <div className="vq-state-card">
+                  <h3 className="vq-state-title">Loading your quests...</h3>
+                  <p className="vq-state-desc">Fetching your quest list.</p>
+                  {myQuestsColdStart && (
+                    <p className="qc-cold-start-msg">{createStrings.ACTIONS.COLD_START_NOTICE}</p>
+                  )}
+                </div>
+              ) : myQuestsError ? (
+                <div className="vq-state-card">
+                  <h3 className="vq-state-title">Unable to Load Quests</h3>
+                  <p className="vq-state-desc">{myQuestsError}</p>
+                  <button
+                    type="button"
+                    className="qb-mq-action-btn primary"
+                    onClick={() => setMyQuestsRefreshKey((k) => k + 1)}
+                  >
+                    Retry
+                  </button>
+                </div>
+              ) : myQuests.length === 0 ? (
+                <div className="vq-state-card">
+                  <h3 className="vq-state-title">You have no quests yet</h3>
+                  <p className="vq-state-desc">
+                    {questStatusTab || debouncedQuestSearch
+                      ? "No quests match your current filter or search."
+                      : "Create your first quest to start receiving proposals from verified talent."}
+                  </p>
+                  <button
+                    type="button"
+                    className="qb-mq-action-btn primary"
+                    onClick={handleStartCreating}
+                  >
+                    Create Quest
+                  </button>
+                </div>
+              ) : (
+                <>
+                  <div className="qb-mq-list">
+                    {myQuests.map((item) => {
+                      const statusKey = String(item.status || "").toLowerCase();
+                      const statusLabel = statusKey
+                        ? statusKey.replace(/_/g, " ")
+                        : "unknown";
+                      const budgetText =
+                        item.budget_inr != null
+                          ? `₹${Math.round(Number(item.budget_inr)).toLocaleString("en-IN")}`
+                          : "—";
+                      const timelineText =
+                        item.timeline_days != null ? `${item.timeline_days} Days` : "—";
+                      const createdText = item.created_at
+                        ? new Date(item.created_at).toLocaleDateString("en-US", {
+                            month: "short",
+                            day: "numeric",
+                            year: "numeric",
+                          })
+                        : "—";
+                      const canEdit = statusKey === "draft";
+                      const canCancel = statusKey !== "cancelled" && statusKey !== "completed";
+
+                      return (
+                        <div key={item.id} className="qb-mq-card">
+                          <div className="qb-mq-card-main">
+                            <div className="qb-mq-card-top">
+                              <h3 className="qb-mq-card-title">{item.title || "Untitled Quest"}</h3>
+                              <span className={`qb-mq-status-badge ${statusKey}`}>{statusLabel}</span>
+                            </div>
+                            <div className="qb-mq-meta">
+                              <span>Budget: {budgetText}</span>
+                              <span>Timeline: {timelineText}</span>
+                              <span>Created: {createdText}</span>
+                            </div>
+                          </div>
+                          <div className="qb-mq-actions">
+                            <button
+                              type="button"
+                              className="qb-mq-action-btn primary"
+                              onClick={() => goToViewQuest(item.id)}
+                            >
+                              View
+                            </button>
+                            {canEdit && (
+                              <button
+                                type="button"
+                                className="qb-mq-action-btn"
+                                onClick={() => {
+                                  populateFormFromQuest(item, { keepId: true });
+                                  goToStep(1);
+                                }}
+                              >
+                                Edit
+                              </button>
+                            )}
+                            {canCancel && (
+                              <button
+                                type="button"
+                                className="qb-mq-action-btn danger"
+                                onClick={(e) => {
+                                  cancelTriggerRef.current = e.currentTarget;
+                                  setCancelModalQuest(item);
+                                }}
+                              >
+                                Cancel
+                              </button>
+                            )}
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+
+                  {myQuestsHasMore && myQuestsCursor && (
+                    <div className="qb-mq-load-more-row">
+                      <button
+                        type="button"
+                        className="qb-mq-load-more-btn"
+                        disabled={myQuestsLoadingMore}
+                        onClick={() => fetchMyQuests({ cursor: myQuestsCursor, append: true })}
+                      >
+                        {myQuestsLoadingMore ? "Loading..." : "Load More"}
+                      </button>
+                    </div>
+                  )}
+                </>
+              )}
+            </section>
+
+            {cancelModalQuest && (
+              <div className="qb-modal-backdrop" role="presentation">
+                <div
+                  ref={cancelModalRef}
+                  role="dialog"
+                  aria-modal="true"
+                  aria-labelledby="qb-cancel-modal-title"
+                  aria-describedby="qb-cancel-modal-desc"
+                  className="qb-modal-card"
+                >
+                  <h3 id="qb-cancel-modal-title" className="qb-modal-title">
+                    Cancel Quest
+                  </h3>
+                  <p id="qb-cancel-modal-desc" className="qb-modal-desc">
+                    Are you sure you want to cancel &ldquo;{cancelModalQuest.title}&rdquo;? Any refundable milestone escrow will be refunded.
+                  </p>
+                  <input
+                    type="text"
+                    className="qb-modal-input"
+                    aria-label="Cancellation reason (optional)"
+                    placeholder="Reason for cancellation (optional)"
+                    value={cancelReason}
+                    onChange={(e) => setCancelReason(e.target.value)}
+                    disabled={isCancellingQuest}
+                  />
+                  <div className="qb-modal-actions">
+                    <button
+                      type="button"
+                      className="qb-modal-btn"
+                      disabled={isCancellingQuest}
+                      onClick={closeCancelModal}
+                    >
+                      Keep Quest
+                    </button>
+                    <button
+                      type="button"
+                      className="qb-modal-btn danger"
+                      disabled={isCancellingQuest}
+                      onClick={handleConfirmCancelQuest}
+                    >
+                      {isCancellingQuest ? "Cancelling..." : "Confirm Cancel"}
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
           </>
         ) : (
           /* ==========================================
