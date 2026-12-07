@@ -205,6 +205,7 @@ export const APP_STRINGS = {
         PREVIOUS: "Previous",
         SAVE_DRAFT: "Save Draft",
         NEXT_STEP: "Next Step",
+        COLD_START_NOTICE: "This may take up to a minute on the first request",
       },
       STEP_2: {
         HEADER: {
@@ -232,7 +233,7 @@ export const APP_STRINGS = {
         },
         VALIDATION: {
           BUDGET_REQUIRED: "Please enter a valid budget amount.",
-          BUDGET_MIN: "Budget must be greater than ₹0.",
+          BUDGET_MIN: "Minimum budget is Rs 1,000",
           BUDGET_MAX: "Budget cannot exceed ₹1,00,00,000.",
           TIMELINE_REQUIRED: "Please enter the number of days.",
           TIMELINE_MIN: "Timeline must be at least 1 day.",

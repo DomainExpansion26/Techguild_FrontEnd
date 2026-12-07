@@ -1,10 +1,13 @@
 // 03-11-2026
 import React, { useState, useEffect, useRef } from "react";
 import { useNavigate, useParams, useLocation } from "react-router-dom";
+import { useDispatch } from "react-redux";
 import { DashboardLayout, PrimaryButton, Stepper, Cards } from "@/Components";
 import Icon from "@/Components/icons/Icon";
 import { APP_STRINGS } from "@/constants/string";
 import { ICON_SIZES } from "@/constants/sizes";
+import { questsApi } from "@/services/api";
+import { showSnackbar } from "@/store";
 import "./QuestBoard.css";
 
 const questStepSlugMap = {
@@ -32,6 +35,7 @@ const questSlugStepMap = {
 
 export default function QuestBoard() {
   const navigate = useNavigate();
+  const dispatch = useDispatch();
   const location = useLocation();
   const { questId, step } = useParams();
   const pageContainerRef = useRef(null);
@@ -49,21 +53,18 @@ export default function QuestBoard() {
   let isCreating = false;
   let isViewingQuest = false;
   let currentStep = 1;
-  let activeQuestId = null;
 
   if (isCreateRoute) {
     isCreating = true;
     currentStep = questSlugStepMap[rawParam] || 1;
   } else if (isViewRoute) {
     isViewingQuest = true;
-    activeQuestId = rawParam || "TQ-2023-9842";
   } else if (rawParam) {
     if (questSlugStepMap[rawParam]) {
       isCreating = true;
       currentStep = questSlugStepMap[rawParam];
     } else {
       isViewingQuest = true;
-      activeQuestId = rawParam;
     }
   }
 
@@ -106,6 +107,9 @@ export default function QuestBoard() {
 
   // Form Validation State & Refs
   const [touched, setTouched] = useState({});
+  const [draftQuestId, setDraftQuestId] = useState(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [showColdStartMsg, setShowColdStartMsg] = useState(false);
   const titleInputRef = useRef(null);
   const descInputRef = useRef(null);
   const categoryRef = useRef(null);
@@ -191,7 +195,7 @@ export default function QuestBoard() {
     const numericBudget = Number(budgetDigits);
     if (!budgetDigits) {
       errors.budget = v.BUDGET_REQUIRED;
-    } else if (numericBudget <= 0) {
+    } else if (numericBudget < 1000) {
       errors.budget = v.BUDGET_MIN;
     } else if (numericBudget > 10000000) {
       errors.budget = v.BUDGET_MAX;
@@ -216,8 +220,47 @@ export default function QuestBoard() {
   const step1Errors = validateStep1();
   const step2Errors = validateStep2();
 
+  const titleError =
+    typeof touched.title === "string" ? touched.title : touched.title ? step1Errors.title : "";
+  const descError =
+    typeof touched.description === "string"
+      ? touched.description
+      : touched.description
+        ? step1Errors.description
+        : "";
+  const categoryError =
+    typeof touched.category === "string"
+      ? touched.category
+      : touched.category
+        ? step1Errors.category
+        : "";
+  const complexityError =
+    typeof touched.complexity === "string"
+      ? touched.complexity
+      : touched.complexity
+        ? step1Errors.complexity
+        : "";
+  const budgetError =
+    typeof touched.budget === "string" ? touched.budget : touched.budget ? step2Errors.budget : "";
+  const timelineError =
+    typeof touched.timeline === "string"
+      ? touched.timeline
+      : touched.timeline
+        ? step2Errors.timeline
+        : "";
+  const questTypeError =
+    typeof touched.questType === "string"
+      ? touched.questType
+      : touched.questType
+        ? step2Errors.questType
+        : "";
+
   const markFieldTouched = (field) => {
     setTouched((prev) => (prev[field] ? prev : { ...prev, [field]: true }));
+  };
+
+  const clearBackendFieldError = (field) => {
+    setTouched((prev) => (typeof prev[field] === "string" ? { ...prev, [field]: true } : prev));
   };
 
   const focusFirstInvalidStep1 = (errs) => {
@@ -233,7 +276,182 @@ export default function QuestBoard() {
     else if (errs.questType) questTypeRef.current?.focus();
   };
 
-  const handlePublish = () => {
+  const buildQuestPayload = () => {
+    const budgetRupees = Number(budgetVal.replace(/[^\d]/g, ""));
+    const parsedDays = Number(timelineDays.replace(/[^\d]/g, ""));
+
+    return {
+      title: questTitle.trim(),
+      description: questDesc.trim(),
+      category: selectedCategory,
+      complexity: selectedComplexity,
+      budget_minor: Math.round(budgetRupees * 100),
+      timeline_days: parsedDays,
+      quest_type: selectedQuestType === "long-term" ? "long_term" : selectedQuestType,
+      skills: [
+        {
+          name: selectedCategory,
+          proficiency_level: selectedComplexity === "beginner" ? "beginner" : "intermediate",
+          is_core: true,
+        },
+      ],
+    };
+  };
+
+  const buildUpdateQuestPayload = () => {
+    const payload = {};
+    const trimmedTitle = questTitle.trim();
+    const trimmedDesc = questDesc.trim();
+    const budgetDigits = budgetVal.replace(/[^\d]/g, "");
+    const budgetRupees = Number(budgetDigits);
+    const timelineDigits = timelineDays.replace(/[^\d]/g, "");
+    const parsedDays = Number(timelineDigits);
+
+    if (trimmedTitle) payload.title = trimmedTitle;
+    if (trimmedDesc) payload.description = trimmedDesc;
+    if (selectedCategory) {
+      payload.category = selectedCategory;
+      payload.skills = [
+        {
+          name: selectedCategory,
+          proficiency_level: selectedComplexity === "beginner" ? "beginner" : "intermediate",
+          is_core: true,
+        },
+      ];
+    }
+    if (selectedComplexity) payload.complexity = selectedComplexity;
+    if (budgetDigits && budgetRupees >= 1000) payload.budget_minor = Math.round(budgetRupees * 100);
+    if (timelineDigits && Number.isInteger(parsedDays) && parsedDays >= 1) {
+      payload.timeline_days = parsedDays;
+    }
+    if (selectedQuestType) {
+      payload.quest_type = selectedQuestType === "long-term" ? "long_term" : selectedQuestType;
+    }
+    return payload;
+  };
+
+  const mapBackendFieldErrors = (err) => {
+    const fieldMap = {
+      title: "title",
+      description: "description",
+      category: "category",
+      complexity: "complexity",
+      budget: "budget",
+      budget_minor: "budget",
+      timeline_days: "timeline",
+      timeline: "timeline",
+      quest_type: "questType",
+      questType: "questType",
+    };
+    const mapped = {};
+    const detail = err?.data?.detail;
+    if (Array.isArray(detail)) {
+      detail.forEach((item) => {
+        const rawField = Array.isArray(item?.loc) ? item.loc[item.loc.length - 1] : item?.field;
+        const targetField = fieldMap[rawField];
+        if (targetField && item?.msg) {
+          mapped[targetField] = item.msg;
+        }
+      });
+    }
+    const errorsObj = err?.data?.errors;
+    if (errorsObj && typeof errorsObj === "object" && !Array.isArray(errorsObj)) {
+      Object.entries(errorsObj).forEach(([key, msg]) => {
+        const targetField = fieldMap[key];
+        if (targetField && typeof msg === "string") {
+          mapped[targetField] = msg;
+        }
+      });
+    }
+    return mapped;
+  };
+
+  const handleBackendError = (err, fallbackMsg) => {
+    const mappedErrors = mapBackendFieldErrors(err);
+    if (Object.keys(mappedErrors).length > 0) {
+      setTouched((prev) => ({ ...prev, ...mappedErrors }));
+      const hasStep1Err =
+        mappedErrors.title ||
+        mappedErrors.description ||
+        mappedErrors.category ||
+        mappedErrors.complexity;
+      if (hasStep1Err) {
+        goToStep(1);
+        requestAnimationFrame(() => focusFirstInvalidStep1(mappedErrors));
+      } else {
+        goToStep(2);
+        requestAnimationFrame(() => focusFirstInvalidStep2(mappedErrors));
+      }
+    }
+    dispatch(
+      showSnackbar({
+        message: err?.message || fallbackMsg,
+        type: "error",
+      })
+    );
+  };
+
+  const handleSaveDraft = async () => {
+    if (!draftQuestId) {
+      const errs1 = validateStep1();
+      if (Object.keys(errs1).length > 0) {
+        setTouched((prev) => ({
+          ...prev,
+          title: true,
+          description: true,
+          category: true,
+          complexity: true,
+        }));
+        if (currentStep !== 1) goToStep(1);
+        requestAnimationFrame(() => focusFirstInvalidStep1(errs1));
+        return;
+      }
+
+      const errs2 = validateStep2();
+      if (Object.keys(errs2).length > 0) {
+        setTouched((prev) => ({
+          ...prev,
+          budget: true,
+          timeline: true,
+          questType: true,
+        }));
+        if (currentStep !== 2) goToStep(2);
+        requestAnimationFrame(() => focusFirstInvalidStep2(errs2));
+        return;
+      }
+    } else if (!questTitle.trim()) {
+      markFieldTouched("title");
+      if (currentStep !== 1) goToStep(1);
+      requestAnimationFrame(() => titleInputRef.current?.focus());
+      return;
+    }
+
+    if (isSubmitting) return;
+    setIsSubmitting(true);
+    setShowColdStartMsg(false);
+    const coldStartTimer = setTimeout(() => setShowColdStartMsg(true), 5000);
+
+    try {
+      if (draftQuestId) {
+        await questsApi.updateQuestDraft(draftQuestId, buildUpdateQuestPayload());
+      } else {
+        const created = await questsApi.createQuestDraft(buildQuestPayload());
+        const createdId = created?.quest_id || created?.id || created?.data?.quest_id || created?.data?.id || null;
+        if (createdId) {
+          setDraftQuestId(createdId);
+        }
+      }
+      dispatch(showSnackbar({ message: "Quest draft saved successfully!", type: "success" }));
+    } catch (err) {
+      handleBackendError(err, "Failed to save quest draft. Please try again.");
+    } finally {
+      clearTimeout(coldStartTimer);
+      setShowColdStartMsg(false);
+      setIsSubmitting(false);
+    }
+  };
+
+  const handlePublish = async () => {
     const errs1 = validateStep1();
     if (Object.keys(errs1).length > 0) {
       setTouched((prev) => ({
@@ -261,7 +479,38 @@ export default function QuestBoard() {
       return;
     }
 
-    goToStep(4);
+    if (isSubmitting) return;
+    setIsSubmitting(true);
+    setShowColdStartMsg(false);
+    const coldStartTimer = setTimeout(() => setShowColdStartMsg(true), 5000);
+
+    try {
+      const payload = buildQuestPayload();
+      let questIdToPublish = draftQuestId;
+
+      if (questIdToPublish) {
+        await questsApi.updateQuestDraft(questIdToPublish, buildUpdateQuestPayload());
+      } else {
+        const created = await questsApi.createQuestDraft(payload);
+        questIdToPublish = created?.quest_id || created?.id || created?.data?.quest_id || created?.data?.id || null;
+        if (questIdToPublish) {
+          setDraftQuestId(questIdToPublish);
+        }
+      }
+
+      if (questIdToPublish) {
+        await questsApi.publishQuest(questIdToPublish);
+      }
+
+      dispatch(showSnackbar({ message: "Quest published successfully!", type: "success" }));
+      goToStep(4);
+    } catch (err) {
+      handleBackendError(err, "Failed to publish quest. Please try again.");
+    } finally {
+      clearTimeout(coldStartTimer);
+      setShowColdStartMsg(false);
+      setIsSubmitting(false);
+    }
   };
 
   const resetForm = () => {
@@ -273,6 +522,7 @@ export default function QuestBoard() {
     setSelectedRange("medium");
     setTimelineDays("20");
     setSelectedQuestType("standard");
+    setDraftQuestId(null);
     setTouched({});
   };
 
@@ -807,7 +1057,7 @@ export default function QuestBoard() {
                         ref={titleInputRef}
                         type="text"
                         className={`qc-text-input ${
-                          touched.title && step1Errors.title
+                          titleError
                             ? "error"
                             : step1Errors.title
                               ? "neutral"
@@ -815,22 +1065,25 @@ export default function QuestBoard() {
                         }`}
                         value={questTitle}
                         maxLength={createStrings.ESSENTIALS_CARD.TITLE_MAX_LEN}
-                        onChange={(e) => setQuestTitle(e.target.value)}
+                        onChange={(e) => {
+                          clearBackendFieldError("title");
+                          setQuestTitle(e.target.value);
+                        }}
                         onBlur={() => markFieldTouched("title")}
                         placeholder={createStrings.ESSENTIALS_CARD.TITLE_PLACEHOLDER}
                       />
-                      {!step1Errors.title ? (
+                      {!titleError && !step1Errors.title ? (
                         <div className="qc-input-icon">
                           <Icon name="Check" size={ICON_SIZES["2XS"]} color="#ffffff" strokeWidth={3} />
                         </div>
-                      ) : touched.title ? (
+                      ) : titleError ? (
                         <div className="qc-input-icon error">
                           <Icon name="CircleAlert" size={ICON_SIZES["2XS"]} color="#ffffff" strokeWidth={2.5} />
                         </div>
                       ) : null}
                     </div>
-                    {touched.title && step1Errors.title ? (
-                      <p className="qc-error-msg">{step1Errors.title}</p>
+                    {titleError ? (
+                      <p className="qc-error-msg">{titleError}</p>
                     ) : !step1Errors.title ? (
                       <p className="qc-helper-msg">{createStrings.ESSENTIALS_CARD.TITLE_VALID_MSG}</p>
                     ) : null}
@@ -846,15 +1099,18 @@ export default function QuestBoard() {
                     </div>
                     <textarea
                       ref={descInputRef}
-                      className={`qc-textarea ${touched.description && step1Errors.description ? "error" : ""}`}
+                      className={`qc-textarea ${descError ? "error" : ""}`}
                       value={questDesc}
                       maxLength={createStrings.ESSENTIALS_CARD.DESC_MAX_LEN}
-                      onChange={(e) => setQuestDesc(e.target.value)}
+                      onChange={(e) => {
+                        clearBackendFieldError("description");
+                        setQuestDesc(e.target.value);
+                      }}
                       onBlur={() => markFieldTouched("description")}
                       placeholder={createStrings.ESSENTIALS_CARD.DESC_PLACEHOLDER}
                     />
-                    {touched.description && step1Errors.description ? (
-                      <p className="qc-error-msg">{step1Errors.description}</p>
+                    {descError ? (
+                      <p className="qc-error-msg">{descError}</p>
                     ) : (
                       <p className="qc-hint-msg">{createStrings.ESSENTIALS_CARD.DESC_HINT}</p>
                     )}
@@ -919,8 +1175,8 @@ export default function QuestBoard() {
                         ))}
                       </div>
                     )}
-                    {touched.category && step1Errors.category && (
-                      <p className="qc-error-msg">{step1Errors.category}</p>
+                    {categoryError && (
+                      <p className="qc-error-msg">{categoryError}</p>
                     )}
                   </div>
 
@@ -954,8 +1210,8 @@ export default function QuestBoard() {
                         );
                       })}
                     </div>
-                    {touched.complexity && step1Errors.complexity && (
-                      <p className="qc-error-msg">{step1Errors.complexity}</p>
+                    {complexityError && (
+                      <p className="qc-error-msg">{complexityError}</p>
                     )}
                   </div>
                 </Cards>
@@ -1059,16 +1315,17 @@ export default function QuestBoard() {
                       ref={budgetInputRef}
                       type="text"
                       inputMode="numeric"
-                      className={`qc-budget-input ${touched.budget && step2Errors.budget ? "error" : ""}`}
+                      className={`qc-budget-input ${budgetError ? "error" : ""}`}
                       value={budgetVal}
                       onChange={(e) => {
+                        clearBackendFieldError("budget");
                         const digits = e.target.value.replace(/[^\d]/g, "");
                         setBudgetVal(digits ? `₹ ${Number(digits).toLocaleString("en-IN")}` : "");
                       }}
                       onBlur={() => markFieldTouched("budget")}
                     />
-                    {touched.budget && step2Errors.budget && (
-                      <p className="qc-error-msg">{step2Errors.budget}</p>
+                    {budgetError && (
+                      <p className="qc-error-msg">{budgetError}</p>
                     )}
 
                     {/* Estimated Budget Range Box */}
@@ -1115,17 +1372,20 @@ export default function QuestBoard() {
                         ref={timelineInputRef}
                         type="text"
                         inputMode="numeric"
-                        className={`qc-timeline-input ${touched.timeline && step2Errors.timeline ? "error" : ""}`}
+                        className={`qc-timeline-input ${timelineError ? "error" : ""}`}
                         value={timelineDays}
-                        onChange={(e) => setTimelineDays(e.target.value.replace(/[^\d]/g, ""))}
+                        onChange={(e) => {
+                          clearBackendFieldError("timeline");
+                          setTimelineDays(e.target.value.replace(/[^\d]/g, ""));
+                        }}
                         onBlur={() => markFieldTouched("timeline")}
                       />
                       <div className="qc-timeline-icon">
                         <Icon name="Pencil" size={ICON_SIZES.MD} />
                       </div>
                     </div>
-                    {touched.timeline && step2Errors.timeline && (
-                      <p className="qc-error-msg">{step2Errors.timeline}</p>
+                    {timelineError && (
+                      <p className="qc-error-msg">{timelineError}</p>
                     )}
 
                     {/* Day Pill Chips */}
@@ -1202,8 +1462,8 @@ export default function QuestBoard() {
                         );
                       })}
                     </div>
-                    {touched.questType && step2Errors.questType && (
-                      <p className="qc-error-msg">{step2Errors.questType}</p>
+                    {questTypeError && (
+                      <p className="qc-error-msg">{questTypeError}</p>
                     )}
                   </div>
                 </Cards>
@@ -1633,7 +1893,9 @@ export default function QuestBoard() {
                           className="qc-action-row-item"
                           onClick={() => {
                             if (act.id === "view-quest") {
-                              goToViewQuest(activeQuestId || "TQ-2023-9842", { justPublished: true });
+                              if (draftQuestId) {
+                                goToViewQuest(draftQuestId, { justPublished: true });
+                              }
                             } else if (act.id === "manage-applications" && act.route) {
                               navigate(act.route);
                             }
@@ -1672,7 +1934,8 @@ export default function QuestBoard() {
                   <button
                     type="button"
                     className="qc-published-view-btn"
-                    onClick={() => goToViewQuest(activeQuestId || "TQ-2023-9842", { justPublished: true })}
+                    disabled={!draftQuestId}
+                    onClick={() => draftQuestId && goToViewQuest(draftQuestId, { justPublished: true })}
                   >
                     <Icon name="Eye" size={ICON_SIZES.MD} color="#ffffff" stroke="#ffffff" />
                     <span>{step4Strings.BOTTOM_BAR.VIEW_QUEST}</span>
@@ -1709,17 +1972,30 @@ export default function QuestBoard() {
                 </button>
 
                 <div className="qc-actions-right">
-                  <button type="button" className="qc-draft-btn">
+                  {showColdStartMsg && (
+                    <span className="qc-cold-start-msg">
+                      {createStrings.ACTIONS.COLD_START_NOTICE}
+                    </span>
+                  )}
+                  <button
+                    type="button"
+                    className="qc-draft-btn"
+                    disabled={isSubmitting}
+                    onClick={handleSaveDraft}
+                  >
                     {createStrings.ACTIONS.SAVE_DRAFT}
                   </button>
                   <button
                     type="button"
                     className="qc-next-btn"
+                    disabled={isSubmitting}
                     onClick={currentStep === 3 ? handlePublish : handleNextStep}
                   >
                     <span>
                       {currentStep === 3
-                        ? step3Strings.ACTIONS.PUBLISH
+                        ? isSubmitting
+                          ? "Publishing..."
+                          : step3Strings.ACTIONS.PUBLISH
                         : createStrings.ACTIONS.NEXT_STEP}
                     </span>
                     <Icon name="ArrowRight" size={ICON_SIZES.MD} />

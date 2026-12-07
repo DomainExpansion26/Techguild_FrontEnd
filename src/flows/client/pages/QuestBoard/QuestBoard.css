@@ -650,6 +650,13 @@
   margin: 6px 0 0 0;
 }
 
+.qc-cold-start-msg {
+  font-size: 12px;
+  font-weight: 500;
+  color: #64748b;
+  margin-right: 4px;
+}
+
 .qc-textarea {
   width: 100%;
   min-height: 120px;
