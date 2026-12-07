@@ -602,6 +602,17 @@
   box-sizing: border-box;
 }
 
+.qc-text-input.neutral {
+  border-color: #cbd5e1 !important;
+}
+
+.qc-text-input.error,
+.qc-textarea.error,
+.qc-budget-input.error,
+.qc-timeline-input.error {
+  border-color: #dc2626 !important;
+}
+
 .qc-input-icon {
   position: absolute;
   right: 12px;
@@ -615,6 +626,10 @@
   pointer-events: none;
 }
 
+.qc-input-icon.error {
+  background: #dc2626;
+}
+
 .qc-input-icon svg,
 .qc-input-icon svg path {
   stroke: #ffffff !important;
@@ -625,6 +640,13 @@
   font-size: 11.5px;
   font-weight: 500;
   color: #12B76A !important;
+  margin: 6px 0 0 0;
+}
+
+.qc-error-msg {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #dc2626;
   margin: 6px 0 0 0;
 }
 

@@ -104,6 +104,16 @@ export default function QuestBoard() {
   const [timelineDays, setTimelineDays] = useState("20");
   const [selectedQuestType, setSelectedQuestType] = useState("standard");
 
+  // Form Validation State & Refs
+  const [touched, setTouched] = useState({});
+  const titleInputRef = useRef(null);
+  const descInputRef = useRef(null);
+  const categoryRef = useRef(null);
+  const complexityRef = useRef(null);
+  const budgetInputRef = useRef(null);
+  const timelineInputRef = useRef(null);
+  const questTypeRef = useRef(null);
+
   const qbStrings = APP_STRINGS.QUEST_BOARD;
   const createStrings = qbStrings.CREATE_QUEST;
   const step2Strings = createStrings.STEP_2;
@@ -130,7 +140,127 @@ export default function QuestBoard() {
       : `${trimmedTimeline} Days`
     : "";
 
+  const estimatedCompletionDate = (() => {
+    const days = Number(timelineDays.replace(/[^\d]/g, ""));
+    if (!trimmedTimeline || !Number.isInteger(days) || days < 1) {
+      return step2Strings.TIMELINE_SECTION.DEFAULT_DATE;
+    }
+    const targetDate = new Date();
+    targetDate.setDate(targetDate.getDate() + days);
+    return targetDate.toLocaleDateString("en-US", {
+      month: "short",
+      day: "numeric",
+      year: "numeric",
+    });
+  })();
+
+  const validateStep1 = () => {
+    const errors = {};
+    const v = createStrings.ESSENTIALS_CARD.VALIDATION;
+    const trimmedTitle = questTitle.trim();
+    if (!trimmedTitle) {
+      errors.title = v.TITLE_REQUIRED;
+    } else if (trimmedTitle.length < 5) {
+      errors.title = v.TITLE_MIN;
+    } else if (trimmedTitle.length > 100) {
+      errors.title = v.TITLE_MAX;
+    }
+
+    const trimmedDesc = questDesc.trim();
+    if (!trimmedDesc) {
+      errors.description = v.DESC_REQUIRED;
+    } else if (trimmedDesc.length < 20) {
+      errors.description = v.DESC_MIN;
+    } else if (trimmedDesc.length > 2000) {
+      errors.description = v.DESC_MAX;
+    }
+
+    if (!selectedCategory) {
+      errors.category = v.CATEGORY_REQUIRED;
+    }
+    if (!selectedComplexity) {
+      errors.complexity = v.COMPLEXITY_REQUIRED;
+    }
+    return errors;
+  };
+
+  const validateStep2 = () => {
+    const errors = {};
+    const v = step2Strings.VALIDATION;
+    const budgetDigits = budgetVal.replace(/[^\d]/g, "");
+    const numericBudget = Number(budgetDigits);
+    if (!budgetDigits) {
+      errors.budget = v.BUDGET_REQUIRED;
+    } else if (numericBudget <= 0) {
+      errors.budget = v.BUDGET_MIN;
+    } else if (numericBudget > 10000000) {
+      errors.budget = v.BUDGET_MAX;
+    }
+
+    const timelineDigits = timelineDays.replace(/[^\d]/g, "");
+    const numericDays = Number(timelineDigits);
+    if (!timelineDigits) {
+      errors.timeline = v.TIMELINE_REQUIRED;
+    } else if (!Number.isInteger(numericDays) || numericDays < 1) {
+      errors.timeline = v.TIMELINE_MIN;
+    } else if (numericDays > 365) {
+      errors.timeline = v.TIMELINE_MAX;
+    }
+
+    if (!selectedQuestType) {
+      errors.questType = v.QUEST_TYPE_REQUIRED;
+    }
+    return errors;
+  };
+
+  const step1Errors = validateStep1();
+  const step2Errors = validateStep2();
+
+  const markFieldTouched = (field) => {
+    setTouched((prev) => (prev[field] ? prev : { ...prev, [field]: true }));
+  };
+
+  const focusFirstInvalidStep1 = (errs) => {
+    if (errs.title) titleInputRef.current?.focus();
+    else if (errs.description) descInputRef.current?.focus();
+    else if (errs.category) categoryRef.current?.focus();
+    else if (errs.complexity) complexityRef.current?.focus();
+  };
+
+  const focusFirstInvalidStep2 = (errs) => {
+    if (errs.budget) budgetInputRef.current?.focus();
+    else if (errs.timeline) timelineInputRef.current?.focus();
+    else if (errs.questType) questTypeRef.current?.focus();
+  };
+
   const handlePublish = () => {
+    const errs1 = validateStep1();
+    if (Object.keys(errs1).length > 0) {
+      setTouched((prev) => ({
+        ...prev,
+        title: true,
+        description: true,
+        category: true,
+        complexity: true,
+      }));
+      goToStep(1);
+      requestAnimationFrame(() => focusFirstInvalidStep1(errs1));
+      return;
+    }
+
+    const errs2 = validateStep2();
+    if (Object.keys(errs2).length > 0) {
+      setTouched((prev) => ({
+        ...prev,
+        budget: true,
+        timeline: true,
+        questType: true,
+      }));
+      goToStep(2);
+      requestAnimationFrame(() => focusFirstInvalidStep2(errs2));
+      return;
+    }
+
     goToStep(4);
   };
 
@@ -143,6 +273,7 @@ export default function QuestBoard() {
     setSelectedRange("medium");
     setTimelineDays("20");
     setSelectedQuestType("standard");
+    setTouched({});
   };
 
   useEffect(() => {
@@ -191,6 +322,33 @@ export default function QuestBoard() {
   };
 
   const handleNextStep = () => {
+    if (currentStep === 1) {
+      const errs = validateStep1();
+      if (Object.keys(errs).length > 0) {
+        setTouched((prev) => ({
+          ...prev,
+          title: true,
+          description: true,
+          category: true,
+          complexity: true,
+        }));
+        focusFirstInvalidStep1(errs);
+        return;
+      }
+    } else if (currentStep === 2) {
+      const errs = validateStep2();
+      if (Object.keys(errs).length > 0) {
+        setTouched((prev) => ({
+          ...prev,
+          budget: true,
+          timeline: true,
+          questType: true,
+        }));
+        focusFirstInvalidStep2(errs);
+        return;
+      }
+    }
+
     if (currentStep < 4) {
       goToStep(currentStep + 1);
     }
@@ -646,18 +804,36 @@ export default function QuestBoard() {
                     </div>
                     <div className="qc-input-wrapper">
                       <input
+                        ref={titleInputRef}
                         type="text"
-                        className="qc-text-input"
+                        className={`qc-text-input ${
+                          touched.title && step1Errors.title
+                            ? "error"
+                            : step1Errors.title
+                              ? "neutral"
+                              : ""
+                        }`}
                         value={questTitle}
                         maxLength={createStrings.ESSENTIALS_CARD.TITLE_MAX_LEN}
                         onChange={(e) => setQuestTitle(e.target.value)}
+                        onBlur={() => markFieldTouched("title")}
                         placeholder={createStrings.ESSENTIALS_CARD.TITLE_PLACEHOLDER}
                       />
-                      <div className="qc-input-icon">
-                        <Icon name="Check" size={ICON_SIZES["2XS"]} color="#ffffff" strokeWidth={3} />
-                      </div>
+                      {!step1Errors.title ? (
+                        <div className="qc-input-icon">
+                          <Icon name="Check" size={ICON_SIZES["2XS"]} color="#ffffff" strokeWidth={3} />
+                        </div>
+                      ) : touched.title ? (
+                        <div className="qc-input-icon error">
+                          <Icon name="CircleAlert" size={ICON_SIZES["2XS"]} color="#ffffff" strokeWidth={2.5} />
+                        </div>
+                      ) : null}
                     </div>
-                    <p className="qc-helper-msg">{createStrings.ESSENTIALS_CARD.TITLE_VALID_MSG}</p>
+                    {touched.title && step1Errors.title ? (
+                      <p className="qc-error-msg">{step1Errors.title}</p>
+                    ) : !step1Errors.title ? (
+                      <p className="qc-helper-msg">{createStrings.ESSENTIALS_CARD.TITLE_VALID_MSG}</p>
+                    ) : null}
                   </div>
 
                   {/* Field 2: Quest Description */}
@@ -669,13 +845,19 @@ export default function QuestBoard() {
                       </span>
                     </div>
                     <textarea
-                      className="qc-textarea"
+                      ref={descInputRef}
+                      className={`qc-textarea ${touched.description && step1Errors.description ? "error" : ""}`}
                       value={questDesc}
                       maxLength={createStrings.ESSENTIALS_CARD.DESC_MAX_LEN}
                       onChange={(e) => setQuestDesc(e.target.value)}
+                      onBlur={() => markFieldTouched("description")}
                       placeholder={createStrings.ESSENTIALS_CARD.DESC_PLACEHOLDER}
                     />
-                    <p className="qc-hint-msg">{createStrings.ESSENTIALS_CARD.DESC_HINT}</p>
+                    {touched.description && step1Errors.description ? (
+                      <p className="qc-error-msg">{step1Errors.description}</p>
+                    ) : (
+                      <p className="qc-hint-msg">{createStrings.ESSENTIALS_CARD.DESC_HINT}</p>
+                    )}
                   </div>
 
                   {/* Field 3: Category */}
@@ -684,8 +866,13 @@ export default function QuestBoard() {
                       {createStrings.ESSENTIALS_CARD.CATEGORY_LABEL}
                     </label>
                     <div
+                      ref={categoryRef}
+                      tabIndex={-1}
                       className="qc-select-box"
-                      onClick={() => setCategoryDropdownOpen((prev) => !prev)}
+                      onClick={() => {
+                        markFieldTouched("category");
+                        setCategoryDropdownOpen((prev) => !prev);
+                      }}
                     >
                       <div className="qc-select-left">
                         <Icon name="Layers" size={ICON_SIZES.DEFAULT} color="#475569" />
@@ -732,6 +919,9 @@ export default function QuestBoard() {
                         ))}
                       </div>
                     )}
+                    {touched.category && step1Errors.category && (
+                      <p className="qc-error-msg">{step1Errors.category}</p>
+                    )}
                   </div>
 
                   {/* Field 4: Project Complexity */}
@@ -739,14 +929,17 @@ export default function QuestBoard() {
                     <label className="qc-label" style={{ display: "block", marginBottom: "12px" }}>
                       {createStrings.ESSENTIALS_CARD.COMPLEXITY_LABEL}
                     </label>
-                    <div className="qc-complexity-grid">
+                    <div ref={complexityRef} tabIndex={-1} className="qc-complexity-grid">
                       {createStrings.ESSENTIALS_CARD.COMPLEXITIES.map((item) => {
                         const isSelected = selectedComplexity === item.ID;
                         return (
                           <div
                             key={item.ID}
                             className={`qc-complexity-card ${isSelected ? "selected" : ""}`}
-                            onClick={() => setSelectedComplexity(item.ID)}
+                            onClick={() => {
+                              setSelectedComplexity(item.ID);
+                              setTouched((prev) => ({ ...prev, complexity: false }));
+                            }}
                           >
                             <div className="qc-complexity-icon">
                               <Icon
@@ -761,6 +954,9 @@ export default function QuestBoard() {
                         );
                       })}
                     </div>
+                    {touched.complexity && step1Errors.complexity && (
+                      <p className="qc-error-msg">{step1Errors.complexity}</p>
+                    )}
                   </div>
                 </Cards>
 
@@ -860,11 +1056,20 @@ export default function QuestBoard() {
                     </label>
 
                     <input
+                      ref={budgetInputRef}
                       type="text"
-                      className="qc-budget-input"
+                      inputMode="numeric"
+                      className={`qc-budget-input ${touched.budget && step2Errors.budget ? "error" : ""}`}
                       value={budgetVal}
-                      onChange={(e) => setBudgetVal(e.target.value)}
+                      onChange={(e) => {
+                        const digits = e.target.value.replace(/[^\d]/g, "");
+                        setBudgetVal(digits ? `₹ ${Number(digits).toLocaleString("en-IN")}` : "");
+                      }}
+                      onBlur={() => markFieldTouched("budget")}
                     />
+                    {touched.budget && step2Errors.budget && (
+                      <p className="qc-error-msg">{step2Errors.budget}</p>
+                    )}
 
                     {/* Estimated Budget Range Box */}
                     <div className="qc-range-box">
@@ -878,7 +1083,10 @@ export default function QuestBoard() {
                             <div
                               key={item.id}
                               className={`qc-range-item ${isSel ? "selected" : ""}`}
-                              onClick={() => setSelectedRange(item.id)}
+                              onClick={() => {
+                                setSelectedRange(item.id);
+                                setTouched((prev) => ({ ...prev, budget: false }));
+                              }}
                             >
                               <div className="qc-range-item-title">{item.title}</div>
                               <div className="qc-range-item-sub">{item.range}</div>
@@ -904,15 +1112,21 @@ export default function QuestBoard() {
 
                     <div className="qc-timeline-input-wrapper">
                       <input
+                        ref={timelineInputRef}
                         type="text"
-                        className="qc-timeline-input"
+                        inputMode="numeric"
+                        className={`qc-timeline-input ${touched.timeline && step2Errors.timeline ? "error" : ""}`}
                         value={timelineDays}
-                        onChange={(e) => setTimelineDays(e.target.value)}
+                        onChange={(e) => setTimelineDays(e.target.value.replace(/[^\d]/g, ""))}
+                        onBlur={() => markFieldTouched("timeline")}
                       />
                       <div className="qc-timeline-icon">
                         <Icon name="Pencil" size={ICON_SIZES.MD} />
                       </div>
                     </div>
+                    {touched.timeline && step2Errors.timeline && (
+                      <p className="qc-error-msg">{step2Errors.timeline}</p>
+                    )}
 
                     {/* Day Pill Chips */}
                     <div className="qc-chips-row">
@@ -923,7 +1137,10 @@ export default function QuestBoard() {
                           <div
                             key={idx}
                             className={`qc-day-chip ${isSel ? "selected" : ""}`}
-                            onClick={() => setTimelineDays(num)}
+                            onClick={() => {
+                              setTimelineDays(num);
+                              setTouched((prev) => ({ ...prev, timeline: false }));
+                            }}
                           >
                             {opt}
                           </div>
@@ -936,7 +1153,7 @@ export default function QuestBoard() {
                       <Icon name="Calendar" size={ICON_SIZES.SM} color="#475569" />
                       <span>{step2Strings.TIMELINE_SECTION.COMPLETION_LABEL}</span>
                       <span style={{ fontWeight: 700, color: "#111827" }}>
-                        {step2Strings.TIMELINE_SECTION.DEFAULT_DATE}
+                        {estimatedCompletionDate}
                       </span>
                     </div>
                   </div>
@@ -950,14 +1167,17 @@ export default function QuestBoard() {
                       {step2Strings.QUEST_TYPE_SECTION.TITLE}
                     </h3>
 
-                    <div className="qc-type-grid">
+                    <div ref={questTypeRef} tabIndex={-1} className="qc-type-grid">
                       {step2Strings.QUEST_TYPE_SECTION.TYPES.map((t) => {
                         const isSel = selectedQuestType === t.id;
                         return (
                           <div
                             key={t.id}
                             className={`qc-type-card ${isSel ? "selected" : ""}`}
-                            onClick={() => setSelectedQuestType(t.id)}
+                            onClick={() => {
+                              setSelectedQuestType(t.id);
+                              setTouched((prev) => ({ ...prev, questType: false }));
+                            }}
                           >
                             <div className="qc-type-card-top">
                               <div className={`qc-type-icon-box ${t.id === "emergency" ? "emergency" : t.id === "long-term" ? "longterm" : "standard"}`}>
@@ -982,6 +1202,9 @@ export default function QuestBoard() {
                         );
                       })}
                     </div>
+                    {touched.questType && step2Errors.questType && (
+                      <p className="qc-error-msg">{step2Errors.questType}</p>
+                    )}
                   </div>
                 </Cards>
 
