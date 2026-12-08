@@ -1,5 +1,6 @@
 // 03-11-2026
 // Central registry mapping icon names to their SVG React components.
+
 import LayoutDashboard from "../../assets/icons/layout-dashboard.svg?react";
 import User2 from "../../assets/icons/user2.svg?react";
 import User from "../../assets/icons/user.svg?react";
@@ -79,7 +80,7 @@ import RectangleVertical from "../../assets/icons/rectangle-vertical.svg?react";
 import TvMinimal from "../../assets/icons/tv-minimal.svg?react";
 import QrCode from "../../assets/icons/qr-code.svg?react";
 
-// [28-09-26] Copy icon for copy-link buttons
+// Copy icon for copy-link buttons
 import Copy from "../../assets/icons/copy.svg?react";
 import Palette from "../../assets/icons/palette.svg?react";
 import Tag from "../../assets/icons/tag.svg?react";
@@ -214,7 +215,6 @@ export {
   RectangleVertical,
   TvMinimal,
   QrCode,
-  // [28-09-26] Copy icon export
   Copy,
   Palette,
   Tag,
@@ -266,4 +266,8 @@ export {
   Headphones,
   Bot,
   WandSparkles,
+<<<<<<< HEAD
 };
+=======
+};
+>>>>>>> 6967f0a ( 2 errors fixed)
