@@ -8,6 +8,12 @@ import { APP_STRINGS } from "@/constants/string";
 import { ICON_SIZES } from "@/constants/sizes";
 import { questsApi } from "@/services/api";
 import { showSnackbar } from "@/store";
+import { useAuth } from "@/context/AuthContext";
+import {
+  CLIENT_QUEST_BOARD_TABS,
+  CLIENT_QUEST_TIPS,
+  buildClientQuestBoardState,
+} from "./questBoardData";
 import "./QuestBoard.css";
 
 const questStepSlugMap = {
@@ -33,25 +39,17 @@ const questSlugStepMap = {
   "4": 4,
 };
 
-const MY_QUEST_STATUS_TABS = [
-  { label: "All", value: "all" },
-  { label: "Active", value: "active" },
-  { label: "Completed", value: "completed" },
-  { label: "Closed", value: "closed" },
-];
-
-const MY_QUEST_SORT_OPTIONS = [
-  { label: "Newest", value: "default" },
-  { label: "Due Soon", value: "due_soon" },
-  { label: "Priority", value: "priority" },
-];
-
 const fetchClientQuestsList = (params) => questsApi.getClientQuests(params);
 
 export default function QuestBoard() {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const location = useLocation();
+  const { user } = useAuth();
+  const rawFirstName =
+    user?.first_name?.trim() ||
+    (user?.name ? String(user.name).trim().split(/\s+/)[0] : "");
+  const clientFirstName = (rawFirstName || "THERE").toUpperCase();
   const { questId, step } = useParams();
   const pageContainerRef = useRef(null);
 
@@ -137,16 +135,15 @@ export default function QuestBoard() {
   const [showDetailColdStart, setShowDetailColdStart] = useState(false);
   const [questRetryCount, setQuestRetryCount] = useState(0);
 
-  // Screen 1 (My Quests) State
+  // Screen 1 (Client Quests) State
   const [myQuests, setMyQuests] = useState([]);
   const [myQuestsLoading, setMyQuestsLoading] = useState(false);
   const [myQuestsError, setMyQuestsError] = useState(null);
   const [myQuestsColdStart, setMyQuestsColdStart] = useState(false);
-  const [questStatusTab, setQuestStatusTab] = useState("all");
-  const [questSearchInput, setQuestSearchInput] = useState("");
-  const [debouncedQuestSearch, setDebouncedQuestSearch] = useState("");
-  const [questSort, setQuestSort] = useState("default");
   const [myQuestsRefreshKey, setMyQuestsRefreshKey] = useState(0);
+  const [overviewTab, setOverviewTab] = useState("all");
+  const [showOnboardingGuide, setShowOnboardingGuide] = useState(false);
+  const [openCardMenuId, setOpenCardMenuId] = useState(null);
   const [cancelModalQuest, setCancelModalQuest] = useState(null);
   const [cancelReason, setCancelReason] = useState("");
   const [isCancellingQuest, setIsCancellingQuest] = useState(false);
@@ -608,7 +605,9 @@ export default function QuestBoard() {
       setTimelineDays(String(questData.timeline_days));
     }
     setSelectedQuestType(mappedQuestType);
-    setDraftQuestId(keepId ? questData.id || questData.quest_id || viewedQuestId || null : null);
+    const resolvedId = questData.id || questData.quest_id || viewedQuestId || null;
+    const isRealId = Boolean(resolvedId) && !String(resolvedId).startsWith("mock-");
+    setDraftQuestId(keepId && isRealId ? resolvedId : null);
     setTouched({});
   };
 
@@ -629,6 +628,21 @@ export default function QuestBoard() {
     goToStep(1);
   };
 
+  const handleOpenQuestDetail = (questItem) => {
+    if (!questItem) return;
+    const isMock = Boolean(questItem.isMock || String(questItem.id || "").startsWith("mock-"));
+    if (isMock) {
+      dispatch(
+        showSnackbar({
+          message: "Sample preview quest — create a real quest to view live details.",
+          type: "info",
+        })
+      );
+      return;
+    }
+    goToViewQuest(questItem.id);
+  };
+
   useEffect(() => {
     if (!isViewingQuest) return;
 
@@ -637,7 +651,7 @@ export default function QuestBoard() {
     setQuestLoadError(null);
     setShowDetailColdStart(false);
 
-    if (!viewedQuestId) {
+    if (!viewedQuestId || String(viewedQuestId).startsWith("mock-")) {
       setIsLoadingQuest(false);
       setQuestLoadError({ status: 404, message: "Quest not found." });
       return;
@@ -688,11 +702,19 @@ export default function QuestBoard() {
   }, [categoryDropdownOpen]);
 
   useEffect(() => {
-    const timer = setTimeout(() => {
-      setDebouncedQuestSearch(questSearchInput.trim());
-    }, 400);
-    return () => clearTimeout(timer);
-  }, [questSearchInput]);
+    if (!openCardMenuId) return;
+    const handleCloseMenu = (e) => {
+      if (e.type === "keydown" && e.key !== "Escape") return;
+      if (e.type === "mousedown" && e.target.closest?.(".qb-ov-quest-actions")) return;
+      setOpenCardMenuId(null);
+    };
+    document.addEventListener("mousedown", handleCloseMenu);
+    document.addEventListener("keydown", handleCloseMenu);
+    return () => {
+      document.removeEventListener("mousedown", handleCloseMenu);
+      document.removeEventListener("keydown", handleCloseMenu);
+    };
+  }, [openCardMenuId]);
 
   const fetchMyQuests = useCallback(async () => {
     const reqId = ++myQuestsRequestIdRef.current;
@@ -707,12 +729,7 @@ export default function QuestBoard() {
     }, 5000);
 
     try {
-      const params = {
-        status: questStatusTab,
-        sort: questSort,
-      };
-
-      const res = await fetchClientQuestsList(params);
+      const res = await fetchClientQuestsList({ status: "all", sort: "default" });
       if (myQuestsRequestIdRef.current !== reqId) return;
 
       const list = Array.isArray(res?.quests)
@@ -734,7 +751,7 @@ export default function QuestBoard() {
         setMyQuestsLoading(false);
       }
     }
-  }, [questStatusTab, questSort]);
+  }, []);
 
   useEffect(() => {
     if (isViewingQuest || isCreating) return;
@@ -1350,295 +1367,1068 @@ export default function QuestBoard() {
              SCREEN 1: QUEST BOARD OVERVIEW
              ========================================== */
           <>
-            {/* Header Title & Subtitle */}
-            <header className="qb-header">
-              <h1 className="qb-header-title">{qbStrings.HEADER.TITLE}</h1>
-              <p className="qb-header-subtitle">{qbStrings.HEADER.SUBTITLE_LINE1}</p>
-              <p className="qb-header-subtitle">{qbStrings.HEADER.SUBTITLE_LINE2}</p>
-            </header>
+            {(() => {
+              const boardState = buildClientQuestBoardState(myQuests);
+              const {
+                hasAnyQuests,
+                createdQuests,
+                activeQuests,
+                draftQuests,
+                completedQuests,
+                recentApplications,
+                stats,
+              } = boardState;
 
-            {/* Top & Middle Main Grid */}
-            <div className="qb-main-grid">
-              {/* Left Column */}
-              <div className="qb-left-col">
-                {/* Welcome to Quest Creation Card */}
-                <Cards shadow="none" className="qb-welcome-card">
-                  <span className="qb-pill-badge">{qbStrings.WELCOME_CARD.BADGE}</span>
-                  <h2 className="qb-welcome-title">{qbStrings.WELCOME_CARD.TITLE}</h2>
-                  <p className="qb-welcome-para">{qbStrings.WELCOME_CARD.PARAGRAPH_1}</p>
-                  <p className="qb-welcome-para">{qbStrings.WELCOME_CARD.PARAGRAPH_2}</p>
-                  <p className="qb-welcome-para">{qbStrings.WELCOME_CARD.PARAGRAPH_3}</p>
+              const tabCounts = {
+                all: stats.allCount,
+                created: stats.createdCount,
+                active: myQuestsLoading ? "…" : myQuestsError ? "—" : stats.activeCount,
+                drafts: stats.draftsCount,
+                completed: myQuestsLoading ? "…" : myQuestsError ? "—" : stats.completedCount,
+              };
 
-                  <div className="qb-trust-tags">
-                    <div className="qb-trust-tag">
-                      <Icon name="CircleCheck" size={ICON_SIZES.MD} color="#103CA4" />
-                      <span>{qbStrings.WELCOME_CARD.TAG_VERIFIED}</span>
-                    </div>
-                    <div className="qb-trust-tag">
-                      <Icon name="ShieldCheck" size={ICON_SIZES.MD} color="#103CA4" />
-                      <span>{qbStrings.WELCOME_CARD.TAG_ESCROW}</span>
-                    </div>
-                  </div>
-                </Cards>
-
-                {/* How the Process Works Section */}
-                <section className="qb-process-section">
-                  <h3 className="qb-section-title">{qbStrings.PROCESS.TITLE}</h3>
-                  <div className="qb-steps-grid">
-                    {qbStrings.PROCESS.STEPS.map((step) => (
-                      <Cards key={step.STEP} shadow="none" className="qb-step-card">
-                        <div className="qb-step-icon-box">
-                          <Icon name={step.ICON} size={ICON_SIZES.DEFAULT} color="#E1EBFF" />
-                        </div>
-                        <h4 className="qb-step-title">{step.TITLE}</h4>
-                        <p className="qb-step-desc">{step.DESCRIPTION}</p>
-                      </Cards>
-                    ))}
-                  </div>
-                </section>
-
-                {/* Bottom Card: Why Post a Quest on TechGuild? */}
-                <Cards shadow="none" className="qb-why-post-card">
-                  <h3 className="qb-why-title">{qbStrings.WHY_POST.TITLE}</h3>
-                  <div className="qb-benefits-grid">
-                    {qbStrings.WHY_POST.BENEFITS.map((benefit, idx) => (
-                      <div key={idx} className="qb-benefit-item">
-                        <div className="qb-check-badge">
-                          <Icon name="Check" size={ICON_SIZES["2XS"]} color="#006A5F" strokeWidth={3} />
-                        </div>
-                        <div>
-                          <h4 className="qb-benefit-title">{benefit.TITLE}</h4>
-                          <p className="qb-benefit-desc">{benefit.DESCRIPTION}</p>
-                        </div>
+              if (hasAnyQuests && !showOnboardingGuide) {
+                return (
+                  <>
+                    {/* Header Row */}
+                    <header className="qb-ov-header">
+                      <div>
+                        <h1 className="qb-header-title">Quest Board</h1>
+                        <p className="qb-header-subtitle">
+                          Manage your quests, review applications, and collaborate with top talent.
+                        </p>
                       </div>
-                    ))}
-                  </div>
-                </Cards>
-              </div>
-
-              {/* Right Column */}
-              <div className="qb-right-col">
-                {/* Start Creating Quest Button */}
-                <PrimaryButton
-                  text={qbStrings.ACTIONS.START_CREATING_QUEST}
-                  onClick={handleStartCreating}
-                  className="qb-start-btn"
-                />
-
-                {/* Before You Begin Make Sure : Card */}
-                <Cards shadow="none" className="qb-before-begin-card">
-                  <h4 className="qb-before-begin-title">{qbStrings.BEFORE_YOU_BEGIN.TITLE}</h4>
-                  <Cards shadow="none" className="qb-checklist-box">
-                    {qbStrings.BEFORE_YOU_BEGIN.CHECKLIST.map((item, idx) => (
-                      <div key={idx} className="qb-checklist-item">
-                        {item}
-                      </div>
-                    ))}
-                  </Cards>
-                </Cards>
-
-                {/* Need Help? Card */}
-                <Cards shadow="none" className="qb-need-help-card">
-                  <div className="qb-need-help-header">
-                    <Icon name="CircleQuestionMark" size={ICON_SIZES.DEFAULT} color="#103ca4" />
-                    <h4 className="qb-need-help-title">{qbStrings.HELP_CARD.TITLE}</h4>
-                  </div>
-                  <p className="qb-need-help-desc">{qbStrings.HELP_CARD.DESCRIPTION}</p>
-                  <a
-                    href="/client-help-support"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      navigate("/client-help-support");
-                    }}
-                    className="qb-contact-link"
-                  >
-                    {qbStrings.HELP_CARD.LINK_TEXT}
-                  </a>
-                </Cards>
-              </div>
-            </div>
-
-            {/* My Quests Section */}
-            <section className="qb-my-quests-section" aria-labelledby="qb-my-quests-heading">
-              <div className="qb-mq-header">
-                <h2 id="qb-my-quests-heading" className="qb-mq-title">My Quests</h2>
-                <div className="qb-mq-controls">
-                  <input
-                    type="search"
-                    className="qb-mq-search"
-                    aria-label="Search quests by title"
-                    placeholder="Search quests..."
-                    value={questSearchInput}
-                    onChange={(e) => setQuestSearchInput(e.target.value)}
-                  />
-                  <select
-                    className="qb-mq-sort"
-                    aria-label="Sort quests"
-                    value={questSort}
-                    onChange={(e) => setQuestSort(e.target.value)}
-                  >
-                    {MY_QUEST_SORT_OPTIONS.map((opt) => (
-                      <option key={opt.value} value={opt.value}>
-                        {opt.label}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-              </div>
-
-              <div className="qb-mq-tabs" role="tablist" aria-label="Filter quests by status">
-                {MY_QUEST_STATUS_TABS.map((tab) => {
-                  const isActive = questStatusTab === tab.value;
-                  return (
-                    <button
-                      key={tab.value}
-                      type="button"
-                      role="tab"
-                      aria-selected={isActive}
-                      className={`qb-mq-tab ${isActive ? "active" : ""}`}
-                      onClick={() => setQuestStatusTab(tab.value)}
-                    >
-                      {tab.label}
-                    </button>
-                  );
-                })}
-              </div>
-              <p className="qb-hint-msg" style={{ marginTop: "-6px", marginBottom: "14px" }}>
-                Draft quests are not listed here yet.
-              </p>
-
-              {(() => {
-                const visibleQuests = debouncedQuestSearch
-                  ? myQuests.filter((q) =>
-                      String(q.title || "")
-                        .toLowerCase()
-                        .includes(debouncedQuestSearch.toLowerCase())
-                    )
-                  : myQuests;
-
-                if (myQuestsLoading) {
-                  return (
-                    <div className="vq-state-card">
-                      <h3 className="vq-state-title">Loading your quests...</h3>
-                      <p className="vq-state-desc">Fetching your quest list.</p>
-                      {myQuestsColdStart && (
-                        <p className="qc-cold-start-msg">{createStrings.ACTIONS.COLD_START_NOTICE}</p>
-                      )}
-                    </div>
-                  );
-                }
-                if (myQuestsError) {
-                  return (
-                    <div className="vq-state-card">
-                      <h3 className="vq-state-title">Unable to Load Quests</h3>
-                      <p className="vq-state-desc">{myQuestsError}</p>
                       <button
                         type="button"
-                        className="qb-mq-action-btn primary"
-                        onClick={() => setMyQuestsRefreshKey((k) => k + 1)}
-                      >
-                        Retry
-                      </button>
-                    </div>
-                  );
-                }
-                if (visibleQuests.length === 0) {
-                  return (
-                    <div className="vq-state-card">
-                      <h3 className="vq-state-title">You have no quests yet</h3>
-                      <p className="vq-state-desc">
-                        {questStatusTab !== "all" || debouncedQuestSearch
-                          ? "No quests match your current filter or search."
-                          : "Create your first quest to start receiving proposals from verified talent."}
-                      </p>
-                      <button
-                        type="button"
-                        className="qb-mq-action-btn primary"
+                        className="qb-ov-create-top-btn"
                         onClick={handleStartCreating}
                       >
-                        Create Quest
+                        <Icon name="Plus" size={ICON_SIZES.SM} color="#ffffff" />
+                        <span>Create New Quest</span>
+                      </button>
+                    </header>
+
+                    {/* 2-Column Dashboard Grid */}
+                    <div className="qb-main-grid">
+                      {/* Left Column */}
+                      <div className="qb-left-col">
+                        {/* Welcome Hero Card */}
+                        <Cards shadow="none" className="qb-ov-welcome-card">
+                          <div className="qb-ov-welcome-content">
+                            <span className="qb-ov-welcome-eyebrow">
+                              WELCOME BACK, {clientFirstName}!
+                            </span>
+                            <h2 className="qb-ov-welcome-title">
+                              You have {stats.createdCount}{" "}
+                              {stats.createdCount === 1 ? "quest" : "quests"} created
+                            </h2>
+                            <p className="qb-ov-welcome-desc">
+                              {stats.createdCount}{" "}
+                              {stats.createdCount === 1 ? "quest is" : "quests are"} currently open
+                              for applications.
+                            </p>
+                            <p className="qb-ov-welcome-desc">
+                              You also have {stats.draftsCount}{" "}
+                              {stats.draftsCount === 1 ? "draft" : "drafts"} saved.
+                            </p>
+                            <p className="qb-ov-welcome-desc">
+                              Track applications, edit your quests, or create a new one.
+                            </p>
+                            <button
+                              type="button"
+                              className="qb-ov-welcome-btn"
+                              onClick={handleStartCreating}
+                            >
+                              <span>Create New Quest</span>
+                              <Icon name="ArrowRight" size={ICON_SIZES.SM} color="#ffffff" />
+                            </button>
+                          </div>
+
+                          <div className="qb-ov-welcome-art" aria-hidden="true">
+                            <div className="qb-ov-art-sheet-back" />
+                            <div className="qb-ov-art-sheet-front">
+                              <span className="qb-ov-art-line w-70" />
+                              <span className="qb-ov-art-line w-90" />
+                              <span className="qb-ov-art-line w-55" />
+                            </div>
+                            <div className="qb-ov-art-badge">
+                              <Icon name="Briefcase" size={ICON_SIZES.DEFAULT} color="#ffffff" />
+                            </div>
+                          </div>
+                        </Cards>
+
+                        {/* Status Filter Tabs */}
+                        <div
+                          className="qb-ov-tabs"
+                          role="tablist"
+                          aria-label="Client quest categories"
+                        >
+                          {CLIENT_QUEST_BOARD_TABS.map((tab) => {
+                            const isActiveTab = overviewTab === tab.id;
+                            return (
+                              <button
+                                key={tab.id}
+                                type="button"
+                                role="tab"
+                                aria-selected={isActiveTab}
+                                className={`qb-ov-tab-btn ${isActiveTab ? "active" : ""}`}
+                                onClick={() => setOverviewTab(tab.id)}
+                              >
+                                <Icon
+                                  name={tab.icon}
+                                  size={ICON_SIZES.XS}
+                                  color={isActiveTab ? "#103ca4" : "#64748b"}
+                                />
+                                <span>
+                                  {tab.label} ({tabCounts[tab.id] ?? 0})
+                                </span>
+                              </button>
+                            );
+                          })}
+                        </div>
+
+                        {/* Quest Sections Stack */}
+                        <div className="qb-ov-sections-stack">
+                          {/* 1. Created Quests Section */}
+                          {(overviewTab === "all" || overviewTab === "created") && (
+                            <Cards shadow="none" className="qb-ov-section-card">
+                              <div className="qb-ov-section-head">
+                                <div>
+                                  <h3 className="qb-ov-section-title">Created Quests</h3>
+                                  <p className="qb-ov-section-sub">
+                                    Quests you&apos;ve posted and are open for applications.
+                                  </p>
+                                </div>
+                                <button
+                                  type="button"
+                                  className="qb-ov-view-all-btn"
+                                  onClick={() => setOverviewTab("created")}
+                                >
+                                  View All
+                                </button>
+                              </div>
+
+                              {createdQuests.length === 0 ? (
+                                <div className="qb-ov-empty-dashed">
+                                  <div className="qb-ov-empty-icon">
+                                    <Icon name="FileText" size={ICON_SIZES.SM} color="#94a3b8" />
+                                  </div>
+                                  <div>
+                                    <p className="qb-ov-empty-title">No created quests yet</p>
+                                    <p className="qb-ov-empty-sub">
+                                      Published quests open for applications will appear here.
+                                    </p>
+                                  </div>
+                                </div>
+                              ) : (
+                                <div className="qb-ov-quest-list">
+                                  {createdQuests.map((q) => {
+                                    const isMock = Boolean(
+                                      q.isMock || String(q.id).startsWith("mock-")
+                                    );
+                                    const menuOpen = openCardMenuId === q.id;
+                                    return (
+                                      <div key={q.id} className="qb-ov-quest-card">
+                                        <div className="qb-ov-quest-top">
+                                          <div>
+                                            <span className="qb-ov-status-pill open">
+                                              {q.statusLabel || "Open for Applications"}
+                                            </span>
+                                            <button
+                                              type="button"
+                                              className="qb-ov-quest-title-btn"
+                                              onClick={() => handleOpenQuestDetail(q)}
+                                            >
+                                              {q.title}
+                                            </button>
+                                            <p className="qb-ov-quest-meta-line">
+                                              {q.displayCategory || q.category}
+                                              {q.subCategory ? ` • ${q.subCategory}` : ""}
+                                            </p>
+                                            {q.postedLabel && (
+                                              <p className="qb-ov-quest-posted">{q.postedLabel}</p>
+                                            )}
+                                          </div>
+
+                                          {Array.isArray(q.applicantAvatars) &&
+                                            q.applicantAvatars.length > 0 && (
+                                              <div
+                                                className="qb-ov-avatar-stack"
+                                                aria-hidden="true"
+                                              >
+                                                {q.applicantAvatars.map((av, idx) => (
+                                                  <span
+                                                    key={idx}
+                                                    className="qb-ov-mini-avatar"
+                                                    style={{
+                                                      backgroundColor: av.bg,
+                                                      color: av.color,
+                                                    }}
+                                                  >
+                                                    {av.initials}
+                                                  </span>
+                                                ))}
+                                                {q.extraApplicantsCount > 0 && (
+                                                  <span className="qb-ov-mini-avatar extra">
+                                                    +{q.extraApplicantsCount}
+                                                  </span>
+                                                )}
+                                              </div>
+                                            )}
+                                        </div>
+
+                                        {q.description && (
+                                          <p className="qb-ov-quest-desc">{q.description}</p>
+                                        )}
+
+                                        <div className="qb-ov-quest-footer">
+                                          <div className="qb-ov-quest-metrics">
+                                            <div className="qb-ov-metric-item">
+                                              <Icon
+                                                name="IndianRupee"
+                                                size={ICON_SIZES.SM}
+                                                color="#64748b"
+                                              />
+                                              <div>
+                                                <span className="qb-ov-metric-val">
+                                                  {q.budget_inr != null
+                                                    ? `₹${Math.round(Number(q.budget_inr)).toLocaleString("en-IN")}`
+                                                    : "—"}
+                                                </span>
+                                                <span className="qb-ov-metric-lbl">Budget</span>
+                                              </div>
+                                            </div>
+                                            <div className="qb-ov-metric-item">
+                                              <Icon
+                                                name="Clock"
+                                                size={ICON_SIZES.SM}
+                                                color="#64748b"
+                                              />
+                                              <div>
+                                                <span className="qb-ov-metric-val">
+                                                  {q.timelineLabel || `${q.timeline_days} days`}
+                                                </span>
+                                                <span className="qb-ov-metric-lbl">Timeline</span>
+                                              </div>
+                                            </div>
+                                            <div className="qb-ov-metric-item">
+                                              <Icon
+                                                name="Users"
+                                                size={ICON_SIZES.SM}
+                                                color="#64748b"
+                                              />
+                                              <div>
+                                                <span className="qb-ov-metric-val">
+                                                  {q.applicants_count ?? 0}
+                                                </span>
+                                                <span className="qb-ov-metric-lbl">
+                                                  Applications
+                                                </span>
+                                              </div>
+                                            </div>
+                                          </div>
+
+                                          <div className="qb-ov-quest-actions">
+                                            <button
+                                              type="button"
+                                              className="qb-ov-outline-btn"
+                                              onClick={() => navigate("/client-applications")}
+                                            >
+                                              View Applications
+                                            </button>
+                                            <button
+                                              type="button"
+                                              className="qb-ov-more-btn"
+                                              aria-label="More quest actions"
+                                              aria-expanded={menuOpen}
+                                              onClick={() =>
+                                                setOpenCardMenuId(menuOpen ? null : q.id)
+                                              }
+                                            >
+                                              <Icon
+                                                name="MoreHorizontal"
+                                                size={ICON_SIZES.SM}
+                                                color="#475569"
+                                              />
+                                            </button>
+                                            {menuOpen && (
+                                              <div className="qb-ov-card-menu" role="menu">
+                                                <button
+                                                  type="button"
+                                                  role="menuitem"
+                                                  disabled={isMock}
+                                                  className="qb-ov-card-menu-item"
+                                                  onClick={() => {
+                                                    setOpenCardMenuId(null);
+                                                    handleOpenQuestDetail(q);
+                                                  }}
+                                                >
+                                                  {isMock
+                                                    ? "View Quest Details (Preview only)"
+                                                    : "View Quest Details"}
+                                                </button>
+                                                <button
+                                                  type="button"
+                                                  role="menuitem"
+                                                  className="qb-ov-card-menu-item"
+                                                  onClick={() => {
+                                                    setOpenCardMenuId(null);
+                                                    navigate("/client-applications");
+                                                  }}
+                                                >
+                                                  Manage Applications
+                                                </button>
+                                                {!isMock && (
+                                                  <button
+                                                    type="button"
+                                                    role="menuitem"
+                                                    className="qb-ov-card-menu-item danger"
+                                                    onClick={(e) => {
+                                                      setOpenCardMenuId(null);
+                                                      cancelTriggerRef.current = e.currentTarget;
+                                                      setCancelModalQuest(q);
+                                                    }}
+                                                  >
+                                                    Cancel Quest
+                                                  </button>
+                                                )}
+                                              </div>
+                                            )}
+                                          </div>
+                                        </div>
+                                      </div>
+                                    );
+                                  })}
+                                </div>
+                              )}
+                            </Cards>
+                          )}
+
+                          {/* 2. Active Quests Section */}
+                          {(overviewTab === "all" || overviewTab === "active") && (
+                            <Cards shadow="none" className="qb-ov-section-card">
+                              <div className="qb-ov-section-head">
+                                <div>
+                                  <h3 className="qb-ov-section-title">Active Quests</h3>
+                                  <p className="qb-ov-section-sub">
+                                    Quests currently in progress with hired talent.
+                                  </p>
+                                </div>
+                                <button
+                                  type="button"
+                                  className="qb-ov-view-all-btn"
+                                  onClick={() => setOverviewTab("active")}
+                                >
+                                  View All
+                                </button>
+                              </div>
+
+                              {myQuestsLoading ? (
+                                <div className="qb-ov-empty-dashed">
+                                  <div className="qb-ov-empty-icon">
+                                    <Icon name="Clock" size={ICON_SIZES.SM} color="#94a3b8" />
+                                  </div>
+                                  <div>
+                                    <p className="qb-ov-empty-title">Loading active quests...</p>
+                                    <p className="qb-ov-empty-sub">
+                                      {myQuestsColdStart
+                                        ? createStrings.ACTIONS.COLD_START_NOTICE
+                                        : "Fetching your active quests."}
+                                    </p>
+                                  </div>
+                                </div>
+                              ) : myQuestsError ? (
+                                <div className="qb-ov-empty-dashed">
+                                  <div>
+                                    <p className="qb-ov-empty-title">Unable to load active quests</p>
+                                    <p className="qb-ov-empty-sub">{myQuestsError}</p>
+                                  </div>
+                                  <button
+                                    type="button"
+                                    className="qb-ov-outline-btn"
+                                    onClick={() => setMyQuestsRefreshKey((k) => k + 1)}
+                                  >
+                                    Retry
+                                  </button>
+                                </div>
+                              ) : activeQuests.length === 0 ? (
+                                <div className="qb-ov-empty-dashed">
+                                  <div className="qb-ov-empty-icon">
+                                    <Icon name="Clock" size={ICON_SIZES.SM} color="#94a3b8" />
+                                  </div>
+                                  <div>
+                                    <p className="qb-ov-empty-title">No active quests yet</p>
+                                    <p className="qb-ov-empty-sub">
+                                      Accepted quests in progress will appear here.
+                                    </p>
+                                  </div>
+                                </div>
+                              ) : (
+                                <div className="qb-ov-quest-list">
+                                  {activeQuests.map((q) => {
+                                    const menuOpen = openCardMenuId === q.id;
+                                    const canCancelActive = !["cancelled", "completed", "closed"].includes(
+                                      String(q.status || "").toLowerCase()
+                                    );
+                                    return (
+                                      <div key={q.id} className="qb-ov-quest-card">
+                                        <div className="qb-ov-quest-top-main">
+                                          <div>
+                                            <span className="qb-ov-status-pill active">
+                                              {q.statusLabel || "In Progress"}
+                                            </span>
+                                            <button
+                                              type="button"
+                                              className="qb-ov-quest-title-btn"
+                                              onClick={() => goToViewQuest(q.id)}
+                                            >
+                                              {q.title}
+                                            </button>
+                                            <p className="qb-ov-quest-meta-line">
+                                              {q.category}
+                                              {q.assignee_name ? ` • Assigned to ${q.assignee_name}` : ""}
+                                            </p>
+                                            {q.postedLabel && (
+                                              <p className="qb-ov-quest-posted">{q.postedLabel}</p>
+                                            )}
+                                          </div>
+
+                                          <div className="qb-ov-quest-actions">
+                                            <button
+                                              type="button"
+                                              className="qb-ov-outline-btn"
+                                              onClick={() => goToViewQuest(q.id)}
+                                            >
+                                              View Quest
+                                            </button>
+                                            <button
+                                              type="button"
+                                              className="qb-ov-more-btn"
+                                              aria-label="More active quest actions"
+                                              aria-expanded={menuOpen}
+                                              onClick={() =>
+                                                setOpenCardMenuId(menuOpen ? null : q.id)
+                                              }
+                                            >
+                                              <Icon
+                                                name="MoreHorizontal"
+                                                size={ICON_SIZES.SM}
+                                                color="#475569"
+                                              />
+                                            </button>
+                                            {menuOpen && (
+                                              <div className="qb-ov-card-menu" role="menu">
+                                                <button
+                                                  type="button"
+                                                  role="menuitem"
+                                                  className="qb-ov-card-menu-item"
+                                                  onClick={() => {
+                                                    setOpenCardMenuId(null);
+                                                    goToViewQuest(q.id);
+                                                  }}
+                                                >
+                                                  View Quest Details
+                                                </button>
+                                                {canCancelActive && (
+                                                  <button
+                                                    type="button"
+                                                    role="menuitem"
+                                                    className="qb-ov-card-menu-item danger"
+                                                    onClick={(e) => {
+                                                      setOpenCardMenuId(null);
+                                                      cancelTriggerRef.current = e.currentTarget;
+                                                      setCancelModalQuest(q);
+                                                    }}
+                                                  >
+                                                    Cancel Quest
+                                                  </button>
+                                                )}
+                                              </div>
+                                            )}
+                                          </div>
+                                        </div>
+
+                                        <div className="qb-ov-quest-footer">
+                                          <div className="qb-ov-quest-metrics">
+                                            <div className="qb-ov-metric-item">
+                                              <Icon
+                                                name="IndianRupee"
+                                                size={ICON_SIZES.SM}
+                                                color="#64748b"
+                                              />
+                                              <div>
+                                                <span className="qb-ov-metric-val">
+                                                  {q.budget_inr != null
+                                                    ? `₹${Math.round(Number(q.budget_inr)).toLocaleString("en-IN")}`
+                                                    : "—"}
+                                                </span>
+                                                <span className="qb-ov-metric-lbl">Budget</span>
+                                              </div>
+                                            </div>
+                                            <div className="qb-ov-metric-item">
+                                              <Icon name="Clock" size={ICON_SIZES.SM} color="#64748b" />
+                                              <div>
+                                                <span className="qb-ov-metric-val">
+                                                  {q.timelineLabel || "—"}
+                                                </span>
+                                                <span className="qb-ov-metric-lbl">Timeline</span>
+                                              </div>
+                                            </div>
+                                          </div>
+                                        </div>
+                                      </div>
+                                    );
+                                  })}
+                                </div>
+                              )}
+                            </Cards>
+                          )}
+
+                          {/* 3. Drafts Section */}
+                          {(overviewTab === "all" || overviewTab === "drafts") && (
+                            <Cards shadow="none" className="qb-ov-section-card">
+                              <div className="qb-ov-section-head">
+                                <div>
+                                  <h3 className="qb-ov-section-title">Drafts</h3>
+                                  <p className="qb-ov-section-sub">
+                                    Continue editing your saved drafts and publish when ready.
+                                  </p>
+                                </div>
+                                <button
+                                  type="button"
+                                  className="qb-ov-view-all-btn"
+                                  onClick={() => setOverviewTab("drafts")}
+                                >
+                                  View All
+                                </button>
+                              </div>
+
+                              {draftQuests.length === 0 ? (
+                                <div className="qb-ov-empty-dashed">
+                                  <div className="qb-ov-empty-icon">
+                                    <Icon name="Pencil" size={ICON_SIZES.SM} color="#94a3b8" />
+                                  </div>
+                                  <div>
+                                    <p className="qb-ov-empty-title">No saved drafts yet</p>
+                                    <p className="qb-ov-empty-sub">
+                                      Saved quest drafts will appear here.
+                                    </p>
+                                  </div>
+                                </div>
+                              ) : (
+                                <div className="qb-ov-quest-list">
+                                  {draftQuests.map((d) => {
+                                    const isMock = Boolean(
+                                      d.isMock || String(d.id).startsWith("mock-")
+                                    );
+                                    const menuOpen = openCardMenuId === d.id;
+                                    return (
+                                      <div key={d.id} className="qb-ov-quest-card">
+                                        <div className="qb-ov-quest-top-main">
+                                          <div>
+                                            <span className="qb-ov-status-pill draft">
+                                              {d.statusLabel || "Draft"}
+                                            </span>
+                                            <button
+                                              type="button"
+                                              className="qb-ov-quest-title-btn"
+                                              onClick={() => {
+                                                populateFormFromQuest(d, { keepId: !isMock });
+                                                goToStep(1);
+                                              }}
+                                            >
+                                              {d.title}
+                                            </button>
+                                            <p className="qb-ov-quest-meta-line">
+                                              {d.displayCategory || d.category}
+                                              {d.subCategory ? ` • ${d.subCategory}` : ""}
+                                            </p>
+                                            {d.postedLabel && (
+                                              <p className="qb-ov-quest-posted">{d.postedLabel}</p>
+                                            )}
+                                          </div>
+
+                                          <div className="qb-ov-quest-actions">
+                                            <button
+                                              type="button"
+                                              className="qb-ov-outline-btn"
+                                              onClick={() => {
+                                                populateFormFromQuest(d, { keepId: !isMock });
+                                                goToStep(1);
+                                              }}
+                                            >
+                                              Continue Editing
+                                            </button>
+                                            <button
+                                              type="button"
+                                              className="qb-ov-more-btn"
+                                              aria-label="More draft actions"
+                                              aria-expanded={menuOpen}
+                                              onClick={() =>
+                                                setOpenCardMenuId(menuOpen ? null : d.id)
+                                              }
+                                            >
+                                              <Icon
+                                                name="MoreHorizontal"
+                                                size={ICON_SIZES.SM}
+                                                color="#475569"
+                                              />
+                                            </button>
+                                            {menuOpen && (
+                                              <div className="qb-ov-card-menu" role="menu">
+                                                <button
+                                                  type="button"
+                                                  role="menuitem"
+                                                  className="qb-ov-card-menu-item"
+                                                  onClick={() => {
+                                                    setOpenCardMenuId(null);
+                                                    populateFormFromQuest(d, { keepId: !isMock });
+                                                    goToStep(1);
+                                                  }}
+                                                >
+                                                  Continue Editing
+                                                </button>
+                                                <button
+                                                  type="button"
+                                                  role="menuitem"
+                                                  disabled={isMock}
+                                                  className="qb-ov-card-menu-item"
+                                                  onClick={() => {
+                                                    setOpenCardMenuId(null);
+                                                    handleOpenQuestDetail(d);
+                                                  }}
+                                                >
+                                                  {isMock ? "View Quest (Preview only)" : "View Quest"}
+                                                </button>
+                                                {!isMock && (
+                                                  <button
+                                                    type="button"
+                                                    role="menuitem"
+                                                    className="qb-ov-card-menu-item danger"
+                                                    onClick={(e) => {
+                                                      setOpenCardMenuId(null);
+                                                      cancelTriggerRef.current = e.currentTarget;
+                                                      setCancelModalQuest(d);
+                                                    }}
+                                                  >
+                                                    Cancel Draft
+                                                  </button>
+                                                )}
+                                              </div>
+                                            )}
+                                          </div>
+                                        </div>
+
+                                        {d.description && (
+                                          <p className="qb-ov-quest-desc">{d.description}</p>
+                                        )}
+                                      </div>
+                                    );
+                                  })}
+                                </div>
+                              )}
+                            </Cards>
+                          )}
+
+                          {/* 4. Completed Quests Section */}
+                          {(overviewTab === "all" || overviewTab === "completed") && (
+                            <Cards shadow="none" className="qb-ov-section-card">
+                              <div className="qb-ov-section-head">
+                                <div>
+                                  <h3 className="qb-ov-section-title">Completed Quests</h3>
+                                  <p className="qb-ov-section-sub">
+                                    View your past quests and their status.
+                                  </p>
+                                </div>
+                                {completedQuests.length > 0 && (
+                                  <button
+                                    type="button"
+                                    className="qb-ov-view-all-btn"
+                                    onClick={() => setOverviewTab("completed")}
+                                  >
+                                    View All
+                                  </button>
+                                )}
+                              </div>
+
+                              {myQuestsLoading ? (
+                                <div className="qb-ov-empty-dashed">
+                                  <div className="qb-ov-empty-icon">
+                                    <Icon name="Clock" size={ICON_SIZES.SM} color="#94a3b8" />
+                                  </div>
+                                  <div>
+                                    <p className="qb-ov-empty-title">Loading completed quests...</p>
+                                    <p className="qb-ov-empty-sub">
+                                      {myQuestsColdStart
+                                        ? createStrings.ACTIONS.COLD_START_NOTICE
+                                        : "Fetching your completed quests."}
+                                    </p>
+                                  </div>
+                                </div>
+                              ) : myQuestsError ? (
+                                <div className="qb-ov-empty-dashed">
+                                  <div>
+                                    <p className="qb-ov-empty-title">Unable to load completed quests</p>
+                                    <p className="qb-ov-empty-sub">{myQuestsError}</p>
+                                  </div>
+                                  <button
+                                    type="button"
+                                    className="qb-ov-outline-btn"
+                                    onClick={() => setMyQuestsRefreshKey((k) => k + 1)}
+                                  >
+                                    Retry
+                                  </button>
+                                </div>
+                              ) : completedQuests.length === 0 ? (
+                                <div className="qb-ov-empty-dashed">
+                                  <div className="qb-ov-empty-icon">
+                                    <Icon name="Check" size={ICON_SIZES.SM} color="#94a3b8" />
+                                  </div>
+                                  <div>
+                                    <p className="qb-ov-empty-title">No completed quests yet</p>
+                                    <p className="qb-ov-empty-sub">
+                                      Once a quest is completed, it will appear here.
+                                    </p>
+                                  </div>
+                                </div>
+                              ) : (
+                                <div className="qb-ov-quest-list">
+                                  {completedQuests.map((q) => (
+                                    <div key={q.id} className="qb-ov-quest-card">
+                                      <div className="qb-ov-quest-top-main">
+                                        <div>
+                                          <span className="qb-ov-status-pill completed">
+                                            {q.statusLabel || "Completed"}
+                                          </span>
+                                          <button
+                                            type="button"
+                                            className="qb-ov-quest-title-btn"
+                                            onClick={() => goToViewQuest(q.id)}
+                                          >
+                                            {q.title}
+                                          </button>
+                                          <p className="qb-ov-quest-meta-line">{q.category}</p>
+                                        </div>
+                                        <button
+                                          type="button"
+                                          className="qb-ov-outline-btn"
+                                          onClick={() => goToViewQuest(q.id)}
+                                        >
+                                          View Quest
+                                        </button>
+                                      </div>
+                                    </div>
+                                  ))}
+                                </div>
+                              )}
+                            </Cards>
+                          )}
+                        </div>
+                      </div>
+
+                      {/* Right Sidebar Column */}
+                      <div className="qb-right-col">
+                        {/* 1. Dashboard Statistics Card */}
+                        <Cards shadow="none" className="qb-ov-side-card qb-ov-stats-card">
+                          {[
+                            {
+                              label: "Active Quests",
+                              count: myQuestsLoading
+                                ? "…"
+                                : myQuestsError
+                                  ? "—"
+                                  : stats.activeCount,
+                              icon: "Clock",
+                              onClick: () => setOverviewTab("active"),
+                            },
+                            {
+                              label: "Created Quests",
+                              count: stats.createdCount,
+                              icon: "FileText",
+                              onClick: () => setOverviewTab("created"),
+                            },
+                            {
+                              label: "Drafts",
+                              count: stats.draftsCount,
+                              icon: "Pencil",
+                              onClick: () => setOverviewTab("drafts"),
+                            },
+                            {
+                              label: "Completed Quests",
+                              count: myQuestsLoading
+                                ? "…"
+                                : myQuestsError
+                                  ? "—"
+                                  : stats.completedCount,
+                              icon: "CheckCircle2",
+                              onClick: () => setOverviewTab("completed"),
+                            },
+                            {
+                              label: "Total Applications",
+                              count: stats.totalApplications,
+                              icon: "Users",
+                              onClick: () => navigate("/client-applications"),
+                            },
+                          ].map((stat) => (
+                            <button
+                              key={stat.label}
+                              type="button"
+                              className="qb-ov-stat-row"
+                              onClick={stat.onClick}
+                            >
+                              <span className="qb-ov-stat-left">
+                                <Icon name={stat.icon} size={ICON_SIZES.SM} color="#475569" />
+                                <span>{stat.label}</span>
+                              </span>
+                              <span className="qb-ov-stat-right">
+                                <span>{stat.count}</span>
+                                <Icon
+                                  name="ChevronRight"
+                                  size={ICON_SIZES.XS}
+                                  color="#94a3b8"
+                                />
+                              </span>
+                            </button>
+                          ))}
+                        </Cards>
+
+                        {/* 2. Recent Applications Card */}
+                        <Cards shadow="none" className="qb-ov-side-card">
+                          <div className="qb-ov-side-head">
+                            <h3 className="qb-ov-side-title">Recent Applications</h3>
+                            <button
+                              type="button"
+                              className="qb-ov-view-all-btn"
+                              onClick={() => navigate("/client-applications")}
+                            >
+                              View All
+                            </button>
+                          </div>
+
+                          <div className="qb-ov-apps-list">
+                            {recentApplications.map((app) => (
+                              <button
+                                key={app.id}
+                                type="button"
+                                className="qb-ov-app-row"
+                                onClick={() => navigate("/client-applications")}
+                              >
+                                <span className="qb-ov-app-left">
+                                  <span
+                                    className="qb-ov-app-avatar"
+                                    style={{
+                                      backgroundColor: app.avatarBg,
+                                      color: app.avatarColor,
+                                    }}
+                                  >
+                                    {app.initials}
+                                  </span>
+                                  <span>
+                                    <span className="qb-ov-app-name">{app.name}</span>
+                                    <span className="qb-ov-app-time">{app.timeAgo}</span>
+                                  </span>
+                                </span>
+                                <Icon
+                                  name="ChevronRight"
+                                  size={ICON_SIZES.XS}
+                                  color="#94a3b8"
+                                />
+                              </button>
+                            ))}
+                          </div>
+                        </Cards>
+
+                        {/* 3. Need Help? Card */}
+                        <Cards shadow="none" className="qb-need-help-card">
+                          <div className="qb-need-help-header">
+                            <Icon
+                              name="CircleQuestionMark"
+                              size={ICON_SIZES.DEFAULT}
+                              color="#103ca4"
+                            />
+                            <h4 className="qb-need-help-title">Need Help?</h4>
+                          </div>
+                          <p className="qb-need-help-desc">
+                            Have questions about posting, applications, or managing your quests?
+                            Check our guide or contact support.
+                          </p>
+                          <div className="qb-ov-help-links">
+                            <button
+                              type="button"
+                              className="qb-ov-help-link-btn"
+                              onClick={() => setShowOnboardingGuide(true)}
+                            >
+                              <span>Quest Posting Guide</span>
+                              <Icon name="ArrowRight" size={ICON_SIZES.XS} color="#103ca4" />
+                            </button>
+                            <button
+                              type="button"
+                              className="qb-ov-help-link-btn"
+                              onClick={() => navigate("/client-help-support")}
+                            >
+                              <span>Contact Support</span>
+                              <Icon name="ArrowRight" size={ICON_SIZES.XS} color="#103ca4" />
+                            </button>
+                          </div>
+                        </Cards>
+
+                        {/* 4. Tips for Posting a Successful Quest Card */}
+                        <Cards shadow="none" className="qb-ov-side-card">
+                          <div className="qb-ov-tips-header">
+                            <Icon name="Lightbulb" size={ICON_SIZES.SM} color="#64748b" />
+                            <h3 className="qb-ov-side-title">Tips for Posting a Successful Quest</h3>
+                          </div>
+                          <ul className="qb-ov-tips-list">
+                            {CLIENT_QUEST_TIPS.map((tip, idx) => (
+                              <li key={idx} className="qb-ov-tip-item">
+                                <span className="qb-ov-tip-check">
+                                  <Icon
+                                    name="Check"
+                                    size={ICON_SIZES["3XS"]}
+                                    color="#059669"
+                                    strokeWidth={3}
+                                  />
+                                </span>
+                                <span>{tip}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </Cards>
+                      </div>
+                    </div>
+                  </>
+                );
+              }
+
+              return (
+                <>
+                  {showOnboardingGuide && hasAnyQuests && (
+                    <div className="qb-ov-guide-back-row">
+                      <button
+                        type="button"
+                        className="qb-ov-outline-btn"
+                        onClick={() => setShowOnboardingGuide(false)}
+                      >
+                        ← Back to Quest Board
                       </button>
                     </div>
-                  );
-                }
+                  )}
 
-                return (
-                  <div className="qb-mq-list">
-                    {visibleQuests.map((item) => {
-                      const itemQuestId = item.quest_id || item.id;
-                      const statusKey = String(item.status || "").toLowerCase();
-                      const statusLabel = statusKey ? statusKey.replace(/_/g, " ") : "unknown";
-                      const budgetValNum =
-                        item.budget != null
-                          ? Number(item.budget)
-                          : item.budget_inr != null
-                            ? Number(item.budget_inr)
-                            : null;
-                      const budgetText =
-                        budgetValNum != null && Number.isFinite(budgetValNum)
-                          ? `₹${Math.round(budgetValNum).toLocaleString("en-IN")}`
-                          : "—";
-                      const timelineText =
-                        item.days_left != null
-                          ? `${item.days_left} Days left`
-                          : item.timeline_days != null
-                            ? `${item.timeline_days} Days`
-                            : "—";
-                      const dateSource = item.starts_on || item.created_at;
-                      const dateText = dateSource
-                        ? new Date(dateSource).toLocaleDateString("en-US", {
-                            month: "short",
-                            day: "numeric",
-                            year: "numeric",
-                          })
-                        : "—";
-                      const canCancel =
-                        Boolean(statusKey) &&
-                        !["cancelled", "completed", "closed"].includes(statusKey);
+                  {/* Header Title & Subtitle */}
+                  <header className="qb-header">
+                    <h1 className="qb-header-title">{qbStrings.HEADER.TITLE}</h1>
+                    <p className="qb-header-subtitle">{qbStrings.HEADER.SUBTITLE_LINE1}</p>
+                    <p className="qb-header-subtitle">{qbStrings.HEADER.SUBTITLE_LINE2}</p>
+                  </header>
 
-                      return (
-                        <div key={itemQuestId} className="qb-mq-card">
-                          <div className="qb-mq-card-main">
-                            <div className="qb-mq-card-top">
-                              <h3 className="qb-mq-card-title">{item.title || "Untitled Quest"}</h3>
-                              <span className={`qb-mq-status-badge ${statusKey}`}>{statusLabel}</span>
-                            </div>
-                            <div className="qb-mq-meta">
-                              <span>Budget: {budgetText}</span>
-                              <span>Timeline: {timelineText}</span>
-                              <span>Starts: {dateText}</span>
-                            </div>
+                  {/* Top & Middle Main Grid */}
+                  <div className="qb-main-grid">
+                    {/* Left Column */}
+                    <div className="qb-left-col">
+                      {/* Welcome to Quest Creation Card */}
+                      <Cards shadow="none" className="qb-welcome-card">
+                        <span className="qb-pill-badge">{qbStrings.WELCOME_CARD.BADGE}</span>
+                        <h2 className="qb-welcome-title">{qbStrings.WELCOME_CARD.TITLE}</h2>
+                        <p className="qb-welcome-para">{qbStrings.WELCOME_CARD.PARAGRAPH_1}</p>
+                        <p className="qb-welcome-para">{qbStrings.WELCOME_CARD.PARAGRAPH_2}</p>
+                        <p className="qb-welcome-para">{qbStrings.WELCOME_CARD.PARAGRAPH_3}</p>
+
+                        <div className="qb-trust-tags">
+                          <div className="qb-trust-tag">
+                            <Icon name="CircleCheck" size={ICON_SIZES.MD} color="#103CA4" />
+                            <span>{qbStrings.WELCOME_CARD.TAG_VERIFIED}</span>
                           </div>
-                          <div className="qb-mq-actions">
-                            {itemQuestId && (
-                              <button
-                                type="button"
-                                className="qb-mq-action-btn primary"
-                                onClick={() => goToViewQuest(itemQuestId)}
-                              >
-                                View
-                              </button>
-                            )}
-                            {canCancel && itemQuestId && (
-                              <button
-                                type="button"
-                                className="qb-mq-action-btn danger"
-                                onClick={(e) => {
-                                  cancelTriggerRef.current = e.currentTarget;
-                                  setCancelModalQuest(item);
-                                }}
-                              >
-                                Cancel
-                              </button>
-                            )}
+                          <div className="qb-trust-tag">
+                            <Icon name="ShieldCheck" size={ICON_SIZES.MD} color="#103CA4" />
+                            <span>{qbStrings.WELCOME_CARD.TAG_ESCROW}</span>
                           </div>
                         </div>
-                      );
-                    })}
+                      </Cards>
+
+                      {/* How the Process Works Section */}
+                      <section className="qb-process-section">
+                        <h3 className="qb-section-title">{qbStrings.PROCESS.TITLE}</h3>
+                        <div className="qb-steps-grid">
+                          {qbStrings.PROCESS.STEPS.map((step) => (
+                            <Cards key={step.STEP} shadow="none" className="qb-step-card">
+                              <div className="qb-step-icon-box">
+                                <Icon name={step.ICON} size={ICON_SIZES.DEFAULT} color="#E1EBFF" />
+                              </div>
+                              <h4 className="qb-step-title">{step.TITLE}</h4>
+                              <p className="qb-step-desc">{step.DESCRIPTION}</p>
+                            </Cards>
+                          ))}
+                        </div>
+                      </section>
+
+                      {/* Bottom Card: Why Post a Quest on TechGuild? */}
+                      <Cards shadow="none" className="qb-why-post-card">
+                        <h3 className="qb-why-title">{qbStrings.WHY_POST.TITLE}</h3>
+                        <div className="qb-benefits-grid">
+                          {qbStrings.WHY_POST.BENEFITS.map((benefit, idx) => (
+                            <div key={idx} className="qb-benefit-item">
+                              <div className="qb-check-badge">
+                                <Icon
+                                  name="Check"
+                                  size={ICON_SIZES["2XS"]}
+                                  color="#006A5F"
+                                  strokeWidth={3}
+                                />
+                              </div>
+                              <div>
+                                <h4 className="qb-benefit-title">{benefit.TITLE}</h4>
+                                <p className="qb-benefit-desc">{benefit.DESCRIPTION}</p>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </Cards>
+                    </div>
+
+                    {/* Right Column */}
+                    <div className="qb-right-col">
+                      {/* Start Creating Quest Button */}
+                      <PrimaryButton
+                        text={qbStrings.ACTIONS.START_CREATING_QUEST}
+                        onClick={handleStartCreating}
+                        className="qb-start-btn"
+                      />
+
+                      {/* Before You Begin Make Sure : Card */}
+                      <Cards shadow="none" className="qb-before-begin-card">
+                        <h4 className="qb-before-begin-title">{qbStrings.BEFORE_YOU_BEGIN.TITLE}</h4>
+                        <Cards shadow="none" className="qb-checklist-box">
+                          {qbStrings.BEFORE_YOU_BEGIN.CHECKLIST.map((item, idx) => (
+                            <div key={idx} className="qb-checklist-item">
+                              {item}
+                            </div>
+                          ))}
+                        </Cards>
+                      </Cards>
+
+                      {/* Need Help? Card */}
+                      <Cards shadow="none" className="qb-need-help-card">
+                        <div className="qb-need-help-header">
+                          <Icon name="CircleQuestionMark" size={ICON_SIZES.DEFAULT} color="#103ca4" />
+                          <h4 className="qb-need-help-title">{qbStrings.HELP_CARD.TITLE}</h4>
+                        </div>
+                        <p className="qb-need-help-desc">{qbStrings.HELP_CARD.DESCRIPTION}</p>
+                        <a
+                          href="/client-help-support"
+                          onClick={(e) => {
+                            e.preventDefault();
+                            navigate("/client-help-support");
+                          }}
+                          className="qb-contact-link"
+                        >
+                          {qbStrings.HELP_CARD.LINK_TEXT}
+                        </a>
+                      </Cards>
+                    </div>
                   </div>
-                );
-              })()}
-            </section>
+                </>
+              );
+            })()}
 
             {cancelModalQuest && (
               <div className="qb-modal-backdrop" role="presentation">
