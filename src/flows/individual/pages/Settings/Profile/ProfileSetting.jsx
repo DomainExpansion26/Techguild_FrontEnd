@@ -40,6 +40,7 @@ export default function ProfileSetting() {
   const [avatarUrl, setAvatarUrl] = useState("");
   const [isAvailable, setIsAvailable] = useState(true);
   const [hoursPerWeek, setHoursPerWeek] = useState("40");
+  const savedAvailabilityRef = useRef(null);
 
   // Fetch live profile from backend API.
   // Skips fields the user already edited (unless force=true, e.g. Cancel),
@@ -67,6 +68,7 @@ export default function ProfileSetting() {
           profile.availability &&
           (force || !touchedRef.current.has("isAvailable"))
         ) {
+          savedAvailabilityRef.current = profile.availability;
           setIsAvailable(profile.availability !== "unavailable");
         }
         if (
@@ -203,6 +205,13 @@ export default function ProfileSetting() {
     setSaving(true);
     try {
       const [city = "", country = ""] = location.split(",").map((s) => s.trim());
+      const mappedAvailability = !isAvailable
+        ? null
+        : savedAvailabilityRef.current === "contract"
+          ? "contract"
+          : Number(hoursPerWeek) >= 30
+            ? "full-time"
+            : "part-time";
 
       await profileApi.saveIndividualProfile(
         {
@@ -213,7 +222,7 @@ export default function ProfileSetting() {
           preferred_language: languages,
           city,
           country,
-          availability: isAvailable ? "available" : "unavailable",
+          availability: mappedAvailability,
         },
         true
       );

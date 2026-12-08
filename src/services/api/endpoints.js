@@ -219,6 +219,25 @@ export const ENDPOINTS = {
     BUSINESS_SUBMIT: "/v1/verification/business/submit",
     RESUBMIT: (recordId) => `/v1/verification/resubmit/${recordId}`,
   },
+
+  // 14. Billing, Client Payment Methods, Freelancer Payout Methods & Wallet (OpenAPI)
+  BILLING: {
+    SETTINGS: "/v1/settings/billing",
+    CLIENT_PAYMENT_METHODS: "/v1/settings/billing/payment-methods",
+    CLIENT_PAYMENT_METHOD_DETAIL: (id) => `/v1/settings/billing/payment-methods/${id}`,
+    CLIENT_PAYMENT_METHOD_PRIMARY: (id) => `/v1/settings/billing/payment-methods/${id}/primary`,
+    PAYOUT_METHODS: "/v1/settings/billing/payout-methods",
+    PAYOUT_METHOD_DETAIL: (id) => `/v1/settings/billing/payout-methods/${id}`,
+    PAYOUT_METHOD_PRIMARY: (id) => `/v1/settings/billing/payout-methods/${id}/primary`,
+  },
+
+  WALLET: {
+    BASE: "/v1/me/wallet",
+    TRANSACTIONS: "/v1/me/wallet/transactions",
+    WITHDRAW: "/v1/me/wallet/withdraw",
+    WITHDRAWALS: "/v1/me/wallet/withdrawals",
+    WITHDRAWAL_DETAIL: (payoutId) => `/v1/me/wallet/withdrawals/${payoutId}`,
+  },
 };
 
 export default ENDPOINTS;
