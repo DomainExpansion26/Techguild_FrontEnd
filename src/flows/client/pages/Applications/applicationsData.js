@@ -148,6 +148,13 @@ export function normalizeApplicationRecord(app = {}, index = 0, referenceNowMs =
   const parsedCreatedMs = createdRaw ? new Date(createdRaw).getTime() : Number.NaN;
   const appliedTimestamp = Number.isNaN(parsedCreatedMs) ? 0 : parsedCreatedMs;
 
+  const rawRank = app.freelancer_rank || app.rank || app.freelancer?.rank || null;
+  const formattedRank = rawRank
+    ? /^rank\s+/i.test(String(rawRank).trim())
+      ? String(rawRank).trim()
+      : `Rank ${String(rawRank).trim()}`
+    : null;
+
   return {
     id,
     isMock: Boolean(app.isMock || String(id).startsWith("mock-")),
@@ -159,7 +166,7 @@ export function normalizeApplicationRecord(app = {}, index = 0, referenceNowMs =
     isVerified: Boolean(
       app.isVerified ?? app.freelancer?.is_verified ?? app.freelancer?.verified ?? app.is_verified
     ),
-    rank: app.rank || app.freelancer?.rank || null,
+    rank: formattedRank,
     trustScore:
       app.trustScore ?? app.trust_score ?? app.freelancer?.trust_score ?? null,
     completedQuests:
@@ -174,7 +181,12 @@ export function normalizeApplicationRecord(app = {}, index = 0, referenceNowMs =
     status: String(app.status || "submitted").toLowerCase(),
     coverLetter: app.cover_letter || app.coverLetter || "",
     proposedBudget:
-      app.proposed_budget ?? app.proposed_rate ?? app.bid_amount ?? app.proposedBudget ?? null,
+      app.proposed_budget_inr ??
+      app.proposed_budget ??
+      app.proposed_rate ??
+      app.bid_amount ??
+      app.proposedBudget ??
+      null,
     estimatedDuration: app.estimated_duration || app.estimatedDuration || "",
   };
 }

@@ -113,10 +113,35 @@ test("normalizeApplicationRecord maps diverse backend payloads without hardcoded
 
   const minimal = normalizeApplicationRecord({}, 1, refNow);
   assert.equal(minimal.freelancerName, "Applicant");
+  assert.equal(minimal.rank, null);
+  assert.equal(minimal.proposedBudget, null);
   assert.equal(minimal.experience, "—");
   assert.equal(minimal.availability, "—");
   assert.equal(minimal.appliedTimestamp, 0);
   assert.deepEqual(minimal.skills, []);
+
+  const liveSchemaItem = normalizeApplicationRecord(
+    {
+      id: "app-live-1",
+      freelancer_id: "fl-1",
+      freelancer_name: "Priya Nair",
+      freelancer_rank: "S",
+      is_agency: false,
+      cover_letter: "Ready to deliver high-craft UI.",
+      proposed_budget_inr: 72000,
+      currency: "INR",
+      estimated_duration: "4 weeks",
+      status: "pending",
+      created_at: "2026-12-08T10:00:00Z",
+    },
+    0,
+    refNow
+  );
+  assert.equal(liveSchemaItem.freelancerName, "Priya Nair");
+  assert.equal(liveSchemaItem.rank, "Rank S");
+  assert.equal(liveSchemaItem.proposedBudget, 72000);
+  assert.equal(liveSchemaItem.estimatedDuration, "4 weeks");
+  assert.equal(liveSchemaItem.appliedLabel, "2 hours ago");
 });
 
 test("buildQuestApplicationGroups preserves per-quest errors instead of silent zero counts", () => {

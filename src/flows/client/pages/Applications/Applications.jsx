@@ -329,11 +329,7 @@ export default function Applications() {
     try {
       if (!isMockRecord) {
         if (type === "accept") {
-          await questsApi.acceptApplication(
-            quest.id,
-            app.id,
-            actionNote.trim() ? { message: actionNote.trim() } : {}
-          );
+          await questsApi.acceptApplication(quest.id, app.id);
         } else {
           await questsApi.rejectApplication(
             quest.id,
@@ -985,24 +981,18 @@ export default function Applications() {
                   : `Are you sure you want to reject ${confirmState.app.freelancerName}'s application for "${confirmState.quest.title}"?`}
               </p>
 
-              <input
-                type="text"
-                className="qa-modal-input"
-                aria-label={
-                  confirmState.type === "accept"
-                    ? "Welcome message (optional)"
-                    : "Rejection reason (optional)"
-                }
-                placeholder={
-                  confirmState.type === "accept"
-                    ? "Welcome message for freelancer (optional)"
-                    : "Reason for declining (optional)"
-                }
-                maxLength={500}
-                value={actionNote}
-                onChange={(e) => setActionNote(e.target.value)}
-                disabled={Boolean(actionLoadingId)}
-              />
+              {confirmState.type === "reject" && (
+                <input
+                  type="text"
+                  className="qa-modal-input"
+                  aria-label="Rejection reason (optional)"
+                  placeholder="Reason for declining (optional)"
+                  maxLength={500}
+                  value={actionNote}
+                  onChange={(e) => setActionNote(e.target.value)}
+                  disabled={Boolean(actionLoadingId)}
+                />
+              )}
 
               <div className="qa-modal-actions">
                 <button

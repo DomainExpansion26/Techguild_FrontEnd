@@ -79,11 +79,10 @@ export const questsApi = {
     return apiClient.get(ENDPOINTS.QUESTS.QUEST_APPLICATIONS(questId));
   },
 
-  // Accept an application for a quest (client only)
-  acceptApplication: async (questId, applicationId, payload = {}) => {
+  // Accept an application for a quest (client only; live endpoint expects no request body)
+  acceptApplication: async (questId, applicationId) => {
     return apiClient.post(
-      ENDPOINTS.QUESTS.ACCEPT_APPLICATION(questId, applicationId),
-      payload
+      ENDPOINTS.QUESTS.ACCEPT_APPLICATION(questId, applicationId)
     );
   },
 
