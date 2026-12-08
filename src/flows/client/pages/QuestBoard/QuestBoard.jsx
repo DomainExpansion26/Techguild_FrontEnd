@@ -6,13 +6,17 @@ import { DashboardLayout, PrimaryButton, Stepper, Cards } from "@/Components";
 import Icon from "@/Components/icons/Icon";
 import { APP_STRINGS } from "@/constants/string";
 import { ICON_SIZES } from "@/constants/sizes";
-import { questsApi } from "@/services/api";
+import { questsApi, taskManagementApi } from "@/services/api";
 import { showSnackbar } from "@/store";
 import { useAuth } from "@/context/AuthContext";
 import {
   CLIENT_QUEST_BOARD_TABS,
   CLIENT_QUEST_TIPS,
   buildClientQuestBoardState,
+  summarizeQuestMilestones,
+  normalizeQuestActivities,
+  extractQuestDetail,
+  normalizeDraftSkills,
 } from "./questBoardData";
 import "./QuestBoard.css";
 
@@ -114,6 +118,7 @@ export default function QuestBoard() {
   const [questDesc, setQuestDesc] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("Full-Stack Web Development");
   const [selectedComplexity, setSelectedComplexity] = useState("intermediate");
+  const [questSkills, setQuestSkills] = useState([]);
   const [categoryDropdownOpen, setCategoryDropdownOpen] = useState(false);
 
   // Step 2 Form State
@@ -134,16 +139,23 @@ export default function QuestBoard() {
   const [questLoadError, setQuestLoadError] = useState(null);
   const [showDetailColdStart, setShowDetailColdStart] = useState(false);
   const [questRetryCount, setQuestRetryCount] = useState(0);
+  const [questActivities, setQuestActivities] = useState([]);
+  const [isLoadingActivities, setIsLoadingActivities] = useState(false);
+  const [activitiesError, setActivitiesError] = useState(null);
+  const [activitiesRetryCount, setActivitiesRetryCount] = useState(0);
 
   // Screen 1 (Client Quests) State
   const [myQuests, setMyQuests] = useState([]);
-  const [myQuestsLoading, setMyQuestsLoading] = useState(false);
+  const [myQuestsLoading, setMyQuestsLoading] = useState(!isViewingQuest && !isCreating);
+  const [hasLoadedMyQuests, setHasLoadedMyQuests] = useState(false);
   const [myQuestsError, setMyQuestsError] = useState(null);
   const [myQuestsColdStart, setMyQuestsColdStart] = useState(false);
   const [myQuestsRefreshKey, setMyQuestsRefreshKey] = useState(0);
   const [overviewTab, setOverviewTab] = useState("all");
   const [showOnboardingGuide, setShowOnboardingGuide] = useState(false);
   const [openCardMenuId, setOpenCardMenuId] = useState(null);
+  const [loadingDraftId, setLoadingDraftId] = useState(null);
+  const [draftEditError, setDraftEditError] = useState(null);
   const [cancelModalQuest, setCancelModalQuest] = useState(null);
   const [cancelReason, setCancelReason] = useState("");
   const [isCancellingQuest, setIsCancellingQuest] = useState(false);
@@ -330,13 +342,7 @@ export default function QuestBoard() {
       budget_minor: Math.round(budgetRupees * 100),
       timeline_days: parsedDays,
       quest_type: selectedQuestType === "long-term" ? "long_term" : selectedQuestType,
-      skills: [
-        {
-          name: selectedCategory,
-          proficiency_level: selectedComplexity === "beginner" ? "beginner" : "intermediate",
-          is_core: true,
-        },
-      ],
+      skills: normalizeDraftSkills(questSkills, selectedCategory, selectedComplexity),
     };
   };
 
@@ -353,13 +359,7 @@ export default function QuestBoard() {
     if (trimmedDesc) payload.description = trimmedDesc;
     if (selectedCategory) {
       payload.category = selectedCategory;
-      payload.skills = [
-        {
-          name: selectedCategory,
-          proficiency_level: selectedComplexity === "beginner" ? "beginner" : "intermediate",
-          is_core: true,
-        },
-      ];
+      payload.skills = normalizeDraftSkills(questSkills, selectedCategory, selectedComplexity);
     }
     if (selectedComplexity) payload.complexity = selectedComplexity;
     if (budgetDigits && budgetRupees >= 1000) payload.budget_minor = Math.round(budgetRupees * 100);
@@ -483,6 +483,7 @@ export default function QuestBoard() {
           setDraftQuestId(createdId);
         }
       }
+      setMyQuestsRefreshKey((k) => k + 1);
       dispatch(showSnackbar({ message: "Quest draft saved successfully!", type: "success" }));
     } catch (err) {
       handleBackendError(err, "Failed to save quest draft. Please try again.");
@@ -561,6 +562,7 @@ export default function QuestBoard() {
     setQuestDesc("");
     setSelectedCategory("Full-Stack Web Development");
     setSelectedComplexity("intermediate");
+    setQuestSkills([]);
     setBudgetVal("₹ 75,000");
     setSelectedRange("medium");
     setTimelineDays("20");
@@ -572,6 +574,7 @@ export default function QuestBoard() {
   const populateFormFromQuest = (questData, { keepId = false } = {}) => {
     if (!questData) {
       if (!keepId) setDraftQuestId(null);
+      setQuestSkills([]);
       setTouched({});
       return;
     }
@@ -579,9 +582,11 @@ export default function QuestBoard() {
     const rupees =
       questData.budget_inr != null
         ? Number(questData.budget_inr)
-        : questData.budget_minor != null
-          ? Number(questData.budget_minor) / 100
-          : null;
+        : questData.budget != null
+          ? Number(questData.budget)
+          : questData.budget_minor != null
+            ? Number(questData.budget_minor) / 100
+            : null;
     const complexityVal = String(questData.complexity || "").toLowerCase();
     const mappedComplexity = ["beginner", "intermediate", "advanced", "enterprise"].includes(complexityVal)
       ? complexityVal
@@ -598,17 +603,64 @@ export default function QuestBoard() {
     setQuestDesc(questData.description || "");
     if (questData.category) setSelectedCategory(questData.category);
     setSelectedComplexity(mappedComplexity);
+    setQuestSkills(
+      normalizeDraftSkills(
+        questData.skills,
+        questData.category || selectedCategory,
+        mappedComplexity
+      )
+    );
     if (rupees != null && Number.isFinite(rupees)) {
       setBudgetVal(`₹ ${Math.round(rupees).toLocaleString("en-IN")}`);
     }
-    if (questData.timeline_days != null) {
-      setTimelineDays(String(questData.timeline_days));
+    const resolvedDays = questData.timeline_days ?? questData.days_left;
+    if (resolvedDays != null) {
+      setTimelineDays(String(resolvedDays));
     }
     setSelectedQuestType(mappedQuestType);
     const resolvedId = questData.id || questData.quest_id || viewedQuestId || null;
     const isRealId = Boolean(resolvedId) && !String(resolvedId).startsWith("mock-");
     setDraftQuestId(keepId && isRealId ? resolvedId : null);
     setTouched({});
+  };
+
+  const handleContinueEditingDraft = async (draftItem) => {
+    const targetDraftId = draftItem?.quest_id || draftItem?.id;
+    if (!targetDraftId) {
+      dispatch(showSnackbar({ message: "Unable to open draft: missing quest ID.", type: "error" }));
+      return;
+    }
+    if (loadingDraftId) return;
+
+    setLoadingDraftId(targetDraftId);
+    setDraftEditError(null);
+    setOpenCardMenuId(null);
+
+    try {
+      const res = await questsApi.getQuestById(targetDraftId);
+      const fullQuest = extractQuestDetail(res);
+      if (!fullQuest) {
+        throw new Error("Quest details response was empty.");
+      }
+      populateFormFromQuest(
+        {
+          ...fullQuest,
+          id: fullQuest.id || fullQuest.quest_id || targetDraftId,
+        },
+        { keepId: true }
+      );
+      goToStep(1);
+    } catch (err) {
+      const message = err?.message || "Failed to load draft details. Please try again.";
+      setDraftEditError({
+        draftId: targetDraftId,
+        draft: draftItem,
+        message,
+      });
+      dispatch(showSnackbar({ message, type: "error" }));
+    } finally {
+      setLoadingDraftId(null);
+    }
   };
 
   const handleShareQuest = async (targetQuestId) => {
@@ -691,6 +743,43 @@ export default function QuestBoard() {
   }, [isViewingQuest, viewedQuestId, questRetryCount]);
 
   useEffect(() => {
+    if (!isViewingQuest) return;
+
+    let cancelled = false;
+    setQuestActivities([]);
+    setActivitiesError(null);
+
+    if (!viewedQuestId || String(viewedQuestId).startsWith("mock-")) {
+      setIsLoadingActivities(false);
+      return;
+    }
+
+    setIsLoadingActivities(true);
+    taskManagementApi
+      .getClientQuestActivities(viewedQuestId, { limit: 10 })
+      .then((res) => {
+        if (cancelled) return;
+        setQuestActivities(normalizeQuestActivities(res));
+      })
+      .catch((err) => {
+        if (cancelled) return;
+        if (err?.status === 404) {
+          setQuestActivities([]);
+          setActivitiesError(null);
+        } else {
+          setActivitiesError(err?.message || "Failed to load recent activity.");
+        }
+      })
+      .finally(() => {
+        if (!cancelled) setIsLoadingActivities(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [isViewingQuest, viewedQuestId, activitiesRetryCount]);
+
+  useEffect(() => {
     if (!categoryDropdownOpen) return;
     const handleOutsideClick = (e) => {
       if (categoryContainerRef.current && !categoryContainerRef.current.contains(e.target)) {
@@ -749,6 +838,7 @@ export default function QuestBoard() {
       if (myQuestsRequestIdRef.current === reqId) {
         setMyQuestsColdStart(false);
         setMyQuestsLoading(false);
+        setHasLoadedMyQuests(true);
       }
     }
   }, []);
@@ -1096,9 +1186,11 @@ export default function QuestBoard() {
                   : q.category
                     ? [q.category]
                     : viewQuestStrings.OVERVIEW_CARD.SKILLS;
-              const milestonesCount = Array.isArray(q.milestones)
-                ? `${q.milestones.length} Total`
-                : viewQuestStrings.METRICS[3].value;
+              const milestoneSummary = summarizeQuestMilestones(q.milestones);
+              const milestonesCount =
+                milestoneSummary.total > 0
+                  ? `${milestoneSummary.completed}/${milestoneSummary.total} Done`
+                  : "0 Total";
               const escrowStatusText =
                 typeof q.is_escrow_funded === "boolean"
                   ? q.is_escrow_funded
@@ -1178,22 +1270,63 @@ export default function QuestBoard() {
                       <Cards shadow="none" className="vq-card">
                         <div className="vq-card-header">
                           <h3 className="vq-card-title">{viewQuestStrings.MILESTONE_PROGRESS_CARD.TITLE}</h3>
-                          <span className="vq-completed-badge">{viewQuestStrings.MILESTONE_PROGRESS_CARD.COMPLETED_TEXT}</span>
+                          <span className="vq-completed-badge">
+                            {milestoneSummary.total > 0
+                              ? `${milestoneSummary.completed} of ${milestoneSummary.total} Completed`
+                              : "0 Milestones"}
+                          </span>
                         </div>
 
-                        <div className="vq-milestones-empty-state">
-                          <div className="vq-milestone-lock-circle">
-                            <Icon name="Lock" size={ICON_SIZES.MD} color="#475569" strokeWidth={1.8} />
+                        {milestoneSummary.total === 0 ? (
+                          <div className="vq-milestones-empty-state">
+                            <div className="vq-milestone-lock-circle">
+                              <Icon name="ClipboardList" size={ICON_SIZES.MD} color="#475569" strokeWidth={1.8} />
+                            </div>
+                            <div className="vq-milestones-empty-title">No milestones configured yet</div>
+                            <div className="vq-milestones-empty-status">
+                              Milestones added to this quest will appear here.
+                            </div>
                           </div>
-                          <div className="vq-milestones-empty-title">
-                            {Array.isArray(q.milestones) && q.milestones.length > 0
-                              ? `${q.milestones.length} milestone(s) configured`
-                              : viewQuestStrings.MILESTONE_PROGRESS_CARD.EMPTY_TITLE}
+                        ) : (
+                          <div className="vq-milestones-live-wrap">
+                            <div className="vq-milestone-progress-head">
+                              <span className="vq-milestone-progress-summary">
+                                {milestoneSummary.completed} completed • {milestoneSummary.inProgress} active •{" "}
+                                {milestoneSummary.pending} pending
+                              </span>
+                              <span className="vq-milestone-progress-pct">
+                                {milestoneSummary.completionPercent}%
+                              </span>
+                            </div>
+                            <div className="vq-milestone-progress-track" aria-hidden="true">
+                              <div
+                                className="vq-milestone-progress-fill"
+                                style={{ width: `${milestoneSummary.completionPercent}%` }}
+                              />
+                            </div>
+                            <ul className="vq-milestones-list">
+                              {milestoneSummary.items.map((ms, idx) => (
+                                <li key={ms.id} className="vq-milestone-row">
+                                  <div className="vq-milestone-row-main">
+                                    <span className="vq-milestone-idx">{idx + 1}.</span>
+                                    <div className="vq-milestone-meta">
+                                      <span className="vq-milestone-name">{ms.title}</span>
+                                      <span className="vq-milestone-sub">
+                                        {ms.amount != null
+                                          ? `₹${Math.round(ms.amount).toLocaleString("en-IN")}`
+                                          : "—"}
+                                        {ms.dueDays != null ? ` • Due in ${ms.dueDays}d` : ""}
+                                      </span>
+                                    </div>
+                                  </div>
+                                  <span className={`vq-milestone-status-pill ${ms.bucket}`}>
+                                    {ms.statusLabel}
+                                  </span>
+                                </li>
+                              ))}
+                            </ul>
                           </div>
-                          <div className="vq-milestones-empty-status">
-                            {viewQuestStrings.MILESTONE_PROGRESS_CARD.EMPTY_STATUS}
-                          </div>
-                        </div>
+                        )}
 
                         <div className="vq-milestone-breakdown-row">
                           <button
@@ -1207,29 +1340,55 @@ export default function QuestBoard() {
                         </div>
                       </Cards>
 
-                      {/* Card 3: Recent Activity (static — no API source) */}
+                      {/* Card 3: Recent Activity (GET /v1/client/task-management/quests/{quest_id}/activities) */}
                       <Cards shadow="none" className="vq-card">
                         <h3 className="vq-card-title" style={{ marginBottom: "16px" }}>
                           {viewQuestStrings.RECENT_ACTIVITY_CARD.TITLE}
                         </h3>
-                        <div className="vq-activity-timeline">
-                          {viewQuestStrings.RECENT_ACTIVITY_CARD.ACTIVITIES.map((act, idx) => (
-                            <div key={idx} className="vq-activity-item">
-                              <div className="vq-activity-dot-col">
-                                <div className={`vq-activity-dot-disc ${act.type}`}>
-                                  <div className={`vq-activity-dot-inner ${act.type}`} />
+                        {isLoadingActivities ? (
+                          <div className="vq-activity-state" role="status">
+                            Loading recent activity...
+                          </div>
+                        ) : activitiesError ? (
+                          <div className="vq-activity-state" role="alert">
+                            <p className="vq-activity-error-msg">{activitiesError}</p>
+                            <button
+                              type="button"
+                              className="qb-ov-outline-btn"
+                              onClick={() => setActivitiesRetryCount((c) => c + 1)}
+                            >
+                              Retry
+                            </button>
+                          </div>
+                        ) : questActivities.length === 0 ? (
+                          <div className="vq-activity-state">
+                            No recent activity recorded yet for this quest.
+                          </div>
+                        ) : (
+                          <div className="vq-activity-timeline">
+                            {questActivities.map((act, idx) => (
+                              <div key={act.id} className="vq-activity-item">
+                                <div className="vq-activity-dot-col">
+                                  <div className={`vq-activity-dot-disc ${act.tone}`}>
+                                    <div className={`vq-activity-dot-inner ${act.tone}`} />
+                                  </div>
+                                  {idx < questActivities.length - 1 && (
+                                    <div className="vq-activity-connector" />
+                                  )}
                                 </div>
-                                {idx < viewQuestStrings.RECENT_ACTIVITY_CARD.ACTIVITIES.length - 1 && (
-                                  <div className="vq-activity-connector" />
-                                )}
+                                <div className="vq-activity-text">
+                                  <span className="vq-activity-title">{act.title}</span>
+                                  {act.description && (
+                                    <span className="vq-activity-desc">{act.description}</span>
+                                  )}
+                                  {act.timeLabel && (
+                                    <span className="vq-activity-time">{act.timeLabel}</span>
+                                  )}
+                                </div>
                               </div>
-                              <div className="vq-activity-text">
-                                <span className="vq-activity-title">{act.title}</span>
-                                <span className="vq-activity-time">{act.subtitle}</span>
-                              </div>
-                            </div>
-                          ))}
-                        </div>
+                            ))}
+                          </div>
+                        )}
                       </Cards>
                     </div>
 
@@ -1368,7 +1527,47 @@ export default function QuestBoard() {
              ========================================== */
           <>
             {(() => {
-              const boardState = buildClientQuestBoardState(myQuests);
+              const isInitialLoading =
+                !hasLoadedMyQuests || (myQuestsLoading && myQuests.length === 0);
+
+              if (isInitialLoading && !myQuestsError) {
+                return (
+                  <div className="vq-container">
+                    <div className="vq-state-card" role="status">
+                      <h2 className="vq-state-title">Loading your Quest Board...</h2>
+                      <p className="vq-state-desc">Fetching your quests and dashboard status.</p>
+                      {myQuestsColdStart && (
+                        <p className="qc-cold-start-msg">{createStrings.ACTIONS.COLD_START_NOTICE}</p>
+                      )}
+                    </div>
+                  </div>
+                );
+              }
+
+              if (myQuestsError && myQuests.length === 0) {
+                return (
+                  <div className="vq-container">
+                    <div className="vq-state-card" role="alert">
+                      <h2 className="vq-state-title">Unable to Load Quest Board</h2>
+                      <p className="vq-state-desc">{myQuestsError}</p>
+                      <div className="vq-bottom-right">
+                        <button
+                          type="button"
+                          className="vq-workspace-btn"
+                          onClick={() => setMyQuestsRefreshKey((k) => k + 1)}
+                        >
+                          Retry
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                );
+              }
+
+              const boardState = buildClientQuestBoardState(myQuests, {
+                isLoading: myQuestsLoading,
+                hasError: Boolean(myQuestsError),
+              });
               const {
                 hasAnyQuests,
                 createdQuests,
@@ -1379,12 +1578,15 @@ export default function QuestBoard() {
                 stats,
               } = boardState;
 
+              const formatStat = (val) =>
+                val != null ? val : myQuestsLoading ? "…" : "—";
+
               const tabCounts = {
-                all: stats.allCount,
-                created: stats.createdCount,
-                active: myQuestsLoading ? "…" : myQuestsError ? "—" : stats.activeCount,
-                drafts: stats.draftsCount,
-                completed: myQuestsLoading ? "…" : myQuestsError ? "—" : stats.completedCount,
+                all: formatStat(stats.allCount),
+                created: formatStat(stats.createdCount),
+                active: formatStat(stats.activeCount),
+                drafts: formatStat(stats.draftsCount),
+                completed: formatStat(stats.completedCount),
               };
 
               if (hasAnyQuests && !showOnboardingGuide) {
@@ -1419,17 +1621,19 @@ export default function QuestBoard() {
                               WELCOME BACK, {clientFirstName}!
                             </span>
                             <h2 className="qb-ov-welcome-title">
-                              You have {stats.createdCount}{" "}
-                              {stats.createdCount === 1 ? "quest" : "quests"} created
+                              {stats.createdCount == null
+                                ? "Manage your quests"
+                                : `You have ${stats.createdCount} ${stats.createdCount === 1 ? "quest" : "quests"} created`}
                             </h2>
                             <p className="qb-ov-welcome-desc">
-                              {stats.createdCount}{" "}
-                              {stats.createdCount === 1 ? "quest is" : "quests are"} currently open
-                              for applications.
+                              {stats.createdCount == null
+                                ? "Unable to verify open quest count right now."
+                                : `${stats.createdCount} ${stats.createdCount === 1 ? "quest is" : "quests are"} currently open for applications.`}
                             </p>
                             <p className="qb-ov-welcome-desc">
-                              You also have {stats.draftsCount}{" "}
-                              {stats.draftsCount === 1 ? "draft" : "drafts"} saved.
+                              {stats.draftsCount != null
+                                ? `You also have ${stats.draftsCount} ${stats.draftsCount === 1 ? "draft" : "drafts"} saved.`
+                                : "Saved draft listing requires backend API support."}
                             </p>
                             <p className="qb-ov-welcome-desc">
                               Track applications, edit your quests, or create a new one.
@@ -1508,7 +1712,35 @@ export default function QuestBoard() {
                                 </button>
                               </div>
 
-                              {createdQuests.length === 0 ? (
+                              {myQuestsLoading ? (
+                                <div className="qb-ov-empty-dashed" role="status">
+                                  <div className="qb-ov-empty-icon">
+                                    <Icon name="Clock" size={ICON_SIZES.SM} color="#94a3b8" />
+                                  </div>
+                                  <div>
+                                    <p className="qb-ov-empty-title">Loading created quests...</p>
+                                    <p className="qb-ov-empty-sub">
+                                      {myQuestsColdStart
+                                        ? createStrings.ACTIONS.COLD_START_NOTICE
+                                        : "Fetching your posted quests."}
+                                    </p>
+                                  </div>
+                                </div>
+                              ) : myQuestsError ? (
+                                <div className="qb-ov-empty-dashed" role="alert">
+                                  <div>
+                                    <p className="qb-ov-empty-title">Unable to load created quests</p>
+                                    <p className="qb-ov-empty-sub">{myQuestsError}</p>
+                                  </div>
+                                  <button
+                                    type="button"
+                                    className="qb-ov-outline-btn"
+                                    onClick={() => setMyQuestsRefreshKey((k) => k + 1)}
+                                  >
+                                    Retry
+                                  </button>
+                                </div>
+                              ) : createdQuests.length === 0 ? (
                                 <div className="qb-ov-empty-dashed">
                                   <div className="qb-ov-empty-icon">
                                     <Icon name="FileText" size={ICON_SIZES.SM} color="#94a3b8" />
@@ -1619,7 +1851,9 @@ export default function QuestBoard() {
                                               />
                                               <div>
                                                 <span className="qb-ov-metric-val">
-                                                  {q.applicants_count ?? 0}
+                                                  {q.applicants_count != null
+                                                    ? q.applicants_count
+                                                    : "—"}
                                                 </span>
                                                 <span className="qb-ov-metric-lbl">
                                                   Applications
@@ -1903,24 +2137,78 @@ export default function QuestBoard() {
                                 </button>
                               </div>
 
-                              {draftQuests.length === 0 ? (
+                              {myQuestsLoading ? (
+                                <div className="qb-ov-empty-dashed" role="status">
+                                  <div className="qb-ov-empty-icon">
+                                    <Icon name="Clock" size={ICON_SIZES.SM} color="#94a3b8" />
+                                  </div>
+                                  <div>
+                                    <p className="qb-ov-empty-title">Loading drafts...</p>
+                                    <p className="qb-ov-empty-sub">
+                                      {myQuestsColdStart
+                                        ? createStrings.ACTIONS.COLD_START_NOTICE
+                                        : "Checking for saved drafts."}
+                                    </p>
+                                  </div>
+                                </div>
+                              ) : myQuestsError ? (
+                                <div className="qb-ov-empty-dashed" role="alert">
+                                  <div>
+                                    <p className="qb-ov-empty-title">Unable to load drafts</p>
+                                    <p className="qb-ov-empty-sub">{myQuestsError}</p>
+                                  </div>
+                                  <button
+                                    type="button"
+                                    className="qb-ov-outline-btn"
+                                    onClick={() => setMyQuestsRefreshKey((k) => k + 1)}
+                                  >
+                                    Retry
+                                  </button>
+                                </div>
+                              ) : draftQuests.length === 0 ? (
                                 <div className="qb-ov-empty-dashed">
                                   <div className="qb-ov-empty-icon">
                                     <Icon name="Pencil" size={ICON_SIZES.SM} color="#94a3b8" />
                                   </div>
                                   <div>
-                                    <p className="qb-ov-empty-title">No saved drafts yet</p>
+                                    <p className="qb-ov-empty-title">No draft quests available</p>
                                     <p className="qb-ov-empty-sub">
-                                      Saved quest drafts will appear here.
+                                      Listing saved drafts requires backend support. You can create and save drafts using Create New Quest.
                                     </p>
                                   </div>
                                 </div>
                               ) : (
                                 <div className="qb-ov-quest-list">
+                                  {draftEditError && (
+                                    <div className="qb-ov-empty-dashed" role="alert">
+                                      <div>
+                                        <p className="qb-ov-empty-title">Unable to open draft for editing</p>
+                                        <p className="qb-ov-empty-sub">{draftEditError.message}</p>
+                                      </div>
+                                      <div className="qb-ov-quest-actions">
+                                        <button
+                                          type="button"
+                                          className="qb-ov-outline-btn"
+                                          disabled={Boolean(loadingDraftId)}
+                                          onClick={() => handleContinueEditingDraft(draftEditError.draft)}
+                                        >
+                                          {loadingDraftId === draftEditError.draftId ? "Retrying..." : "Retry"}
+                                        </button>
+                                        <button
+                                          type="button"
+                                          className="qb-ov-outline-btn"
+                                          onClick={() => setDraftEditError(null)}
+                                        >
+                                          Dismiss
+                                        </button>
+                                      </div>
+                                    </div>
+                                  )}
                                   {draftQuests.map((d) => {
                                     const isMock = Boolean(
                                       d.isMock || String(d.id).startsWith("mock-")
                                     );
+                                    const isThisDraftLoading = loadingDraftId === d.id;
                                     const menuOpen = openCardMenuId === d.id;
                                     return (
                                       <div key={d.id} className="qb-ov-quest-card">
@@ -1932,10 +2220,8 @@ export default function QuestBoard() {
                                             <button
                                               type="button"
                                               className="qb-ov-quest-title-btn"
-                                              onClick={() => {
-                                                populateFormFromQuest(d, { keepId: !isMock });
-                                                goToStep(1);
-                                              }}
+                                              disabled={Boolean(loadingDraftId)}
+                                              onClick={() => handleContinueEditingDraft(d)}
                                             >
                                               {d.title}
                                             </button>
@@ -1952,18 +2238,17 @@ export default function QuestBoard() {
                                             <button
                                               type="button"
                                               className="qb-ov-outline-btn"
-                                              onClick={() => {
-                                                populateFormFromQuest(d, { keepId: !isMock });
-                                                goToStep(1);
-                                              }}
+                                              disabled={Boolean(loadingDraftId)}
+                                              onClick={() => handleContinueEditingDraft(d)}
                                             >
-                                              Continue Editing
+                                              {isThisDraftLoading ? "Loading draft..." : "Continue Editing"}
                                             </button>
                                             <button
                                               type="button"
                                               className="qb-ov-more-btn"
                                               aria-label="More draft actions"
                                               aria-expanded={menuOpen}
+                                              disabled={Boolean(loadingDraftId)}
                                               onClick={() =>
                                                 setOpenCardMenuId(menuOpen ? null : d.id)
                                               }
@@ -1979,14 +2264,11 @@ export default function QuestBoard() {
                                                 <button
                                                   type="button"
                                                   role="menuitem"
+                                                  disabled={Boolean(loadingDraftId)}
                                                   className="qb-ov-card-menu-item"
-                                                  onClick={() => {
-                                                    setOpenCardMenuId(null);
-                                                    populateFormFromQuest(d, { keepId: !isMock });
-                                                    goToStep(1);
-                                                  }}
+                                                  onClick={() => handleContinueEditingDraft(d)}
                                                 >
-                                                  Continue Editing
+                                                  {isThisDraftLoading ? "Loading draft..." : "Continue Editing"}
                                                 </button>
                                                 <button
                                                   type="button"
@@ -2133,39 +2415,31 @@ export default function QuestBoard() {
                           {[
                             {
                               label: "Active Quests",
-                              count: myQuestsLoading
-                                ? "…"
-                                : myQuestsError
-                                  ? "—"
-                                  : stats.activeCount,
+                              count: formatStat(stats.activeCount),
                               icon: "Clock",
                               onClick: () => setOverviewTab("active"),
                             },
                             {
                               label: "Created Quests",
-                              count: stats.createdCount,
+                              count: formatStat(stats.createdCount),
                               icon: "FileText",
                               onClick: () => setOverviewTab("created"),
                             },
                             {
                               label: "Drafts",
-                              count: stats.draftsCount,
+                              count: formatStat(stats.draftsCount),
                               icon: "Pencil",
                               onClick: () => setOverviewTab("drafts"),
                             },
                             {
                               label: "Completed Quests",
-                              count: myQuestsLoading
-                                ? "…"
-                                : myQuestsError
-                                  ? "—"
-                                  : stats.completedCount,
+                              count: formatStat(stats.completedCount),
                               icon: "CheckCircle2",
                               onClick: () => setOverviewTab("completed"),
                             },
                             {
                               label: "Total Applications",
-                              count: stats.totalApplications,
+                              count: formatStat(stats.totalApplications),
                               icon: "Users",
                               onClick: () => navigate("/client-applications"),
                             },
@@ -2205,37 +2479,46 @@ export default function QuestBoard() {
                             </button>
                           </div>
 
-                          <div className="qb-ov-apps-list">
-                            {recentApplications.map((app) => (
-                              <button
-                                key={app.id}
-                                type="button"
-                                className="qb-ov-app-row"
-                                onClick={() => navigate("/client-applications")}
-                              >
-                                <span className="qb-ov-app-left">
-                                  <span
-                                    className="qb-ov-app-avatar"
-                                    style={{
-                                      backgroundColor: app.avatarBg,
-                                      color: app.avatarColor,
-                                    }}
-                                  >
-                                    {app.initials}
+                          {recentApplications.length === 0 ? (
+                            <div className="qb-ov-apps-empty">
+                              <p className="qb-ov-empty-title">No recent applications</p>
+                              <p className="qb-ov-empty-sub">
+                                Open Quest Applications to review proposals received on your published quests.
+                              </p>
+                            </div>
+                          ) : (
+                            <div className="qb-ov-apps-list">
+                              {recentApplications.map((app) => (
+                                <button
+                                  key={app.id}
+                                  type="button"
+                                  className="qb-ov-app-row"
+                                  onClick={() => navigate("/client-applications")}
+                                >
+                                  <span className="qb-ov-app-left">
+                                    <span
+                                      className="qb-ov-app-avatar"
+                                      style={{
+                                        backgroundColor: app.avatarBg,
+                                        color: app.avatarColor,
+                                      }}
+                                    >
+                                      {app.initials}
+                                    </span>
+                                    <span>
+                                      <span className="qb-ov-app-name">{app.name}</span>
+                                      <span className="qb-ov-app-time">{app.timeAgo}</span>
+                                    </span>
                                   </span>
-                                  <span>
-                                    <span className="qb-ov-app-name">{app.name}</span>
-                                    <span className="qb-ov-app-time">{app.timeAgo}</span>
-                                  </span>
-                                </span>
-                                <Icon
-                                  name="ChevronRight"
-                                  size={ICON_SIZES.XS}
-                                  color="#94a3b8"
-                                />
-                              </button>
-                            ))}
-                          </div>
+                                  <Icon
+                                    name="ChevronRight"
+                                    size={ICON_SIZES.XS}
+                                    color="#94a3b8"
+                                  />
+                                </button>
+                              ))}
+                            </div>
+                          )}
                         </Cards>
 
                         {/* 3. Need Help? Card */}
@@ -3129,7 +3412,9 @@ export default function QuestBoard() {
                           {step2Strings.SUMMARY_CARD.FIELDS.SKILLS}
                         </div>
                         <div className="qc-summary-val">
-                          {step2Strings.SUMMARY_CARD.FIELDS.PENDING}
+                          {questSkills.length > 0
+                            ? questSkills.map((sk) => sk.name).join(", ")
+                            : selectedCategory || step2Strings.SUMMARY_CARD.FIELDS.PENDING}
                         </div>
                       </div>
                     </div>

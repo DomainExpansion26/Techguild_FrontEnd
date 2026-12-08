@@ -3402,7 +3402,123 @@
 .vq-milestone-breakdown-row {
   display: flex;
   justify-content: flex-end;
-  margin-top: 6px;
+  margin-top: 12px;
+}
+
+.vq-milestones-live-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.vq-milestone-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+}
+
+.vq-milestone-progress-summary {
+  color: #475569;
+  font-weight: 500;
+}
+
+.vq-milestone-progress-pct {
+  color: #103ca4;
+  font-weight: 700;
+}
+
+.vq-milestone-progress-track {
+  width: 100%;
+  height: 7px;
+  border-radius: 9999px;
+  background: #e2e8f0;
+  overflow: hidden;
+}
+
+.vq-milestone-progress-fill {
+  height: 100%;
+  border-radius: 9999px;
+  background: #103ca4;
+  transition: width 0.25s ease;
+}
+
+.vq-milestones-list {
+  list-style: none;
+  padding: 0;
+  margin: 4px 0 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.vq-milestone-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
+
+.vq-milestone-row-main {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+
+.vq-milestone-idx {
+  font-size: 12px;
+  font-weight: 700;
+  color: #64748b;
+  flex-shrink: 0;
+}
+
+.vq-milestone-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.vq-milestone-name {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.vq-milestone-sub {
+  font-size: 11px;
+  color: #64748b;
+}
+
+.vq-milestone-status-pill {
+  padding: 3px 9px;
+  border-radius: 9999px;
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: capitalize;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.vq-milestone-status-pill.completed {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.vq-milestone-status-pill.in_progress {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.vq-milestone-status-pill.pending {
+  background: #f1f5f9;
+  color: #475569;
 }
 
 /* Recent Activity Card */
@@ -3499,6 +3615,39 @@
   font-size: 11.5px;
   color: #64748b;
   font-weight: 400;
+}
+
+.vq-activity-desc {
+  font-size: 12px;
+  color: #475569;
+  line-height: 1.45;
+}
+
+.vq-activity-state {
+  padding: 16px 12px;
+  border-radius: 10px;
+  border: 1px dashed #cbd5e1;
+  background: rgba(255, 255, 255, 0.55);
+  text-align: center;
+  font-size: 12.5px;
+  color: #64748b;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.vq-activity-error-msg {
+  margin: 0;
+  color: #b91c1c;
+}
+
+.qb-ov-apps-empty {
+  padding: 16px 12px;
+  border-radius: 10px;
+  border: 1px dashed #cbd5e1;
+  background: rgba(255, 255, 255, 0.55);
+  text-align: center;
 }
 
 /* Escrow & Payments Card */
@@ -4491,9 +4640,16 @@
   transition: border-color 0.15s ease, background 0.15s ease;
 }
 
-.qb-ov-outline-btn:hover {
+.qb-ov-outline-btn:hover:not(:disabled) {
   background: #f8fafc;
   border-color: #94a3b8;
+}
+
+.qb-ov-outline-btn:disabled,
+.qb-ov-more-btn:disabled,
+.qb-ov-quest-title-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
 .qb-ov-more-btn {
@@ -4509,7 +4665,7 @@
   cursor: pointer;
 }
 
-.qb-ov-more-btn:hover {
+.qb-ov-more-btn:hover:not(:disabled) {
   background: #f8fafc;
 }
 

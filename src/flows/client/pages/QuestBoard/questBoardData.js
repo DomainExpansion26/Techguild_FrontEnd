@@ -1,6 +1,6 @@
-// Development-only mock data for Client Quest Board sections lacking backend list endpoints
-// (Created Quests, Drafts, Recent Applications). Automatically disabled in production builds.
-export const USE_MOCK_QUEST_BOARD_DATA = import.meta.env.DEV;
+// Client Quest Board static UI constants and pure live-API normalization helpers.
+// Safe under Node ESM tests (`import.meta.env?.DEV`) and production builds.
+export const USE_MOCK_QUEST_BOARD_DATA = false;
 
 export const CLIENT_QUEST_BOARD_TABS = [
   { id: "all", label: "All Quests", icon: "FileText" },
@@ -17,119 +17,65 @@ export const CLIENT_QUEST_TIPS = [
   "Respond to applications quickly",
 ];
 
-export const MOCK_CLIENT_QUEST_BOARD_DATA = {
-  createdQuests: [
-    {
-      id: "mock-quest-created-1",
-      isMock: true,
-      title: "UI/UX Design for Mobile App",
-      category: "UI/UX Design",
-      subCategory: "Mobile App",
-      status: "open",
-      statusLabel: "Open for Applications",
-      postedLabel: "Posted 3 days ago",
-      description:
-        "Looking for an experienced UI/UX designer to design a modern and user-friendly mobile app for our platform. The app should include...",
-      budget_inr: 25000,
-      timeline_days: 28,
-      timelineLabel: "4 weeks",
-      complexity: "intermediate",
-      quest_type: "standard",
-      applicants_count: 5,
-      applicantAvatars: [
-        { initials: "RS", bg: "#E0E7FF", color: "#3730A3" },
-        { initials: "KM", bg: "#FCE7F3", color: "#9D174D" },
-        { initials: "SP", bg: "#DCFCE7", color: "#166534" },
-        { initials: "AV", bg: "#FEF3C7", color: "#92400E" },
-      ],
-      extraApplicantsCount: 2,
-    },
-  ],
-  draftQuests: [
-    {
-      id: "mock-quest-draft-1",
-      isMock: true,
-      title: "Website Redesign for E-commerce Brand",
-      category: "Full-Stack Web Development",
-      displayCategory: "UI/UX Design",
-      subCategory: "Website",
-      status: "draft",
-      statusLabel: "Draft",
-      postedLabel: "Last edited 2 days ago",
-      description:
-        "Redesign the main website with a modern look and improved user experience. Focus on better navigation, clean layout, and...",
-      budget_inr: 50000,
-      timeline_days: 30,
-      timelineLabel: "1 month",
-      complexity: "intermediate",
-      quest_type: "standard",
-      applicants_count: 0,
-    },
-  ],
-  recentApplications: [
-    {
-      id: "app-1",
-      questId: "mock-quest-created-1",
-      name: "Riya Sharma",
-      initials: "RS",
-      avatarBg: "#E0E7FF",
-      avatarColor: "#3730A3",
-      timeAgo: "2 hours ago",
-    },
-    {
-      id: "app-2",
-      questId: "mock-quest-created-1",
-      name: "Karan Mehta",
-      initials: "KM",
-      avatarBg: "#FCE7F3",
-      avatarColor: "#9D174D",
-      timeAgo: "5 hours ago",
-    },
-    {
-      id: "app-3",
-      questId: "mock-quest-created-1",
-      name: "Sneha Patil",
-      initials: "SP",
-      avatarBg: "#DCFCE7",
-      avatarColor: "#166534",
-      timeAgo: "1 day ago",
-    },
-    {
-      id: "app-4",
-      questId: "mock-quest-created-1",
-      name: "Aditya Verma",
-      initials: "AV",
-      avatarBg: "#FEF3C7",
-      avatarColor: "#92400E",
-      timeAgo: "1 day ago",
-    },
-    {
-      id: "app-5",
-      questId: "mock-quest-created-1",
-      name: "Neha Kulkarni",
-      initials: "NK",
-      avatarBg: "#EDE9FE",
-      avatarColor: "#5B21B6",
-      timeAgo: "2 days ago",
-    },
-  ],
-};
+const COMPLETED_MILESTONE_STATUSES = new Set(["completed", "released", "approved"]);
+const ACTIVE_MILESTONE_STATUSES = new Set([
+  "in_progress",
+  "work_in_progress",
+  "funded",
+  "submitted_for_release",
+  "awaiting_client_review",
+  "revision_requested",
+  "under_review",
+]);
+
+function formatShortDate(dateValue, prefix = "") {
+  if (!dateValue) return "";
+  const parsed = new Date(dateValue);
+  if (Number.isNaN(parsed.getTime())) return "";
+  const formatted = parsed.toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+  });
+  return prefix ? `${prefix} ${formatted}` : formatted;
+}
 
 /**
- * Maps real API quest data (`GET /v1/client/task-management/quests/active` or future
- * client quest endpoints) into dashboard buckets without mixing mock data into real arrays.
- * `hasAnyQuests` counts only real (non-mock) quests across created, active, draft, and
- * completed statuses so first-time clients still see the onboarding screen.
+ * Normalizes live API quest records (`GET /v1/client/task-management/quests/active`)
+ * into Client Quest Board overview buckets without injecting mock data or fabricating
+ * unavailable counts (`draftsCount`, `totalApplications`).
  */
-export function buildClientQuestBoardState(apiQuests = [], useMock = USE_MOCK_QUEST_BOARD_DATA) {
-  const realCreated = [];
+export function buildClientQuestBoardState(
+  apiQuests = [],
+  { isLoading = false, hasError = false } = {}
+) {
+  const createdQuests = [];
   const activeQuests = [];
-  const realDrafts = [];
+  const draftQuests = [];
   const completedQuests = [];
 
   (Array.isArray(apiQuests) ? apiQuests : []).forEach((q) => {
     const id = q.quest_id || q.id;
     const statusKey = String(q.status || "").toLowerCase();
+    const applicantsCount =
+      q.applicants_count != null && !Number.isNaN(Number(q.applicants_count))
+        ? Number(q.applicants_count)
+        : null;
+
+    const postedLabel = q.starts_on
+      ? formatShortDate(q.starts_on, "Starts")
+      : q.created_at
+        ? formatShortDate(q.created_at, "Posted")
+        : "";
+
+    const timelineDays = q.days_left ?? q.timeline_days ?? null;
+    const timelineLabel =
+      q.days_left != null
+        ? `${q.days_left} ${Number(q.days_left) === 1 ? "day" : "days"} left`
+        : q.timeline_days != null
+          ? `${q.timeline_days} ${Number(q.timeline_days) === 1 ? "day" : "days"}`
+          : "—";
+
     const normalized = {
       id,
       isMock: false,
@@ -138,71 +84,221 @@ export function buildClientQuestBoardState(apiQuests = [], useMock = USE_MOCK_QU
       subCategory: "",
       status: statusKey,
       statusLabel: statusKey ? statusKey.replace(/_/g, " ") : "Active",
-      postedLabel: q.starts_on
-        ? `Starts ${new Date(q.starts_on).toLocaleDateString("en-US", {
-            month: "short",
-            day: "numeric",
-            year: "numeric",
-          })}`
-        : q.created_at
-          ? `Posted ${new Date(q.created_at).toLocaleDateString("en-US", {
-              month: "short",
-              day: "numeric",
-              year: "numeric",
-            })}`
-          : "",
+      postedLabel,
       description: q.description || "",
-      budget_inr: q.budget != null ? Number(q.budget) : q.budget_inr != null ? Number(q.budget_inr) : null,
-      timeline_days: q.days_left ?? q.timeline_days ?? null,
-      timelineLabel: q.days_left != null ? `${q.days_left} days left` : q.timeline_days != null ? `${q.timeline_days} days` : "—",
-      applicants_count: q.applicants_count ?? 0,
+      budget_inr:
+        q.budget != null
+          ? Number(q.budget)
+          : q.budget_inr != null
+            ? Number(q.budget_inr)
+            : null,
+      timeline_days: timelineDays,
+      timelineLabel,
+      applicants_count: applicantsCount,
       assignee_name: q.assignee_name || "",
     };
 
     if (statusKey === "completed") {
       completedQuests.push(normalized);
     } else if (statusKey === "draft") {
-      realDrafts.push(normalized);
+      draftQuests.push(normalized);
     } else if (statusKey === "open" || statusKey === "published") {
-      realCreated.push(normalized);
+      createdQuests.push(normalized);
     } else if (statusKey !== "cancelled" && statusKey !== "closed") {
       activeQuests.push(normalized);
     }
   });
 
-  const createdQuests =
-    realCreated.length > 0 ? realCreated : useMock ? MOCK_CLIENT_QUEST_BOARD_DATA.createdQuests : [];
-  const draftQuests =
-    realDrafts.length > 0 ? realDrafts : useMock ? MOCK_CLIENT_QUEST_BOARD_DATA.draftQuests : [];
-  const recentApplications = useMock ? MOCK_CLIENT_QUEST_BOARD_DATA.recentApplications : [];
-
-  const countReal = (arr) => arr.filter((item) => !item?.isMock).length;
   const realTotal =
-    countReal(createdQuests) +
-    countReal(activeQuests) +
-    countReal(draftQuests) +
-    countReal(completedQuests);
-  const totalDisplayedQuests =
-    createdQuests.length + activeQuests.length + draftQuests.length + completedQuests.length;
-  const totalApplications = createdQuests.reduce(
-    (sum, q) => sum + (Number(q.applicants_count) || 0),
-    0
-  );
+    createdQuests.length +
+    activeQuests.length +
+    draftQuests.length +
+    completedQuests.length;
+
+  const hasKnownApplicantsCount = createdQuests.some((q) => q.applicants_count != null);
+  const totalApplications = hasKnownApplicantsCount
+    ? createdQuests.reduce((sum, q) => sum + (q.applicants_count ?? 0), 0)
+    : null;
+
+  const unavailableState = isLoading || hasError;
 
   return {
-    hasAnyQuests: realTotal > 0,
+    hasAnyQuests: !isLoading && !hasError && realTotal > 0,
+    hasLoadedData: !isLoading && !hasError,
     createdQuests,
     activeQuests,
     draftQuests,
     completedQuests,
-    recentApplications,
+    recentApplications: [],
     stats: {
-      activeCount: activeQuests.length,
-      createdCount: createdQuests.length,
-      draftsCount: draftQuests.length,
-      completedCount: completedQuests.length,
-      totalApplications,
-      allCount: totalDisplayedQuests,
+      activeCount: unavailableState ? null : activeQuests.length,
+      createdCount: unavailableState ? null : createdQuests.length,
+      // Live GET /v1/client/task-management/quests/active excludes drafts;
+      // expose count only if a real draft item was returned.
+      draftsCount: unavailableState
+        ? null
+        : draftQuests.length > 0
+          ? draftQuests.length
+          : null,
+      completedCount: unavailableState ? null : completedQuests.length,
+      totalApplications: unavailableState ? null : totalApplications,
+      allCount: unavailableState ? null : realTotal,
     },
   };
 }
+
+/**
+ * Summarizes real milestone records returned by `GET /v1/quests/{id}`.
+ */
+export function summarizeQuestMilestones(milestones = []) {
+  const list = (Array.isArray(milestones) ? milestones : [])
+    .slice()
+    .sort((a, b) => (Number(a?.order_index) || 0) - (Number(b?.order_index) || 0));
+
+  let completed = 0;
+  let inProgress = 0;
+  let pending = 0;
+
+  const items = list.map((m, idx) => {
+    const rawStatus = String(m?.status || "pending").toLowerCase();
+    let bucket = "pending";
+    if (COMPLETED_MILESTONE_STATUSES.has(rawStatus)) {
+      completed += 1;
+      bucket = "completed";
+    } else if (ACTIVE_MILESTONE_STATUSES.has(rawStatus)) {
+      inProgress += 1;
+      bucket = "in_progress";
+    } else {
+      pending += 1;
+    }
+
+    return {
+      id: m?.id || `milestone-${idx}`,
+      title: m?.title || `Milestone ${idx + 1}`,
+      amount: m?.amount != null && !Number.isNaN(Number(m.amount)) ? Number(m.amount) : null,
+      dueDays: m?.due_days != null ? Number(m.due_days) : null,
+      orderIndex: m?.order_index != null ? Number(m.order_index) : idx,
+      status: rawStatus,
+      statusLabel: rawStatus.replace(/_/g, " "),
+      bucket,
+    };
+  });
+
+  const total = items.length;
+  const completionPercent = total > 0 ? Math.round((completed / total) * 100) : 0;
+
+  return {
+    total,
+    completed,
+    inProgress,
+    pending,
+    completionPercent,
+    items,
+  };
+}
+
+function getActivityTone(actionType = "") {
+  const key = String(actionType).toLowerCase();
+  if (
+    key.includes("complet") ||
+    key.includes("approv") ||
+    key.includes("releas") ||
+    key.includes("accept") ||
+    key.includes("publish")
+  ) {
+    return "success";
+  }
+  if (
+    key.includes("start") ||
+    key.includes("fund") ||
+    key.includes("submit") ||
+    key.includes("creat") ||
+    key.includes("progress")
+  ) {
+    return "progress";
+  }
+  return "default";
+}
+
+/**
+ * Normalizes `GET /v1/client/task-management/quests/{quest_id}/activities` responses.
+ */
+export function normalizeQuestActivities(response = {}) {
+  const rawList = Array.isArray(response?.activities)
+    ? response.activities
+    : Array.isArray(response?.data?.activities)
+      ? response.data.activities
+      : Array.isArray(response)
+        ? response
+        : [];
+
+  return rawList.map((act, idx) => {
+    const createdAt = act?.created_at || null;
+    const parsedDate = createdAt ? new Date(createdAt) : null;
+    const timeLabel =
+      parsedDate && !Number.isNaN(parsedDate.getTime())
+        ? parsedDate.toLocaleString("en-US", {
+            month: "short",
+            day: "numeric",
+            year: "numeric",
+            hour: "numeric",
+            minute: "2-digit",
+          })
+        : "";
+
+    return {
+      id: act?.id || `activity-${idx}`,
+      title: act?.title || act?.description || "Quest update",
+      description: act?.description && act.description !== act?.title ? act.description : "",
+      actionType: act?.action_type || "",
+      tone: getActivityTone(act?.action_type),
+      timeLabel,
+    };
+  });
+}
+
+/**
+ * Extracts a single quest detail object from `GET /v1/quests/{id}` responses.
+ */
+export function extractQuestDetail(response) {
+  if (!response || typeof response !== "object") return null;
+  if (response.quest && typeof response.quest === "object") return response.quest;
+  if (response.data && typeof response.data === "object" && !Array.isArray(response.data)) {
+    return response.data;
+  }
+  return response;
+}
+
+/**
+ * Normalizes `skills` returned by `GET /v1/quests/{id}` (`QuestDetailSkill[]`)
+ * into the `UpdateQuestBody.skills` shape required by `PATCH /v1/quests/{id}`.
+ */
+export function normalizeDraftSkills(
+  skills,
+  fallbackCategory = "",
+  fallbackComplexity = "intermediate"
+) {
+  const defaultProf = fallbackComplexity === "beginner" ? "beginner" : "intermediate";
+  const mapped = (Array.isArray(skills) ? skills : [])
+    .map((sk) => {
+      if (typeof sk === "string") {
+        const name = sk.trim();
+        return name ? { name, proficiency_level: defaultProf, is_core: true } : null;
+      }
+      const name = String(sk?.name || "").trim();
+      if (!name) return null;
+      return {
+        name,
+        proficiency_level: String(sk?.proficiency_level || defaultProf),
+        is_core: typeof sk?.is_core === "boolean" ? sk.is_core : true,
+      };
+    })
+    .filter(Boolean);
+
+  if (mapped.length > 0) return mapped;
+  const fallbackName = String(fallbackCategory || "").trim();
+  return fallbackName
+    ? [{ name: fallbackName, proficiency_level: defaultProf, is_core: true }]
+    : [];
+}
+
