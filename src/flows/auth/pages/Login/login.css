@@ -1,59 +1,58 @@
-/* 9-11-2026 */
-/* ===== Login design tokens (consolidated from Figma frame 109:35 "Login") =====
- * Figbridge audits on the frame:
- * - palette: 9 distinct colors -> consolidated to 6 tokens below
- *   (#6A717D + #79797D merged; #B3B3B3/#D9D9D9/#D1D5DB merged to --login-border)
- * - typography: 7 sizes + fractional (14.61/18.26/21.91/16.43/34.70)
- *   -> snapped to 12/13/14/22 scale
- * - spacing: 22% div-by-4 -> snapped to 8pt grid (8/12/16/20)
- * - a11y: 3 contrast failures (#79797D subtitle 4.33:1, #8E8E93
- *   placeholders 3.26:1) -> darkened to pass WCAG AA 4.5:1
- */
-.login-page {
-  --login-ink: #111827; /* Figma #000000 snapped to app ink for consistency */
-  --login-muted: #59595d; /* Figma #79797D darkened: 4.33:1 -> ~7:1 on white */
-  --login-placeholder: #6b7280; /* Figma #8E8E93 (3.26:1) -> 4.83:1, passes AA */
-  --login-border: #d1d5db; /* merges Figma #B3B3B3 / #D9D9D9 */
-  --login-icon: #6a717d; /* Figma icon gray, kept as canonical */
-  --login-primary: #103CA4; /* Figma primary blue */
-  --login-primary-hover: #0c3188;
-  --login-error-bg: #fee2e2;
-  --login-error-ink: #b91c1c;
-  --login-radius: 8px; /* Figma 9.13 snapped to 8pt grid */
+
+/* =========================================================
+   TECHGUILD LOGIN PAGE
+   Shared Authentication Design System
+   ========================================================= */
+
+.login-page,
+.signup-page {
+  --auth-ink: #111827;
+  --auth-muted: #59595d;
+  --auth-placeholder: #6b7280;
+  --auth-border: #d1d5db;
+  --auth-icon: #6a717d;
+  --auth-primary: #103CA4;
+  --auth-primary-hover: #0c3188;
+  --auth-error-bg: #fee2e2;
+  --auth-error-ink: #b91c1c;
+  --auth-radius: 8px;
+  --auth-card-bg: rgba(255, 255, 255, 0.72);
 }
+
+/* ===== Main Page ===== */
 
 .login-page {
   width: 100%;
   height: 100vh;
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  inset: 0;
   background-size: 100% 100% !important;
   background-position: center center !important;
   background-repeat: no-repeat !important;
   overflow: hidden;
+  color: var(--auth-ink);
 }
 
 .cursor-pointer {
   cursor: pointer;
 }
 
-/* ===== Login form typography (snapped type scale) ===== */
+/* ===== Typography ===== */
+
 .login-title {
   font-weight: 700;
-  font-size: 22px; /* Figma "Welcome back" 21.92 Bold */
+  font-size: 22px;
   line-height: 1.25;
-  color: var(--login-ink);
-  margin: 8px 0 4px 0;
+  color: var(--auth-ink);
+  margin: 8px 0 4px;
 }
 
 .login-subtitle {
-  color: var(--login-muted);
-  font-size: 14px; /* Figma 14.61 Regular snapped */
+  color: var(--auth-muted);
+  font-size: 14px;
+  font-weight: 400;
   line-height: 1.4;
-  margin: 0 0 16px 0;
+  margin: 0 0 16px;
 }
 
 .login-form {
@@ -64,7 +63,8 @@
   text-align: left;
 }
 
-/* ===== OAuth (uses shared SocialButton, spacing on 8pt grid) ===== */
+/* ===== OAuth ===== */
+
 .login-oauth-stack {
   display: flex;
   flex-direction: column;
@@ -72,12 +72,12 @@
   margin-bottom: 4px;
 }
 
-/* ===== Divider spacing (Figma 32.88 gap / asymmetric lines -> 8pt grid) ===== */
+/* ===== Divider ===== */
+
 .login-divider-wrap {
   margin: 12px 0;
 }
 
-/* ===== OR divider (Figma Login "Line 50/51": #6A717D grey lines, 12px black OR) ===== */
 .login-divider-wrap .divider {
   margin: 0;
 }
@@ -85,15 +85,16 @@
 .login-divider-wrap .divider::before,
 .login-divider-wrap .divider::after {
   width: calc(50% - 43px);
-  background-color: #6a717d;
+  background-color: var(--auth-icon);
 }
 
 .login-divider-wrap .divider span {
   padding: 0 34px;
-  color: var(--login-ink);
+  color: var(--auth-ink);
 }
 
-/* ===== Fields (Figma 40px height, 9.13 radius -> 40px / 8px grid) ===== */
+/* ===== Fields ===== */
+
 .login-fields {
   display: flex;
   flex-direction: column;
@@ -101,14 +102,15 @@
 
 .login-label {
   font-weight: 600;
-  font-size: 14px; /* Figma 18.26 Medium is oversized for a label; snapped to scale */
+  font-size: 14px;
   line-height: 1.3;
-  color: var(--login-ink);
+  color: var(--auth-ink);
   display: block;
-  margin: 0 0 4px 0;
+  margin: 0 0 4px;
 }
 
-/* ===== Shared TextInput dressed as the login field (Figma 40px / 8px grid) ===== */
+/* ===== Input ===== */
+
 .login-page .login-textinput {
   gap: 0;
 }
@@ -119,26 +121,21 @@
   margin-bottom: 12px;
   flex-shrink: 0;
   background: #ffffff;
-  border: 1px solid var(--login-border);
-  border-radius: var(--login-radius);
+  border: 1px solid var(--auth-border);
+  border-radius: var(--auth-radius);
   box-shadow: none;
 }
 
 .login-page .login-textinput .text-input-wrapper:focus-within {
-  border-color: var(--login-primary);
+  border-color: var(--auth-primary);
   box-shadow: 0 0 0 3px rgba(16, 60, 164, 0.12);
 }
 
 .login-page .login-textinput .text-input-wrapper.has-error {
-  border-color: var(--login-error-ink);
+  border-color: var(--auth-error-ink);
 }
 
-.login-page .login-textinput .text-input-icon.left-icon {
-  min-width: 36px;
-  padding: 0 10px;
-  justify-content: center;
-}
-
+.login-page .login-textinput .text-input-icon.left-icon,
 .login-page .login-textinput .text-input-icon.right-icon {
   min-width: 36px;
   padding: 0 10px;
@@ -147,7 +144,8 @@
 
 .login-page .login-textinput .text-input-field {
   font-size: 14px;
-  color: var(--login-ink);
+  font-weight: 400;
+  color: var(--auth-ink);
   padding: 0 10px 0 0;
 }
 
@@ -160,10 +158,13 @@
 }
 
 .login-page .login-textinput .text-input-field::placeholder {
-  color: var(--login-placeholder);
+  color: var(--auth-placeholder);
   font-size: 14px;
-  opacity: 1; /* keep AA ratio, don't fade further */
+  font-weight: 400;
+  opacity: 1;
 }
+
+/* ===== Password Eye ===== */
 
 .login-eye-btn {
   display: flex;
@@ -173,7 +174,7 @@
   border: none;
   padding: 0;
   cursor: pointer;
-  color: var(--login-ink);
+  color: var(--auth-ink);
 }
 
 .login-eye-btn:disabled {
@@ -181,9 +182,11 @@
   opacity: 0.6;
 }
 
-/* ===== Shared PrimaryButton dressed as the auth submit (mirrors .auth-primary-btn) ===== */
+/* ===== Primary Button ===== */
+
 .login-page .primary-btn.login-submit {
   min-height: 40px;
+  height: 40px;
   padding: 9.5px 0;
   font-size: 13.5px;
   font-weight: 600;
@@ -192,7 +195,7 @@
 }
 
 .login-page .primary-btn.login-submit:hover:not(:disabled) {
-  background: var(--login-primary-hover);
+  background: var(--auth-primary-hover);
   box-shadow: 0 6px 18px rgba(12, 49, 136, 0.35);
 }
 
@@ -201,11 +204,12 @@
 }
 
 .login-page .primary-btn.login-submit:disabled {
-  background: var(--login-primary);
+  background: var(--auth-primary);
   opacity: 0.7;
 }
 
-/* ===== Remember / forgot row (Figma 66.67 gap -> space-between, 8pt) ===== */
+/* ===== Remember / Forgot ===== */
+
 .login-options {
   display: flex;
   justify-content: space-between;
@@ -217,25 +221,25 @@
 .login-remember {
   display: flex;
   align-items: center;
-  gap: 8px; /* Figma 6 snapped to grid */
+  gap: 8px;
 }
 
 .login-remember input {
   margin: 0;
   width: 16px;
   height: 16px;
-  accent-color: var(--login-primary);
+  accent-color: var(--auth-primary);
 }
 
 .login-remember label {
   font-weight: 600;
   font-size: 13px;
-  color: var(--login-ink);
+  color: var(--auth-ink);
   margin: 0;
 }
 
 .login-forgot {
-  color: var(--login-primary);
+  color: var(--auth-primary);
   text-decoration: none;
   font-weight: 600;
   font-size: 13px;
@@ -245,36 +249,38 @@
   text-decoration: underline;
 }
 
-/* ===== Error banner (a11y: role=alert in JSX) ===== */
+/* ===== Error ===== */
+
 .login-error {
   padding: 8px 12px;
   margin-bottom: 12px;
   border-radius: 6px;
-  background-color: var(--login-error-bg);
-  color: var(--login-error-ink);
+  background-color: var(--auth-error-bg);
+  color: var(--auth-error-ink);
   font-size: 12px;
   line-height: 1.4;
 }
 
 .login-fields .text-input-error-msg {
   font-size: 12px;
-  color: var(--login-error-ink);
-  margin: -8px 0 8px 0;
+  color: var(--auth-error-ink);
+  margin: -8px 0 8px;
   font-weight: 400;
   line-height: 1.3;
 }
 
-/* ===== Footer (Figma 18.26 Medium -> 13px, 8pt spacing) ===== */
+/* ===== Footer ===== */
+
 .login-footer {
   text-align: center;
   font-size: 13px;
-  color: var(--login-ink);
-  margin: 10px 0 2px 0;
+  color: var(--auth-ink);
+  margin: 10px 0 2px;
   font-weight: 500;
 }
 
 .login-footer a {
-  color: var(--login-primary);
+  color: var(--auth-primary);
   text-decoration: none;
   font-weight: 600;
 }
@@ -283,16 +289,18 @@
   text-decoration: underline;
 }
 
-/* Clean autofill background inside glass card */
+/* ===== Autofill ===== */
+
 .signup-card input:-webkit-autofill,
 .signup-card input:-webkit-autofill:hover,
 .signup-card input:-webkit-autofill:focus {
-  -webkit-box-shadow: 0 0 0px 1000px #fff inset !important;
-  box-shadow: 0 0 0px 1000px #fff inset !important;
+  -webkit-box-shadow: 0 0 0 1000px #ffffff inset !important;
+  box-shadow: 0 0 0 1000px #ffffff inset !important;
   -webkit-text-fill-color: #212529 !important;
 }
 
-/* ===== Login desktop / laptop wrapper placement ===== */
+/* ===== Card Placement ===== */
+
 .login-page .auth-card-wrapper {
   left: clamp(32px, 5.5vw, 80px);
   top: 50%;
@@ -306,12 +314,14 @@
   box-sizing: border-box;
 }
 
+/* ===== Glass Card ===== */
+
 .login-page .signup-card {
   width: 100%;
   min-height: auto;
   max-height: calc(100vh - 40px);
-  padding: 26px 30px 22px 30px;
-  background: rgba(255, 255, 255, 0.72);
+  padding: 26px 30px 22px;
+  background: var(--auth-card-bg);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border: 1px solid rgba(255, 255, 255, 0.65);
@@ -321,7 +331,8 @@
   box-sizing: border-box;
 }
 
-/* ===== Short height screens on desktop/laptop (<= 680px) ===== */
+/* ===== Short Desktop Screens ===== */
+
 @media (max-height: 680px) and (min-width: 768px) {
   .login-page {
     overflow-y: auto;
@@ -339,7 +350,8 @@
   }
 }
 
-/* ===== Tablet & Small Laptop (768px to 1024px) ===== */
+/* ===== Tablet ===== */
+
 @media (max-width: 1024px) and (min-width: 768px) {
   .login-page .auth-card-wrapper {
     left: clamp(20px, 3.5vw, 36px);
@@ -347,11 +359,12 @@
   }
 
   .login-page .signup-card {
-    padding: 22px 24px 18px 24px;
+    padding: 22px 24px 18px;
   }
 }
 
-/* ===== Mobile (<= 767px) ===== */
+/* ===== Mobile ===== */
+
 @media (max-width: 767px) {
   .login-page {
     position: relative !important;
@@ -363,7 +376,7 @@
     flex-direction: column !important;
     align-items: center !important;
     justify-content: flex-start !important;
-    padding: 32px 16px 40px 16px !important;
+    padding: 32px 16px 40px !important;
     -webkit-overflow-scrolling: touch !important;
   }
 

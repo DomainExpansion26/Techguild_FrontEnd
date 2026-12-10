@@ -1,4 +1,6 @@
+
 /* 9-11-2026 */
+
 .sidebar {
   width: 211px;
   height: 100%;
@@ -36,20 +38,9 @@
   box-sizing: border-box;
 }
 
-.sidebar-logo {
-  font-size: 21px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  padding-left: 0;
-}
+/* ===== TechGuild Brand Logo ===== */
 
-.logo-tech {
-  color: #111827;
-}
 
-.logo-guild {
-  color: #103CA4;
-}
 
 .sidebar-menu-container {
   flex-grow: 1;
@@ -490,7 +481,7 @@
   }
 
   .sidebar-logo {
-    font-size: 19.5px;
+    font-size: 16px !important;
   }
 
   .sidebar-item {
@@ -544,7 +535,7 @@
   }
 
   .sidebar-logo {
-    font-size: 18.5px;
+    font-size: 16px !important;
   }
 
   .sidebar-item {
@@ -617,7 +608,7 @@
   }
 
   .sidebar-logo {
-    font-size: 23px;
+    font-size: 16px !important;
   }
 
   .sidebar-menu {

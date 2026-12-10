@@ -1,8 +1,20 @@
-// [TechGuild Update: 30-09-2026] Reduced card stagger delays so styled content appears instantly (end state unchanged).
+
+// [TechGuild Update: 09-12-2026]
+// Connected Browse Quests button to the Individual Quest Board.
+
 import React, { useState } from "react";
-import { DashboardLayout, Cards, WelcomeBanner } from "@/Components";
+import { useNavigate } from "react-router-dom";
+
+import {
+  DashboardLayout,
+  Cards,
+  WelcomeBanner,
+} from "@/Components";
+
 import Icon from "@/Components/icons/Icon";
+import TrustHistoryModal from "./TrustHistoryModal";
 import { APP_STRINGS } from "@/constants/string";
+
 import "./dashboard.css";
 
 const DASHBOARD_STRINGS = APP_STRINGS.DASHBOARD.INDIVIDUAL;
@@ -38,13 +50,21 @@ const metricsData = [
   },
 ];
 
-/* ---- Priority badge helper ---- */
 function PriorityBadge({ priority }) {
-  const tone = priority === "High" ? "db-prio-high" : priority === "Medium" ? "db-prio-medium" : "db-prio-low";
-  return <span className={`db-quest-priority ${tone}`}>{priority}</span>;
+  const tone =
+    priority === "High"
+      ? "db-prio-high"
+      : priority === "Medium"
+      ? "db-prio-medium"
+      : "db-prio-low";
+
+  return (
+    <span className={`db-quest-priority ${tone}`}>
+      {priority}
+    </span>
+  );
 }
 
-/* ---- Star rating helper ---- */
 function StarRating({ value = 3 }) {
   return (
     <span className="db-quest-stars">
@@ -61,48 +81,64 @@ function StarRating({ value = 3 }) {
   );
 }
 
-/* ---- Progress bar helper ---- */
 function ProgressBar({ pct }) {
   return (
     <div className="db-quest-prog-wrap">
       <span className="db-quest-prog-pct">{pct}%</span>
+
       <div className="db-quest-prog-track">
-        <div className="db-quest-prog-fill" style={{ width: `${pct}%` }} />
+        <div
+          className="db-quest-prog-fill"
+          style={{ width: `${pct}%` }}
+        />
       </div>
     </div>
   );
 }
 
-/* ---- My Quest table (shown only when quests exist) ---- */
 function MyQuestTable({ quests }) {
   const [activeFilter, setActiveFilter] = useState("All Quests");
+
   const filters = ["All Quests"];
 
   return (
     <div className="db-my-quest-card">
-      {/* Header */}
       <div className="db-my-quest-header">
         <h3 className="db-my-quest-title">My Quest</h3>
+
         <div className="db-my-quest-toolbar">
           {filters.map((f) => (
             <button
               key={f}
               type="button"
-              className={`db-my-quest-tab ${activeFilter === f ? "active" : ""}`}
+              className={`db-my-quest-tab ${
+                activeFilter === f ? "active" : ""
+              }`}
               onClick={() => setActiveFilter(f)}
             >
               {f}
             </button>
           ))}
-          <button type="button" className="db-my-quest-filter-btn">
-            <Icon name="SlidersHorizontal" size={14} color="#374151" />
+
+          <button
+            type="button"
+            className="db-my-quest-filter-btn"
+          >
+            <Icon
+              name="SlidersHorizontal"
+              size={14}
+              color="#374151"
+            />
             <span>Filter</span>
-            <Icon name="ChevronDown" size={13} color="#374151" />
+            <Icon
+              name="ChevronDown"
+              size={13}
+              color="#374151"
+            />
           </button>
         </div>
       </div>
 
-      {/* Table */}
       <div className="db-my-quest-table-wrap">
         <table className="db-my-quest-table">
           <thead>
@@ -118,20 +154,51 @@ function MyQuestTable({ quests }) {
               <th></th>
             </tr>
           </thead>
+
           <tbody>
             {quests.map((q, i) => (
               <tr key={q.id}>
                 <td className="db-my-quest-num">{i + 1}</td>
-                <td className="db-my-quest-name">{q.questName}</td>
-                <td><PriorityBadge priority={q.priority} /></td>
-                <td className="db-my-quest-date">{q.startDate}</td>
-                <td className="db-my-quest-date">{q.endDate}</td>
-                <td><ProgressBar pct={q.progress} /></td>
-                <td><StarRating value={q.rating} /></td>
-                <td className="db-my-quest-client">{q.clientName}</td>
+
+                <td className="db-my-quest-name">
+                  {q.questName}
+                </td>
+
                 <td>
-                  <button type="button" className="db-my-quest-milestone-btn">
-                    <Icon name="Plus" size={12} color="#fff" strokeWidth={2.5} />
+                  <PriorityBadge priority={q.priority} />
+                </td>
+
+                <td className="db-my-quest-date">
+                  {q.startDate}
+                </td>
+
+                <td className="db-my-quest-date">
+                  {q.endDate}
+                </td>
+
+                <td>
+                  <ProgressBar pct={q.progress} />
+                </td>
+
+                <td>
+                  <StarRating value={q.rating} />
+                </td>
+
+                <td className="db-my-quest-client">
+                  {q.clientName}
+                </td>
+
+                <td>
+                  <button
+                    type="button"
+                    className="db-my-quest-milestone-btn"
+                  >
+                    <Icon
+                      name="Plus"
+                      size={12}
+                      color="#fff"
+                      strokeWidth={2.5}
+                    />
                     Create Milestones
                   </button>
                 </td>
@@ -145,23 +212,35 @@ function MyQuestTable({ quests }) {
 }
 
 export default function DashBoard() {
-  // Replace with real API data when available.
-  // Set to [] to show the empty state; populate with objects to show the table.
+  const navigate = useNavigate();
+
   const myQuests = [];
+
+  // Trust History modal state
+  const [isTrustHistoryOpen, setIsTrustHistoryOpen] =
+    useState(false);
+
+  // Navigate to Individual Quest Board
+  const handleBrowseQuests = () => {
+    navigate("/quest-board");
+  };
 
   return (
     <DashboardLayout>
       <div className="individual-dashboard-content">
-        {/* Welcome Banner Row */}
+
+        {/* Welcome Banner and Trust Card */}
         <div className="db-row-banner">
           <WelcomeBanner />
+
           <Cards
             variant="trust"
             delay="0.02s"
+            onLinkClick={() => setIsTrustHistoryOpen(true)}
           />
         </div>
 
-        {/* Metrics Row */}
+        {/* Dashboard Metrics */}
         <div className="db-row-metrics">
           {metricsData.map((metric, index) => (
             <Cards
@@ -176,18 +255,24 @@ export default function DashBoard() {
           ))}
         </div>
 
-        {/* Activity Row */}
+        {/* Recent Activity and My Quests */}
         <div className="db-row-activity">
+
           <Cards
             variant="empty-state"
-            headerTitle={DASHBOARD_STRINGS.ACTIVITY.RECENT_ACTIVITY_HEADER}
+            headerTitle={
+              DASHBOARD_STRINGS.ACTIVITY.RECENT_ACTIVITY_HEADER
+            }
             icon="Clock9"
-            title={DASHBOARD_STRINGS.ACTIVITY.NO_RECENT_ACTIVITY_TITLE}
-            description={DASHBOARD_STRINGS.ACTIVITY.NO_RECENT_ACTIVITY_DESC}
+            title={
+              DASHBOARD_STRINGS.ACTIVITY.NO_RECENT_ACTIVITY_TITLE
+            }
+            description={
+              DASHBOARD_STRINGS.ACTIVITY.NO_RECENT_ACTIVITY_DESC
+            }
             delay="0.1s"
           />
 
-          {/* My Quest: table when quests exist, empty state when none */}
           {myQuests.length > 0 ? (
             <MyQuestTable quests={myQuests} />
           ) : (
@@ -196,13 +281,16 @@ export default function DashBoard() {
               icon="Files"
               title={DASHBOARD_STRINGS.ACTIVITY.NO_QUESTS_TITLE}
               description={DASHBOARD_STRINGS.ACTIVITY.NO_QUESTS_DESC}
-              buttonText={DASHBOARD_STRINGS.ACTIVITY.BROWSE_QUESTS_BUTTON}
+              buttonText={
+                DASHBOARD_STRINGS.ACTIVITY.BROWSE_QUESTS_BUTTON
+              }
+              onButtonClick={handleBrowseQuests}
               delay="0.12s"
             />
           )}
         </div>
 
-        {/* Tip Banner Row */}
+        {/* Tip Banner */}
         <div className="db-row-tip">
           <Cards
             variant="tip"
@@ -212,7 +300,16 @@ export default function DashBoard() {
             delay="0.14s"
           />
         </div>
+
       </div>
+
+      {/* Trust History Modal */}
+      {isTrustHistoryOpen && (
+        <TrustHistoryModal
+          onClose={() => setIsTrustHistoryOpen(false)}
+        />
+      )}
+
     </DashboardLayout>
   );
 }
