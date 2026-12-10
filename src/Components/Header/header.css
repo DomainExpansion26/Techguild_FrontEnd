@@ -48,6 +48,7 @@
   font-size: clamp(0.72rem, 0.85vw, 0.96rem);
   cursor: pointer;
   flex-shrink: 0;
+  overflow: hidden;
 }
 
 @media (max-width: 767px) {

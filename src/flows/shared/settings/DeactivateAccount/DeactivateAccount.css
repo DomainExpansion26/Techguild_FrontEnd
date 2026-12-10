@@ -32,16 +32,8 @@
 }
 
 /* ===========================================================
-   Layout (matches ProfileSetting alignment)
+   Layout (uses shared DashboardLayout gap)
    =========================================================== */
-
-/* ===========================================================
-   Layout gap (moved out of the inline style on DashboardLayout)
-   =========================================================== */
-.dashboard-layout.deactivate-account-layout {
-  gap: 12px;
-}
-
 .deactivate-settings-container {
   max-width: none;
   gap: 12px;

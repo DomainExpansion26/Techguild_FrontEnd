@@ -8,8 +8,10 @@ import {
   TextInput,
   Dropdown,
 } from "@/Components";
-import { payoutMethodApi } from "@/services/api";
+import { useAuth } from "@/context/AuthContext";
+import { payoutMethodApi, settingsApi } from "@/services/api";
 import ChangePaymentMethodModal from "./ChangePaymentMethodModal";
+import SettingsLoader from "../SettingsLoader";
 import "../settings.css";
 import "./BillingPayments.css";
 
@@ -25,23 +27,63 @@ const GSTIN_REGEX = /^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][1-9A-Z]Z[0-9A-Z]$/;
 
 export default function BillingPayments() {
   const { pathname } = useLocation();
-  const scope = pathname.startsWith("/client") ? "client" : "individual";
+  const { role } = useAuth();
+  const isClient =
+    String(role || "").toLowerCase() === "client" ||
+    pathname.startsWith("/client");
+  const scope = isClient ? "client" : "individual";
 
-  const [activeMethod, setActiveMethod] = useState(null);
+  const cachedBilling = payoutMethodApi.getCachedSettings?.(scope);
+
+  const [activeMethod, setActiveMethod] = useState(
+    () => cachedBilling?.activeMethod || null
+  );
   const [changeModalOpen, setChangeModalOpen] = useState(false);
-  const [payoutSchedule, setPayoutSchedule] = useState("");
+  const [payoutSchedule, setPayoutSchedule] = useState(
+    () => cachedBilling?.payoutSchedule || ""
+  );
   const [scheduleError, setScheduleError] = useState("");
-  const [taxId, setTaxId] = useState("29AABCU9603R1ZM");
+  const [taxId, setTaxId] = useState(
+    () => cachedBilling?.taxId || "29AABCU9603R1ZM"
+  );
   const [taxIdError, setTaxIdError] = useState("");
+  const [billingHistory, setBillingHistory] = useState(() =>
+    Array.isArray(cachedBilling?.billingHistory)
+      ? cachedBilling.billingHistory
+      : []
+  );
+  const [loading, setLoading] = useState(
+    () => settingsApi.hasValidToken() && !cachedBilling
+  );
 
   useEffect(() => {
     let active = true;
-    payoutMethodApi.getSettings(scope).then((settings) => {
-      if (!active || !settings) return;
-      setActiveMethod(settings.activeMethod || null);
-      setPayoutSchedule(settings.payoutSchedule || "");
-      setTaxId(settings.taxId || "29AABCU9603R1ZM");
-    });
+    const hasToken = settingsApi.hasValidToken();
+    const existingCache = payoutMethodApi.getCachedSettings?.(scope);
+
+    if (!hasToken) {
+      setLoading(false);
+      return;
+    }
+
+    if (!existingCache) setLoading(true);
+
+    Promise.all([
+      payoutMethodApi.getSettings(scope),
+      payoutMethodApi.getBillingHistory(scope),
+    ])
+      .then(([settings, history]) => {
+        if (!active) return;
+        if (settings) {
+          setActiveMethod(settings.activeMethod || null);
+          setPayoutSchedule(settings.payoutSchedule || "");
+          setTaxId(settings.taxId || "29AABCU9603R1ZM");
+        }
+        setBillingHistory(Array.isArray(history) ? history : []);
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
     return () => {
       active = false;
     };
@@ -81,6 +123,16 @@ export default function BillingPayments() {
     setActiveMethod(newRecord);
     payoutMethodApi.saveActiveMethod(newRecord, scope);
   };
+
+  if (loading) {
+    return (
+      <SettingsLoader
+        isLoading={loading}
+        withinLayout
+        containerClass="billing-payments-layout"
+      />
+    );
+  }
 
   return (
     <DashboardLayout
@@ -201,11 +253,34 @@ export default function BillingPayments() {
               </p>
             </div>
 
-            <div className="py-5 d-flex justify-content-center align-items-center">
-              <p className="text-muted small mb-0">
-                No billing history available yet.
-              </p>
-            </div>
+            {billingHistory.length === 0 ? (
+              <div className="py-5 d-flex justify-content-center align-items-center">
+                <p className="text-muted small mb-0">
+                  No billing history available yet.
+                </p>
+              </div>
+            ) : (
+              <div className="d-flex flex-column gap-2">
+                {billingHistory.map((item) => (
+                  <div
+                    key={item.id}
+                    className="d-flex justify-content-between align-items-center py-2 border-bottom"
+                  >
+                    <div>
+                      <div className="fw-medium small">{item.title}</div>
+                      <div className="text-muted" style={{ fontSize: "12px" }}>
+                        {item.createdAt
+                          ? new Date(item.createdAt).toLocaleDateString()
+                          : item.reference || "Completed"}
+                      </div>
+                    </div>
+                    <div className="fw-semibold small">
+                      ₹{Number(item.amount || 0).toLocaleString("en-IN")}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
           </Cards>
         </div>
       </div>

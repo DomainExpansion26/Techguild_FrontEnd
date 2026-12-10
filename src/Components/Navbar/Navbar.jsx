@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import Icon from "@/Components/icons/Icon";
+import AvatarContent from "@/Components/Common/AvatarContent";
 import { useAuth } from "@/context/AuthContext";
 import {
   INDIVIDUAL_MENU_ITEMS,
@@ -108,6 +109,13 @@ export default function Navbar({ items, userRole, activeSettingsTab, onSelectSet
     : isClientFlow
     ? "/client-settings/profile"
     : "/settings/profile";
+  const notificationsPath = isAdminFlow
+    ? "/admin/notifications"
+    : isAgencyFlow
+    ? "/agency/notifications"
+    : isClientFlow
+    ? "/client-notifications"
+    : "/notifications";
 
   const getItemTarget = (item) =>
     item.path || (item.id === "dashboard" ? "/dashboard" : `/${item.id}`);
@@ -152,14 +160,21 @@ export default function Navbar({ items, userRole, activeSettingsTab, onSelectSet
           </div>
         </div>
         <div className="mobile-header-actions d-flex align-items-center gap-2">
-          <button type="button" className="icon-btn"><Icon name="Bell" size={20} /></button>
+          <button
+            type="button"
+            className="icon-btn"
+            aria-label="Notifications"
+            onClick={() => navigate(notificationsPath)}
+          >
+            <Icon name="Bell" size={20} />
+          </button>
           <button type="button" className="icon-btn"><Icon name="Mail" size={20} /></button>
           <div
             className="header-avatar"
             style={{ cursor: "pointer" }}
             onClick={() => navigate(settingsProfilePath)}
           >
-            {displayAvatar}
+            <AvatarContent value={displayAvatar} fallbackName={displayName} />
           </div>
         </div>
       </div>
@@ -208,7 +223,7 @@ export default function Navbar({ items, userRole, activeSettingsTab, onSelectSet
                 title="View Profile & Settings"
                 onClick={() => navigate(settingsProfilePath)}
               >
-                <div className="sidebar-avatar">{displayAvatar}</div>
+                <div className="sidebar-avatar"><AvatarContent value={displayAvatar} fallbackName={displayName} /></div>
                 <div className="sidebar-user-info">
                   <span className="sidebar-username">{displayName}</span>
                   <span className="sidebar-role">{roleLabel}</span>
@@ -242,7 +257,7 @@ export default function Navbar({ items, userRole, activeSettingsTab, onSelectSet
                   })}
                 </ul>
                 <div className="sidebar-rail-footer">
-                  <div className="sidebar-avatar">A</div>
+                  <div className="sidebar-avatar"><AvatarContent value={displayAvatar} fallbackName={displayName} /></div>
                 </div>
               </div>
 
@@ -296,7 +311,7 @@ export default function Navbar({ items, userRole, activeSettingsTab, onSelectSet
                   })}
                 </ul>
                 <div className="sidebar-rail-footer">
-                  <div className="sidebar-avatar">{displayAvatar}</div>
+                  <div className="sidebar-avatar"><AvatarContent value={displayAvatar} fallbackName={displayName} /></div>
                 </div>
               </div>
 
@@ -355,7 +370,7 @@ export default function Navbar({ items, userRole, activeSettingsTab, onSelectSet
                   navigate(settingsProfilePath);
                 }}
               >
-                {displayAvatar}
+                <AvatarContent value={displayAvatar} fallbackName={displayName} />
               </div>
             </div>
 
@@ -450,7 +465,7 @@ export default function Navbar({ items, userRole, activeSettingsTab, onSelectSet
             }}
           >
             <div className="d-flex align-items-center gap-2">
-              <div className="sidebar-avatar">{displayAvatar}</div>
+              <div className="sidebar-avatar"><AvatarContent value={displayAvatar} fallbackName={displayName} /></div>
               <div className="sidebar-user-info">
                 <span className="sidebar-username">{displayName}</span>
                 <span className="sidebar-role">{roleLabel}</span>
