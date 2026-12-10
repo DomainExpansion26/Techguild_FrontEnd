@@ -1,28 +1,19 @@
-import React, { useMemo, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import React, { useEffect, useMemo, useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 import { DashboardLayout, Cards, PrimaryButton, SecondaryButton } from "@/Components";
 import Icon from "@/Components/icons/Icon";
+import { useAuth } from "@/context/AuthContext";
+import {
+  notificationsApi,
+  resolveNotificationUserType,
+  getTypeFiltersForRole,
+  getNotificationSettingsPath,
+} from "@/services/api/modules/notificationsApi";
 import "./Notifications.css";
-
-// using dummy data (according to Figma design) till the backend is ready — search TODO(API) to swap these out
 
 /* ==========================================================================
    Static config
    ========================================================================== */
-
-// Notification categories used by the "Filter by Type" panel.
-// `icon` values must exist in src/Components/icons/index.js.
-const TYPE_FILTERS = [
-  { id: "quest", label: "Quest Board", icon: "Files" },
-  { id: "task", label: "Task Management", icon: "ClipboardList" },
-  { id: "messages", label: "Messages", icon: "MessageSquareMore" },
-  { id: "party", label: "Party Formation", icon: "Users" },
-  { id: "finance", label: "Finance", icon: "CreditCard" },
-  { id: "verification", label: "Verification", icon: "BadgeCheck" },
-  { id: "rank", label: "Rank Progression", icon: "Star" },
-  { id: "guild", label: "Guild Hall", icon: "Building2" },
-  { id: "support", label: "Help & Support", icon: "CircleQuestionMark" },
-];
 
 const GROUPS = [
   { id: "today", label: "Today" },
@@ -37,169 +28,6 @@ const TABS = [
   { id: "support", label: "Support" },
 ];
 
-// TODO(API): dummy data, swap with real API later (field names may differ)
-const INITIAL_NOTIFICATIONS = [
-  {
-    id: 1,
-    group: "today",
-    type: "quest",
-    tone: "green",
-    icon: "Check",
-    title: "Your application has been accepted!",
-    description: "Your application for UI/UX Design for Mobile App has been accepted by Futura AI.",
-    time: "5 minutes ago",
-    source: "Quest Board",
-    read: false,
-    actions: [{ label: "View Application", to: "/my-applications" }],
-  },
-  {
-    id: 2,
-    group: "today",
-    type: "messages",
-    tone: "blue",
-    icon: "MessageSquareMore",
-    title: "New message from Priya Sharma",
-    description: "Hey! I've shared the updated project details. Please check.",
-    time: "12 minutes ago",
-    source: "Communication",
-    read: false,
-    actions: [{ label: "Reply", to: "/communication" }],
-  },
-  {
-    id: 3,
-    group: "today",
-    type: "task",
-    tone: "blue",
-    icon: "FileText",
-    title: "New task assigned",
-    description: "You have been assigned a new task: Design Login Screens.",
-    time: "1 hour ago",
-    source: "Task Management",
-    read: false,
-    actions: [{ label: "View Task", to: "/individual/task-management" }],
-  },
-  {
-    id: 4,
-    group: "today",
-    type: "party",
-    tone: "blue",
-    icon: "Users",
-    title: "Party invitation received",
-    description: "Rohan invited you to join Design Collective.",
-    time: "2 hours ago",
-    source: "Party Formation",
-    read: false,
-    actions: [
-      { label: "Decline", dismiss: true },
-      { label: "View", to: "/party-formation", primary: true },
-    ],
-  },
-  {
-    id: 5,
-    group: "yesterday",
-    type: "finance",
-    tone: "blue",
-    icon: "CreditCard",
-    title: "Milestone payment released",
-    description: "₹12,600 has been released for M2 - Prototype Screens.",
-    time: "1 day ago",
-    source: "Finance",
-    read: false,
-    actions: [{ label: "View Transaction", to: "/finance" }],
-  },
-  {
-    id: 6,
-    group: "yesterday",
-    type: "verification",
-    tone: "green",
-    icon: "BadgeCheck",
-    title: "Identity verification approved",
-    description: "Your identity has been successfully verified.",
-    time: "1 day ago",
-    source: "Verification",
-    read: false,
-    actions: [{ label: "View Profile", to: "/profile" }],
-  },
-  {
-    id: 7,
-    group: "yesterday",
-    type: "rank",
-    tone: "blue",
-    icon: "Star",
-    title: "You earned 20 Trust Points!",
-    description: "You've earned 20 TP for completing a milestone.",
-    time: "1 day ago",
-    source: "Rank Progression",
-    read: false,
-    actions: [{ label: "View Rank Progress", to: "/reputation-rank" }],
-  },
-  {
-    id: 8,
-    group: "yesterday",
-    type: "guild",
-    tone: "purple",
-    icon: "Users",
-    title: "Someone commented on your post",
-    description: "Neha commented on your post in Guild Hall.",
-    time: "1 day ago",
-    source: "Guild Hall",
-    read: false,
-    actions: [{ label: "View Post", to: "/guild-hall", primary: true }],
-  },
-  {
-    id: 9,
-    group: "week",
-    type: "quest",
-    tone: "blue",
-    icon: "Files",
-    title: "New application received",
-    description: "You have received a new application for Website Redesign.",
-    time: "2 days ago",
-    source: "Quest Board",
-    read: false,
-    actions: [{ label: "View Applications", to: "/my-applications" }],
-  },
-  {
-    id: 10,
-    group: "week",
-    type: "task",
-    tone: "orange",
-    icon: "Clock",
-    title: "Task deadline approaching",
-    description: "The deadline for Mobile App Wireframes is in 2 days.",
-    time: "2 days ago",
-    source: "Task Management",
-    read: false,
-    actions: [{ label: "View Task", to: "/individual/task-management" }],
-  },
-  {
-    id: 11,
-    group: "week",
-    type: "rank",
-    tone: "blue",
-    icon: "TrendingUp",
-    title: "Congratulations! You've been upgraded to Rank E!",
-    description: "You've completed all the requirements for Rank E.",
-    time: "3 days ago",
-    source: "Rank Progression",
-    read: false,
-    actions: [{ label: "View Details", to: "/reputation-rank" }],
-  },
-  {
-    id: 12,
-    group: "week",
-    type: "support",
-    tone: "blue",
-    icon: "LifeBuoy",
-    title: "Support ticket updated",
-    description: "Our team has replied to your support ticket #TG-4821.",
-    time: "3 days ago",
-    source: "Help & Support",
-    read: false,
-    actions: [{ label: "View Ticket", to: "/help-support", primary: true }],
-  },
-];
-
 // TODO(API): hardcoded for now, calculate from created_at once API is there
 const THIS_MONTH_PLACEHOLDER = 3;
 
@@ -207,14 +35,79 @@ const THIS_MONTH_PLACEHOLDER = 3;
    Component
    ========================================================================== */
 
+const ROLE_ACTION_PATHS = {
+  client: {
+    "/my-applications": "/client-applications",
+    "/communication": "/client-communication",
+    "/individual/task-management": "/client/taskmanagement",
+    "/party-formation": "/client-party-formation",
+    "/finance": "/client-finance",
+    "/profile": "/client-profile",
+    "/reputation-rank": "/client-analytics",
+    "/guild-hall": "/client-guild-hall",
+    "/help-support": "/client-help-support",
+  },
+  agency: {
+    "/my-applications": "/agency/projects",
+    "/communication": "/agency/clients",
+    "/individual/task-management": "/agency/projects",
+    "/party-formation": "/agency/team",
+    "/finance": "/agency/payments",
+    "/profile": "/agency/settings/profile",
+    "/reputation-rank": "/agency/reports",
+    "/guild-hall": "/agency/dashboard",
+    "/help-support": "/agency/dashboard",
+  },
+  admin: {
+    "/my-applications": "/admin/projects",
+    "/communication": "/admin/users",
+    "/individual/task-management": "/admin/projects",
+    "/party-formation": "/admin/agencies",
+    "/finance": "/admin/payments",
+    "/profile": "/admin/settings/profile",
+    "/reputation-rank": "/admin/analytics",
+    "/guild-hall": "/admin/cms",
+    "/help-support": "/admin/reports",
+  },
+};
+
 export default function Notifications() {
   const navigate = useNavigate();
+  const { pathname } = useLocation();
+  const { role, user } = useAuth();
 
-  // TODO(API): start empty and fetch in useEffect, add loading/error too
-  const [notifications, setNotifications] = useState(INITIAL_NOTIFICATIONS);
+  // Check the active user type first so we fetch and display that role's notifications.
+  const userType = resolveNotificationUserType({ role, user, pathname });
+  const userKey = user?.id ?? user?._id ?? user?.email ?? "";
+  const notificationSettingsPath = getNotificationSettingsPath(userType);
+  const typeFilters = useMemo(() => getTypeFiltersForRole(userType), [userType]);
+
+  const resolveActionPath = (target) =>
+    ROLE_ACTION_PATHS[userType]?.[target] || target;
+
+  const [notifications, setNotifications] = useState(() =>
+    notificationsApi.getCachedNotifications(userType),
+  );
   const [activeTab, setActiveTab] = useState("all");
   const [selectedTypes, setSelectedTypes] = useState([]); // empty = "All Notifications"
   const [openMenuId, setOpenMenuId] = useState(null);
+
+  useEffect(() => {
+    let active = true;
+    setNotifications(notificationsApi.getCachedNotifications(userType));
+    setSelectedTypes([]);
+    setOpenMenuId(null);
+
+    notificationsApi.fetchNotifications({ userType }).then((res) => {
+      if (active && Array.isArray(res?.notifications)) {
+        setNotifications(res.notifications);
+      }
+    });
+
+    return () => {
+      active = false;
+    };
+  }, [userType, userKey]);
 
   /* ---------- Derived data ---------- */
 
@@ -272,25 +165,27 @@ export default function Notifications() {
 
   /* ---------- Handlers ---------- */
 
-  // TODO(API): hit mark-all-read endpoint here
-  const markAllRead = () =>
+  const markAllRead = () => {
     setNotifications((prev) => prev.map((n) => ({ ...n, read: true })));
-
-  // TODO(API): hit mark read/unread endpoint here
-  const toggleRead = (id) => {
-    setNotifications((prev) =>
-      prev.map((n) => (n.id === id ? { ...n, read: !n.read } : n)),
-    );
-    setOpenMenuId(null);
+    notificationsApi.markAllNotificationsRead({ userType });
   };
 
-  // TODO(API): hit delete endpoint here
+  const toggleRead = (id) => {
+    const target = notifications.find((n) => n.id === id);
+    const nextRead = target ? !target.read : true;
+    setNotifications((prev) =>
+      prev.map((n) => (n.id === id ? { ...n, read: nextRead } : n)),
+    );
+    setOpenMenuId(null);
+    notificationsApi.markNotificationRead({ userType, id, read: nextRead });
+  };
+
   const removeNotification = (id) => {
     setNotifications((prev) => prev.filter((n) => n.id !== id));
     setOpenMenuId(null);
+    notificationsApi.deleteNotification({ userType, id });
   };
 
-  // TODO(API): mark read + decline-invite call needed here, navigate works only if route is added in AppRoutes
   const handleAction = (notification, action) => {
     if (action.dismiss) {
       removeNotification(notification.id);
@@ -299,7 +194,8 @@ export default function Notifications() {
     setNotifications((prev) =>
       prev.map((n) => (n.id === notification.id ? { ...n, read: true } : n)),
     );
-    if (action.to) navigate(action.to);
+    notificationsApi.markNotificationRead({ userType, id: notification.id, read: true });
+    if (action.to) navigate(resolveActionPath(action.to));
   };
 
   const toggleType = (typeId) =>
@@ -342,7 +238,7 @@ export default function Notifications() {
             <SecondaryButton
               className="tg-notif-btn tg-notif-btn--lg"
               icon={<Icon name="Settings" size={14} />}
-              onClick={() => navigate("/settings/notifications")}
+              onClick={() => navigate(notificationSettingsPath)}
             >
               Notification Settings
             </SecondaryButton>
@@ -550,7 +446,7 @@ export default function Notifications() {
                     <span>All Notifications</span>
                   </label>
                 </li>
-                {TYPE_FILTERS.map((type) => (
+                {typeFilters.map((type) => (
                   <li key={type.id}>
                     <label className="tg-notif-filter">
                       <input

@@ -1,10 +1,6 @@
 /* ===========================================================
-   Layout (matches ProfileSetting alignment)
+   Layout (uses shared DashboardLayout gap)
    =========================================================== */
-.dashboard-layout.privacy-layout {
-  gap: 12px;
-}
-
 .privacy-settings-container {
   max-width: none;
   gap: 12px;

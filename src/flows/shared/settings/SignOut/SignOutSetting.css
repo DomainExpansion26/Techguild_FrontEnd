@@ -172,7 +172,3 @@
   transform: none !important;
   box-shadow: none !important;
 }
-
-.dashboard-layout.signout-container{
-  gap: 12px;
-}

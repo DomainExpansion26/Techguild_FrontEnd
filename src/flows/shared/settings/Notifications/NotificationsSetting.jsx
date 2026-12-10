@@ -1,6 +1,12 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useLocation } from "react-router-dom";
 import { DashboardLayout, Cards, Toggle } from "@/Components";
+import { useAuth } from "@/context/AuthContext";
+import {
+  notificationsApi,
+  resolveNotificationUserType,
+} from "@/services/api/modules/notificationsApi";
+import SettingsLoader from "../SettingsLoader";
 import "../settings.css";
 import "./NotificationsSetting.css";
 
@@ -85,32 +91,128 @@ const CLIENT_SECTIONS = [
   },
 ];
 
+const AGENCY_SECTIONS = [
+  {
+    title: "Project & Work",
+    items: [
+      { label: "New project invites", desc: "When a client invites your agency to a project", email: true, push: true },
+      { label: "Proposal accepted", desc: "When a client accepts your agency proposal", email: true, push: true },
+      { label: "Project milestones", desc: "Reminders for upcoming team deliverables", email: true, push: false },
+      { label: "Contract signed", desc: "When a client signs a new agency contract", email: true, push: true },
+    ],
+  },
+  {
+    title: "Messages",
+    items: [
+      { label: "New messages", desc: "When a client or team member sends you a message", email: true, push: true },
+      { label: "Message mentions", desc: "When your agency is @mentioned in a project channel", email: true, push: true },
+    ],
+  },
+  {
+    title: "Payments",
+    items: [
+      { label: "Payment received", desc: "When a client milestone payment is released", email: true, push: true },
+      { label: "Invoice reminders", desc: "7 and 1 day before a client invoice is due", email: true, push: false },
+      { label: "Payout status updates", desc: "When your agency payout is initiated or complete", email: true, push: true },
+    ],
+  },
+  {
+    title: "Reviews & Trust",
+    items: [
+      { label: "New review received", desc: "When a client leaves a review for your agency", email: true, push: true },
+      { label: "Trust Points updates", desc: "When your agency earns or loses Trust Points", email: false, push: true },
+    ],
+  },
+  {
+    title: "Marketing",
+    items: [
+      { label: "Product updates & tips", desc: "New features and platform improvements", email: true, push: false },
+      { label: "Weekly digest", desc: "Weekly summary of your agency activity", email: true, push: false },
+    ],
+  },
+];
+
+const SECTIONS_BY_ROLE = {
+  individual: INDIVIDUAL_SECTIONS,
+  client: CLIENT_SECTIONS,
+  agency: AGENCY_SECTIONS,
+  admin: INDIVIDUAL_SECTIONS,
+};
+
 export default function Notifications() {
   const { pathname } = useLocation();
-  const isClient = pathname.startsWith("/client");
+  const { role, user } = useAuth();
+  const userType = resolveNotificationUserType({ role, user, pathname });
+  const userKey = user?.id ?? user?._id ?? user?.email ?? "";
+  const defaultSections = SECTIONS_BY_ROLE[userType] || INDIVIDUAL_SECTIONS;
 
   const [sections, setSections] = useState(() =>
-    isClient ? CLIENT_SECTIONS : INDIVIDUAL_SECTIONS
+    notificationsApi.getCachedNotificationSettings(userType, defaultSections)
   );
+  const [loading, setLoading] = useState(() =>
+    notificationsApi.canFetchNotificationSettingsFromApi(userType)
+  );
+  const sectionsRef = useRef(sections);
 
   useEffect(() => {
-    setSections(isClient ? CLIENT_SECTIONS : INDIVIDUAL_SECTIONS);
-  }, [isClient]);
+    sectionsRef.current = sections;
+  }, [sections]);
+
+  useEffect(() => {
+    let active = true;
+    const roleDefaults = SECTIONS_BY_ROLE[userType] || INDIVIDUAL_SECTIONS;
+    const cached = notificationsApi.getCachedNotificationSettings(userType, roleDefaults);
+    sectionsRef.current = cached;
+    setSections(cached);
+
+    if (!notificationsApi.canFetchNotificationSettingsFromApi(userType)) {
+      setLoading(false);
+      return undefined;
+    }
+
+    setLoading(true);
+    notificationsApi
+      .fetchNotificationSettings({ userType, defaultSections: roleDefaults })
+      .then((res) => {
+        if (active && Array.isArray(res?.sections)) {
+          sectionsRef.current = res.sections;
+          setSections(res.sections);
+        }
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [userType, userKey]);
 
   const handleToggle = (sectionIdx, itemIdx, type) => {
-    setSections((prev) =>
-      prev.map((section, sIdx) =>
-        sIdx !== sectionIdx
-          ? section
-          : {
-              ...section,
-              items: section.items.map((item, iIdx) =>
-                iIdx !== itemIdx ? item : { ...item, [type]: !item[type] }
-              ),
-            }
-      )
+    const next = sectionsRef.current.map((section, sIdx) =>
+      sIdx !== sectionIdx
+        ? section
+        : {
+            ...section,
+            items: section.items.map((item, iIdx) =>
+              iIdx !== itemIdx ? item : { ...item, [type]: !item[type] }
+            ),
+          }
     );
+    sectionsRef.current = next;
+    setSections(next);
+    notificationsApi.updateNotificationSettings({ userType, sections: next });
   };
+
+  if (loading) {
+    return (
+      <SettingsLoader
+        isLoading={loading}
+        withinLayout
+        containerClass="notifications-layout"
+      />
+    );
+  }
 
   return (
     <DashboardLayout containerClass="settings-layout-collapsed-nav notifications-layout">

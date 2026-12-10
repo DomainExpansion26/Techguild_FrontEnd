@@ -85,11 +85,13 @@ axiosInstance.interceptors.response.use(
     if (error.response) {
       const { status, data } = error.response;
 
-      // Handle 401 Unauthorized: Attempt automatic token refresh
+      // Handle 401 Unauthorized: Attempt automatic token refresh (allow /auth/logout to refresh before retrying)
       const isAuthEndpoint =
         originalRequest?.url?.includes(ENDPOINTS.AUTH.LOGIN) ||
         originalRequest?.url?.includes(ENDPOINTS.AUTH.REFRESH_TOKEN) ||
-        originalRequest?.url?.includes(ENDPOINTS.AUTH.REGISTER);
+        originalRequest?.url?.includes(ENDPOINTS.AUTH.REGISTER) ||
+        originalRequest?.url?.includes(ENDPOINTS.AUTH.TWO_FA.VERIFY_LOGIN) ||
+        originalRequest?.url?.includes(ENDPOINTS.AUTH.TWO_FA.VERIFY_RECOVERY_CODE);
 
       if (status === 401 && !originalRequest._retry && !isAuthEndpoint) {
         const storedRefreshToken = localStorage.getItem(REFRESH_TOKEN_KEY);
