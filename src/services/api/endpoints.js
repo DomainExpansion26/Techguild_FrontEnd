@@ -172,11 +172,20 @@ export const ENDPOINTS = {
     PAY: (id) => `/milestones/${id}/pay`,
   },
 
-  // 9. Settings
+  // 9. Settings & Locations
   SETTINGS: {
     ACCOUNT: "/v1/settings/account",
+    ACCOUNT_DEACTIVATE: "/v1/settings/account/deactivate",
     NOTIFICATIONS: "/v1/settings/notifications",
     PRIVACY: "/v1/settings/privacy",
+    SESSIONS: "/v1/settings/sessions",
+    SESSIONS_OTHERS: "/v1/settings/sessions/others",
+    SESSION_DETAIL: (id) => `/v1/settings/sessions/${id}`,
+  },
+
+  LOCATIONS: {
+    COUNTRIES: "/v1/locations/countries",
+    CITIES: "/v1/locations/cities",
   },
 
   // 10. Admin Verification
@@ -231,12 +240,24 @@ export const ENDPOINTS = {
     PAYOUT_METHOD_PRIMARY: (id) => `/v1/settings/billing/payout-methods/${id}/primary`,
   },
 
+  // 15. Wallet
   WALLET: {
     BASE: "/v1/me/wallet",
     TRANSACTIONS: "/v1/me/wallet/transactions",
     WITHDRAW: "/v1/me/wallet/withdraw",
     WITHDRAWALS: "/v1/me/wallet/withdrawals",
     WITHDRAWAL_DETAIL: (payoutId) => `/v1/me/wallet/withdrawals/${payoutId}`,
+  },
+
+  // 16. Notifications
+  // NOTE: /v1/settings/notifications exists in live OpenAPI; feed endpoints below
+  // are prepared for when backend notifications feed ships.
+  NOTIFICATIONS: {
+    BASE: "/v1/notifications",
+    MARK_READ: (id) => `/v1/notifications/${id}/read`,
+    MARK_UNREAD: (id) => `/v1/notifications/${id}/unread`,
+    MARK_ALL_READ: "/v1/notifications/read-all",
+    DELETE: (id) => `/v1/notifications/${id}`,
   },
 };
 

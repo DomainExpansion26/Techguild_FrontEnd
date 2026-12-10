@@ -30,6 +30,21 @@ const METHODS = [
   { id: "bank", label: "Bank", icon: Building2 },
 ];
 
+const FIGMA_SUCCESS_MESSAGES = {
+  card: "Your card has been verified successfully.",
+  upi: "UPI ID verified successfully.",
+  bank: "Bank account verified successfully.",
+};
+
+function detectCardBrand(rawNumber) {
+  const digits = String(rawNumber || "").replace(/\D/g, "");
+  if (/^3[47]/.test(digits)) return "amex";
+  if (/^(5[1-5]|2(2[2-9]|[3-6]\d|7[01]|720))/.test(digits)) return "mastercard";
+  if (/^(60|6521|6522|81|82|508)/.test(digits)) return "rupay";
+  if (/^4/.test(digits)) return "visa";
+  return "visa";
+}
+
 function formatCardNumber(raw) {
   const digits = raw.replace(/\D/g, "").slice(0, 16);
   return digits.replace(/(\d{4})(?=\d)/g, "$1 - ");
@@ -67,6 +82,7 @@ export default function ChangePaymentMethodModal({
   const [errors, setErrors] = useState({});
   const [busy, setBusy] = useState(false);
   const [statusNote, setStatusNote] = useState("");
+  const [retryToForm, setRetryToForm] = useState(false);
 
   // Card fields
   const [cardName, setCardName] = useState("");
@@ -94,6 +110,7 @@ export default function ChangePaymentMethodModal({
     setErrors({});
     setBusy(false);
     setStatusNote("");
+    setRetryToForm(false);
     setCardName("");
     setCardNumber("");
     setCvc("");
@@ -114,6 +131,7 @@ export default function ChangePaymentMethodModal({
       return;
     }
     if (upiSecondsLeft <= 0) {
+      setRetryToForm(false);
       setStep("error");
       return;
     }
@@ -178,6 +196,7 @@ export default function ChangePaymentMethodModal({
       card: {
         cardName: cardName.trim(),
         last4: cardDigits.slice(-4),
+        brand: detectCardBrand(cardDigits),
         expiry,
         rememberCard,
       },
@@ -197,6 +216,7 @@ export default function ChangePaymentMethodModal({
 
     setBusy(true);
     setStatusNote("");
+    setRetryToForm(false);
     try {
       await payoutMethodApi.initiateVerification(buildVerificationPayload());
 
@@ -210,6 +230,7 @@ export default function ChangePaymentMethodModal({
       setStep("verify");
     } catch (err) {
       setStatusNote(err?.message || "");
+      setRetryToForm(true);
       setStep("error");
     } finally {
       setBusy(false);
@@ -235,37 +256,49 @@ export default function ChangePaymentMethodModal({
 
       if (!result.verified) {
         setStatusNote(result.message || "");
+        setRetryToForm(
+          result.reason !== "timeout" &&
+            (Boolean(result.returnToForm) || method === "upi" || method === "bank")
+        );
         setStep("error");
         return;
       }
 
       onMethodVerified?.(result.methodRecord);
-      const successMsg = result.message || "Payment method verified and updated.";
-      setStatusNote(result.live ? successMsg : "");
+      const figmaSuccessMsg =
+        FIGMA_SUCCESS_MESSAGES[method] || "Payment method verified successfully.";
+      const displaySuccessMsg = result.pendingVerification
+        ? result.message || "Payment method added and pending verification."
+        : figmaSuccessMsg;
+      setStatusNote(result.pendingVerification ? displaySuccessMsg : "");
       dispatch(
         showSnackbar({
-          message: successMsg,
+          message: displaySuccessMsg,
           type: "success",
         })
       );
       setStep("success");
     } catch (err) {
       setStatusNote(err?.message || "");
+      setRetryToForm(true);
       setStep("error");
     } finally {
       setBusy(false);
     }
   };
 
-  // Bank returns to form so user can fix account/IFSC details; Card & UPI re-initiate verification
+  // Return to form for bank details, invalid UPI ID, or backend rejection;
+  // restart verification step for Card OTP retry or UPI 90s timeout retry.
   const handleRetry = async () => {
-    if (method === "bank") {
+    if (method === "bank" || retryToForm) {
       setStatusNote("");
+      setRetryToForm(false);
       setStep("form");
       return;
     }
     setBusy(true);
     setStatusNote("");
+    setRetryToForm(false);
     try {
       await payoutMethodApi.initiateVerification(buildVerificationPayload());
       if (method === "card") {
@@ -277,6 +310,7 @@ export default function ChangePaymentMethodModal({
       setStep("verify");
     } catch (err) {
       setStatusNote(err?.message || "");
+      setRetryToForm(true);
       setStep("error");
     } finally {
       setBusy(false);
@@ -366,11 +400,7 @@ export default function ChangePaymentMethodModal({
   const last4Bank = accountNumber.replace(/\D/g, "").slice(-4);
   const defaultStatusMessage =
     step === "success"
-      ? method === "card"
-        ? "Your card has been verified successfully."
-        : method === "upi"
-          ? "UPI ID verified successfully."
-          : "Bank account verified successfully."
+      ? FIGMA_SUCCESS_MESSAGES[method] || "Payment method verified successfully."
       : method === "card"
         ? "We couldn't verify your card. Please try again."
         : method === "upi"
@@ -460,7 +490,7 @@ export default function ChangePaymentMethodModal({
               <div className="cpm-two-col">
                 <TextInput
                   label="CVC"
-                  placeholder="123"
+                  placeholder="1234"
                   value={cvc}
                   error={errors.cvc}
                   required

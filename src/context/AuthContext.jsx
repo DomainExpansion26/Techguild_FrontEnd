@@ -1,4 +1,4 @@
-import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { ROLES } from "@/permissions/roles";
 import { authApi } from "@/services/api";
 
@@ -63,6 +63,7 @@ export function AuthProvider({ children }) {
   const [token, setToken] = useState(initial.token);
   const [role, setRole] = useState(initial.role);
   const [isLoading, setIsLoading] = useState(false);
+  const isLoggingOutRef = useRef(false);
 
   // Sync state to storage
   useEffect(() => {
@@ -100,12 +101,20 @@ export function AuthProvider({ children }) {
     localStorage.removeItem(STORAGE_KEYS.EXPIRES_AT);
     localStorage.removeItem(STORAGE_KEYS.ROLE);
     localStorage.removeItem("techguild_pending_user");
+    try {
+      sessionStorage.removeItem("techguild_2fa_challenge");
+      sessionStorage.removeItem("techguild_pending_password");
+      sessionStorage.removeItem("techguild_post_login_redirect");
+    } catch {
+      // Ignore storage availability errors
+    }
   }, []);
 
   // Listen for automatic token refresh failures from apiClient
   useEffect(() => {
     const handleAuthExpired = () => {
       clearLocalSession();
+      if (isLoggingOutRef.current) return;
       const currentPath = window.location.pathname;
       const isExempt =
         currentPath.startsWith("/login") ||
@@ -161,11 +170,13 @@ export function AuthProvider({ children }) {
 
   const logout = useCallback(async () => {
     const refreshToken = localStorage.getItem(STORAGE_KEYS.REFRESH_TOKEN);
+    isLoggingOutRef.current = true;
     try {
-      // Call documented POST /auth/logout endpoint sending refresh_token
+      // Call documented POST /auth/logout endpoint (omits empty refresh_token)
       await authApi.logout(refreshToken).catch(() => {});
     } finally {
       clearLocalSession();
+      isLoggingOutRef.current = false;
     }
   }, [clearLocalSession]);
 
