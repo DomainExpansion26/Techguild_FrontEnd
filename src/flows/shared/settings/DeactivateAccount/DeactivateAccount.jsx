@@ -1,10 +1,100 @@
 // Modules/Individual/Screen/Pages/Settings/DeactivateAccount/DeactivateAccount.jsx
-import { DashboardLayout, Cards, SecondaryButton } from "@/Components";
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { useDispatch } from "react-redux";
+import {
+  DashboardLayout,
+  Cards,
+  Popup,
+  PrimaryButton,
+  SecondaryButton,
+  TextInput,
+} from "@/Components";
 import Icon from "@/Components/icons/Icon";
+import { useAuth } from "@/context/AuthContext";
+import { settingsApi } from "@/services/api";
+import { showSnackbar } from "@/store";
 import "../settings.css";
 import "./DeactivateAccount.css";
 
 export default function DeactivateAccount() {
+  const navigate = useNavigate();
+  const dispatch = useDispatch();
+  const { logout } = useAuth();
+
+  const [confirmMode, setConfirmMode] = useState(null); // "deactivate" | "delete" | null
+  const [password, setPassword] = useState("");
+  const [passwordError, setPasswordError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+
+  const openConfirmModal = (mode) => {
+    setConfirmMode(mode);
+    setPassword("");
+    setPasswordError("");
+  };
+
+  const closeConfirmModal = () => {
+    if (submitting) return;
+    setConfirmMode(null);
+    setPassword("");
+    setPasswordError("");
+  };
+
+  const handleConfirmAction = async (e) => {
+    e?.preventDefault();
+    if (!confirmMode || submitting) return;
+
+    if (!password.trim()) {
+      setPasswordError("Password is required to confirm.");
+      return;
+    }
+    if (password.length > 72) {
+      setPasswordError("Password must be at most 72 characters.");
+      return;
+    }
+
+    setSubmitting(true);
+    setPasswordError("");
+    try {
+      let res;
+      if (confirmMode === "deactivate") {
+        res = await settingsApi.deactivateAccount({
+          password,
+          confirmation: true,
+        });
+      } else {
+        res = await settingsApi.deleteAccount({ password });
+      }
+
+      const defaultMsg =
+        confirmMode === "deactivate"
+          ? "Your account has been deactivated."
+          : "Your account has been permanently deleted.";
+
+      dispatch(
+        showSnackbar({
+          message: res?.message || defaultMsg,
+          type: "success",
+        })
+      );
+      setConfirmMode(null);
+      await logout();
+      navigate("/login", { replace: true });
+    } catch (err) {
+      const msg =
+        err?.message ||
+        (confirmMode === "deactivate"
+          ? "Failed to deactivate account."
+          : "Failed to delete account.");
+      setPasswordError(msg);
+      dispatch(showSnackbar({ message: msg, type: "error" }));
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const isDelete = confirmMode === "delete";
+
   return (
     <DashboardLayout
       containerClass="settings-layout-collapsed-nav deactivate-account-layout"
@@ -42,6 +132,7 @@ export default function DeactivateAccount() {
               <SecondaryButton
                 text="Deactivate Account"
                 className="deactivate-outline-btn"
+                onClick={() => openConfirmModal("deactivate")}
               />
             </div>
           </Cards>
@@ -80,12 +171,64 @@ export default function DeactivateAccount() {
               <SecondaryButton
                 text="Delete My Account"
                 className="delete-account-btn"
+                onClick={() => openConfirmModal("delete")}
               />
             </div>
           </Cards>
         </div>
       </div>
+
+      <Popup
+        open={Boolean(confirmMode)}
+        onClose={closeConfirmModal}
+        title={isDelete ? "Confirm Account Deletion" : "Confirm Account Deactivation"}
+        subtitle={
+          isDelete
+            ? "Enter your password to permanently delete your account. This action cannot be undone."
+            : "Enter your password to temporarily deactivate your account."
+        }
+        footer={
+          <div className="d-flex justify-content-end gap-2 w-100">
+            <SecondaryButton
+              text="Cancel"
+              onClick={closeConfirmModal}
+              disabled={submitting}
+            />
+            <PrimaryButton
+              text={
+                submitting
+                  ? isDelete
+                    ? "Deleting..."
+                    : "Deactivating..."
+                  : isDelete
+                  ? "Delete My Account"
+                  : "Deactivate Account"
+              }
+              onClick={handleConfirmAction}
+              disabled={submitting}
+              style={{ backgroundColor: "#DC2626", borderColor: "#DC2626" }}
+            />
+          </div>
+        }
+      >
+        <form onSubmit={handleConfirmAction} className="d-flex flex-column gap-2">
+          <label htmlFor="deactivate-confirm-password" className="small fw-medium text-dark">
+            Password
+          </label>
+          <TextInput
+            id="deactivate-confirm-password"
+            type="password"
+            placeholder="Enter your current password"
+            maxLength={72}
+            value={password}
+            error={passwordError}
+            onChange={(e) => {
+              setPassword(e.target.value);
+              if (passwordError) setPasswordError("");
+            }}
+          />
+        </form>
+      </Popup>
     </DashboardLayout>
   );
 }
-

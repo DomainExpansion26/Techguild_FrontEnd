@@ -37,6 +37,10 @@ function writeStoredSettings(next, scope = "individual") {
   }
 }
 
+function getHttpStatus(err) {
+  return Number(err?.status ?? err?.response?.status ?? 0);
+}
+
 function normalizeServerMethod(item) {
   if (!item) return null;
   const type = String(item.type || "bank").toLowerCase();
@@ -103,12 +107,13 @@ function normalizeServerMethod(item) {
 function buildLocalMethodRecord({ method, card, upi, bank }, overrides = {}) {
   if (method === "card") {
     const last4 = (card?.last4 || card?.cardNumber?.replace(/\D/g, "") || "").slice(-4);
+    const brandLabel = card?.brand ? card.brand.toUpperCase() : "Card";
     return {
       id: `card-${last4}-${Date.now()}`,
       category: "card",
       badge: "Card",
-      title: `Card •••• ${last4}`,
-      displayValue: `Card — ••••${last4}`,
+      title: `${brandLabel} •••• ${last4}`,
+      displayValue: `${brandLabel} — ••••${last4}`,
       subtitle: `${card.cardName.trim()} · Exp ${card.expiry}`,
       primary: true,
       verified: true,
@@ -151,8 +156,9 @@ function buildLocalMethodRecord({ method, card, upi, bank }, overrides = {}) {
 }
 
 function buildStrictApiPayload({ method, card, upi, bank, scope }) {
+  const detectedBrand = String(card?.brand || "visa").toLowerCase();
+
   if (scope === "client") {
-    // OpenAPI: AddClientPaymentMethodRequest (additionalProperties: false)
     if (method === "card") {
       const [mmStr, yyStr] = String(card?.expiry || "").split("/");
       const expMonth = parseInt(mmStr, 10) || 12;
@@ -163,7 +169,7 @@ function buildStrictApiPayload({ method, card, upi, bank, scope }) {
         provider_method_id: `pm_rzp_card_${last4}_${Date.now()}`,
         type: "card",
         set_primary: true,
-        brand: "visa",
+        brand: detectedBrand,
         exp_month: expMonth,
         exp_year: expYear,
         last4,
@@ -191,7 +197,6 @@ function buildStrictApiPayload({ method, card, upi, bank, scope }) {
     };
   }
 
-  // OpenAPI: AddPayoutMethodRequest (additionalProperties: false)
   if (method === "card") {
     const last4 = (card?.last4 || card?.cardNumber?.replace(/\D/g, "") || "0000").slice(-4);
     return {
@@ -199,7 +204,7 @@ function buildStrictApiPayload({ method, card, upi, bank, scope }) {
       type: "card",
       purpose: "payout",
       set_primary: true,
-      brand: "visa",
+      brand: detectedBrand,
       last4,
     };
   }
@@ -227,16 +232,37 @@ function buildStrictApiPayload({ method, card, upi, bank, scope }) {
   };
 }
 
+function hasValidToken() {
+  const token = localStorage.getItem("techguild_token");
+  return Boolean(token && token !== "mock-jwt-token");
+}
+
+function normalizeTransaction(tx) {
+  return {
+    id: tx.id,
+    title: tx.description || (tx.type ? `${tx.type[0].toUpperCase()}${tx.type.slice(1)}` : "Transaction"),
+    type: tx.type || "credit",
+    amount: Number(tx.amount ?? 0),
+    currency: tx.currency || "INR",
+    reference: tx.reference || "",
+    createdAt: tx.created_at || "",
+  };
+}
+
 export const payoutMethodApi = {
-  // Hydrate activeMethod from live OpenAPI Payment/Payout Methods endpoint
-  // (/v1/settings/billing/payment-methods or /v1/settings/billing/payout-methods),
-  // falling back to localStorage if unauthenticated or offline.
+  getCachedSettings: (scope = "individual") => {
+    try {
+      const raw = localStorage.getItem(getStorageKey(scope));
+      if (!raw) return null;
+      return JSON.parse(raw);
+    } catch {
+      return null;
+    }
+  },
+
   getSettings: async (scope = "individual") => {
     const stored = readStoredSettings(scope);
-    const token = localStorage.getItem("techguild_token");
-    if (!token || token === "mock-jwt-token") {
-      return stored;
-    }
+    if (!hasValidToken()) return stored;
 
     try {
       const listEndpoint =
@@ -249,8 +275,10 @@ export const payoutMethodApi = {
       const rawList = methodsRes?.methods || methodsRes?.data?.methods || [];
 
       if (Array.isArray(rawList) && rawList.length > 0) {
+        const normalizedList = rawList.map(normalizeServerMethod).filter(Boolean);
         const primary = rawList.find((m) => m.is_primary) || rawList[0];
         next.activeMethod = normalizeServerMethod(primary);
+        next.methods = normalizedList;
       }
 
       writeStoredSettings(next, scope);
@@ -260,7 +288,6 @@ export const payoutMethodApi = {
     }
   },
 
-  // Persist payout schedule and GST / Tax ID
   updateSettings: async ({ payoutSchedule, taxId }, scope = "individual") => {
     const current = readStoredSettings(scope);
     const updated = {
@@ -272,7 +299,6 @@ export const payoutMethodApi = {
     return updated;
   },
 
-  // Persist active payout/payment method record
   saveActiveMethod: async (methodRecord, scope = "individual") => {
     const current = readStoredSettings(scope);
     const updated = {
@@ -283,20 +309,68 @@ export const payoutMethodApi = {
     return methodRecord;
   },
 
-  // Fetch billing & invoice history
-  getBillingHistory: async (scope = "individual") => {
-    return readStoredSettings(scope).billingHistory;
+  setPrimaryMethod: async (id, scope = "individual") => {
+    if (hasValidToken() && id) {
+      const endpoint =
+        scope === "client"
+          ? ENDPOINTS.BILLING.CLIENT_PAYMENT_METHOD_PRIMARY(id)
+          : ENDPOINTS.BILLING.PAYOUT_METHOD_PRIMARY(id);
+      await apiClient.patch(endpoint);
+    }
+    const current = readStoredSettings(scope);
+    const methods = (current.methods || []).map((m) => ({
+      ...m,
+      primary: m.id === id,
+    }));
+    const activeMethod = methods.find((m) => m.id === id) || current.activeMethod;
+    const updated = { ...current, methods, activeMethod };
+    writeStoredSettings(updated, scope);
+    return updated;
   },
 
-  // Step 1 -> Step 2 (pre-check before OTP/UPI/Bank verification step)
+  deleteMethod: async (id, scope = "individual") => {
+    if (hasValidToken() && id) {
+      const endpoint =
+        scope === "client"
+          ? ENDPOINTS.BILLING.CLIENT_PAYMENT_METHOD_DETAIL(id)
+          : ENDPOINTS.BILLING.PAYOUT_METHOD_DETAIL(id);
+      await apiClient.delete(endpoint);
+    }
+    const current = readStoredSettings(scope);
+    const methods = (current.methods || []).filter((m) => m.id !== id);
+    const activeMethod =
+      current.activeMethod?.id === id ? methods[0] || null : current.activeMethod;
+    const updated = { ...current, methods, activeMethod };
+    writeStoredSettings(updated, scope);
+    return updated;
+  },
+
+  getBillingHistory: async (scope = "individual") => {
+    const stored = readStoredSettings(scope);
+    if (!hasValidToken() || scope === "client") {
+      return stored.billingHistory;
+    }
+
+    try {
+      const res = await apiClient.get(ENDPOINTS.WALLET.TRANSACTIONS, {
+        params: { limit: 10, offset: 0 },
+      });
+      const list = res?.transactions || res?.data?.transactions || [];
+      if (Array.isArray(list)) {
+        const normalized = list.map(normalizeTransaction);
+        writeStoredSettings({ ...stored, billingHistory: normalized }, scope);
+        return normalized;
+      }
+    } catch {
+      // Fall back silently to stored history
+    }
+    return stored.billingHistory;
+  },
+
   initiateVerification: async ({ method }) => {
     return { initiated: true, method };
   },
 
-  // Step 2 -> Verify & persist to live backend OpenAPI:
-  // - Client: POST /v1/settings/billing/payment-methods
-  // - Freelancer: POST /v1/settings/billing/payout-methods
-  // Simulation failure triggers preserved for modal testing: OTP "000000", "fail@...", acct ending "0000"
   verifyMethod: async ({ method, card, upi, bank, otpCode, upiSecondsLeft, scope = "individual" }) => {
     await new Promise((resolve) => setTimeout(resolve, 400));
 
@@ -305,19 +379,21 @@ export const payoutMethodApi = {
     }
     if (method === "upi") {
       const cleanUpi = upi.upiId.trim();
-      if (upiSecondsLeft <= 0 || cleanUpi.toLowerCase().startsWith("fail@")) {
-        return { verified: false, live: false };
+      if (upiSecondsLeft <= 0) {
+        return { verified: false, live: false, reason: "timeout" };
+      }
+      if (cleanUpi.toLowerCase().startsWith("fail@")) {
+        return { verified: false, live: false, returnToForm: true };
       }
     }
     if (method === "bank") {
       const accDigits = bank.accountNumber.replace(/\D/g, "");
       if (accDigits.endsWith("0000")) {
-        return { verified: false, live: false };
+        return { verified: false, live: false, returnToForm: true };
       }
     }
 
-    const token = localStorage.getItem("techguild_token");
-    if (token && token !== "mock-jwt-token") {
+    if (hasValidToken()) {
       const endpoint =
         scope === "client"
           ? ENDPOINTS.BILLING.CLIENT_PAYMENT_METHODS
@@ -327,34 +403,56 @@ export const payoutMethodApi = {
       try {
         const response = await apiClient.post(endpoint, body);
         const item = response?.data || response;
-        const normalized = normalizeServerMethod(item) || buildLocalMethodRecord({ method, card, upi, bank });
-        const statusMsg =
-          item?.status === "pending_verification"
-            ? "Payment method added and pending verification."
-            : response?.message || "Payment method verified and updated.";
-        return {
-          verified: true,
-          live: true,
-          methodRecord: normalized,
-          message: statusMsg,
-        };
-      } catch (err) {
-        // Real validation/business error from live backend -> show exact error message
-        if (err?.status && err.status !== 404 && err.status !== 401 && err.status !== 0) {
+        const itemStatus = String(item?.status || "").toLowerCase();
+
+        if (itemStatus === "failed" || itemStatus === "rejected" || itemStatus === "unsupported") {
           return {
             verified: false,
             live: true,
-            message: err.message || "Could not save payment method.",
+            returnToForm: true,
+            message:
+              response?.message ||
+              item?.reason ||
+              "This payment method is not supported or could not be verified.",
           };
         }
-        // Offline / unauthenticated fallback continues below
+
+        const normalized =
+          normalizeServerMethod(item) || buildLocalMethodRecord({ method, card, upi, bank });
+        const pendingVerification = itemStatus === "pending_verification";
+        return {
+          verified: true,
+          live: true,
+          pendingVerification,
+          methodRecord: normalized,
+          message: pendingVerification
+            ? "Payment method added and pending verification."
+            : "",
+        };
+      } catch (err) {
+        const status = getHttpStatus(err);
+        const isNetworkFailure = status === 0 && !err?.message;
+
+        if (!isNetworkFailure) {
+          return {
+            verified: false,
+            live: true,
+            returnToForm: true,
+            message:
+              err?.response?.data?.message ||
+              err?.message ||
+              (scope === "individual" && method === "card"
+                ? "Card payouts are not supported. Please use Bank Transfer or UPI."
+                : "Could not save payment method."),
+          };
+        }
       }
     }
 
     return {
       verified: true,
       live: false,
-      message: "Payment method verified and updated.",
+      message: "",
       methodRecord: buildLocalMethodRecord({ method, card, upi, bank }),
     };
   },

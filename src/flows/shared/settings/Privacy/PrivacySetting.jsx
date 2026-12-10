@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback } from "react";
 import { useLocation } from "react-router-dom";
+import { useDispatch } from "react-redux";
 import {
   DashboardLayout,
   Cards,
@@ -8,6 +9,9 @@ import {
 } from "@/Components";
 import { Download } from "@/Components/icons";
 import { useAuth } from "@/context/AuthContext";
+import { profileApi, settingsApi } from "@/services/api";
+import { showSnackbar } from "@/store";
+import SettingsLoader from "../SettingsLoader";
 import "../settings.css";
 import "./PrivacySetting.css";
 
@@ -15,6 +19,10 @@ const CLIENT_VISIBILITY_OPTIONS = [
   "Public",
   "Only invited freelancers/agencies",
 ];
+
+const INDIVIDUAL_VISIBILITY_OPTIONS = ["Public", "Private"];
+
+const PRIVACY_STORAGE_PREFIX = "techguild_privacy_settings";
 
 const INDIVIDUAL_VISIBILITY_ITEMS = [
   {
@@ -106,20 +114,70 @@ const CLIENT_DATA_ITEMS = [
   },
 ];
 
-// Builds initial state shaped for future GET/PATCH privacy API integration
 const buildInitialPrivacyState = (isClient) => {
   const items = isClient
     ? [...CLIENT_VISIBILITY_ITEMS, ...CLIENT_DATA_ITEMS]
     : [...INDIVIDUAL_VISIBILITY_ITEMS, ...INDIVIDUAL_DATA_ITEMS];
 
   return {
-    profileVisibility: isClient ? "" : "Public",
+    profileVisibility: "Public",
     preferences: items.reduce((acc, item) => {
       acc[item.key] = item.defaultActive;
       return acc;
     }, {}),
   };
 };
+
+function hasStoredPrivacy(isClient) {
+  try {
+    return Boolean(
+      localStorage.getItem(
+        `${PRIVACY_STORAGE_PREFIX}_${isClient ? "client" : "individual"}`
+      )
+    );
+  } catch {
+    return false;
+  }
+}
+
+function readStoredPrivacy(isClient) {
+  const fallback = buildInitialPrivacyState(isClient);
+  try {
+    const raw = localStorage.getItem(
+      `${PRIVACY_STORAGE_PREFIX}_${isClient ? "client" : "individual"}`
+    );
+    if (!raw) return fallback;
+    const parsed = JSON.parse(raw);
+    return {
+      profileVisibility: parsed?.profileVisibility || fallback.profileVisibility,
+      preferences: { ...fallback.preferences, ...(parsed?.preferences || {}) },
+    };
+  } catch {
+    return fallback;
+  }
+}
+
+function writeStoredPrivacy(isClient, state) {
+  try {
+    localStorage.setItem(
+      `${PRIVACY_STORAGE_PREFIX}_${isClient ? "client" : "individual"}`,
+      JSON.stringify(state)
+    );
+  } catch {
+    // Ignore storage errors
+  }
+}
+
+function mapVisibilityToApi(option) {
+  return String(option || "").toLowerCase() === "public" ? "public" : "private";
+}
+
+function mapVisibilityFromApi(apiValue, isClient) {
+  if (String(apiValue || "").toLowerCase() === "private") {
+    return isClient ? "Only invited freelancers/agencies" : "Private";
+  }
+  return "Public";
+}
 
 // Priority: explicit `role` prop -> AuthContext role -> URL prefix
 const resolveIsClient = (roleProp, contextRole, pathname) => {
@@ -133,79 +191,162 @@ const resolveIsClient = (roleProp, contextRole, pathname) => {
 };
 
 export default function Privacy({ role: roleProp }) {
+  const dispatch = useDispatch();
   const { pathname } = useLocation();
   const { role: contextRole } = useAuth();
   const isClient = resolveIsClient(roleProp, contextRole, pathname);
 
   const [privacyState, setPrivacyState] = useState(() =>
-    buildInitialPrivacyState(isClient)
+    readStoredPrivacy(isClient)
+  );
+  const [loading, setLoading] = useState(
+    () => settingsApi.hasValidToken() && !hasStoredPrivacy(isClient)
   );
   const [menuOpen, setMenuOpen] = useState(false);
   const [isExporting, setIsExporting] = useState(false);
 
   useEffect(() => {
-    setPrivacyState(buildInitialPrivacyState(isClient));
+    const localState = readStoredPrivacy(isClient);
+    setPrivacyState(localState);
     setMenuOpen(false);
-    // TODO(api): Hydrate saved settings from GET /settings/privacy once endpoint exists
+
+    if (!settingsApi.hasValidToken()) {
+      setLoading(false);
+      return;
+    }
+
+    let active = true;
+    const shouldShowLoader = !hasStoredPrivacy(isClient);
+    setLoading(shouldShowLoader);
+    settingsApi
+      .getPrivacySettings()
+      .then((res) => {
+        if (!active || !res?.profile_visibility) return;
+        const mappedVisibility = mapVisibilityFromApi(
+          res.profile_visibility,
+          isClient
+        );
+        setPrivacyState((prev) => {
+          const next = { ...prev, profileVisibility: mappedVisibility };
+          writeStoredPrivacy(isClient, next);
+          return next;
+        });
+      })
+      .catch(() => {
+        // Keep stored fallback silently if privacy endpoint is unavailable
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
   }, [isClient]);
 
-  // Optimistic update with rollback for Client "Profile visible to" selection
-  const handleVisibilitySelect = useCallback(async (nextValue) => {
-    let previousValue = "";
-    setMenuOpen(false);
+  // Optimistic update with rollback synced to PATCH /v1/settings/privacy
+  const handleVisibilitySelect = useCallback(
+    async (nextValue) => {
+      let previousState = null;
+      setMenuOpen(false);
 
-    setPrivacyState((prev) => {
-      previousValue = prev.profileVisibility;
-      return { ...prev, profileVisibility: nextValue };
-    });
+      setPrivacyState((prev) => {
+        previousState = prev;
+        const next = { ...prev, profileVisibility: nextValue };
+        writeStoredPrivacy(isClient, next);
+        return next;
+      });
 
-    try {
-      // TODO(api): PATCH /settings/privacy { profileVisibility: nextValue }
-    } catch {
-      setPrivacyState((prev) => ({
-        ...prev,
-        profileVisibility: previousValue,
-      }));
-    }
-  }, []);
+      if (!settingsApi.hasValidToken()) return;
 
-  // Optimistic toggle update with rollback on API failure
-  const handleToggle = useCallback(async (key) => {
-    let nextValue = false;
+      try {
+        const res = await settingsApi.updatePrivacySettings({
+          profile_visibility: mapVisibilityToApi(nextValue),
+        });
+        dispatch(
+          showSnackbar({
+            message: res?.message || "Privacy settings updated.",
+            type: "success",
+          })
+        );
+      } catch (err) {
+        if (previousState) {
+          setPrivacyState(previousState);
+          writeStoredPrivacy(isClient, previousState);
+        }
+        dispatch(
+          showSnackbar({
+            message: err?.message || "Failed to update privacy setting.",
+            type: "error",
+          })
+        );
+      }
+    },
+    [dispatch, isClient]
+  );
 
-    setPrivacyState((prev) => {
-      nextValue = !prev.preferences[key];
-      return {
-        ...prev,
-        preferences: { ...prev.preferences, [key]: nextValue },
-      };
-    });
-
-    try {
-      // TODO(api): PATCH /settings/privacy { [key]: nextValue }
-    } catch {
-      setPrivacyState((prev) => ({
-        ...prev,
-        preferences: { ...prev.preferences, [key]: !nextValue },
-      }));
-    }
-  }, []);
+  // Optimistic toggle update persisted locally
+  const handleToggle = useCallback(
+    (key) => {
+      setPrivacyState((prev) => {
+        const next = {
+          ...prev,
+          preferences: {
+            ...prev.preferences,
+            [key]: !prev.preferences[key],
+          },
+        };
+        writeStoredPrivacy(isClient, next);
+        return next;
+      });
+    },
+    [isClient]
+  );
 
   const handleDownloadData = useCallback(async () => {
     if (isExporting) return;
     setIsExporting(true);
 
     try {
-      // TODO(api): POST /settings/privacy/export once backend export endpoint is ready
+      const res = await profileApi.exportProfile();
+      if (res?.download_url) {
+        window.open(res.download_url, "_blank", "noopener,noreferrer");
+      }
+      dispatch(
+        showSnackbar({
+          message: res?.message || "Your profile data export is ready.",
+          type: "success",
+        })
+      );
+    } catch (err) {
+      dispatch(
+        showSnackbar({
+          message: err?.message || "Could not export your data right now.",
+          type: "error",
+        })
+      );
     } finally {
       setIsExporting(false);
     }
-  }, [isExporting]);
+  }, [dispatch, isExporting]);
 
   const visibilityItems = isClient
     ? CLIENT_VISIBILITY_ITEMS
     : INDIVIDUAL_VISIBILITY_ITEMS;
+  const visibilityOptions = isClient
+    ? CLIENT_VISIBILITY_OPTIONS
+    : INDIVIDUAL_VISIBILITY_OPTIONS;
   const dataItems = isClient ? CLIENT_DATA_ITEMS : INDIVIDUAL_DATA_ITEMS;
+
+  if (loading) {
+    return (
+      <SettingsLoader
+        isLoading={loading}
+        withinLayout
+        containerClass="privacy-layout"
+      />
+    );
+  }
 
   return (
     <DashboardLayout containerClass="settings-layout-collapsed-nav privacy-layout">
@@ -240,51 +381,44 @@ export default function Privacy({ role: roleProp }) {
                   </div>
                 </div>
 
-                {isClient ? (
-                  <div
-                    className="privacy-visibility-dropdown"
-                    onBlur={(e) => {
-                      if (!e.currentTarget.contains(e.relatedTarget)) {
-                        setMenuOpen(false);
-                      }
-                    }}
-                  >
-                    <SecondaryButton
-                      text={privacyState.profileVisibility || "Select"}
-                      className="primary-secondary-btn"
-                      aria-expanded={menuOpen}
-                      aria-haspopup="listbox"
-                      onClick={() => setMenuOpen((prev) => !prev)}
-                    />
-                    {menuOpen && (
-                      <div className="privacy-visibility-menu" role="listbox">
-                        {CLIENT_VISIBILITY_OPTIONS.map((option) => (
-                          <button
-                            key={option}
-                            type="button"
-                            role="option"
-                            aria-selected={
-                              privacyState.profileVisibility === option
-                            }
-                            className={`privacy-visibility-option${
-                              privacyState.profileVisibility === option
-                                ? " active"
-                                : ""
-                            }`}
-                            onClick={() => handleVisibilitySelect(option)}
-                          >
-                            {option}
-                          </button>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                ) : (
+                <div
+                  className="privacy-visibility-dropdown"
+                  onBlur={(e) => {
+                    if (!e.currentTarget.contains(e.relatedTarget)) {
+                      setMenuOpen(false);
+                    }
+                  }}
+                >
                   <SecondaryButton
-                    text="Public"
+                    text={privacyState.profileVisibility || "Select"}
                     className="primary-secondary-btn"
+                    aria-expanded={menuOpen}
+                    aria-haspopup="listbox"
+                    onClick={() => setMenuOpen((prev) => !prev)}
                   />
-                )}
+                  {menuOpen && (
+                    <div className="privacy-visibility-menu" role="listbox">
+                      {visibilityOptions.map((option) => (
+                        <button
+                          key={option}
+                          type="button"
+                          role="option"
+                          aria-selected={
+                            privacyState.profileVisibility === option
+                          }
+                          className={`privacy-visibility-option${
+                            privacyState.profileVisibility === option
+                              ? " active"
+                              : ""
+                          }`}
+                          onClick={() => handleVisibilitySelect(option)}
+                        >
+                          {option}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
               </div>
 
               {visibilityItems.map((item) => (

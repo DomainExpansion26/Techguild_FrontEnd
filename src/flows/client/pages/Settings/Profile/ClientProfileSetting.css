@@ -1,20 +1,11 @@
 /* 9-11-2026 */
 /* ===========================================================
-   Layout gap (moved out of the inline style on DashboardLayout)
+   Layout alignment (uses shared DashboardLayout gap/padding)
    =========================================================== */
-.dashboard-layout.profile-settings-layout {
-  gap: 12px;
-}
-
-.profile-settings-layout .settings-scroll-area {
-  overflow-y: visible;
-  padding: 8px 24px 12px;
-}
-
 .profile-settings-container {
   max-width: none;
   gap: 10px;
-  padding: 0;
+  padding: 0 0 12px;
 }
 
 .profile-settings-container .settings-header {

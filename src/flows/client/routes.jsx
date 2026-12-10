@@ -10,7 +10,7 @@ const ClientActiveQuests = lazy(() => import("./pages/ActiveQuests/ActiveQuests"
 const ClientCompanyReputation = lazy(() => import("./pages/CompanyReputation/CompanyReputation"));
 const ClientVerificationHub = lazy(() => import("./pages/VerificationHub/VerificationHub"));
 const ClientPayouts = lazy(() => import("./pages/Payouts/Payouts"));
-const ClientNotifications = lazy(() => import("./pages/Notifications/Notifications"));
+const ClientNotifications = lazy(() => import("@/flows/shared/Notifications/Notifications"));
 const ClientHelpSupport = lazy(() => import("./pages/HelpSupport/HelpSupport"));
 const Subscription = lazy(() => import("@/flows/shared/settings/Subscription/Subscription"));
 const ClientSettingsWrapper = lazy(() => import("./pages/Settings/Settings"));

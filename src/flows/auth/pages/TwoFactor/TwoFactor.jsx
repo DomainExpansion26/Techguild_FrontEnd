@@ -143,9 +143,10 @@ export default function TwoFactor() {
   // anything, so bounce back to login instead of rendering a dead form.
   useEffect(() => {
     if (!challenge) {
+      const message = TOAST_MESSAGES.AUTH.TWO_FA_CHALLENGE_MISSING;
       dispatch(
         showSnackbar({
-          message: TOAST_MESSAGES.AUTH.TWO_FA_CHALLENGE_MISSING,
+          message,
           type: "error",
         })
       );
@@ -308,7 +309,13 @@ export default function TwoFactor() {
         clearPendingRedirect();
       }
     } catch (err) {
-      fail(err?.message || FORM_ERRORS.AUTH.TWO_FA_FAILED);
+      const message = err?.message || FORM_ERRORS.AUTH.TWO_FA_FAILED;
+      sessionStorage.removeItem(CHALLENGE_KEY);
+      dispatch(showSnackbar({ message, type: "error" }));
+      navigate(
+        AUTH_ROUTES.LOGIN,
+        redirectFrom ? { replace: true, state: { from: redirectFrom } } : { replace: true }
+      );
     } finally {
       stateDispatch({ type: "SUBMIT_END" });
     }
