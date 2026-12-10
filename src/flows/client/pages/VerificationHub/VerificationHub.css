@@ -1,4 +1,9 @@
 
+/* ------------------------------------------------------------------ */
+/* Verification hub starting page                                      */
+/* ----------------------------------------------------------------- */
+
+
 .verification-intro-card {
   width: 100%;
   min-height: 510px;
@@ -131,7 +136,11 @@
 
 
 
-/* verficationdocument step */
+/* ------------------------------------------------------------------ */
+/* Verification document step                                       */
+/* ----------------------------------------------------------------- */
+
+
 
 
 .verification-document-page {
@@ -383,6 +392,12 @@
     margin-top: 26px;
   }
 }
+
+
+/* ------------------------------------------------------------------ */
+/* Upload verification page                                  */
+/* ----------------------------------------------------------------- */
+
 
 
 
@@ -645,8 +660,16 @@
   }
 }
 
-/* upload selfie */
-/* ===== Verification Hub: Take Selfie step (append to VerificationHub.css) ===== */
+/* ------------------------------------------------------------------ */
+/* Verification selfie page                                       */
+/* ----------------------------------------------------------------- */
+
+
+
+/*
+/* =========================================================
+   Verification Hub: Take Selfie Step
+   ========================================================= */
 
 .verification-selfie-page {
   --selfie-primary: #1238a5;
@@ -655,21 +678,33 @@
   --selfie-text: #0b0f1a;
 
   padding: 8px 0 32px;
+  width: 100%;
+  box-sizing: border-box;
 }
+
+.verification-selfie-page *,
+.verification-selfie-page *::before,
+.verification-selfie-page *::after {
+  box-sizing: border-box;
+}
+
+/* ---------- Page heading ---------- */
 
 .verification-selfie-page-title {
   margin: 0 0 20px;
   font-size: 20px;
   font-weight: 700;
+  line-height: 1.4;
   color: var(--selfie-text);
 }
 
 .verification-selfie-stepper {
+  width: 100%;
   max-width: 800px;
   margin: 0 auto 28px;
 }
 
-/* ---------- Card ---------- */
+/* ---------- Main card ---------- */
 
 .verification-selfie-card {
   padding: 56px 24px 52px;
@@ -681,6 +716,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+  width: 100%;
   text-align: center;
 }
 
@@ -688,22 +724,25 @@
   margin: 0 0 18px;
   font-size: 18px;
   font-weight: 700;
+  line-height: 1.4;
   color: var(--selfie-text);
 }
 
 .verification-selfie-description {
   margin: 0 0 28px;
   font-size: 15px;
+  line-height: 1.6;
   color: var(--selfie-text);
 }
 
-/* ---------- Tips ---------- */
+/* ---------- Selfie tips ---------- */
 
 .verification-selfie-tips {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   gap: 14px;
-  margin: 0 0 40px;
+  margin: 0 0 32px;
   padding: 0;
   list-style: none;
 }
@@ -713,6 +752,7 @@
   align-items: center;
   gap: 10px;
   font-size: 15px;
+  line-height: 1.5;
   color: var(--selfie-text);
 }
 
@@ -721,37 +761,124 @@
   color: var(--selfie-primary);
 }
 
-/* ---------- Preview ---------- */
+/* ---------- Round camera / photo preview ---------- */
 
-.verification-selfie-preview {
-  width: 112px;
-  height: 112px;
-  margin: -8px 0 28px;
-  object-fit: cover;
+.verification-camera-circle {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  width: 260px;
+  height: 260px;
+  margin: 0 0 28px;
+  overflow: hidden;
+
   border: 2px solid var(--selfie-primary);
+  border-radius: 50%;
+  background: #eef2fb;
+  box-shadow: 0 0 0 5px #e8edfa;
+}
+
+/* Live camera feed */
+.verification-camera-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+
+  object-fit: cover;
+  object-position: center;
+  border: none;
+  border-radius: 50%;
+
+  /* Mirror the front-facing camera */
+  transform: scaleX(-1);
+}
+
+/* Captured selfie */
+.verification-selfie-preview {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+
+  object-fit: cover;
+  object-position: center;
+  border: none;
   border-radius: 50%;
 }
 
-/* ---------- Actions ---------- */
+/* Placeholder before the camera is opened */
+.verification-camera-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  width: 100%;
+  height: 100%;
+  padding: 24px;
+
+  color: #8290aa;
+  background: #eef2fb;
+}
+
+.verification-camera-placeholder svg {
+  flex-shrink: 0;
+  color: var(--selfie-primary);
+}
+
+.verification-camera-placeholder span {
+  max-width: 160px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #64748b;
+}
+
+/* Camera permission / capture errors */
+.verification-camera-error {
+  width: 100%;
+  max-width: 380px;
+  margin: -10px 0 20px;
+
+  color: #dc2626;
+  font-size: 13px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+/* ---------- Action buttons ---------- */
 
 .verification-selfie-actions {
   display: flex;
   flex-direction: column;
+  align-items: stretch;
   gap: 13px;
+
   width: 100%;
   max-width: 301px;
+  margin: 0 auto;
 }
 
 .verification-selfie-actions .verification-selfie-camera,
 .verification-selfie-actions .verification-selfie-continue {
   width: 100%;
+  min-height: 36px;
   height: 36px;
+
   font-size: 13px;
   font-weight: 600;
   border-radius: 6px;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    opacity 150ms ease;
 }
 
-/* Outlined secondary look for Open Camera */
+/* Outlined camera / retake button */
 .verification-selfie-actions .verification-selfie-camera {
   color: var(--selfie-primary);
   background: #fff;
@@ -760,15 +887,117 @@
 
 .verification-selfie-actions .verification-selfie-camera:hover {
   background: #eef0f8;
+  border-color: #8c96b0;
 }
 
-/* ---------- Responsive ---------- */
+/* Keyboard accessibility */
+.verification-selfie-actions button:focus-visible {
+  outline: 2px solid var(--selfie-primary);
+  outline-offset: 3px;
+}
 
-@media (max-width: 640px) {
+/* Disabled Continue button */
+.verification-selfie-actions .verification-selfie-continue:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* ---------- Responsive: tablet ---------- */
+
+@media (max-width: 768px) {
   .verification-selfie-card {
-    padding: 36px 16px 36px;
+    padding: 44px 20px;
+  }
+
+  .verification-selfie-stepper {
+    margin-bottom: 24px;
+  }
+
+  .verification-camera-circle {
+    width: 240px;
+    height: 240px;
   }
 }
+
+/* ---------- Responsive: mobile ---------- */
+
+@media (max-width: 640px) {
+  .verification-selfie-page {
+    padding: 8px 0 24px;
+  }
+
+  .verification-selfie-page-title {
+    margin-bottom: 16px;
+    font-size: 19px;
+  }
+
+  .verification-selfie-stepper {
+    margin-bottom: 20px;
+  }
+
+  .verification-selfie-card {
+    padding: 36px 16px;
+  }
+
+  .verification-selfie-heading {
+    margin-bottom: 12px;
+    font-size: 17px;
+  }
+
+  .verification-selfie-description {
+    max-width: 300px;
+    margin-bottom: 24px;
+    font-size: 13px;
+  }
+
+  .verification-selfie-tips {
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+
+  .verification-selfie-tip {
+    gap: 9px;
+    font-size: 13px;
+  }
+
+  .verification-camera-circle {
+    width: 220px;
+    height: 220px;
+    margin-bottom: 26px;
+  }
+
+  .verification-selfie-actions {
+    max-width: 301px;
+    gap: 12px;
+  }
+
+  .verification-selfie-actions .verification-selfie-camera,
+  .verification-selfie-actions .verification-selfie-continue {
+    min-height: 40px;
+    height: 40px;
+  }
+}
+
+/* ---------- Small mobile ---------- */
+
+@media (max-width: 360px) {
+  .verification-selfie-card {
+    padding: 30px 12px;
+  }
+
+  .verification-camera-circle {
+    width: 190px;
+    height: 190px;
+  }
+
+  .verification-selfie-actions {
+    max-width: 100%;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Review Page                                      */
+/* ----------------------------------------------------------------- */
 
 
 
@@ -934,3 +1163,892 @@
     grid-template-columns: 1fr;
   }
 }
+
+
+/* ------------------------------------------------------------------ */
+/* Verification Submitted Page                                        */
+/* ----------------------------------------------------------------- */
+
+
+/* ===== Verification Hub: Submitted + Identity Verified (append to VerificationHub.css) ===== */
+ 
+.verification-submitted-card,
+.verification-success-card {
+  --result-primary: #1238a5;
+  --result-primary-soft: #e8f0ff;
+  --result-text: #0b0f1a;
+  --result-muted: #8a8f9c;
+  --result-line: #c9ccd6;
+ 
+  background: #f7f8fd;
+  border-radius: 8px;
+}
+ 
+.verification-submitted-content,
+.verification-success-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+ 
+/* ---------- Verification Submitted ---------- */
+ 
+.verification-submitted-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 520px;
+  padding: 48px 24px;
+}
+ 
+.verification-submitted-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 68px;
+  height: 68px;
+  margin-bottom: 32px;
+  color: #fff;
+  background: linear-gradient(180deg, #3d9bff 0%, #1a62e8 100%);
+  border-radius: 50%;
+  box-shadow: 0 6px 14px rgba(26, 98, 232, 0.25);
+}
+ 
+.verification-submitted-title {
+  margin: 0 0 16px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--result-text);
+}
+ 
+.verification-submitted-description {
+  max-width: 230px;
+  margin: 0 0 28px;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--result-text);
+}
+ 
+.verification-submitted-label {
+  margin: 0 0 10px;
+  font-size: 14px;
+  color: var(--result-text);
+}
+ 
+.verification-submitted-time {
+  margin: 0 0 30px;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--result-primary);
+}
+ 
+.verification-submitted-content .verification-submitted-button {
+  width: 245px;
+  height: 36px;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 6px;
+}
+ 
+/* ---------- Identity Verified ---------- */
+ 
+.verification-success-card {
+  padding: 80px 24px 96px;
+}
+ 
+.verification-success-illustration {
+  width: 100px;
+  height: 112px;
+  margin-bottom: 12px;
+}
+ 
+.verification-success-title {
+  margin: 0 0 24px;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--result-text);
+}
+ 
+.verification-success-banner {
+  width: 100%;
+  max-width: 325px;
+  padding: 10px 8px;
+  text-align: left;
+  background: var(--result-primary-soft);
+  border-radius: 6px;
+}
+ 
+.verification-success-banner-title {
+  margin: 0 0 6px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--result-primary);
+}
+ 
+.verification-success-banner-text {
+  margin: 0;
+  font-size: 14px;
+  color: var(--result-primary);
+}
+ 
+/* ---------- Trust tracker ---------- */
+ 
+.verification-success-tracker {
+  display: flex;
+  width: 100%;
+  max-width: 624px;
+  margin: 36px 0 24px;
+  padding: 0;
+  list-style: none;
+}
+ 
+.verification-success-milestone {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+}
+ 
+/* Line to the next milestone */
+.verification-success-milestone:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 13px;
+  left: 50%;
+  width: 100%;
+  height: 2px;
+  background: var(--result-line);
+}
+ 
+.verification-success-milestone.linked::after {
+  background: var(--result-primary);
+}
+ 
+.verification-success-node {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin-bottom: 14px;
+  border-radius: 50%;
+}
+ 
+.verification-success-milestone.completed .verification-success-node {
+  background: var(--result-primary);
+}
+ 
+.verification-success-milestone.locked .verification-success-node {
+  color: var(--result-muted);
+  background: #fff;
+  border: 1.5px solid var(--result-line);
+}
+ 
+.verification-success-node-dot {
+  width: 8px;
+  height: 8px;
+  background: #fff;
+  border-radius: 50%;
+}
+ 
+.verification-success-milestone-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--result-text);
+}
+ 
+.verification-success-milestone-points {
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--result-primary);
+}
+ 
+.verification-success-milestone.locked .verification-success-milestone-label,
+.verification-success-milestone.locked .verification-success-milestone-points {
+  color: var(--result-muted);
+}
+ 
+.verification-success-content .verification-success-button {
+  width: 286px;
+  height: 42px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 6px;
+}
+ 
+/* ---------- Responsive ---------- */
+ 
+@media (max-width: 640px) {
+  .verification-submitted-card {
+    min-height: 420px;
+  }
+ 
+  .verification-success-card {
+    padding: 48px 16px 56px;
+  }
+ 
+  .verification-success-milestone-label {
+    font-size: 11px;
+    text-align: center;
+  }
+ 
+  .verification-success-milestone-points {
+    font-size: 10px;
+    text-align: center;
+  }
+}
+ 
+
+/* ------------------------------------------------------------------ */
+/* Verification Submitted Page                                        */
+/* ----------------------------------------------------------------- */
+
+
+
+/* ------------------------------------------------------------------ */
+/* Verification Status Page                                            */
+/* ------------------------------------------------------------------ */
+
+/* Main page */
+.verification-status-page {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 28px 28px;
+  color: #172b4d;
+  font-family: inherit;
+  background: #f5f7fb;
+  box-sizing: border-box;
+}
+
+.verification-status-page *,
+.verification-status-page *::before,
+.verification-status-page *::after {
+  box-sizing: border-box;
+}
+
+/* Header */
+.vs-page-header {
+  margin-bottom: 24px;
+}
+
+.vs-heading-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.vs-page-header h1 {
+  margin: 0;
+  color: #172b4d;
+  font-size: clamp(24px, 2.5vw, 32px);
+  font-weight: 750;
+  line-height: 1.25;
+  letter-spacing: -0.8px;
+}
+
+.vs-page-header > p {
+  max-width: 560px;
+  margin: 12px 0 0;
+  color: #7b879c;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.vs-heading-check {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 39px;
+  height: 39px;
+  border-radius: 50%;
+  color: #fff;
+  background: #16a34a;
+}
+
+/* Overview layout */
+.vs-overview-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 14px;
+  margin-bottom: 16px;
+  align-items: stretch;
+}
+
+/* Left status card */
+.vs-status-card {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid #e0e7f2;
+  border-radius: 11px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgb(23 43 77 / 4%);
+}
+
+.vs-review-time {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-height: 100px;
+  padding: 20px;
+  border-radius: 8px;
+  background: #e1ebff;
+}
+
+.vs-clock-icon {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  color: #2853a4;
+  background: #f0f5ff;
+}
+
+.vs-time-label {
+  margin: 0 0 7px;
+  color: #344563;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.vs-review-time h2 {
+  margin: 0;
+  color: #172b4d;
+  font-size: 23px;
+  font-weight: 750;
+  line-height: 1.25;
+  letter-spacing: -0.5px;
+}
+
+.vs-status-divider {
+  height: 1px;
+  margin: 12px 0;
+  background: #e5eaf2;
+}
+
+.vs-status-description {
+  margin: 0;
+  color: #8490a5;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* Verified success card */
+.vs-status-card-success {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 20px;
+  border-color: #bdebd0;
+  background: #e8f8ef;
+}
+
+.vs-success-overview {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.vs-success-icon {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border: 5px solid #c8f0d8;
+  border-radius: 50%;
+  color: #fff;
+  background: #16a34a;
+  box-shadow: 0 0 0 4px rgb(22 163 74 / 8%);
+}
+
+.vs-success-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.vs-success-eyebrow {
+  display: block;
+  margin-bottom: 6px;
+  color: #229954;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.vs-success-copy h2 {
+  margin: 0;
+  color: #172b4d;
+  font-size: 20px;
+  font-weight: 750;
+  line-height: 1.45;
+  letter-spacing: -0.3px;
+}
+
+.vs-status-pill {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 10px;
+  border: 1px solid #b9e9cc;
+  border-radius: 7px;
+  color: #269653;
+  background: #effcf4;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.vs-status-card-success .vs-status-divider {
+  margin: 22px 0 16px;
+  background: #ccebd8;
+}
+
+.vs-status-card-success .vs-status-description {
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+/* What's next card */
+.vs-next-card {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid #dbe6fb;
+  border-radius: 11px;
+  background: #e1ebff;
+}
+
+.vs-section-heading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 20px;
+  color: #172b4d;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.vs-section-heading > svg {
+  flex: 0 0 auto;
+  color: #2853a4;
+}
+
+.vs-next-list {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vs-next-item {
+  display: grid;
+  grid-template-columns: 19px minmax(0, 1fr);
+  align-items: start;
+  gap: 10px;
+}
+
+.vs-step-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  color: #344563;
+  background: #fff;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.vs-next-item p {
+  margin: 2px 0 0;
+  color: #435572;
+  font-size: 11.5px;
+  line-height: 1.6;
+}
+
+/* Submitted documents card */
+.vs-documents-card {
+  padding: 17px;
+  border: 1px solid #e0e7f2;
+  border-radius: 11px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgb(23 43 77 / 4%);
+}
+
+.vs-documents-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.vs-documents-header h2 {
+  margin: 0 0 6px;
+  color: #172b4d;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.vs-documents-header p {
+  margin: 0;
+  color: #8490a5;
+  font-size: 11.5px;
+  line-height: 1.6;
+}
+
+.vs-documents-badge {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 29px;
+  padding: 6px 10px;
+  border: 1px solid #dbe4f7;
+  border-radius: 7px;
+  color: #526483;
+  background: #f1f5ff;
+  font-size: 10.5px;
+  font-weight: 550;
+}
+
+.is-verified .vs-documents-badge {
+  border-color: #d8f2e1;
+  color: #229653;
+  background: #e9f9ef;
+}
+
+.vs-documents-divider {
+  height: 1px;
+  margin: 15px 0 12px;
+  background: #e8edf5;
+}
+
+/* Individual document rows */
+.vs-document-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 61px;
+  padding: 10px 13px;
+  border: 1px solid #e1e8f2;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.vs-document-row + .vs-document-row {
+  margin-top: 8px;
+}
+
+.vs-document-main {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.vs-document-icon {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 7px;
+  color: #3567bd;
+  background: #eef3ff;
+}
+
+.vs-document-copy {
+  min-width: 0;
+}
+
+.vs-document-copy h3 {
+  overflow-wrap: anywhere;
+  margin: 0 0 4px;
+  color: #253858;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.vs-document-copy p {
+  overflow-wrap: anywhere;
+  margin: 0;
+  color: #8490a5;
+  font-size: 10.5px;
+  line-height: 1.5;
+}
+
+.vs-document-status {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 9px;
+}
+
+.vs-document-check {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  color: #fff;
+  background: #16a34a;
+}
+
+.vs-document-status-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.vs-document-status-label {
+  color: #249956;
+  font-size: 10.5px;
+  font-weight: 650;
+}
+
+.vs-document-date {
+  color: #8490a5;
+  font-size: 9.5px;
+  text-align: right;
+}
+
+/* Support banner */
+.vs-support-bar {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-top: 16px;
+  padding: 14px 17px;
+  border: 1px solid #dbe6fb;
+  border-radius: 10px;
+  background: #e1ebff;
+}
+
+.vs-support-icon {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  color: #315ba7;
+  background: #fff;
+}
+
+.vs-support-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.vs-support-copy h2 {
+  margin: 0 0 4px;
+  color: #253858;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.vs-support-copy p {
+  margin: 0;
+  color: #8490a5;
+  font-size: 10.5px;
+  line-height: 1.6;
+}
+
+.vs-support-button {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 35px;
+  padding: 0 13px;
+  border: 1px solid #dbe4f5;
+  border-radius: 7px;
+  color: #2853a4;
+  background: #fff;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background 150ms ease, border-color 150ms ease;
+}
+
+.vs-support-button:hover {
+  border-color: #b9ccef;
+  background: #f7f9ff;
+}
+
+.vs-support-button:focus-visible {
+  outline: 2px solid #3567bd;
+  outline-offset: 3px;
+}
+
+/* Tablet */
+@media (max-width: 760px) {
+  .verification-status-page {
+    padding: 22px 18px;
+  }
+
+  .vs-overview-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .vs-page-header {
+    margin-bottom: 20px;
+  }
+
+  .vs-next-list {
+    gap: 14px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .verification-status-page {
+    padding: 18px 12px;
+  }
+
+  .vs-page-header h1 {
+    font-size: 23px;
+    letter-spacing: -0.5px;
+  }
+
+  .vs-page-header > p {
+    margin-top: 8px;
+    font-size: 12px;
+  }
+
+  .vs-heading-check {
+    width: 32px;
+    height: 32px;
+  }
+
+  .vs-status-card,
+  .vs-status-card-success,
+  .vs-next-card {
+    padding: 14px;
+  }
+
+  .vs-review-time {
+    gap: 12px;
+    min-height: 90px;
+    padding: 14px;
+  }
+
+  .vs-clock-icon {
+    width: 42px;
+    height: 42px;
+  }
+
+  .vs-review-time h2 {
+    font-size: 21px;
+  }
+
+  .vs-time-label {
+    font-size: 11px;
+  }
+
+  .vs-success-overview {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .vs-success-copy {
+    flex-basis: calc(100% - 70px);
+  }
+
+  .vs-success-copy h2 {
+    font-size: 18px;
+  }
+
+  .vs-status-pill {
+    margin-left: 64px;
+  }
+
+  .vs-documents-card {
+    padding: 13px;
+  }
+
+  .vs-documents-header {
+    flex-wrap: wrap;
+  }
+
+  .vs-documents-header h2 {
+    font-size: 15px;
+  }
+
+  .vs-documents-badge {
+    font-size: 10px;
+  }
+
+  .vs-document-row {
+    align-items: flex-start;
+    gap: 8px;
+    padding: 10px 8px;
+  }
+
+  .vs-document-main {
+    gap: 8px;
+  }
+
+  .vs-document-icon {
+    width: 31px;
+    height: 31px;
+  }
+
+  .vs-document-status {
+    gap: 5px;
+  }
+
+  .vs-document-check {
+    width: 17px;
+    height: 17px;
+  }
+
+  .vs-document-status-label {
+    font-size: 10px;
+  }
+
+  .vs-document-date {
+    max-width: 85px;
+    font-size: 9px;
+  }
+
+  .vs-support-bar {
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 13px;
+  }
+
+  .vs-support-copy {
+    flex-basis: calc(100% - 50px);
+  }
+
+  .vs-support-button {
+    width: 100%;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Verification Status Page                                            */
+/* ------------------------------------------------------------------ */
