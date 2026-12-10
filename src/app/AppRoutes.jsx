@@ -10,7 +10,6 @@ import { agencyRoutes } from "@/flows/agency/routes";
 import { clientRoutes } from "@/flows/client/routes";
 import { individualRoutes } from "@/flows/individual/routes";
 
-
 export default function AppRoutes() {
   return (
     <Suspense fallback={<LoadingSpinner fullScreen text="Loading TechGuild..." />}>
