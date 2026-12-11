@@ -86,6 +86,48 @@
   color: #9aa4b4;
 }
 
+.communication-search-results {
+  max-height: 240px;
+  margin-top: 12px;
+  overflow-y: auto;
+  border-bottom: 1px solid #e8edf5;
+}
+
+.communication-search-result {
+  padding: 7px 8px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.communication-search-result + .communication-search-result {
+  margin-top: 4px;
+}
+
+.communication-search-result strong {
+  display: block;
+  overflow: hidden;
+  color: #33425a;
+  font-size: 9px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.communication-search-result p {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 3px 0;
+  color: #536075;
+  font-size: 9px;
+  line-height: 1.4;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.communication-search-result small {
+  color: #8793a5;
+  font-size: 8px;
+}
+
 .communication-channel-section {
   margin-top: 17px;
 }
@@ -244,6 +286,42 @@
   margin: 5px 4px;
   color: #a34444;
   font-size: 10px;
+}
+
+.communication-create-channel {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 8px;
+}
+
+.communication-create-channel input {
+  width: 0;
+  min-width: 0;
+  flex: 1;
+  padding: 6px 7px;
+  border: 1px solid #e8edf5;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.8);
+  color: #243047;
+  font: inherit;
+  font-size: 9px;
+}
+
+.communication-create-channel button {
+  padding: 0 8px;
+  border: 0;
+  border-radius: 7px;
+  background: #103ca4;
+  color: #fff;
+  font: inherit;
+  font-size: 9px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.communication-create-channel button:disabled {
+  opacity: 0.6;
+  cursor: wait;
 }
 
 .communication-placeholder-card {
@@ -462,6 +540,36 @@
   font-weight: 600;
 }
 
+.communication-channel-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.communication-channel-actions button {
+  padding: 5px 9px;
+  border: 1px solid #dfe7f3;
+  border-radius: 7px;
+  background: #f7faff;
+  color: #164ba9;
+  font: inherit;
+  font-size: 9px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.communication-channel-actions button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.communication-channel-actions p {
+  margin: 0;
+  color: #a34444;
+  font-size: 9px;
+}
+
 .communication-skills {
   display: flex;
   flex-direction: column;
@@ -475,12 +583,238 @@
   gap: 5px;
 }
 
+.communication-channel-members {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.communication-channel-members > span {
+  color: #8793a5;
+  font-size: 9px;
+}
+
+.communication-channel-members > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.communication-channel-members > div > span {
+  padding: 4px 8px;
+  border-radius: 12px;
+  background: #edf3fd;
+  color: #526a91;
+  font-size: 9px;
+}
+
 .communication-skills > div span {
   padding: 4px 8px;
   border-radius: 12px;
   background: #eef4fd;
   color: #4a6388;
   font-size: 9px;
+}
+
+.communication-message-history {
+  max-width: 700px;
+  margin: 18px auto 0;
+}
+
+.communication-pinned-messages {
+  margin-bottom: 16px;
+  padding: 10px 11px;
+  border: 1px solid #e4eaf3;
+  border-radius: 9px;
+  background: rgba(245, 248, 253, 0.8);
+}
+
+.communication-pinned-messages h3 {
+  margin: 0 0 7px;
+  color: #33425a;
+  font-size: 10px;
+}
+
+.communication-pinned-message + .communication-pinned-message {
+  margin-top: 7px;
+}
+
+.communication-pinned-message strong {
+  color: #526078;
+  font-size: 9px;
+}
+
+.communication-pinned-message p {
+  margin: 3px 0 0;
+  color: #6c7a8f;
+  font-size: 9px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.communication-message-history-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  color: #33425a;
+  font-size: 11px;
+}
+
+.communication-message-history-heading button {
+  border: 0;
+  background: transparent;
+  color: #164ba9;
+  font: inherit;
+  font-size: 9px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.communication-message-history-heading button:disabled {
+  color: #8c98ab;
+  cursor: wait;
+}
+
+.communication-message-empty {
+  margin: 0;
+  color: #8793a5;
+  font-size: 10px;
+}
+
+.communication-message-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.communication-message {
+  padding: 9px 11px;
+  border: 1px solid #e8edf5;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.78);
+}
+
+.communication-message-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.communication-message-meta strong {
+  overflow: hidden;
+  color: #35435a;
+  font-size: 9px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.communication-message-meta time {
+  flex: 0 0 auto;
+  color: #8793a5;
+  font-size: 8px;
+}
+
+.communication-message-action {
+  flex: 0 0 auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #164ba9;
+  font: inherit;
+  font-size: 8px;
+  cursor: pointer;
+}
+
+.communication-message-action.is-danger {
+  color: #a34444;
+}
+
+.communication-message-action:disabled {
+  color: #8c98ab;
+  cursor: wait;
+}
+
+.communication-message-pinned {
+  flex: 0 0 auto;
+  color: #526a91;
+  font-size: 8px;
+  font-weight: 600;
+}
+
+.communication-message-edit {
+  display: flex;
+  gap: 5px;
+  margin-top: 6px;
+}
+
+.communication-message-edit input {
+  min-width: 0;
+  flex: 1;
+  padding: 5px 7px;
+  border: 1px solid #dfe6f0;
+  border-radius: 6px;
+  color: #35435a;
+  font: inherit;
+  font-size: 10px;
+}
+
+.communication-message-edit button {
+  padding: 0 7px;
+  border: 0;
+  border-radius: 6px;
+  background: #edf3fd;
+  color: #164ba9;
+  font: inherit;
+  font-size: 8px;
+  cursor: pointer;
+}
+
+.communication-message-edit button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.communication-message > p {
+  margin: 5px 0 0;
+  color: #536075;
+  font-size: 10px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.communication-message-reactions,
+.communication-message-quick-reactions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 7px;
+}
+
+.communication-reaction,
+.communication-message-quick-reactions button {
+  padding: 3px 6px;
+  border: 1px solid #e3eaf4;
+  border-radius: 12px;
+  background: #fff;
+  color: #526078;
+  font: inherit;
+  font-size: 9px;
+  cursor: pointer;
+}
+
+.communication-reaction.is-active {
+  border-color: #9ab6e7;
+  background: #edf3fd;
+  color: #164ba9;
+}
+
+.communication-reaction:disabled,
+.communication-message-quick-reactions button:disabled {
+  opacity: 0.65;
+  cursor: wait;
 }
 
 .communication-chat-unavailable {
@@ -504,6 +838,33 @@
   color: #6c7a8f;
   font-size: 9px;
   line-height: 1.5;
+}
+
+.communication-uploaded-file {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  max-width: 570px;
+  margin: 10px 0 0 36px;
+  padding: 9px 11px;
+  border: 1px solid #e4eaf3;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #33425a;
+  font-size: 10px;
+}
+
+.communication-uploaded-file a {
+  color: #164ba9;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.communication-uploaded-file small {
+  overflow: hidden;
+  color: #8793a5;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .communication-composer {
@@ -533,6 +894,10 @@
   color: #9aa5b5;
 }
 
+.communication-composer .communication-file-input {
+  display: none;
+}
+
 .communication-composer button {
   width: 29px;
   height: 29px;
@@ -542,11 +907,19 @@
   border: 0;
   border-radius: 50%;
   background: #1747a8;
+  cursor: pointer;
 }
 
 .communication-composer button:disabled {
   opacity: 0.6;
   cursor: not-allowed;
+}
+
+.communication-send-error {
+  margin: -7px 20px 8px;
+  color: #a34444;
+  font-size: 10px;
+  text-align: right;
 }
 
 .communication-no-selection {

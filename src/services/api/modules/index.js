@@ -14,6 +14,7 @@ export { taskManagementApi, default as taskManagement } from "./taskManagementAp
 export { notificationsApi, default as notifications } from "./notificationsApi";
 export { payoutMethodApi, default as payoutMethod } from "./payoutMethodApi";
 export { settingsApi, default as settings } from "./settingsApi";
+export { communicationApi, default as communication } from "./communicationApi";
 export {
   razorpayPaymentsApi,
   default as razorpayPayments,
