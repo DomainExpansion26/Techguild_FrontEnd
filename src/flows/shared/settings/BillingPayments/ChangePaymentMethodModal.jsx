@@ -1,5 +1,4 @@
-import { useEffect, useState } from "react";
-import { useDispatch } from "react-redux";
+import { useEffect, useRef, useState } from "react";
 import {
   OtpInput,
   Popup,
@@ -15,8 +14,7 @@ import {
   Smartphone,
   X,
 } from "@/Components/icons";
-import { payoutMethodApi } from "@/services/api";
-import { showSnackbar } from "@/store";
+import { paymentMethodApi, payoutMethodApi } from "@/services/api";
 import "./ChangePaymentMethodModal.css";
 
 const OTP_LENGTH = 6;
@@ -38,15 +36,125 @@ const FIGMA_SUCCESS_MESSAGES = {
 
 function detectCardBrand(rawNumber) {
   const digits = String(rawNumber || "").replace(/\D/g, "");
+  if (!digits) return null;
   if (/^3[47]/.test(digits)) return "amex";
-  if (/^(5[1-5]|2(2[2-9]|[3-6]\d|7[01]|720))/.test(digits)) return "mastercard";
-  if (/^(60|6521|6522|81|82|508)/.test(digits)) return "rupay";
+  if (/^(5[1-5]|2(22[1-9]|2[3-9]\d|[3-6]\d{2}|7[01]\d|720))/.test(digits)) {
+    return "mastercard";
+  }
+  if (/^(6011|64[4-9]|622(12[6-9]|1[3-9]\d|[2-8]\d{2}|9([01]\d|2[0-5])))/.test(digits)) {
+    return "discover";
+  }
+  if (/^(60|65|81|82|508)/.test(digits)) return "rupay";
   if (/^4/.test(digits)) return "visa";
-  return "visa";
+  return null;
+}
+
+function CardBrandBadge({ brand }) {
+  if (brand === "visa") {
+    return (
+      <span className="cpm-brand-badge cpm-brand-badge--visa" aria-label="Visa">
+        <svg width="36" height="14" viewBox="0 0 36 14" fill="none" aria-hidden="true">
+          <text
+            x="18"
+            y="11"
+            textAnchor="middle"
+            fill="#1A1F71"
+            fontSize="11"
+            fontWeight="800"
+            fontStyle="italic"
+            fontFamily="system-ui, sans-serif"
+          >
+            VISA
+          </text>
+        </svg>
+      </span>
+    );
+  }
+
+  if (brand === "mastercard") {
+    return (
+      <span className="cpm-brand-badge cpm-brand-badge--mastercard" aria-label="Mastercard">
+        <svg width="28" height="18" viewBox="0 0 28 18" fill="none" aria-hidden="true">
+          <circle cx="10" cy="9" r="7" fill="#EB001B" />
+          <circle cx="18" cy="9" r="7" fill="#F79E1B" fillOpacity="0.9" />
+        </svg>
+      </span>
+    );
+  }
+
+  if (brand === "amex") {
+    return (
+      <span className="cpm-brand-badge cpm-brand-badge--amex" aria-label="American Express">
+        <svg width="38" height="18" viewBox="0 0 38 18" fill="none" aria-hidden="true">
+          <rect width="38" height="18" rx="3" fill="#006FCF" />
+          <text
+            x="19"
+            y="12.5"
+            textAnchor="middle"
+            fill="#FFFFFF"
+            fontSize="9"
+            fontWeight="800"
+            fontFamily="system-ui, sans-serif"
+          >
+            AMEX
+          </text>
+        </svg>
+      </span>
+    );
+  }
+
+  if (brand === "rupay") {
+    return (
+      <span className="cpm-brand-badge cpm-brand-badge--rupay" aria-label="RuPay">
+        <svg width="44" height="18" viewBox="0 0 44 18" fill="none" aria-hidden="true">
+          <path d="M35 3L39 9L35 15H32.5L36.5 9L32.5 3H35Z" fill="#F26522" />
+          <path d="M38.5 3L42.5 9L38.5 15H36L40 9L36 3H38.5Z" fill="#008C45" />
+          <text
+            x="17"
+            y="12.5"
+            textAnchor="middle"
+            fill="#1A2E6C"
+            fontSize="9.5"
+            fontWeight="800"
+            fontStyle="italic"
+            fontFamily="system-ui, sans-serif"
+          >
+            RuPay
+          </text>
+        </svg>
+      </span>
+    );
+  }
+
+  if (brand === "discover") {
+    return (
+      <span className="cpm-brand-badge cpm-brand-badge--discover" aria-label="Discover">
+        <svg width="48" height="18" viewBox="0 0 48 18" fill="none" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="47" height="17" rx="3" fill="#FFFFFF" stroke="#E5E7EB" />
+          <circle cx="39" cy="9" r="4" fill="#F97316" />
+          <text
+            x="18"
+            y="12"
+            textAnchor="middle"
+            fill="#111827"
+            fontSize="7.5"
+            fontWeight="800"
+            fontFamily="system-ui, sans-serif"
+          >
+            DISCOVER
+          </text>
+        </svg>
+      </span>
+    );
+  }
+
+  return null;
 }
 
 function formatCardNumber(raw) {
-  const digits = raw.replace(/\D/g, "").slice(0, 16);
+  const rawDigits = raw.replace(/\D/g, "");
+  const maxLen = /^3[47]/.test(rawDigits) ? 15 : 16;
+  const digits = rawDigits.slice(0, maxLen);
   return digits.replace(/(\d{4})(?=\d)/g, "$1 - ");
 }
 
@@ -75,7 +183,7 @@ export default function ChangePaymentMethodModal({
   scope = "individual",
   onMethodVerified,
 }) {
-  const dispatch = useDispatch();
+  const methodApi = scope === "client" ? paymentMethodApi : payoutMethodApi;
 
   const [method, setMethod] = useState(initialMethod);
   const [step, setStep] = useState("form"); // "form" | "verify" | "success" | "error"
@@ -101,10 +209,17 @@ export default function ChangePaymentMethodModal({
   const [accountHolder, setAccountHolder] = useState("");
   const [accountNumber, setAccountNumber] = useState("");
   const [ifscCode, setIfscCode] = useState("");
+  const [ifscBankInfo, setIfscBankInfo] = useState(null);
+  const [ifscLookupLoading, setIfscLookupLoading] = useState(false);
+  const [ifscLookupError, setIfscLookupError] = useState("");
+  const prevOpenRef = useRef(false);
 
-  // Reset modal whenever reopened
+  // Reset modal only when transitioning from closed to open
   useEffect(() => {
-    if (!open) return;
+    const wasOpen = prevOpenRef.current;
+    prevOpenRef.current = open;
+    if (wasOpen || !open) return;
+
     setMethod(initialMethod);
     setStep("form");
     setErrors({});
@@ -123,7 +238,67 @@ export default function ChangePaymentMethodModal({
     setAccountHolder("");
     setAccountNumber("");
     setIfscCode("");
+    setIfscBankInfo(null);
+    setIfscLookupLoading(false);
+    setIfscLookupError("");
   }, [open, initialMethod]);
+
+  // Razorpay public IFSC lookup when IFSC reaches 11 valid characters
+  useEffect(() => {
+    if (!open || method !== "bank") return;
+    const cleanIfsc = ifscCode.trim().toUpperCase();
+    if (!IFSC_REGEX.test(cleanIfsc)) {
+      setIfscBankInfo(null);
+      setIfscLookupLoading(false);
+      setIfscLookupError("");
+      return;
+    }
+
+    const controller = new AbortController();
+    let active = true;
+    setIfscLookupLoading(true);
+    setIfscLookupError("");
+
+    fetch(`https://ifsc.razorpay.com/${cleanIfsc}`, {
+      signal: controller.signal,
+    })
+      .then(async (res) => {
+        if (!active) return;
+        if (res.status === 404) {
+          const notFoundMsg = "Invalid IFSC code. Bank details not found.";
+          setIfscBankInfo(null);
+          setIfscLookupError(notFoundMsg);
+          setErrors((p) => ({ ...p, ifscCode: notFoundMsg }));
+          return;
+        }
+        if (!res.ok) {
+          setIfscBankInfo(null);
+          return;
+        }
+        const data = await res.json();
+        if (!active) return;
+        if (data?.BANK) {
+          setIfscBankInfo({
+            bank: data.BANK,
+            branch: data.BRANCH || "",
+          });
+          setIfscLookupError("");
+          setErrors((p) => ({ ...p, ifscCode: "" }));
+        }
+      })
+      .catch((err) => {
+        if (!active || err?.name === "AbortError") return;
+        setIfscBankInfo(null);
+      })
+      .finally(() => {
+        if (active) setIfscLookupLoading(false);
+      });
+
+    return () => {
+      active = false;
+      controller.abort();
+    };
+  }, [open, method, ifscCode]);
 
   // 90-second approval window for UPI verification; timeout triggers error screen per QA spec
   useEffect(() => {
@@ -141,21 +316,29 @@ export default function ChangePaymentMethodModal({
     return () => clearInterval(timer);
   }, [open, method, step, upiSecondsLeft]);
 
+  const detectedCardBrand = detectCardBrand(cardNumber);
+  const expectedCvcLength = detectedCardBrand === "amex" ? 4 : 3;
+
   const validateForm = () => {
     const nextErrors = {};
 
     if (method === "card") {
       const digits = cardNumber.replace(/\D/g, "");
+      const isAmex = detectCardBrand(digits) === "amex";
+      const expectedLength = isAmex ? 15 : 16;
+      const reqCvcLength = isAmex ? 4 : 3;
       if (!cardName.trim()) {
         nextErrors.cardName = "Card name is required.";
       } else if (!NAME_REGEX.test(cardName.trim())) {
         nextErrors.cardName = "Card name can only contain letters and spaces.";
       }
-      if (digits.length !== 16 || /^0+$/.test(digits)) {
-        nextErrors.cardNumber = "Enter a valid 16-digit card number.";
+      if (digits.length !== expectedLength || /^0+$/.test(digits)) {
+        nextErrors.cardNumber = isAmex
+          ? "Enter a valid 15-digit American Express card number."
+          : "Enter a valid 16-digit card number.";
       }
-      if (!/^\d{3,4}$/.test(cvc)) {
-        nextErrors.cvc = "Enter a valid 3 or 4 digit CVC.";
+      if (!new RegExp(`^\\d{${reqCvcLength}}$`).test(cvc)) {
+        nextErrors.cvc = `Enter a valid ${reqCvcLength}-digit CVC.`;
       }
       if (!isValidExpiry(expiry)) {
         nextErrors.expiry = "Enter a valid future expiry (MM/YY).";
@@ -182,6 +365,8 @@ export default function ChangePaymentMethodModal({
       }
       if (!IFSC_REGEX.test(ifscCode.trim().toUpperCase())) {
         nextErrors.ifscCode = "Enter a valid 11-character IFSC code (e.g., SBIN0001234).";
+      } else if (ifscLookupError) {
+        nextErrors.ifscCode = ifscLookupError;
       }
     }
 
@@ -196,7 +381,7 @@ export default function ChangePaymentMethodModal({
       card: {
         cardName: cardName.trim(),
         last4: cardDigits.slice(-4),
-        brand: detectCardBrand(cardDigits),
+        brand: detectedCardBrand || "visa",
         expiry,
         rememberCard,
       },
@@ -205,11 +390,12 @@ export default function ChangePaymentMethodModal({
         accountHolder: accountHolder.trim(),
         accountNumber: accountNumber.replace(/\D/g, ""),
         ifscCode: ifscCode.trim().toUpperCase(),
+        bankName: ifscBankInfo?.bank || "",
       },
     };
   };
 
-  // Step 1 -> Step 2: validate inputs and initiate verification via payoutMethodApi
+  // Step 1 -> Step 2: validate inputs and initiate verification via role-specific API
   const handleSaveAndVerify = async (e) => {
     e?.preventDefault();
     if (!validateForm()) return;
@@ -218,7 +404,7 @@ export default function ChangePaymentMethodModal({
     setStatusNote("");
     setRetryToForm(false);
     try {
-      await payoutMethodApi.initiateVerification(buildVerificationPayload());
+      await methodApi.initiateVerification(buildVerificationPayload());
 
       if (method === "card") {
         setOtp(Array(OTP_LENGTH).fill(""));
@@ -229,7 +415,7 @@ export default function ChangePaymentMethodModal({
       }
       setStep("verify");
     } catch (err) {
-      setStatusNote(err?.message || "");
+      setStatusNote(err?.data?.message || err?.data?.error || err?.message || "");
       setRetryToForm(true);
       setStep("error");
     } finally {
@@ -237,7 +423,7 @@ export default function ChangePaymentMethodModal({
     }
   };
 
-  // Step 2 -> Success/Error: confirm OTP / UPI / Bank via payoutMethodApi
+  // Step 2 -> Success/Error: confirm OTP / UPI / Bank via role-specific API
   const handleVerify = async () => {
     if (method === "card" && otp.join("").length < OTP_LENGTH) {
       setOtpError(true);
@@ -247,11 +433,10 @@ export default function ChangePaymentMethodModal({
     setBusy(true);
     setStatusNote("");
     try {
-      const result = await payoutMethodApi.verifyMethod({
+      const result = await methodApi.verifyMethod({
         ...buildVerificationPayload(),
         otpCode: otp.join(""),
         upiSecondsLeft,
-        scope,
       });
 
       if (!result.verified) {
@@ -271,15 +456,9 @@ export default function ChangePaymentMethodModal({
         ? result.message || "Payment method added and pending verification."
         : figmaSuccessMsg;
       setStatusNote(result.pendingVerification ? displaySuccessMsg : "");
-      dispatch(
-        showSnackbar({
-          message: displaySuccessMsg,
-          type: "success",
-        })
-      );
       setStep("success");
     } catch (err) {
-      setStatusNote(err?.message || "");
+      setStatusNote(err?.data?.message || err?.data?.error || err?.message || "");
       setRetryToForm(true);
       setStep("error");
     } finally {
@@ -300,7 +479,7 @@ export default function ChangePaymentMethodModal({
     setStatusNote("");
     setRetryToForm(false);
     try {
-      await payoutMethodApi.initiateVerification(buildVerificationPayload());
+      await methodApi.initiateVerification(buildVerificationPayload());
       if (method === "card") {
         setOtp(Array(OTP_LENGTH).fill(""));
         setOtpError(false);
@@ -309,7 +488,7 @@ export default function ChangePaymentMethodModal({
       }
       setStep("verify");
     } catch (err) {
-      setStatusNote(err?.message || "");
+      setStatusNote(err?.data?.message || err?.data?.error || err?.message || "");
       setRetryToForm(true);
       setStep("error");
     } finally {
@@ -445,7 +624,7 @@ export default function ChangePaymentMethodModal({
             <div className="cpm-fields">
               <TextInput
                 label="Card Name"
-                placeholder="XYZ"
+                placeholder=""
                 value={cardName}
                 error={errors.cardName}
                 required
@@ -465,39 +644,33 @@ export default function ChangePaymentMethodModal({
 />
               <TextInput
                 label="Card Number"
-                placeholder="2345 - 4567 - 8754 - 2345"
+                placeholder="0000 0000 0000 0000"
                 value={cardNumber}
                 error={errors.cardNumber}
                 required
                 inputMode="numeric"
                 rightIcon={
-                  <span className="cpm-card-brands" aria-hidden="true">
-                    <span className="cpm-brand-pill">
-                      <span className="cpm-dot-red" />
-                      <span className="cpm-dot-amber" />
-                    </span>
-                    <span className="cpm-brand-pill">
-                      <span className="cpm-dot-red" />
-                      <span className="cpm-dot-amber" />
-                    </span>
-                  </span>
+                  detectedCardBrand ? <CardBrandBadge brand={detectedCardBrand} /> : null
                 }
                 onChange={(e) => {
-                  setCardNumber(formatCardNumber(e.target.value));
-                  setErrors((p) => ({ ...p, cardNumber: "" }));
+                  const formatted = formatCardNumber(e.target.value);
+                  const nextMaxCvc = detectCardBrand(formatted) === "amex" ? 4 : 3;
+                  setCardNumber(formatted);
+                  setCvc((prev) => prev.slice(0, nextMaxCvc));
+                  setErrors((p) => ({ ...p, cardNumber: "", cvc: "" }));
                 }}
               />
               <div className="cpm-two-col">
                 <TextInput
                   label="CVC"
-                  placeholder="1234"
+                  placeholder={detectedCardBrand === "amex" ? "0000" : "000"}
                   value={cvc}
                   error={errors.cvc}
                   required
                   inputMode="numeric"
-                  maxLength={4}
+                  maxLength={expectedCvcLength}
                   onChange={(e) => {
-                    setCvc(e.target.value.replace(/\D/g, "").slice(0, 4));
+                    setCvc(e.target.value.replace(/\D/g, "").slice(0, expectedCvcLength));
                     setErrors((p) => ({ ...p, cvc: "" }));
                   }}
                 />
@@ -530,7 +703,7 @@ export default function ChangePaymentMethodModal({
             <div className="cpm-fields">
               <TextInput
                 label="Enter UPI ID"
-                placeholder="e.g., kajal@upi"
+                placeholder="username@bank"
                 value={upiId}
                 error={errors.upiId}
                 required
@@ -548,7 +721,7 @@ export default function ChangePaymentMethodModal({
             <div className="cpm-fields">
               <TextInput
                 label="Account Holder Name"
-                placeholder="e.g., Arjun Mehta"
+                placeholder=""
                 value={accountHolder}
                 error={errors.accountHolder}
                 required
@@ -568,7 +741,7 @@ export default function ChangePaymentMethodModal({
               />
               <TextInput
                 label="Account Number"
-                placeholder="e.g., 123456789012"
+                placeholder=""
                 value={accountNumber}
                 error={errors.accountNumber}
                 required
@@ -581,18 +754,34 @@ export default function ChangePaymentMethodModal({
               />
               <TextInput
                 label="IFSC Code"
-                placeholder="SBIN0001234"
+                placeholder="ABCD0123456"
                 value={ifscCode}
                 error={errors.ifscCode}
                 required
                 maxLength={11}
                 onChange={(e) => {
-                  setIfscCode(
-                    e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 11)
-                  );
+                  const nextIfsc = e.target.value
+                    .toUpperCase()
+                    .replace(/[^A-Z0-9]/g, "")
+                    .slice(0, 11);
+                  setIfscCode(nextIfsc);
+                  setIfscLookupError("");
+                  if (!IFSC_REGEX.test(nextIfsc)) {
+                    setIfscBankInfo(null);
+                  }
                   setErrors((p) => ({ ...p, ifscCode: "" }));
                 }}
               />
+              {ifscLookupLoading && !errors.ifscCode && (
+                <p className="cpm-helper-text">Verifying IFSC code...</p>
+              )}
+              {!ifscLookupLoading && ifscBankInfo?.bank && !errors.ifscCode && (
+                <p className="cpm-helper-text cpm-ifsc-bank-info">
+                  {ifscBankInfo.branch
+                    ? `${ifscBankInfo.bank} · ${ifscBankInfo.branch}`
+                    : ifscBankInfo.bank}
+                </p>
+              )}
             </div>
           )}
         </form>

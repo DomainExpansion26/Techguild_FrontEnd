@@ -1,7 +1,7 @@
 /* Client Finance — matches Finance Overview mock.
    Font sizes follow the FONT_SIZES scale (src/constants/sizes.js):
    2XS 10px · XS 11px · SM 12px · BASE 13px · MD 14px · LG 15px · 3XL 20px · 4XL 24px.
-   Icon sizes come from ICON_SIZES via Payouts.jsx imports. */
+   Icon sizes come from ICON_SIZES via Payments.jsx imports. */
 .client-finance-workspace {
   gap: 12px;
   min-height: 0;
