@@ -56,10 +56,14 @@ export default function Navbar({ items, userRole, activeSettingsTab, onSelectSet
   const isFinancePath =
     currentPath === "/client-finance" ||
     currentPath.startsWith("/client-finance/") ||
+    currentPath === "/client-payments" ||
+    currentPath.startsWith("/client-payments/") ||
     currentPath === "/client-payouts" ||
     currentPath.startsWith("/client-payouts/") ||
     currentPath === "/client/finance" ||
     currentPath.startsWith("/client/finance/") ||
+    currentPath === "/client/payments" ||
+    currentPath.startsWith("/client/payments/") ||
     currentPath === "/client/payouts" ||
     currentPath.startsWith("/client/payouts/") ||
     currentPath === "/finance" ||
