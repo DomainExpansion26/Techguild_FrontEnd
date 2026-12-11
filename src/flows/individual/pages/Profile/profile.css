@@ -1,6 +1,13 @@
 /* 25-11-2026 */
 /* 9-11-2026 */
 /* [TechGuild Update: 21-09-2026] Individual wizard styling, button actions & bottom scroll clearance */
+/* Updated: Review Summary Card horizontal alignment */
+/* [TechGuild Update: 11-12-2026] Dashboard and Profile Appearance */
+
+/* =========================================
+   ANIMATIONS
+   ========================================= */
+
 @keyframes fadeInProfile {
   from {
     opacity: 0;
@@ -11,20 +18,25 @@
   }
 }
 
+/* =========================================
+   INDIVIDUAL PROFILE MAIN LAYOUT
+   ========================================= */
+
 .individual-profile-page {
+
   .profile-page-wrapper {
-    flex: 1;
+    flex: 1 1 auto;
     min-height: 0;
     display: flex;
     flex-direction: column;
     width: 100%;
     height: 100%;
-    overflow: visible;
+    overflow: hidden;
     padding: 0;
   }
 
   .profile-main-card {
-    flex: 1;
+    flex: 1 1 auto;
     min-height: 0;
     height: 100%;
     width: 100%;
@@ -63,24 +75,25 @@
     transform: none !important;
   }
 
+  /* =========================================
+     PROFILE FORM INNER CONTENT
+     ========================================= */
+
   .profile-card-inner {
-    padding: 30px clamp(16px, 2vw, 36px) 30px clamp(16px, 2vw, 36px) !important;
+    padding: 30px clamp(16px, 2vw, 36px) !important;
     display: flex;
     flex-direction: column;
-    flex: 1;
+    flex: 1 1 auto;
     min-height: 0;
     height: 100%;
     overflow-y: auto !important;
     overflow-x: hidden !important;
     scrollbar-width: none !important;
-    /* Firefox */
     -ms-overflow-style: none !important;
-    /* IE and Edge */
   }
 
   .profile-card-inner::-webkit-scrollbar {
     display: none !important;
-    /* Chrome, Safari, Opera */
     width: 0 !important;
     height: 0 !important;
   }
@@ -140,7 +153,7 @@
   }
 
   .profile-step-form {
-    flex: 1;
+    flex: 1 1 auto;
     min-height: 0;
     display: flex;
     flex-direction: column;
@@ -173,6 +186,10 @@
     margin: 0;
     line-height: 1.2;
   }
+
+  /* =========================================
+     FORM FIELDS
+     ========================================= */
 
   .profile-field-group,
   .profile-step-form .text-input-group {
@@ -221,9 +238,13 @@
   .upload-icon-right {
     color: #111827;
     flex-shrink: 0;
-    width: clamp(15px, 1.0vw, 20px) !important;
-    height: clamp(15px, 1.0vw, 20px) !important;
+    width: clamp(15px, 1vw, 20px) !important;
+    height: clamp(15px, 1vw, 20px) !important;
   }
+
+  /* =========================================
+     BIO TEXTAREA
+     ========================================= */
 
   .bio-textarea-wrapper {
     position: relative;
@@ -292,6 +313,10 @@
     line-height: 1.2;
   }
 
+  /* =========================================
+     UPLOAD BUTTON
+     ========================================= */
+
   .upload-btn-wrapper {
     display: flex;
     align-items: center;
@@ -337,6 +362,10 @@
     background-color: #092c85 !important;
     background: #092c85 !important;
   }
+
+  /* =========================================
+     CUSTOM DROPDOWN
+     ========================================= */
 
   .custom-dropdown-container {
     width: 100%;
@@ -396,8 +425,8 @@
     color: #111827;
     pointer-events: none;
     z-index: 1;
-    width: clamp(15px, 1.0vw, 18px) !important;
-    height: clamp(15px, 1.0vw, 18px) !important;
+    width: clamp(15px, 1vw, 18px) !important;
+    height: clamp(15px, 1vw, 18px) !important;
   }
 
   .field-error {
@@ -411,6 +440,10 @@
   .dropdown-error {
     border-color: #dc2626 !important;
   }
+
+  /* =========================================
+     FORM ACTION BUTTONS
+     ========================================= */
 
   .profile-form-actions {
     display: flex;
@@ -436,6 +469,10 @@
     margin: 0;
   }
 
+  /* =========================================
+     REVIEW SUMMARY CARD
+     ========================================= */
+
   .review-summary-card {
     border: 1.2px solid #e5e7eb;
     border-radius: 10px !important;
@@ -450,6 +487,10 @@
     background: #ffffff;
     transition: all 0.2s ease;
     box-sizing: border-box;
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: space-between !important;
+    align-items: center !important;
   }
 
   .review-summary-card:hover {
@@ -460,6 +501,7 @@
     font-size: clamp(12.5px, 0.85vw, 16px);
     font-weight: 700;
     color: #111827;
+    margin: 0;
   }
 
   .review-edit-btn {
@@ -469,11 +511,17 @@
     cursor: pointer;
     user-select: none;
     transition: opacity 0.2s ease;
+    margin-left: auto;
+    white-space: nowrap;
   }
 
   .review-edit-btn:hover {
     opacity: 0.85;
   }
+
+  /* =========================================
+     COMPLETION SCREEN
+     ========================================= */
 
   .completion-screen-wrapper {
     padding: clamp(8px, 0.8vh, 16px) clamp(16px, 1.5vw, 32px);
@@ -626,6 +674,10 @@
     background-color: #092c85;
   }
 
+  /* =========================================
+     RESPONSIVE FORM STYLES
+     ========================================= */
+
   @media (max-width: 991px) {
     .stepper-label {
       font-size: clamp(10px, 1.2vw, 13px) !important;
@@ -664,7 +716,8 @@
   @media (max-width: 767px) {
     .profile-page-wrapper {
       height: auto;
-      overflow: auto;
+      min-height: 0;
+      overflow-y: auto;
     }
 
     .profile-card-inner {
@@ -703,11 +756,12 @@
   }
 
   /* =========================================
-   VERTICAL HEIGHT RESPONSIVENESS (max-height)
-   ========================================= */
+     VERTICAL HEIGHT RESPONSIVENESS
+     ========================================= */
+
   @media (max-height: 800px) {
     .profile-card-inner {
-      padding: 30px clamp(16px, 2vw, 32px) 30px clamp(16px, 2vw, 32px) !important;
+      padding: 30px clamp(16px, 2vw, 32px) !important;
     }
 
     .profile-header-section {
@@ -729,12 +783,12 @@
     }
   }
 
-  /* ==============================================================================
-   PROFILE WELCOME / INTRO SCREEN (Landing View)
-   ============================================================================== */
+  /* =========================================
+     PROFILE WELCOME / INTRO SCREEN
+     ========================================= */
 
   .profile-welcome-wrapper {
-    flex: 1;
+    flex: 1 1 auto;
     min-height: 0;
     height: 100%;
     width: 100%;
@@ -743,9 +797,7 @@
     overflow-y: auto !important;
     overflow-x: hidden !important;
     scrollbar-width: none !important;
-    /* Firefox */
     -ms-overflow-style: none !important;
-    /* IE and Edge */
   }
 
   .profile-welcome-wrapper::-webkit-scrollbar {
@@ -757,29 +809,36 @@
   .profile-welcome-container {
     display: flex;
     flex-direction: column;
+    flex: 1 0 auto;
     width: 100%;
+    min-height: 100%;
     padding: 0;
     gap: 24px;
     animation: fadeInProfile 0.3s ease-out;
+    box-sizing: border-box;
   }
 
+  /* =========================================
+     HERO BANNER CARD
+     ========================================= */
 
-  /* 1. Hero Banner Card */
   .profile-welcome-hero-card {
-    background: rgba(255, 255, 255, 0.85) !important;
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border: 1px solid rgba(255, 255, 255, 0.95) !important;
+    background: #ffffff !important;
+    border: 1.5px solid #e5e7eb !important;
     border-radius: 10px !important;
     padding: 40px 24px !important;
     display: flex !important;
+    flex: 1 0 auto !important;
+    min-height: 420px;
     flex-direction: column !important;
     align-items: center !important;
+    justify-content: center !important;
     text-align: center !important;
     --tg-card-shadow: none !important;
     box-shadow: none !important;
     position: relative;
     overflow: hidden;
+    box-sizing: border-box !important;
   }
 
   .profile-welcome-hero-card::before {
@@ -790,7 +849,11 @@
     transform: translateX(-50%);
     width: 60%;
     height: 100%;
-    background: radial-gradient(circle, rgba(16, 60, 164, 0.06) 0%, rgba(255, 255, 255, 0) 70%);
+    background: radial-gradient(
+      circle,
+      rgba(16, 60, 164, 0.06) 0%,
+      rgba(255, 255, 255, 0) 70%
+    );
     pointer-events: none;
   }
 
@@ -876,7 +939,10 @@
     font-weight: 500;
   }
 
-  /* 2. Section: Why complete your profile? */
+  /* =========================================
+     BENEFITS SECTION
+     ========================================= */
+
   .profile-welcome-section {
     display: flex;
     flex-direction: column;
@@ -901,10 +967,8 @@
   }
 
   .profile-benefit-card {
-    background: rgba(255, 255, 255, 0.85) !important;
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.95) !important;
+    background: #ffffff !important;
+    border: 1.5px solid #e5e7eb !important;
     border-radius: 10px !important;
     padding: 16px 22px !important;
     display: flex !important;
@@ -920,7 +984,7 @@
     transform: none !important;
     --tg-card-shadow: none !important;
     box-shadow: none !important;
-    border-color: rgba(255, 255, 255, 0.95) !important;
+    border-color: #e5e7eb !important;
   }
 
   .profile-benefit-title {
@@ -937,12 +1001,13 @@
     margin: 0;
   }
 
-  /* 3. Section: Profile setup in 4 simple steps */
+  /* =========================================
+     PROFILE SETUP STEPS
+     ========================================= */
+
   .profile-steps-container-card {
-    background: rgba(255, 255, 255, 0.85) !important;
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.95) !important;
+    background: #ffffff !important;
+    border: 1.5px solid #e5e7eb !important;
     border-radius: 10px !important;
     padding: 36px 28px !important;
     --tg-card-shadow: none !important;
@@ -1032,7 +1097,10 @@
     margin: 0;
   }
 
-  /* 4. Footer Note */
+  /* =========================================
+     WELCOME FOOTER
+     ========================================= */
+
   .profile-welcome-footer-note {
     display: flex;
     align-items: center;
@@ -1046,43 +1114,10 @@
     line-height: 1.2;
   }
 
-  @media (max-width: 768px) {
-    .profile-setup-stepper-row {
-      grid-template-columns: 1fr;
-      gap: 28px;
-    }
+  /* =========================================
+     TAG INPUT & SUGGESTIONS
+     ========================================= */
 
-    .profile-step-connector-line {
-      display: none;
-    }
-
-    .profile-step-column {
-      align-items: flex-start;
-      text-align: left;
-      flex-direction: row;
-      gap: 16px;
-    }
-
-    .profile-step-number-container {
-      width: auto;
-      margin-bottom: 0;
-    }
-
-    .profile-step-info {
-      max-width: 100%;
-    }
-
-    .profile-welcome-container {
-      padding: 0;
-      gap: 20px;
-    }
-
-    .profile-welcome-hero-card {
-      padding: 28px 16px !important;
-    }
-  }
-
-  /* Tag Input & Suggestions System */
   .profile-tag-input-box {
     min-height: 50px;
     border: 1.2px solid #e5e7eb;
@@ -1175,7 +1210,6 @@
     font-weight: 400;
   }
 
-  /* Autocomplete suggestions dropdown */
   .profile-suggestions-dropdown {
     position: absolute;
     top: calc(100% + 6px);
@@ -1184,7 +1218,8 @@
     background: #ffffff;
     border: 1.2px solid #e5e7eb;
     border-radius: 10px;
-    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1),
+      0 8px 10px -6px rgba(0, 0, 0, 0.05);
     max-height: 220px;
     overflow-y: auto;
     z-index: 1000;
@@ -1209,7 +1244,10 @@
     font-weight: 500;
   }
 
-  /* Suggested Skills based on role section */
+  /* =========================================
+     SUGGESTED SKILLS
+     ========================================= */
+
   .profile-suggested-skills-wrapper {
     margin-top: 10px;
     margin-bottom: 6px;
@@ -1266,4 +1304,625 @@
     font-weight: 600;
     line-height: 1;
   }
+
+  /* =========================================
+     CARD APPEARANCE UPDATE
+     ========================================= */
+
+  .profile-main-card,
+  .profile-welcome-hero-card,
+  .profile-benefit-card,
+  .profile-steps-container-card {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    border: 1.5px solid #e5e7eb !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border-radius: 10px !important;
+    box-sizing: border-box;
+  }
+
+  .profile-main-card:hover,
+  .profile-welcome-hero-card:hover,
+  .profile-benefit-card:hover,
+  .profile-steps-container-card:hover {
+    background: #ffffff !important;
+    border-color: #e5e7eb !important;
+    transform: none !important;
+    box-shadow: none !important;
+  }
+
+  /* =========================================
+     WELCOME HERO - FILL AVAILABLE HEIGHT
+     ========================================= */
+
+  .profile-welcome-wrapper {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    height: 100% !important;
+    width: 100% !important;
+  }
+
+  .profile-welcome-container {
+    flex: 1 0 auto !important;
+    width: 100% !important;
+    min-height: 100% !important;
+  }
+
+  .profile-welcome-hero-card {
+    flex: 1 0 auto !important;
+    width: 100% !important;
+    min-height: 420px !important;
+    height: auto !important;
+    max-height: none !important;
+    padding: 40px 24px !important;
+    box-sizing: border-box !important;
+  }
+
+  /* =========================================
+     MOBILE RESPONSIVENESS
+     ========================================= */
+
+  @media (max-width: 768px) {
+
+    .profile-setup-stepper-row {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+
+    .profile-step-connector-line {
+      display: none;
+    }
+
+    .profile-step-column {
+      align-items: flex-start;
+      text-align: left;
+      flex-direction: row;
+      gap: 16px;
+    }
+
+    .profile-step-number-container {
+      width: auto;
+      margin-bottom: 0;
+    }
+
+    .profile-step-info {
+      max-width: 100%;
+    }
+
+    .profile-welcome-container {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      min-height: 100%;
+      padding: 0;
+      gap: 24px;
+      box-sizing: border-box;
+    }
+
+    .profile-welcome-hero-card {
+      min-height: 360px !important;
+      height: auto !important;
+      flex: 1 0 auto !important;
+      padding: 40px 20px !important;
+      justify-content: center !important;
+    }
+
+    .profile-steps-container-card {
+      padding: 28px 20px !important;
+    }
+  }
 }
+
+/* =====================================================
+   PROFILE WELCOME / INTRO SCREEN
+   ===================================================== */
+
+.individual-profile-page .profile-welcome-wrapper {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.individual-profile-page .profile-welcome-wrapper::-webkit-scrollbar {
+  display: none;
+}
+
+.individual-profile-page .profile-welcome-container {
+  flex: 1 0 auto;
+  min-height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 0;
+  animation: fadeInProfile 0.3s ease-out;
+}
+
+/* Hero card fills available workspace height */
+.individual-profile-page .profile-welcome-hero-card {
+  flex: 1 0 auto !important;
+  width: 100% !important;
+  min-height: 0 !important;
+  height: auto !important;
+  max-height: none !important;
+
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  padding: 40px 24px !important;
+
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  border: 1.5px solid #e5e7eb !important;
+  border-radius: 10px !important;
+
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+
+  --tg-card-shadow: none !important;
+  box-shadow: none !important;
+  transform: none !important;
+
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.individual-profile-page .profile-welcome-hero-card:hover {
+  background: #ffffff !important;
+  border-color: #e5e7eb !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+/* Hero background decoration */
+.individual-profile-page .profile-welcome-hero-card::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60%;
+  height: 100%;
+  background: radial-gradient(
+    circle,
+    rgba(16, 60, 164, 0.06) 0%,
+    rgba(255, 255, 255, 0) 70%
+  );
+  pointer-events: none;
+}
+
+/* Hero illustration */
+.individual-profile-page .profile-hero-illustration-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+
+.individual-profile-page .profile-hero-icon-container {
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  background-color: #e9f0ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Hero heading */
+.individual-profile-page .profile-welcome-hero-title {
+  font-size: clamp(26px, 2.2vw, 34px);
+  font-weight: 700;
+  color: #0f172a;
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+  line-height: 1.25;
+}
+
+.individual-profile-page .profile-welcome-highlight {
+  color: #103ca4;
+}
+
+/* Hero subtitle */
+.individual-profile-page .profile-welcome-hero-subtitle {
+  font-size: clamp(14px, 1.05vw, 15.5px);
+  color: #64748b;
+  max-width: 580px;
+  line-height: 1.55;
+  margin-bottom: 28px;
+}
+
+/* CTA button */
+.individual-profile-page .profile-welcome-cta-btn {
+  background: #103ca4 !important;
+  color: #ffffff !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  width: 290px !important;
+  max-width: 100% !important;
+  height: 50px !important;
+  padding: 0 16px !important;
+  border-radius: 8px !important;
+  border: none !important;
+  cursor: pointer;
+  box-shadow: none !important;
+  transition: background-color 0.2s ease !important;
+  margin-bottom: 16px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transform: none !important;
+  box-sizing: border-box !important;
+}
+
+.individual-profile-page .profile-welcome-cta-btn:hover {
+  background: #0c3188 !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+.individual-profile-page .profile-welcome-cta-btn:active {
+  background: #092363 !important;
+}
+
+/* Security badge */
+.individual-profile-page .profile-welcome-security-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-size: 13px;
+  color: #64748b;
+  font-weight: 500;
+}
+
+/* Benefits section */
+.individual-profile-page .profile-welcome-section {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+}
+
+.individual-profile-page .profile-welcome-section-title {
+  font-size: 19px;
+  font-weight: 700;
+  color: #0f172a;
+  letter-spacing: -0.01em;
+  margin: 0;
+  padding-left: 2px;
+}
+
+.individual-profile-page .profile-benefits-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+.individual-profile-page .profile-benefit-card {
+  background: #ffffff !important;
+  border: 1.5px solid #e5e7eb !important;
+  border-radius: 10px !important;
+  padding: 16px 22px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 4px !important;
+  --tg-card-shadow: none !important;
+  box-shadow: none !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+.individual-profile-page .profile-benefit-card:hover {
+  transform: none !important;
+  box-shadow: none !important;
+  border-color: #e5e7eb !important;
+}
+
+.individual-profile-page .profile-benefit-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0;
+}
+
+.individual-profile-page .profile-benefit-desc {
+  font-size: 13.5px;
+  color: #64748b;
+  line-height: 1.45;
+  margin: 0;
+}
+
+/* Setup steps card */
+.individual-profile-page .profile-steps-container-card {
+  background: #ffffff !important;
+  border: 1.5px solid #e5e7eb !important;
+  border-radius: 10px !important;
+  padding: 36px 28px !important;
+  --tg-card-shadow: none !important;
+  box-shadow: none !important;
+  width: 100%;
+}
+
+.individual-profile-page .profile-setup-stepper-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  position: relative;
+  width: 100%;
+}
+
+.individual-profile-page .profile-step-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+.individual-profile-page .profile-step-number-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+.individual-profile-page .profile-step-number-circle {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #edf4ff !important;
+  border: 1.5px solid #bfdbfe !important;
+  color: #103ca4 !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  box-shadow: none !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+.individual-profile-page .profile-step-connector-line {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 0;
+  border-top: 1.5px dashed #bfdbfe !important;
+  z-index: 1;
+  transform: translateY(-50%);
+}
+
+.individual-profile-page .profile-step-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 200px;
+}
+
+.individual-profile-page .profile-step-item-title {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0;
+}
+
+.individual-profile-page .profile-step-item-desc {
+  font-size: 12.5px;
+  color: #64748b;
+  line-height: 1.45;
+  margin: 0;
+}
+
+/* Footer */
+.individual-profile-page .profile-welcome-footer-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #64748b;
+  margin-top: 8px;
+  margin-bottom: 0;
+  padding-bottom: 0;
+  line-height: 1.2;
+}
+
+/* Mobile welcome screen */
+@media (max-width: 767px) {
+  .individual-profile-page .profile-welcome-wrapper {
+    min-height: 0;
+    height: auto;
+    overflow-y: visible;
+  }
+
+  .individual-profile-page .profile-welcome-container {
+    min-height: 0;
+  }
+
+  .individual-profile-page .profile-welcome-hero-card {
+    flex: 0 0 auto !important;
+    min-height: 360px !important;
+    height: auto !important;
+    padding: 40px 20px !important;
+  }
+
+  .individual-profile-page .profile-setup-stepper-row {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .individual-profile-page .profile-step-connector-line {
+    display: none;
+  }
+
+  .individual-profile-page .profile-step-column {
+    align-items: flex-start;
+    text-align: left;
+    flex-direction: row;
+    gap: 16px;
+  }
+
+  .individual-profile-page .profile-step-number-container {
+    width: auto;
+    margin-bottom: 0;
+  }
+
+  .individual-profile-page .profile-step-info {
+    max-width: 100%;
+  }
+}
+/* Fix: Individual Profile Welcome Screen Height */
+
+.individual-profile-page {
+  .main-workspace {
+    min-height: 0;
+  }
+
+  .profile-welcome-wrapper {
+    flex: 1 1 0;
+    min-height: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  .profile-welcome-container {
+    flex: 1 0 auto;
+    min-height: 100%;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .profile-welcome-hero-card {
+    flex: 1 0 355px;
+    min-height: 355px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+}
+
+@media (max-width: 768px) {
+  .individual-profile-page {
+    .profile-welcome-wrapper {
+      overflow-y: auto;
+    }
+
+    .profile-welcome-container {
+      min-height: auto;
+    }
+
+    .profile-welcome-hero-card {
+      flex: 0 0 auto;
+      min-height: 350px;
+    }
+  }
+}
+
+/* =========================================
+   FINAL FIX: WELCOME HERO HEIGHT
+   ========================================= */
+
+.individual-profile-page .main-workspace {
+  min-height: 0;
+  min-width: 0;
+}
+
+.individual-profile-page .profile-welcome-wrapper {
+  flex: 1 1 0 !important;
+  min-height: 0 !important;
+  min-width: 0;
+  height: auto !important;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.individual-profile-page .profile-welcome-wrapper::-webkit-scrollbar {
+  display: none;
+}
+
+.individual-profile-page .profile-welcome-container {
+  flex: 0 0 100% !important;
+  min-height: 100% !important;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  box-sizing: border-box;
+}
+
+/* Hero fills the available welcome-screen height */
+.individual-profile-page .profile-welcome-hero-card {
+  flex: 0 0 100% !important;
+  min-height: 100% !important;
+  height: auto !important;
+  max-height: none !important;
+  width: 100% !important;
+
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  padding: 40px 24px !important;
+  box-sizing: border-box !important;
+
+  background: #ffffff !important;
+  border: 1.5px solid #e5e7eb !important;
+  border-radius: 10px !important;
+
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+  .individual-profile-page .profile-welcome-wrapper {
+    min-height: 0 !important;
+    height: auto !important;
+    overflow-y: auto !important;
+  }
+
+  .individual-profile-page .profile-welcome-container {
+    flex: 0 0 auto !important;
+    min-height: 0 !important;
+  }
+
+  .individual-profile-page .profile-welcome-hero-card {
+    flex: 0 0 auto !important;
+    min-height: 360px !important;
+    height: auto !important;
+    padding: 40px 20px !important;
+  }
+}
+
+/* =========================================
+   END OF INDIVIDUAL PROFILE STYLES
+   ========================================= */

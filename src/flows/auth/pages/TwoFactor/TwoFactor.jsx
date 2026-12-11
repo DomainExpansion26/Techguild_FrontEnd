@@ -1,11 +1,13 @@
+
 // 17-11-2026
 // [TechGuild Update: 30-09-2026] Bg uses existing img1.png + prefetch before dashboard navigation (no visual change).
+// [TechGuild Update: 10-12-2026] Normalize role after 2FA and route Individual users to dashboard.
+
 import { useCallback, useEffect, useReducer } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { BrandLogo, OtpInput, PrimaryButton } from "@/Components";
 import { Check } from "@/Components/icons";
-import { twoFaApi } from "@/services/api";
-import { profileApi } from "@/services/api";
+import { twoFaApi, profileApi } from "@/services/api";
 import { useAuth } from "@/context/AuthContext";
 import { useDispatch } from "react-redux";
 import { showSnackbar } from "@/store";
@@ -54,10 +56,23 @@ function reducer(state, action) {
         error: false,
         errorMessage: "",
       };
+
     case "SET_CODE":
-      return { ...state, code: action.code, error: false, errorMessage: "" };
+      return {
+        ...state,
+        code: action.code,
+        error: false,
+        errorMessage: "",
+      };
+
     case "SUBMIT_START":
-      return { ...state, loading: true, error: false, errorMessage: "" };
+      return {
+        ...state,
+        loading: true,
+        error: false,
+        errorMessage: "",
+      };
+
     case "SUBMIT_ERROR":
       return {
         ...state,
@@ -66,8 +81,13 @@ function reducer(state, action) {
         errorMessage: action.message,
         code: Array(state.code.length).fill(""),
       };
+
     case "SUBMIT_END":
-      return { ...state, loading: false };
+      return {
+        ...state,
+        loading: false,
+      };
+
     default:
       return state;
   }
@@ -80,13 +100,22 @@ function readChallenge(locationState) {
         email: locationState.email ?? "",
       }
     : null;
+
   if (fromState) return fromState;
+
   try {
     const raw = sessionStorage.getItem(CHALLENGE_KEY);
+
     if (!raw) return null;
+
     const parsed = JSON.parse(raw);
+
     if (!parsed?.temporaryToken) return null;
-    return { temporaryToken: parsed.temporaryToken, email: parsed.email ?? "" };
+
+    return {
+      temporaryToken: parsed.temporaryToken,
+      email: parsed.email ?? "",
+    };
   } catch {
     return null;
   }
@@ -94,6 +123,7 @@ function readChallenge(locationState) {
 
 function deriveDisplayName(cleanEmail) {
   if (!cleanEmail) return "there";
+
   return cleanEmail
     .split("@")[0]
     .replace(/[._-]+/g, " ")
@@ -103,44 +133,62 @@ function deriveDisplayName(cleanEmail) {
 function decodeJwtPayload(token) {
   try {
     if (!token || typeof token !== "string") return null;
+
     const parts = token.split(".");
+
     if (parts.length !== 3) return null;
+
     const base64 = parts[1].replace(/-/g, "+").replace(/_/g, "/");
+
     const json = decodeURIComponent(
       atob(base64)
         .split("")
-        .map((c) => "%" + ("00" + c.charCodeAt(0).toString(16)).slice(-2))
+        .map(
+          (c) =>
+            "%" + ("00" + c.charCodeAt(0).toString(16)).slice(-2)
+        )
         .join("")
     );
+
     return JSON.parse(json);
   } catch {
     return null;
   }
 }
 
-// Login-time 2FA challenge (Figma "for 6- digit code" / "for 8 digit code").
-// Reached from Login when the backend answers with requires_2fa /
-// temporary_token. Authenticator mode takes a 6-digit TOTP; recovery mode
-// takes the exact 9-char backup code (e.g. "Zpp_-Sf2s" — mixed case, may
-// contain "_" and "-") across 9 boxes with NO transforms: the dash is
-// data, not a separator, so nothing is uppercased, stripped, or inserted.
+// Login-time 2FA challenge.
+// Authenticator mode takes a 6-digit TOTP.
+// Recovery mode takes the exact 9-character backup code.
+// Recovery codes preserve their original case, "_" and "-".
 export default function TwoFactor() {
   const dispatch = useDispatch();
   const STRINGS = APP_STRINGS.AUTH.TWO_FACTOR;
+
   const navigate = useNavigate();
   const location = useLocation();
-  const redirectFrom = location.state?.from ?? readPendingRedirect();
+
+  const redirectFrom =
+    location.state?.from ?? readPendingRedirect();
+
   const { login } = useAuth();
 
   const [state, stateDispatch] = useReducer(reducer, initialState);
-  const { mode, code, error, errorMessage, loading } = state;
+
+  const {
+    mode,
+    code,
+    error,
+    errorMessage,
+    loading,
+  } = state;
 
   const challenge = readChallenge(location.state);
+
   const isRecovery = mode === MODES.RECOVERY;
+
   const codeLength = isRecovery ? RECOVERY : AUTHENTICATOR;
 
-  // A challenge token is required — without one this page cannot verify
-  // anything, so bounce back to login instead of rendering a dead form.
+  // A challenge token is required to verify the code.
   useEffect(() => {
     if (!challenge) {
       dispatch(
@@ -149,29 +197,44 @@ export default function TwoFactor() {
           type: "error",
         })
       );
+
       navigate(AUTH_ROUTES.LOGIN, { replace: true });
     }
+
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const fail = useCallback(
     (message) => {
-      stateDispatch({ type: "SUBMIT_ERROR", message });
-      dispatch(showSnackbar({ message, type: "error" }));
+      stateDispatch({
+        type: "SUBMIT_ERROR",
+        message,
+      });
+
+      dispatch(
+        showSnackbar({
+          message,
+          type: "error",
+        })
+      );
     },
     [dispatch]
   );
 
   const handleVerify = useCallback(async () => {
     if (!challenge) return;
+
     const joined = code.join("");
+
     if (joined.length !== codeLength) {
       fail(FORM_ERRORS.AUTH.TWO_FA_INCOMPLETE);
       return;
     }
 
     stateDispatch({ type: "SUBMIT_START" });
+
     try {
+      // Verify authenticator or recovery code.
       const response =
         mode === MODES.RECOVERY
           ? await twoFaApi.verifyRecoveryCode({
@@ -183,6 +246,7 @@ export default function TwoFactor() {
               code: joined,
             });
 
+      // Extract authentication token.
       const token =
         response?.access_token ??
         response?.token ??
@@ -190,9 +254,13 @@ export default function TwoFactor() {
         response?.data?.token;
 
       if (!token) {
-        throw new Error(response?.message || "Verification failed: no session returned.");
+        throw new Error(
+          response?.message ||
+            "Verification failed: no session returned."
+        );
       }
 
+      // Resolve email.
       const cleanEmail = (
         challenge.email ||
         response?.user?.email ||
@@ -203,12 +271,13 @@ export default function TwoFactor() {
         .trim()
         .toLowerCase();
 
+      // Resolve display name.
       const resolvedName =
         response?.user?.name ??
         response?.data?.user?.name ??
         deriveDisplayName(cleanEmail);
 
-      // Resolve role without defaulting to any role
+      // Resolve role from API response.
       let role =
         response?.user?.account_type ||
         response?.account_type ||
@@ -218,37 +287,53 @@ export default function TwoFactor() {
         response?.data?.user?.role ||
         null;
 
+      // If role is missing, try JWT payload.
       if (!role) {
         const jwtPayload = decodeJwtPayload(token);
+
         const jwtRole =
           jwtPayload?.account_type ||
           jwtPayload?.role ||
           jwtPayload?.user?.account_type ||
           jwtPayload?.user?.role;
-        if (jwtRole && typeof jwtRole === "string" && jwtRole.trim()) {
+
+        if (
+          jwtRole &&
+          typeof jwtRole === "string" &&
+          jwtRole.trim()
+        ) {
           role = jwtRole.trim().toLowerCase();
         }
       }
 
+      // If role is still missing, try points API.
       if (!role) {
         try {
           const pointsRes = await profileApi.getPoints({ token });
+
           const resType =
             pointsRes?.account_type ||
             pointsRes?.data?.account_type ||
             pointsRes?.role ||
             pointsRes?.data?.role;
-          if (resType && typeof resType === "string" && resType.trim()) {
+
+          if (
+            resType &&
+            typeof resType === "string" &&
+            resType.trim()
+          ) {
             role = resType.trim().toLowerCase();
           }
         } catch {
-          // Proceed to profile probe
+          // Proceed to profile probe.
         }
       }
 
+      // If role is still missing, try profile API.
       if (!role) {
         try {
           const profileRes = await profileApi.getProfile({ token });
+
           const resType =
             profileRes?.account_type ||
             profileRes?.data?.account_type ||
@@ -258,39 +343,62 @@ export default function TwoFactor() {
             profileRes?.user?.role ||
             profileRes?.data?.user?.account_type ||
             profileRes?.data?.user?.role ||
-            (profileRes?.client || profileRes?.data?.client ? ROLES.CLIENT : null) ||
-            (profileRes?.agency || profileRes?.data?.agency ? ROLES.AGENCY : null) ||
-            (profileRes?.individual || profileRes?.data?.individual ? ROLES.INDIVIDUAL : null);
-          if (resType && typeof resType === "string" && resType.trim()) {
+            (profileRes?.client || profileRes?.data?.client
+              ? ROLES.CLIENT
+              : null) ||
+            (profileRes?.agency || profileRes?.data?.agency
+              ? ROLES.AGENCY
+              : null) ||
+            (profileRes?.individual ||
+            profileRes?.data?.individual
+              ? ROLES.INDIVIDUAL
+              : null);
+
+          if (
+            resType &&
+            typeof resType === "string" &&
+            resType.trim()
+          ) {
             role = resType.trim().toLowerCase();
           }
         } catch {
-          // Account type not yet selected or unreachable
+          // Account type may not yet be selected.
         }
       }
 
+      // Normalize role before storing and navigating.
+      const normalizedRole =
+        typeof role === "string"
+          ? role.trim().toLowerCase()
+          : null;
+
+      // Extract refresh token and expiry.
       const refreshToken =
         response?.refresh_token ||
         response?.data?.refresh_token ||
         null;
+
       const expiresIn =
         response?.expires_in ||
         response?.data?.expires_in ||
         null;
 
+      // Complete authentication.
       await login(
         {
           email: cleanEmail,
           name: resolvedName,
-          role: role || null,
+          role: normalizedRole,
           avatar: resolvedName.charAt(0).toUpperCase(),
           two_factor_enabled: true,
         },
         token,
-        role || null,
+        normalizedRole,
         refreshToken,
         expiresIn
       );
+
+      // Remove completed 2FA challenge.
       sessionStorage.removeItem(CHALLENGE_KEY);
 
       dispatch(
@@ -300,21 +408,49 @@ export default function TwoFactor() {
         })
       );
 
-      if (!role) {
-        navigate("/account-type", { replace: true, state: { email: cleanEmail } });
-      } else {
-        prefetchPostLogin(role);
-        navigate(resolvePostLoginPath(role, redirectFrom), { replace: true });
+      // Navigate after successful authentication.
+      if (!normalizedRole) {
         clearPendingRedirect();
+
+        navigate("/account-type", {
+          replace: true,
+          state: { email: cleanEmail },
+        });
+
+        return;
       }
+
+      // Individual users should land on their dashboard.
+      // Other roles use the shared post-login route resolver.
+      const destination =
+        normalizedRole === ROLES.INDIVIDUAL
+          ? "/dashboard"
+          : resolvePostLoginPath(normalizedRole, redirectFrom);
+
+      prefetchPostLogin(normalizedRole);
+
+      navigate(destination, { replace: true });
+
+      clearPendingRedirect();
     } catch (err) {
       fail(err?.message || FORM_ERRORS.AUTH.TWO_FA_FAILED);
     } finally {
       stateDispatch({ type: "SUBMIT_END" });
     }
-  }, [challenge, code, codeLength, mode, login, navigate, dispatch, fail, redirectFrom]);
+  }, [
+    challenge,
+    code,
+    codeLength,
+    mode,
+    login,
+    navigate,
+    dispatch,
+    fail,
+    redirectFrom,
+  ]);
 
-  const canSubmit = code.join("").length === codeLength && !loading;
+  const canSubmit =
+    code.join("").length === codeLength && !loading;
 
   if (!challenge) return null;
 
@@ -335,6 +471,7 @@ export default function TwoFactor() {
           <h2 id="twofa-title" className="twofa-title">
             {STRINGS.TITLE}
           </h2>
+
           <p className="twofa-subtitle">
             {mode === MODES.RECOVERY
               ? STRINGS.SUBTITLE_RECOVERY
@@ -342,22 +479,33 @@ export default function TwoFactor() {
           </p>
 
           {errorMessage && (
-            <div className="twofa-error" role="alert" aria-live="assertive">
+            <div
+              className="twofa-error"
+              role="alert"
+              aria-live="assertive"
+            >
               {errorMessage}
             </div>
           )}
 
           <div className="twofa-code-block">
-            <div className={`twofa-otp${isRecovery ? " twofa-otp--rec" : ""}`}>
+            <div
+              className={`twofa-otp${isRecovery ? " twofa-otp--rec" : ""}`}
+            >
               <OtpInput
                 values={code}
                 onChange={(next) =>
-                  stateDispatch({ type: "SET_CODE", code: next })
+                  stateDispatch({
+                    type: "SET_CODE",
+                    code: next,
+                  })
                 }
                 length={codeLength}
                 separator={!isRecovery}
                 inputMode={isRecovery ? "text" : "numeric"}
-                acceptPattern={isRecovery ? "[A-Za-z0-9_-]" : "\\d"}
+                acceptPattern={
+                  isRecovery ? "[A-Za-z0-9_-]" : "\\d"
+                }
                 error={error}
                 onEnter={handleVerify}
                 autoFocus
@@ -369,6 +517,7 @@ export default function TwoFactor() {
               role="radiogroup"
               aria-label="Verification code source"
             >
+              {/* Authenticator option */}
               <label className="twofa-option">
                 <input
                   type="radio"
@@ -378,22 +527,28 @@ export default function TwoFactor() {
                   onChange={() =>
                     stateDispatch({
                       type: "SET_MODE",
-  mode: MODES.AUTHENTICATOR,
+                      mode: MODES.AUTHENTICATOR,
                     })
                   }
                   disabled={loading}
                   className="twofa-option-input"
                 />
-                <span className="twofa-checkbox" aria-hidden="true">
+
+                <span
+                  className="twofa-checkbox"
+                  aria-hidden="true"
+                >
                   {mode === MODES.AUTHENTICATOR && (
                     <Check width={14} height={14} />
                   )}
                 </span>
+
                 <span className="twofa-option-label">
                   {STRINGS.AUTHENTICATOR_OPTION}
                 </span>
               </label>
 
+              {/* Recovery code option */}
               <label className="twofa-option">
                 <input
                   type="radio"
@@ -401,14 +556,24 @@ export default function TwoFactor() {
                   value={MODES.RECOVERY}
                   checked={mode === MODES.RECOVERY}
                   onChange={() =>
-                    stateDispatch({ type: "SET_MODE", mode: MODES.RECOVERY })
+                    stateDispatch({
+                      type: "SET_MODE",
+                      mode: MODES.RECOVERY,
+                    })
                   }
                   disabled={loading}
                   className="twofa-option-input"
                 />
-                <span className="twofa-checkbox" aria-hidden="true">
-                  {mode === MODES.RECOVERY && <Check width={14} height={14} />}
+
+                <span
+                  className="twofa-checkbox"
+                  aria-hidden="true"
+                >
+                  {mode === MODES.RECOVERY && (
+                    <Check width={14} height={14} />
+                  )}
                 </span>
+
                 <span className="twofa-option-label">
                   {STRINGS.RECOVERY_OPTION}
                 </span>
@@ -419,7 +584,11 @@ export default function TwoFactor() {
           <PrimaryButton
             type="button"
             className="twofa-submit"
-            text={loading ? STRINGS.SUBMIT_BTN_LOADING : STRINGS.SUBMIT_BTN}
+            text={
+              loading
+                ? STRINGS.SUBMIT_BTN_LOADING
+                : STRINGS.SUBMIT_BTN
+            }
             onClick={handleVerify}
             disabled={!canSubmit}
           />

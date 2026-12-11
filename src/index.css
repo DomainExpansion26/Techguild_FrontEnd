@@ -25,13 +25,14 @@
   box-sizing: border-box;
 }
 
+/* Global Application Background */
 html,
-body {
-  margin: 0;
-  padding: 0;
+body,
+#root {
   width: 100%;
   height: 100%;
-  overflow: hidden;
+  margin: 0;
+  padding: 0;
 
   background-color: var(--page-bg);
   color: var(--text-primary);
@@ -44,28 +45,40 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+html,
+body,
 #root {
-  width: 100%;
-  height: 100%;
   overflow: hidden;
 }
 
+/* Common Page Background */
+.dashboard-layout,
+.dashboard-content,
+.main-content,
+.page-container {
+  background-color: var(--page-bg);
+}
+
 /* Common Sidebar Styling */
-.sidebar,
-aside {
-  background-color: var(--surface-bg);
+.sidebar {
+  background-color: var(--surface-bg) !important;
   border: var(--surface-border-width) solid var(--surface-border);
   box-shadow: var(--surface-shadow);
+  box-sizing: border-box;
 }
 
 /* Common Card / Box Styling */
 .card,
+.tg-card,
 .dashboard-card,
 .content-card,
-.common-card {
+.common-card,
+.stat-card,
+.profile-card {
   background-color: var(--surface-bg);
   border: var(--surface-border-width) solid var(--surface-border);
   box-shadow: var(--surface-shadow);
+  box-sizing: border-box;
 }
 
 /* Mobile Responsive */
@@ -73,12 +86,14 @@ aside {
   html,
   body {
     height: auto;
+    min-height: 100%;
     overflow-x: hidden;
     overflow-y: auto;
   }
 
   #root {
     height: auto;
+    min-height: 100%;
     overflow: visible;
   }
 }
@@ -115,6 +130,7 @@ aside {
   transform: none !important;
 }
 
+/* SVG Icon Compatibility */
 svg [stroke="#6A717D"] {
   stroke: currentColor;
 }
