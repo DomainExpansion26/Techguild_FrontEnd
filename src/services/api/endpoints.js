@@ -259,6 +259,33 @@ export const ENDPOINTS = {
     MARK_ALL_READ: "/v1/notifications/read-all",
     DELETE: (id) => `/v1/notifications/${id}`,
   },
+
+  // 17. Communication
+  COMMUNICATION: {
+    CHANNELS: "/v1/communication/channels",
+    SEARCH: "/v1/communication/search",
+    CENTRIFUGO_TOKEN: "/v1/communication/token",
+    CHANNEL: (channelId) => `/v1/communication/channels/${encodeURIComponent(channelId)}`,
+    CHANNEL_MUTE: (channelId) =>
+      `/v1/communication/channels/${encodeURIComponent(channelId)}/mute`,
+    PINNED_CHANNEL_MESSAGES: (channelId) =>
+      `/v1/communication/channels/${encodeURIComponent(channelId)}/pinned`,
+    CHANNEL_MEMBERS: (channelId) =>
+      `/v1/communication/channels/${encodeURIComponent(channelId)}/members`,
+    CHANNEL_MESSAGES: (channelId) =>
+      `/v1/communication/channels/${encodeURIComponent(channelId)}/messages`,
+    CHANNEL_MESSAGE: (channelId, messageId) =>
+      `/v1/communication/channels/${encodeURIComponent(channelId)}/messages/${encodeURIComponent(messageId)}`,
+    PIN_CHANNEL_MESSAGE: (channelId, messageId) =>
+      `/v1/communication/channels/${encodeURIComponent(channelId)}/messages/${encodeURIComponent(messageId)}/pin`,
+    CHANNEL_MESSAGE_REACTIONS: (channelId, messageId) =>
+      `/v1/communication/channels/${encodeURIComponent(channelId)}/messages/${encodeURIComponent(messageId)}/reactions`,
+    CHANNEL_MESSAGE_REACTION: (channelId, messageId, reactionId) =>
+      `/v1/communication/channels/${encodeURIComponent(channelId)}/messages/${encodeURIComponent(messageId)}/reactions/${encodeURIComponent(reactionId)}`,
+    CHANNEL_FILES: (channelId) =>
+      `/v1/communication/channels/${encodeURIComponent(channelId)}/files`,
+    CENTRIFUGO_SUBSCRIBE_PROXY: "/v1/communication/centrifugo/subscribe-proxy",
+  },
 };
 
 export default ENDPOINTS;
