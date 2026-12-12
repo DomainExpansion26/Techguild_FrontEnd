@@ -1,4 +1,6 @@
+
 /* 9-11-2026 */
+
 .sidebar {
   width: 211px;
   height: 100%;
@@ -36,20 +38,9 @@
   box-sizing: border-box;
 }
 
-.sidebar-logo {
-  font-size: 21px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  padding-left: 0;
-}
+/* ===== TechGuild Brand Logo ===== */
 
-.logo-tech {
-  color: #111827;
-}
 
-.logo-guild {
-  color: #103CA4;
-}
 
 .sidebar-menu-container {
   flex-grow: 1;
@@ -492,7 +483,7 @@
   }
 
   .sidebar-logo {
-    font-size: 19.5px;
+    font-size: 16px !important;
   }
 
   .sidebar-item {
@@ -546,7 +537,7 @@
   }
 
   .sidebar-logo {
-    font-size: 18.5px;
+    font-size: 16px !important;
   }
 
   .sidebar-item {
@@ -619,7 +610,7 @@
   }
 
   .sidebar-logo {
-    font-size: 23px;
+    font-size: 16px !important;
   }
 
   .sidebar-menu {
@@ -682,3 +673,189 @@
     padding: 12px 18px;
   }
 }
+
+/* =========================================================
+   TechGuild Appearance Update
+   11-12-2026
+   Sidebar: White | Border: #E5E7EB
+   Shadow: 2px 2px 4px
+   ========================================================= */
+
+/* Desktop Sidebar */
+.sidebar {
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+
+  /* Remove old glass effect */
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+
+  /* Inside border + outside shadow */
+  border: none !important;
+  box-shadow:
+    inset 0 0 0 1.5px #E5E7EB,
+    2px 2px 4px rgba(0, 0, 0, 0.15) !important;
+
+  border-radius: 10px;
+}
+
+/* Sidebar internal sections */
+.sidebar .card-body {
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+}
+
+/* Sidebar logo section */
+.sidebar-logo-container {
+  background: #FFFFFF !important;
+  border-bottom: 1px solid #E5E7EB;
+}
+
+/* Sidebar menu area */
+.sidebar-menu-container {
+  background: #FFFFFF !important;
+}
+
+/* Sidebar footer */
+.sidebar-footer {
+  background: #FFFFFF !important;
+  border-top: 1px solid #E5E7EB;
+}
+
+/* Settings and Finance sidebar */
+.sidebar.settings-mode,
+.sidebar.finance-mode {
+  background: #FFFFFF !important;
+}
+
+/* Split sidebar sections */
+.sidebar-split-body,
+.sidebar-rail,
+.sidebar-panel {
+  background: #FFFFFF !important;
+}
+
+/* Sidebar separator */
+.sidebar-rail {
+  border-right: 1px solid #E5E7EB;
+}
+
+/* Mobile header */
+.mobile-header-bar {
+  background: transparent !important;
+}
+
+/* Mobile drawer */
+.mobile-drawer-content {
+  background: #FFFFFF !important;
+  box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+/* Mobile drawer header */
+.mobile-drawer-header {
+  background: #FFFFFF;
+  border-bottom: 1px solid #E5E7EB;
+}
+
+/* Mobile drawer footer */
+.mobile-drawer-footer {
+  background: #FFFFFF !important;
+  border-top: 1px solid #E5E7EB;
+}
+
+/* Preserve existing active menu colors */
+.sidebar-item.active,
+.sidebar-rail-item.active,
+.sidebar-sub-item.active,
+.sidebar-finance-item.active,
+.mobile-drawer-item.active {
+  background-color: #E9F0FE;
+}
+
+/* Mobile responsiveness remains unchanged */
+@media (max-width: 767px) {
+  .sidebar {
+    display: none !important;
+  }
+}
+
+
+/* =========================================================
+   TUU-108 - BUG-107
+   FINAL SIDEBAR APPEARANCE
+   ========================================================= */
+
+.sidebar {
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+
+  border: 1.5px solid #E5E7EB !important;
+  box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.15) !important;
+
+  border-radius: 10px;
+  box-sizing: border-box;
+}
+
+/* Sidebar internal sections */
+.sidebar .card-body,
+.sidebar-logo-container,
+.sidebar-menu-container,
+.sidebar-split-body,
+.sidebar-rail,
+.sidebar-panel {
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+}
+
+/* Logo section */
+.sidebar-logo-container {
+  border-bottom: 1px solid #E5E7EB !important;
+}
+
+/* Footer */
+.sidebar-footer {
+  background: #FFFFFF !important;
+  border-top: 1px solid #E5E7EB !important;
+}
+
+/* Split sidebar separator */
+.sidebar-rail {
+  border-right: 1px solid #E5E7EB !important;
+}
+
+/* Mobile drawer */
+.mobile-drawer-content {
+  background: #FFFFFF !important;
+  border: 1.5px solid #E5E7EB;
+  box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.15) !important;
+}
+
+.mobile-drawer-header {
+  background: #FFFFFF !important;
+  border-bottom: 1px solid #E5E7EB !important;
+}
+
+.mobile-drawer-footer {
+  background: #FFFFFF !important;
+  border-top: 1px solid #E5E7EB !important;
+}
+
+/* Preserve active menu colors */
+.sidebar-item.active,
+.sidebar-rail-item.active,
+.sidebar-sub-item.active,
+.sidebar-finance-item.active,
+.mobile-drawer-item.active {
+  background-color: #E9F0FE;
+}
+
+/* Preserve mobile sidebar behavior */
+@media (max-width: 767px) {
+  .sidebar {
+    display: none !important;
+  }
+}
+

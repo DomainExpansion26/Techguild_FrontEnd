@@ -1,5 +1,7 @@
+
 import React from 'react';
 import './cards.css';
+
 import {
   BaseCard,
   MetricCard,
@@ -39,7 +41,11 @@ function Cards({
     case 'tip':
     case 'tip-banner':
     case 'banner-tip':
-      return <TipBannerCard {...props}>{children}</TipBannerCard>;
+      return (
+        <TipBannerCard {...props}>
+          {children}
+        </TipBannerCard>
+      );
 
     case 'guide':
     case 'help':
@@ -61,7 +67,11 @@ function Cards({
     case 'base':
     case 'default':
     default:
-      return <BaseCard variant={variant} {...props}>{children}</BaseCard>;
+      return (
+        <BaseCard variant={variant} {...props}>
+          {children}
+        </BaseCard>
+      );
   }
 }
 
@@ -90,6 +100,7 @@ Cards.Guild = GuildCard;
 
 // Alias export for singular "Card"
 export const Card = Cards;
+
 export { BaseCard };
 
 export default Cards;

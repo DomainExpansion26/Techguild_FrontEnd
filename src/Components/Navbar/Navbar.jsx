@@ -1,6 +1,8 @@
+
 import React, { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import Icon from "@/Components/icons/Icon";
+import BrandLogo from "../BrandLogo/BrandLogo";
 import AvatarContent from "@/Components/Common/AvatarContent";
 import { useAuth } from "@/context/AuthContext";
 import {
@@ -14,19 +16,45 @@ import {
 } from "@/constants/navigation";
 import "./navbar.css";
 
-export default function Navbar({ items, userRole, activeSettingsTab, onSelectSettingsTab }) {
+export default function Navbar({
+  items,
+  userRole,
+  activeSettingsTab,
+  onSelectSettingsTab,
+}) {
   const location = useLocation();
   const navigate = useNavigate();
   const { user, role: contextRole } = useAuth();
   const currentPath = location.pathname;
 
-  const displayName = user?.name || (user?.first_name ? `${user.first_name} ${user.last_name || ""}`.trim() : null) || user?.email?.split("@")[0] || "User";
-  const displayAvatar = user?.avatar || displayName.charAt(0).toUpperCase();
+  const displayName =
+    user?.name ||
+    (user?.first_name
+      ? `${user.first_name} ${user.last_name || ""}`.trim()
+      : null) ||
+    user?.email?.split("@")[0] ||
+    "User";
+
+  const displayAvatar =
+    user?.avatar || displayName.charAt(0).toUpperCase();
 
   const effectiveRole = userRole || contextRole;
-  const isAdminFlow = effectiveRole === "admin" || effectiveRole === "Admin" || currentPath.startsWith("/admin");
-  const isAgencyFlow = effectiveRole === "agency" || effectiveRole === "Agency" || currentPath.startsWith("/agency");
-  const isClientFlow = effectiveRole === "client" || effectiveRole === "Client" || currentPath.startsWith("/client") || currentPath.startsWith("/client-");
+
+  const isAdminFlow =
+    effectiveRole === "admin" ||
+    effectiveRole === "Admin" ||
+    currentPath.startsWith("/admin");
+
+  const isAgencyFlow =
+    effectiveRole === "agency" ||
+    effectiveRole === "Agency" ||
+    currentPath.startsWith("/agency");
+
+  const isClientFlow =
+    effectiveRole === "client" ||
+    effectiveRole === "Client" ||
+    currentPath.startsWith("/client") ||
+    currentPath.startsWith("/client-");
 
   const resolvedMenuItems = isAdminFlow
     ? ADMIN_MENU_ITEMS
@@ -74,29 +102,40 @@ export default function Navbar({ items, userRole, activeSettingsTab, onSelectSet
     currentPath.startsWith("/individual/earnings") ||
     currentPath === "/individual/finance" ||
     currentPath.startsWith("/individual/finance");
+
   const isFinanceMode = isFinancePath && !isSettingsPath;
   const isSettingsMode = isSettingsPath;
 
-  // Individual (freelancer) finance gets Withdraw tabs; client keeps payout tabs.
-  const financeSubMenuItems = isClientFlow ? FINANCE_SUBMENU_ITEMS : INDIVIDUAL_FINANCE_SUBMENU_ITEMS;
+  const financeSubMenuItems = isClientFlow
+    ? FINANCE_SUBMENU_ITEMS
+    : INDIVIDUAL_FINANCE_SUBMENU_ITEMS;
+
   const settingsSubMenuItems = SETTINGS_SUBMENU_ITEMS;
+
   const activeFinanceTab =
     new URLSearchParams(location.search).get("tab") || "overview";
+
+  const [isMobileOpen, setIsMobileOpen] = useState(false);
 
   const handleFinanceSubClick = (subItem) => {
     navigate(`${currentPath}?tab=${subItem.id}`);
     setIsMobileOpen(false);
   };
 
-  const [isMobileOpen, setIsMobileOpen] = useState(false);
-
   const pathParts = currentPath.split("/").filter(Boolean);
-  const pathTab = isSettingsPath && pathParts.length >= 2 ? pathParts[pathParts.length - 1] : "profile";
+
+  const pathTab =
+    isSettingsPath && pathParts.length >= 2
+      ? pathParts[pathParts.length - 1]
+      : "profile";
+
   const activeTabId = activeSettingsTab || pathTab;
+
   const handleSettingsSubClick = (subItem) => {
     if (onSelectSettingsTab) {
       onSelectSettingsTab(subItem.id);
     }
+
     const target = isAdminFlow
       ? subItem.adminPath || subItem.path
       : isAgencyFlow
@@ -104,8 +143,10 @@ export default function Navbar({ items, userRole, activeSettingsTab, onSelectSet
       : isClientFlow
       ? subItem.clientPath || subItem.path
       : subItem.path;
+
     navigate(target);
   };
+
   const settingsProfilePath = isAdminFlow
     ? "/admin/settings/profile"
     : isAgencyFlow
@@ -113,6 +154,7 @@ export default function Navbar({ items, userRole, activeSettingsTab, onSelectSet
     : isClientFlow
     ? "/client-settings/profile"
     : "/settings/profile";
+
   const notificationsPath = isAdminFlow
     ? "/admin/notifications"
     : isAgencyFlow
@@ -124,18 +166,20 @@ export default function Navbar({ items, userRole, activeSettingsTab, onSelectSet
   const getItemTarget = (item) =>
     item.path || (item.id === "dashboard" ? "/dashboard" : `/${item.id}`);
 
-  // Active when on the item path, its param sub-routes (/quest-board/:questId,
-  // /profile/:step), or one of its declared aliases (e.g. /client-applications
-  // is an alias of /client-communication). Keeps highlight correct no matter
-  // which alias route rendered the page.
   const isMenuItemActive = (item) => {
     const targetPath = getItemTarget(item);
+
     if (currentPath === targetPath) return true;
     if (currentPath.startsWith(`${targetPath}/`)) return true;
     if (item.id === "dashboard" && currentPath === "/") return true;
+
     const aliases = item.aliases || [];
+
     if (aliases.includes(currentPath)) return true;
-    return aliases.some((a) => currentPath.startsWith(`${a}/`));
+
+    return aliases.some((alias) =>
+      currentPath.startsWith(`${alias}/`)
+    );
   };
 
   const handleMainItemClick = (item, e) => {
@@ -158,11 +202,10 @@ export default function Navbar({ items, userRole, activeSettingsTab, onSelectSet
           >
             <Icon name="Menu" size={24} color="#111827" />
           </button>
-          <div className="sidebar-logo">
-            <span className="logo-tech">Tech</span>
-            <span className="logo-guild">Guild</span>
-          </div>
+
+          <BrandLogo />
         </div>
+
         <div className="mobile-header-actions d-flex align-items-center gap-2">
           <button
             type="button"
@@ -172,32 +215,43 @@ export default function Navbar({ items, userRole, activeSettingsTab, onSelectSet
           >
             <Icon name="Bell" size={20} />
           </button>
-          <button type="button" className="icon-btn"><Icon name="Mail" size={20} /></button>
+
+          <button
+            type="button"
+            className="icon-btn"
+            aria-label="Messages"
+          >
+            <Icon name="Mail" size={20} />
+          </button>
+
           <div
             className="header-avatar"
             style={{ cursor: "pointer" }}
             onClick={() => navigate(settingsProfilePath)}
           >
-            <AvatarContent value={displayAvatar} fallbackName={displayName} />
+            <AvatarContent
+              value={displayAvatar}
+              fallbackName={displayName}
+            />
           </div>
         </div>
       </div>
 
       {/* Desktop Sidebar (>= 768px) */}
-      <aside className={`card shadow-sm border border-light-subtle rounded-3 p-0 sidebar shrink-0 d-none d-md-flex ${isSettingsMode ? "settings-mode" : ""} ${isFinanceMode ? "finance-mode" : ""}`}>
+      <aside
+        className={`card shadow-sm border border-light-subtle rounded-3 p-0 sidebar shrink-0 d-none d-md-flex ${
+          isSettingsMode ? "settings-mode" : ""
+        } ${isFinanceMode ? "finance-mode" : ""}`}
+      >
         <div className="card-body p-0 d-flex flex-column h-100 justify-content-between">
-
-          {/* Logo Header Header (hidden in Finance split mode — rail shows "T" instead) */}
+          {/* Logo Header */}
           {!isFinanceMode && (
-          <div className="sidebar-logo-container">
-            <div className="sidebar-logo">
-              <span className="logo-tech">Tech</span>
-              <span className="logo-guild">Guild</span>
+            <div className="sidebar-logo-container">
+              <BrandLogo />
             </div>
-          </div>
           )}
 
-          {/* Standard Main Menu View (ss1) */}
+          {/* Standard Main Menu View */}
           {!isSettingsMode && !isFinanceMode && (
             <>
               <div className="sidebar-menu-container grow">
@@ -205,11 +259,14 @@ export default function Navbar({ items, userRole, activeSettingsTab, onSelectSet
                   {menuItems.map((item) => {
                     const targetPath = getItemTarget(item);
                     const isActive = isMenuItemActive(item);
+
                     return (
                       <li key={item.id}>
                         <Link
                           to={targetPath}
-                          className={`sidebar-item ${isActive ? "active" : ""}`}
+                          className={`sidebar-item ${
+                            isActive ? "active" : ""
+                          }`}
                           onClick={(e) => handleMainItemClick(item, e)}
                         >
                           <Icon name={item.icon} size={20} />
@@ -227,7 +284,13 @@ export default function Navbar({ items, userRole, activeSettingsTab, onSelectSet
                 title="View Profile & Settings"
                 onClick={() => navigate(settingsProfilePath)}
               >
-                <div className="sidebar-avatar"><AvatarContent value={displayAvatar} fallbackName={displayName} /></div>
+                <div className="sidebar-avatar">
+                  <AvatarContent
+                    value={displayAvatar}
+                    fallbackName={displayName}
+                  />
+                </div>
+
                 <div className="sidebar-user-info">
                   <span className="sidebar-username">{displayName}</span>
                   <span className="sidebar-role">{roleLabel}</span>
@@ -236,21 +299,24 @@ export default function Navbar({ items, userRole, activeSettingsTab, onSelectSet
             </>
           )}
 
-          {/* Split Settings Sub-Menu View (ss2) */}
+          {/* Split Settings Sub-Menu View */}
           {isSettingsMode && (
             <div className="sidebar-split-body">
-              {/* Left Thin Icon Rail */}
               <div className="sidebar-rail">
                 <ul className="sidebar-rail-menu">
                   {menuItems.map((item) => {
                     const targetPath = getItemTarget(item);
                     const isSettingsItem = item.id === "settings";
-                    const isActive = isSettingsItem || isMenuItemActive(item);
+                    const isActive =
+                      isSettingsItem || isMenuItemActive(item);
+
                     return (
                       <li key={item.id}>
                         <Link
                           to={targetPath}
-                          className={`sidebar-rail-item ${isActive ? "active" : ""}`}
+                          className={`sidebar-rail-item ${
+                            isActive ? "active" : ""
+                          }`}
                           title={item.label}
                           onClick={(e) => handleMainItemClick(item, e)}
                         >
@@ -260,23 +326,34 @@ export default function Navbar({ items, userRole, activeSettingsTab, onSelectSet
                     );
                   })}
                 </ul>
+
                 <div className="sidebar-rail-footer">
-                  <div className="sidebar-avatar"><AvatarContent value={displayAvatar} fallbackName={displayName} /></div>
+                  <div className="sidebar-avatar">
+                    <AvatarContent
+                      value={displayAvatar}
+                      fallbackName={displayName}
+                    />
+                  </div>
                 </div>
               </div>
 
-              {/* Right Settings Submenu Panel */}
               <div className="sidebar-panel">
                 <div className="sidebar-panel-header">SETTINGS</div>
+
                 <ul className="sidebar-sub-menu">
                   {settingsSubMenuItems.map((subItem) => {
                     const isSubActive = subItem.id === activeTabId;
+
                     return (
                       <li key={subItem.id}>
                         <button
                           type="button"
-                          className={`sidebar-sub-item ${isSubActive ? "active" : ""} ${subItem.isDanger ? "danger" : ""}`}
-                          onClick={() => handleSettingsSubClick(subItem)}
+                          className={`sidebar-sub-item ${
+                            isSubActive ? "active" : ""
+                          } ${subItem.isDanger ? "danger" : ""}`}
+                          onClick={() =>
+                            handleSettingsSubClick(subItem)
+                          }
                         >
                           <Icon name={subItem.icon} size={18} />
                           <span>{subItem.label}</span>
@@ -289,22 +366,28 @@ export default function Navbar({ items, userRole, activeSettingsTab, onSelectSet
             </div>
           )}
 
-          {/* Split Finance View — icon rail + FINANCE panel */}
+          {/* Split Finance View */}
           {isFinanceMode && (
             <div className="sidebar-split-body">
-              {/* Left Thin Icon Rail (same items as main menu) */}
               <div className="sidebar-rail">
                 <div className="sidebar-rail-logo">T</div>
+
                 <ul className="sidebar-rail-menu">
                   {menuItems.map((item) => {
                     const isDashboard = item.id === "dashboard";
-                    const targetPath = item.path || (isDashboard ? "/dashboard" : `/${item.id}`);
+                    const targetPath =
+                      item.path ||
+                      (isDashboard ? "/dashboard" : `/${item.id}`);
+
                     const isActive = item.id === "finance";
+
                     return (
                       <li key={item.id}>
                         <Link
                           to={targetPath}
-                          className={`sidebar-rail-item ${isActive ? "active" : ""}`}
+                          className={`sidebar-rail-item ${
+                            isActive ? "active" : ""
+                          }`}
                           title={item.label}
                           onClick={(e) => handleMainItemClick(item, e)}
                         >
@@ -314,23 +397,35 @@ export default function Navbar({ items, userRole, activeSettingsTab, onSelectSet
                     );
                   })}
                 </ul>
+
                 <div className="sidebar-rail-footer">
-                  <div className="sidebar-avatar"><AvatarContent value={displayAvatar} fallbackName={displayName} /></div>
+                  <div className="sidebar-avatar">
+                    <AvatarContent
+                      value={displayAvatar}
+                      fallbackName={displayName}
+                    />
+                  </div>
                 </div>
               </div>
 
-              {/* Right Finance Submenu Panel */}
               <div className="sidebar-panel">
                 <div className="sidebar-panel-header">FINANCE</div>
+
                 <ul className="sidebar-sub-menu">
                   {financeSubMenuItems.map((subItem) => {
-                    const isSubActive = subItem.id === activeFinanceTab;
+                    const isSubActive =
+                      subItem.id === activeFinanceTab;
+
                     return (
                       <li key={subItem.id}>
                         <button
                           type="button"
-                          className={`sidebar-finance-item ${isSubActive ? "active" : ""}`}
-                          onClick={() => handleFinanceSubClick(subItem)}
+                          className={`sidebar-finance-item ${
+                            isSubActive ? "active" : ""
+                          }`}
+                          onClick={() =>
+                            handleFinanceSubClick(subItem)
+                          }
                         >
                           <span>{subItem.label}</span>
                         </button>
@@ -341,22 +436,27 @@ export default function Navbar({ items, userRole, activeSettingsTab, onSelectSet
               </div>
             </div>
           )}
-
         </div>
       </aside>
 
-      {/* Mobile Drawer Off-Canvas Navigation (< 768px) */}
-      <div className={`mobile-drawer-wrapper d-md-none ${isMobileOpen ? "is-open" : ""}`}>
-        <div className="mobile-drawer-backdrop" onClick={() => setIsMobileOpen(false)} />
+      {/* Mobile Drawer Off-Canvas Navigation */}
+      <div
+        className={`mobile-drawer-wrapper d-md-none ${
+          isMobileOpen ? "is-open" : ""
+        }`}
+      >
+        <div
+          className="mobile-drawer-backdrop"
+          onClick={() => setIsMobileOpen(false)}
+        />
+
         <div className="mobile-drawer-content d-flex flex-column justify-content-between">
           <div className="d-flex flex-column overflow-hidden h-100">
             {/* Drawer Header */}
             <div className="mobile-drawer-header d-flex align-items-center justify-content-between shrink-0">
               <div className="d-flex align-items-center gap-2">
-                <div className="sidebar-logo">
-                  <span className="logo-tech">Tech</span>
-                  <span className="logo-guild">Guild</span>
-                </div>
+                <BrandLogo />
+
                 <button
                   type="button"
                   className="mobile-drawer-close border-0 bg-transparent p-1 ms-2 d-flex align-items-center justify-content-center"
@@ -366,6 +466,7 @@ export default function Navbar({ items, userRole, activeSettingsTab, onSelectSet
                   <Icon name="X" size={18} color="#111827" />
                 </button>
               </div>
+
               <div
                 className="header-avatar ms-auto"
                 style={{ cursor: "pointer" }}
@@ -374,7 +475,10 @@ export default function Navbar({ items, userRole, activeSettingsTab, onSelectSet
                   navigate(settingsProfilePath);
                 }}
               >
-                <AvatarContent value={displayAvatar} fallbackName={displayName} />
+                <AvatarContent
+                  value={displayAvatar}
+                  fallbackName={displayName}
+                />
               </div>
             </div>
 
@@ -384,15 +488,19 @@ export default function Navbar({ items, userRole, activeSettingsTab, onSelectSet
                 {menuItems.map((item) => {
                   const targetPath = getItemTarget(item);
                   const isActive = isMenuItemActive(item);
+
                   return (
                     <React.Fragment key={item.id}>
                       <li>
                         <Link
                           to={targetPath}
-                          className={`mobile-drawer-item ${isActive ? "active" : ""}`}
+                          className={`mobile-drawer-item ${
+                            isActive ? "active" : ""
+                          }`}
                           onClick={(e) => {
                             if (item.id === "settings") {
                               handleMainItemClick(item, e);
+                              setIsMobileOpen(false);
                             } else {
                               setIsMobileOpen(false);
                             }
@@ -406,16 +514,25 @@ export default function Navbar({ items, userRole, activeSettingsTab, onSelectSet
                       {/* Finance submenu expanded in Mobile Drawer */}
                       {item.id === "finance" && isFinanceMode && (
                         <li className="ms-3 my-1">
-                          <div className="sidebar-panel-header px-2 py-1 mb-1">FINANCE</div>
+                          <div className="sidebar-panel-header px-2 py-1 mb-1">
+                            FINANCE
+                          </div>
+
                           <ul className="sidebar-sub-menu">
                             {financeSubMenuItems.map((subItem) => {
-                              const isSubActive = subItem.id === activeFinanceTab;
+                              const isSubActive =
+                                subItem.id === activeFinanceTab;
+
                               return (
                                 <li key={subItem.id}>
                                   <button
                                     type="button"
-                                    className={`sidebar-finance-item ${isSubActive ? "active" : ""}`}
-                                    onClick={() => handleFinanceSubClick(subItem)}
+                                    className={`sidebar-finance-item ${
+                                      isSubActive ? "active" : ""
+                                    }`}
+                                    onClick={() =>
+                                      handleFinanceSubClick(subItem)
+                                    }
                                   >
                                     <span>{subItem.label}</span>
                                   </button>
@@ -426,18 +543,27 @@ export default function Navbar({ items, userRole, activeSettingsTab, onSelectSet
                         </li>
                       )}
 
-                      {/* If Settings is expanded in Mobile Drawer */}
+                      {/* Settings submenu expanded in Mobile Drawer */}
                       {item.id === "settings" && isSettingsMode && (
                         <li className="ms-3 my-1">
-                          <div className="sidebar-panel-header px-2 py-1 mb-1">SETTINGS</div>
+                          <div className="sidebar-panel-header px-2 py-1 mb-1">
+                            SETTINGS
+                          </div>
+
                           <ul className="sidebar-sub-menu">
                             {settingsSubMenuItems.map((subItem) => {
-                              const isSubActive = subItem.id === activeTabId;
+                              const isSubActive =
+                                subItem.id === activeTabId;
+
                               return (
                                 <li key={subItem.id}>
                                   <button
                                     type="button"
-                                    className={`sidebar-sub-item ${isSubActive ? "active" : ""} ${subItem.isDanger ? "danger" : ""}`}
+                                    className={`sidebar-sub-item ${
+                                      isSubActive ? "active" : ""
+                                    } ${
+                                      subItem.isDanger ? "danger" : ""
+                                    }`}
                                     onClick={() => {
                                       handleSettingsSubClick(subItem);
                                       setIsMobileOpen(false);
@@ -469,12 +595,19 @@ export default function Navbar({ items, userRole, activeSettingsTab, onSelectSet
             }}
           >
             <div className="d-flex align-items-center gap-2">
-              <div className="sidebar-avatar"><AvatarContent value={displayAvatar} fallbackName={displayName} /></div>
+              <div className="sidebar-avatar">
+                <AvatarContent
+                  value={displayAvatar}
+                  fallbackName={displayName}
+                />
+              </div>
+
               <div className="sidebar-user-info">
                 <span className="sidebar-username">{displayName}</span>
                 <span className="sidebar-role">{roleLabel}</span>
               </div>
             </div>
+
             <Icon name="ChevronRight" size={18} color="#6b7280" />
           </div>
         </div>

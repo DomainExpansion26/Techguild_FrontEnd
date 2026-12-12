@@ -1,4 +1,7 @@
+
 // [TechGuild Update: 30-09-2026] Single upfront CSS bundle (cssCodeSplit:false) so post-login navigation never refetches styles (no visual change).
+// [TechGuild Update: 07-12-2026] Fix Google/GitHub OAuth redirects by disabling SPA HTML bypass for /oauth proxy routes.
+
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import fs from 'fs'
@@ -18,6 +21,7 @@ const universalSpaFallbackPlugin = () => ({
     const distDir = path.resolve(__dirname, 'dist')
     const indexPath = path.join(distDir, 'index.html')
     const fallbackPath = path.join(distDir, '404.html')
+
     if (fs.existsSync(indexPath)) {
       fs.copyFileSync(indexPath, fallbackPath)
     }
@@ -26,40 +30,66 @@ const universalSpaFallbackPlugin = () => ({
 
 const BACKEND_TARGET = 'https://techguild-backend.onrender.com'
 
-const createProxyRoute = () => ({
+const createProxyRoute = ({ bypassHtml = true } = {}) => ({
   target: BACKEND_TARGET,
   changeOrigin: true,
   secure: false,
-  bypass: (req) => {
-    // If the browser is requesting an HTML page (SPA navigation), bypass proxy and serve index.html
-    if (req.headers.accept && req.headers.accept.includes('text/html')) {
-      return '/index.html';
-    }
-  },
+
+  // Keep SPA fallback for normal API routes.
+  // OAuth must reach the backend even when the browser requests text/html.
+  ...(bypassHtml && {
+    bypass: (req) => {
+      if (
+        req.headers.accept &&
+        req.headers.accept.includes('text/html')
+      ) {
+        return '/index.html'
+      }
+    },
+  }),
+
   headers: {
     origin: BACKEND_TARGET,
     referer: BACKEND_TARGET,
   },
+
   configure: (proxy) => {
     proxy.on('proxyReq', (proxyReq) => {
-      proxyReq.setHeader('origin', BACKEND_TARGET);
-      proxyReq.setHeader('referer', BACKEND_TARGET);
-    });
+      proxyReq.setHeader('origin', BACKEND_TARGET)
+      proxyReq.setHeader('referer', BACKEND_TARGET)
+    })
   },
-});
+})
 
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), svgr(), universalSpaFallbackPlugin()],
+
   resolve: {
     alias: [
-      { find: '@/services', replacement: path.resolve(__dirname, './src/services') },
-      { find: '@/Services', replacement: path.resolve(__dirname, './src/services') },
-      { find: '@/components', replacement: path.resolve(__dirname, './src/Components') },
-      { find: '@/Components', replacement: path.resolve(__dirname, './src/Components') },
-      { find: '@', replacement: path.resolve(__dirname, './src') },
+      {
+        find: '@/services',
+        replacement: path.resolve(__dirname, './src/services'),
+      },
+      {
+        find: '@/Services',
+        replacement: path.resolve(__dirname, './src/services'),
+      },
+      {
+        find: '@/components',
+        replacement: path.resolve(__dirname, './src/Components'),
+      },
+      {
+        find: '@/Components',
+        replacement: path.resolve(__dirname, './src/Components'),
+      },
+      {
+        find: '@',
+        replacement: path.resolve(__dirname, './src'),
+      },
     ],
   },
+
   server: {
     proxy: {
       '/auth': createProxyRoute(),
@@ -67,9 +97,12 @@ export default defineConfig({
       '/v1': createProxyRoute(),
       '/contracts': createProxyRoute(),
       '/milestones': createProxyRoute(),
-      '/oauth': createProxyRoute(),
+
+      // OAuth redirects must be forwarded directly to the backend.
+      '/oauth': createProxyRoute({ bypassHtml: false }),
     },
   },
+
   build: {
     // Single CSS bundle: every lazy route currently ships its own CSS chunk,
     // so navigating after sign-in flashes unstyled HTML until that chunk
