@@ -27,9 +27,9 @@ function renderBadgeIcon(icon, defaultSize = ICON_SIZES.XS) {
 }
 
 export default function TrustCard({
-  title = APP_STRINGS.CARDS.TRUST.DEFAULT_TITLE,
-  points = 10,
+  title,
   value,
+  points,
   unit = APP_STRINGS.CARDS.TRUST.DEFAULT_UNIT,
   rank = APP_STRINGS.CARDS.TRUST.DEFAULT_RANK,
   badgeText = APP_STRINGS.CARDS.TRUST.DEFAULT_BADGE,
@@ -51,11 +51,9 @@ export default function TrustCard({
     ...style,
   };
 
-  // Open Trust History modal without navigating to the anchor
   const handleLinkClick = (event) => {
-    event.preventDefault();
-
     if (onLinkClick) {
+      event.preventDefault();
       onLinkClick(event);
     }
   };
@@ -69,9 +67,7 @@ export default function TrustCard({
     >
       <div className="trust-card-inner">
         {title && (
-          <h4 className="trust-card-title">
-            {title}
-          </h4>
+          <h4 className="trust-card-title">{title}</h4>
         )}
 
         <div className="trust-card-value-container">
@@ -80,32 +76,23 @@ export default function TrustCard({
           </span>
 
           {unit && (
-            <span className="trust-card-unit">
-              {unit}
-            </span>
+            <span className="trust-card-unit">{unit}</span>
           )}
         </div>
 
         {rank && (
-          <span className="trust-card-rank">
-            {rank}
-          </span>
+          <span className="trust-card-rank">{rank}</span>
         )}
 
         {badgeText && (
           <div className="trust-card-badge">
             {renderBadgeIcon(badgeIcon, 14)}
-
-            <span className="trust-badge-text">
-              {badgeText}
-            </span>
+            <span className="trust-badge-text">{badgeText}</span>
           </div>
         )}
 
         {description && (
-          <p className="trust-card-desc">
-            {description}
-          </p>
+          <p className="trust-card-desc">{description}</p>
         )}
 
         {linkText && (
@@ -113,13 +100,10 @@ export default function TrustCard({
             href={linkHref}
             onClick={handleLinkClick}
             className="trust-card-link"
-            role="button"
+            role={onLinkClick ? "button" : undefined}
           >
             {linkText}
-
-            <span className="trust-card-arrow">
-              &gt;
-            </span>
+            <span className="trust-card-arrow">&gt;</span>
           </a>
         )}
       </div>
