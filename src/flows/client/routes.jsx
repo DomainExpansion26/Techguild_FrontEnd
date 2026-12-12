@@ -1,5 +1,5 @@
 import { lazy } from "react";
-import { Route } from "react-router-dom";
+import { Navigate, Route } from "react-router-dom";
 
 const ClientDashboard = lazy(() => import("./pages/Dashboard/Dashboard"));
 const ClientProfile = lazy(() => import("./pages/Profile/Profile"));
@@ -9,8 +9,8 @@ const ClientApplications = lazy(() => import("./pages/Applications/Applications"
 const ClientActiveQuests = lazy(() => import("./pages/ActiveQuests/ActiveQuests"));
 const ClientCompanyReputation = lazy(() => import("./pages/CompanyReputation/CompanyReputation"));
 const ClientVerificationHub = lazy(() => import("./pages/VerificationHub/VerificationHub"));
-const ClientPayouts = lazy(() => import("./pages/Payouts/Payouts"));
-const ClientNotifications = lazy(() => import("./pages/Notifications/Notifications"));
+const ClientPayments = lazy(() => import("./pages/Payments/Payments"));
+const ClientNotifications = lazy(() => import("@/flows/shared/Notifications/Notifications"));
 const ClientHelpSupport = lazy(() => import("./pages/HelpSupport/HelpSupport"));
 const Subscription = lazy(() => import("@/flows/shared/settings/Subscription/Subscription"));
 const ClientSettingsWrapper = lazy(() => import("./pages/Settings/Settings"));
@@ -41,8 +41,9 @@ export const clientRoutes = (
     <Route path="/client-subscription" element={<Subscription />} />
     <Route path="/client-verification" element={<ClientVerificationHub />} />
     <Route path="/client-verification-hub" element={<ClientVerificationHub />} />
-    <Route path="/client-finance" element={<ClientPayouts />} />
-    <Route path="/client-payouts" element={<ClientPayouts />} />
+    <Route path="/client-finance" element={<ClientPayments />} />
+    <Route path="/client-payments" element={<ClientPayments />} />
+    <Route path="/client-payouts" element={<Navigate to="/client-payments" replace />} />
     <Route path="/client-guild-hall" element={<GuildHall />} />
     <Route path="/client-notifications" element={<ClientNotifications />} />
     <Route path="/client-help-support" element={<ClientHelpSupport />} />
@@ -74,8 +75,9 @@ export const clientRoutes = (
     <Route path="/client/subscription" element={<Subscription />} />
     <Route path="/client/verification" element={<ClientVerificationHub />} />
     <Route path="/client/verification-hub" element={<ClientVerificationHub />} />
-    <Route path="/client/finance" element={<ClientPayouts />} />
-    <Route path="/client/payouts" element={<ClientPayouts />} />
+    <Route path="/client/finance" element={<ClientPayments />} />
+    <Route path="/client/payments" element={<ClientPayments />} />
+    <Route path="/client/payouts" element={<Navigate to="/client/payments" replace />} />
     <Route path="/client/guild-hall" element={<GuildHall />} />
     <Route path="/client/notifications" element={<ClientNotifications />} />
     <Route path="/client/help-support" element={<ClientHelpSupport />} />

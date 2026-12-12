@@ -11,8 +11,9 @@ import {
 } from "lucide-react";
 import { DashboardLayout, Cards } from "@/Components";
 import { useAuth } from "@/context/AuthContext";
-import { profileApi } from "@/services/api";
+import { profileApi, settingsApi } from "@/services/api";
 import { showSnackbar } from "@/store";
+import SettingsLoader from "@/flows/shared/settings/SettingsLoader";
 import "@/flows/shared/settings/settings.css";
 import "./ClientProfileSetting.css";
 
@@ -26,6 +27,8 @@ const INDUSTRY_OPTIONS = [
   "Design",
   "Other",
 ];
+
+let cachedClientProfile = null;
 
 function Field({ label, children, className = "" }) {
   return (
@@ -62,51 +65,104 @@ export default function ClientProfileSetting() {
     ? "/client-settings"
     : "/client/settings";
 
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(
+    () => settingsApi.hasValidToken() && !cachedClientProfile
+  );
   const [saving, setSaving] = useState(false);
   const [uploadingLogo, setUploadingLogo] = useState(false);
 
   // Form State (matches Figma "Settings 18" rows)
-  const [companyName, setCompanyName] = useState("");
-  const [industry, setIndustry] = useState("IT");
-  const [logoUrl, setLogoUrl] = useState("");
-  const [showTrustPoints, setShowTrustPoints] = useState(true);
-  const [verification, setVerification] = useState({
-    email: true,
-    phone: true,
-    kyc: false,
-  });
-
-  const fetchClientProfile = useCallback(async () => {
-    try {
-      const res = await profileApi.getProfile();
-      const client = res?.client || res?.data?.client || {};
-      const profile = res?.data?.profile || res?.profile || {};
-
-      if (client.company_name) setCompanyName(client.company_name);
-      else if (user?.name) setCompanyName(user.name);
-      if (client.industry) setIndustry(client.industry);
-      if (client.logo_url) setLogoUrl(client.logo_url);
-
-      setVerification({
-        email: client.email_verified ?? profile.email_verified ?? true,
-        phone: client.phone_verified ?? profile.phone_verified ?? true,
-        kyc: client.kyc_verified ?? profile.kyc_verified ?? false,
-      });
-
-      if (typeof client.show_trust_points === "boolean") {
-        setShowTrustPoints(client.show_trust_points);
+  const [companyName, setCompanyName] = useState(
+    () => cachedClientProfile?.companyName || user?.name || ""
+  );
+  const [industry, setIndustry] = useState(
+    () => cachedClientProfile?.industry || "IT"
+  );
+  const [logoUrl, setLogoUrl] = useState(
+    () => cachedClientProfile?.logoUrl || ""
+  );
+  const [showTrustPoints, setShowTrustPoints] = useState(() =>
+    typeof cachedClientProfile?.showTrustPoints === "boolean"
+      ? cachedClientProfile.showTrustPoints
+      : true
+  );
+  const [verification, setVerification] = useState(
+    () =>
+      cachedClientProfile?.verification || {
+        email: true,
+        phone: true,
+        kyc: false,
       }
-    } catch (err) {
-      console.warn("Could not load client profile:", err);
-      if (user?.name) setCompanyName(user.name);
-    } finally {
-      setLoading(false);
-    }
+  );
+
+  const userNameRef = useRef(user?.name || "");
+  useEffect(() => {
+    userNameRef.current = user?.name || "";
   }, [user?.name]);
 
+  const fetchClientProfile = useCallback(
+    async ({ isMounted = () => true, silent = false } = {}) => {
+      if (!settingsApi.hasValidToken()) {
+        if (userNameRef.current) setCompanyName(userNameRef.current);
+        if (isMounted()) setLoading(false);
+        return;
+      }
+
+      if (!silent) setLoading(true);
+      try {
+        const res = await profileApi.getProfile();
+        if (!isMounted()) return;
+        const client = res?.client || res?.data?.client || {};
+        const profile = res?.data?.profile || res?.profile || {};
+
+        const resolvedCompanyName =
+          client.company_name || userNameRef.current || "";
+        const resolvedIndustry = client.industry || "IT";
+        const resolvedLogoUrl = client.logo_url || "";
+        const resolvedVerification = {
+          email: client.email_verified ?? profile.email_verified ?? true,
+          phone: client.phone_verified ?? profile.phone_verified ?? true,
+          kyc: client.kyc_verified ?? profile.kyc_verified ?? false,
+        };
+        const resolvedTrustPoints =
+          typeof client.show_trust_points === "boolean"
+            ? client.show_trust_points
+            : true;
+
+        cachedClientProfile = {
+          companyName: resolvedCompanyName,
+          industry: resolvedIndustry,
+          logoUrl: resolvedLogoUrl,
+          verification: resolvedVerification,
+          showTrustPoints: resolvedTrustPoints,
+        };
+
+        if (resolvedCompanyName) setCompanyName(resolvedCompanyName);
+        setIndustry(resolvedIndustry);
+        setLogoUrl(resolvedLogoUrl);
+        setVerification(resolvedVerification);
+        setShowTrustPoints(resolvedTrustPoints);
+      } catch (err) {
+        console.warn("Could not load client profile:", err);
+        if (isMounted() && userNameRef.current) {
+          setCompanyName(userNameRef.current);
+        }
+      } finally {
+        if (isMounted()) setLoading(false);
+      }
+    },
+    []
+  );
+
   useEffect(() => {
-    fetchClientProfile();
+    let active = true;
+    fetchClientProfile({
+      isMounted: () => active,
+      silent: Boolean(cachedClientProfile),
+    });
+    return () => {
+      active = false;
+    };
   }, [fetchClientProfile]);
 
   const handleLogoUpload = async (e) => {
@@ -118,12 +174,14 @@ export default function ClientProfileSetting() {
       const res = await profileApi.uploadLogo(file);
       const url = res?.logo_url || res?.url || URL.createObjectURL(file);
       setLogoUrl(url);
+      if (cachedClientProfile) cachedClientProfile.logoUrl = url;
       updateUser({ avatar: url });
       dispatch(showSnackbar({ message: "Company logo uploaded successfully!", type: "success" }));
     } catch (err) {
       console.error("Logo upload error:", err);
       const localUrl = URL.createObjectURL(file);
       setLogoUrl(localUrl);
+      if (cachedClientProfile) cachedClientProfile.logoUrl = localUrl;
       updateUser({ avatar: localUrl });
       dispatch(showSnackbar({ message: "Logo preview updated.", type: "info" }));
     } finally {
@@ -140,6 +198,7 @@ export default function ClientProfileSetting() {
       console.warn("Could not delete logo on server:", err);
     }
     setLogoUrl("");
+    if (cachedClientProfile) cachedClientProfile.logoUrl = "";
     updateUser({ avatar: null });
   };
 
@@ -165,6 +224,14 @@ export default function ClientProfileSetting() {
         phone: user?.phone || "+919999999999",
         project_types: ["fixed", "milestone"],
       }, true);
+
+      cachedClientProfile = {
+        companyName: trimmedName,
+        industry,
+        logoUrl: logoUrl || "",
+        verification,
+        showTrustPoints,
+      };
 
       setCompanyName(trimmedName);
       updateUser({
@@ -192,8 +259,18 @@ export default function ClientProfileSetting() {
   const verifiedCount = Object.values(verification).filter(Boolean).length;
   const verifiedPercent = Math.round((verifiedCount / 3) * 100);
 
+  if (loading) {
+    return (
+      <SettingsLoader
+        isLoading={loading}
+        withinLayout
+        containerClass="profile-settings-layout"
+      />
+    );
+  }
+
   return (
-    <DashboardLayout activeSettingsTab="profile" containerClass="profile-settings-layout">
+    <DashboardLayout activeSettingsTab="profile" containerClass="settings-layout-collapsed-nav profile-settings-layout">
       <div className="settings-scroll-area">
         <div className="settings-container profile-settings-container">
           <header className="settings-header">
@@ -201,7 +278,6 @@ export default function ClientProfileSetting() {
             <p className="settings-page-subtitle">
               Control how you appear to Freelancers and Agencies on TechGuild.
             </p>
-            {loading && <p className="settings-caption text-primary">Loading company profile...</p>}
           </header>
 
           <Cards className="settings-section profile-settings-section">
@@ -350,7 +426,7 @@ export default function ClientProfileSetting() {
             <button
               type="button"
               className="settings-btn-secondary"
-              onClick={fetchClientProfile}
+              onClick={() => fetchClientProfile({ silent: true })}
               disabled={saving || loading}
             >
               Cancel
