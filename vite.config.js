@@ -93,6 +93,7 @@ export default defineConfig({
   server: {
     proxy: {
       '/auth': createProxyRoute(),
+      '/api': createProxyRoute(),
       '/v1': createProxyRoute(),
       '/contracts': createProxyRoute(),
       '/milestones': createProxyRoute(),

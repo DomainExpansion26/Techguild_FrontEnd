@@ -3,6 +3,7 @@ import React, { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import Icon from "@/Components/icons/Icon";
 import BrandLogo from "../BrandLogo/BrandLogo";
+import AvatarContent from "@/Components/Common/AvatarContent";
 import { useAuth } from "@/context/AuthContext";
 import {
   INDIVIDUAL_MENU_ITEMS,
@@ -15,7 +16,12 @@ import {
 } from "@/constants/navigation";
 import "./navbar.css";
 
-export default function Navbar({ items, userRole, activeSettingsTab, onSelectSettingsTab }) {
+export default function Navbar({
+  items,
+  userRole,
+  activeSettingsTab,
+  onSelectSettingsTab,
+}) {
   const location = useLocation();
   const navigate = useNavigate();
   const { user, role: contextRole } = useAuth();
@@ -78,10 +84,14 @@ export default function Navbar({ items, userRole, activeSettingsTab, onSelectSet
   const isFinancePath =
     currentPath === "/client-finance" ||
     currentPath.startsWith("/client-finance/") ||
+    currentPath === "/client-payments" ||
+    currentPath.startsWith("/client-payments/") ||
     currentPath === "/client-payouts" ||
     currentPath.startsWith("/client-payouts/") ||
     currentPath === "/client/finance" ||
     currentPath.startsWith("/client/finance/") ||
+    currentPath === "/client/payments" ||
+    currentPath.startsWith("/client/payments/") ||
     currentPath === "/client/payouts" ||
     currentPath.startsWith("/client/payouts/") ||
     currentPath === "/finance" ||
@@ -145,6 +155,14 @@ export default function Navbar({ items, userRole, activeSettingsTab, onSelectSet
     ? "/client-settings/profile"
     : "/settings/profile";
 
+  const notificationsPath = isAdminFlow
+    ? "/admin/notifications"
+    : isAgencyFlow
+    ? "/agency/notifications"
+    : isClientFlow
+    ? "/client-notifications"
+    : "/notifications";
+
   const getItemTarget = (item) =>
     item.path || (item.id === "dashboard" ? "/dashboard" : `/${item.id}`);
 
@@ -159,7 +177,9 @@ export default function Navbar({ items, userRole, activeSettingsTab, onSelectSet
 
     if (aliases.includes(currentPath)) return true;
 
-    return aliases.some((a) => currentPath.startsWith(`${a}/`));
+    return aliases.some((alias) =>
+      currentPath.startsWith(`${alias}/`)
+    );
   };
 
   const handleMainItemClick = (item, e) => {
@@ -187,11 +207,20 @@ export default function Navbar({ items, userRole, activeSettingsTab, onSelectSet
         </div>
 
         <div className="mobile-header-actions d-flex align-items-center gap-2">
-          <button type="button" className="icon-btn">
+          <button
+            type="button"
+            className="icon-btn"
+            aria-label="Notifications"
+            onClick={() => navigate(notificationsPath)}
+          >
             <Icon name="Bell" size={20} />
           </button>
 
-          <button type="button" className="icon-btn">
+          <button
+            type="button"
+            className="icon-btn"
+            aria-label="Messages"
+          >
             <Icon name="Mail" size={20} />
           </button>
 
@@ -200,7 +229,10 @@ export default function Navbar({ items, userRole, activeSettingsTab, onSelectSet
             style={{ cursor: "pointer" }}
             onClick={() => navigate(settingsProfilePath)}
           >
-            {displayAvatar}
+            <AvatarContent
+              value={displayAvatar}
+              fallbackName={displayName}
+            />
           </div>
         </div>
       </div>
@@ -212,7 +244,6 @@ export default function Navbar({ items, userRole, activeSettingsTab, onSelectSet
         } ${isFinanceMode ? "finance-mode" : ""}`}
       >
         <div className="card-body p-0 d-flex flex-column h-100 justify-content-between">
-
           {/* Logo Header */}
           {!isFinanceMode && (
             <div className="sidebar-logo-container">
@@ -233,7 +264,9 @@ export default function Navbar({ items, userRole, activeSettingsTab, onSelectSet
                       <li key={item.id}>
                         <Link
                           to={targetPath}
-                          className={`sidebar-item ${isActive ? "active" : ""}`}
+                          className={`sidebar-item ${
+                            isActive ? "active" : ""
+                          }`}
                           onClick={(e) => handleMainItemClick(item, e)}
                         >
                           <Icon name={item.icon} size={20} />
@@ -251,7 +284,12 @@ export default function Navbar({ items, userRole, activeSettingsTab, onSelectSet
                 title="View Profile & Settings"
                 onClick={() => navigate(settingsProfilePath)}
               >
-                <div className="sidebar-avatar">{displayAvatar}</div>
+                <div className="sidebar-avatar">
+                  <AvatarContent
+                    value={displayAvatar}
+                    fallbackName={displayName}
+                  />
+                </div>
 
                 <div className="sidebar-user-info">
                   <span className="sidebar-username">{displayName}</span>
@@ -276,7 +314,9 @@ export default function Navbar({ items, userRole, activeSettingsTab, onSelectSet
                       <li key={item.id}>
                         <Link
                           to={targetPath}
-                          className={`sidebar-rail-item ${isActive ? "active" : ""}`}
+                          className={`sidebar-rail-item ${
+                            isActive ? "active" : ""
+                          }`}
                           title={item.label}
                           onClick={(e) => handleMainItemClick(item, e)}
                         >
@@ -288,7 +328,12 @@ export default function Navbar({ items, userRole, activeSettingsTab, onSelectSet
                 </ul>
 
                 <div className="sidebar-rail-footer">
-                  <div className="sidebar-avatar">A</div>
+                  <div className="sidebar-avatar">
+                    <AvatarContent
+                      value={displayAvatar}
+                      fallbackName={displayName}
+                    />
+                  </div>
                 </div>
               </div>
 
@@ -306,7 +351,9 @@ export default function Navbar({ items, userRole, activeSettingsTab, onSelectSet
                           className={`sidebar-sub-item ${
                             isSubActive ? "active" : ""
                           } ${subItem.isDanger ? "danger" : ""}`}
-                          onClick={() => handleSettingsSubClick(subItem)}
+                          onClick={() =>
+                            handleSettingsSubClick(subItem)
+                          }
                         >
                           <Icon name={subItem.icon} size={18} />
                           <span>{subItem.label}</span>
@@ -338,7 +385,9 @@ export default function Navbar({ items, userRole, activeSettingsTab, onSelectSet
                       <li key={item.id}>
                         <Link
                           to={targetPath}
-                          className={`sidebar-rail-item ${isActive ? "active" : ""}`}
+                          className={`sidebar-rail-item ${
+                            isActive ? "active" : ""
+                          }`}
                           title={item.label}
                           onClick={(e) => handleMainItemClick(item, e)}
                         >
@@ -350,7 +399,12 @@ export default function Navbar({ items, userRole, activeSettingsTab, onSelectSet
                 </ul>
 
                 <div className="sidebar-rail-footer">
-                  <div className="sidebar-avatar">{displayAvatar}</div>
+                  <div className="sidebar-avatar">
+                    <AvatarContent
+                      value={displayAvatar}
+                      fallbackName={displayName}
+                    />
+                  </div>
                 </div>
               </div>
 
@@ -359,7 +413,8 @@ export default function Navbar({ items, userRole, activeSettingsTab, onSelectSet
 
                 <ul className="sidebar-sub-menu">
                   {financeSubMenuItems.map((subItem) => {
-                    const isSubActive = subItem.id === activeFinanceTab;
+                    const isSubActive =
+                      subItem.id === activeFinanceTab;
 
                     return (
                       <li key={subItem.id}>
@@ -368,7 +423,9 @@ export default function Navbar({ items, userRole, activeSettingsTab, onSelectSet
                           className={`sidebar-finance-item ${
                             isSubActive ? "active" : ""
                           }`}
-                          onClick={() => handleFinanceSubClick(subItem)}
+                          onClick={() =>
+                            handleFinanceSubClick(subItem)
+                          }
                         >
                           <span>{subItem.label}</span>
                         </button>
@@ -395,7 +452,6 @@ export default function Navbar({ items, userRole, activeSettingsTab, onSelectSet
 
         <div className="mobile-drawer-content d-flex flex-column justify-content-between">
           <div className="d-flex flex-column overflow-hidden h-100">
-
             {/* Drawer Header */}
             <div className="mobile-drawer-header d-flex align-items-center justify-content-between shrink-0">
               <div className="d-flex align-items-center gap-2">
@@ -419,7 +475,10 @@ export default function Navbar({ items, userRole, activeSettingsTab, onSelectSet
                   navigate(settingsProfilePath);
                 }}
               >
-                {displayAvatar}
+                <AvatarContent
+                  value={displayAvatar}
+                  fallbackName={displayName}
+                />
               </div>
             </div>
 
@@ -536,7 +595,12 @@ export default function Navbar({ items, userRole, activeSettingsTab, onSelectSet
             }}
           >
             <div className="d-flex align-items-center gap-2">
-              <div className="sidebar-avatar">{displayAvatar}</div>
+              <div className="sidebar-avatar">
+                <AvatarContent
+                  value={displayAvatar}
+                  fallbackName={displayName}
+                />
+              </div>
 
               <div className="sidebar-user-info">
                 <span className="sidebar-username">{displayName}</span>

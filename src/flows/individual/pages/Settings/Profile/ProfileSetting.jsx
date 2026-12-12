@@ -10,42 +10,73 @@ import {
   SecondaryButton,
 } from "@/Components";
 import { useAuth } from "@/context/AuthContext";
-import { profileApi } from "@/services/api";
+import { profileApi, settingsApi } from "@/services/api";
 import { showSnackbar } from "@/store";
+import SettingsLoader from "@/flows/shared/settings/SettingsLoader";
 import "@/flows/shared/settings/settings.css";
 import "./ProfileSetting.css";
+
+let cachedIndividualProfile = null;
 
 export default function ProfileSetting() {
   const dispatch = useDispatch();
   const { user, updateUser } = useAuth();
   const fileInputRef = useRef(null);
-  // Tracks fields the user has typed in, so a slow API response on
-  // fresh reload never clobbers their keystrokes.
   const touchedRef = useRef(new Set());
   const markTouched = (key) => touchedRef.current.add(key);
 
+  const [loading, setLoading] = useState(
+    () => settingsApi.hasValidToken() && !cachedIndividualProfile
+  );
   const [saving, setSaving] = useState(false);
   const [uploadingPhoto, setUploadingPhoto] = useState(false);
 
   // Form State
   const [errors, setErrors] = useState({});
-  const [fullName, setFullName] = useState("");
-  const [username, setUsername] = useState("");
-  const [headline, setHeadline] = useState("");
-  const [location, setLocation] = useState("");
-  const [timezone, setTimezone] = useState("");
-  const [languages, setLanguages] = useState("");
-  const [bio, setBio] = useState("");
-  const [website, setWebsite] = useState("");
-  const [avatarUrl, setAvatarUrl] = useState("");
-  const [isAvailable, setIsAvailable] = useState(true);
-  const [hoursPerWeek, setHoursPerWeek] = useState("40");
+  const [fullName, setFullName] = useState(
+    () =>
+      cachedIndividualProfile?.fullName ||
+      user?.name ||
+      (user?.first_name ? `${user.first_name} ${user.last_name || ""}`.trim() : "") ||
+      (user?.email ? user.email.split("@")[0] : "")
+  );
+  const [username, setUsername] = useState(
+    () =>
+      cachedIndividualProfile?.username ||
+      user?.username ||
+      (user?.email ? user.email.split("@")[0] : "")
+  );
+  const [headline, setHeadline] = useState(
+    () => cachedIndividualProfile?.headline || ""
+  );
+  const [location, setLocation] = useState(
+    () => cachedIndividualProfile?.location || ""
+  );
+  const [timezone, setTimezone] = useState(
+    () => cachedIndividualProfile?.timezone || ""
+  );
+  const [languages, setLanguages] = useState(
+    () => cachedIndividualProfile?.languages || ""
+  );
+  const [bio, setBio] = useState(() => cachedIndividualProfile?.bio || "");
+  const [website, setWebsite] = useState(
+    () => cachedIndividualProfile?.website || ""
+  );
+  const [avatarUrl, setAvatarUrl] = useState(
+    () => cachedIndividualProfile?.avatarUrl || ""
+  );
+  const [isAvailable, setIsAvailable] = useState(() =>
+    typeof cachedIndividualProfile?.isAvailable === "boolean"
+      ? cachedIndividualProfile.isAvailable
+      : true
+  );
+  const [hoursPerWeek, setHoursPerWeek] = useState(
+    () => cachedIndividualProfile?.hoursPerWeek || "40"
+  );
+  const savedAvailabilityRef = useRef(
+    cachedIndividualProfile?.rawAvailability || null
+  );
 
-  // Fetch live profile from backend API.
-  // Skips fields the user already edited (unless force=true, e.g. Cancel),
-  // so a late response on fresh reload can't wipe typed input.
-  // NOTE: inputs are intentionally never disabled while loading, so the
-  // form is always interactive even if the API is slow or fails.
   const fetchProfileData = async (force = false) => {
     const apply = (key, setter, value) => {
       if (value === undefined || value === null || value === "") return;
@@ -55,6 +86,38 @@ export default function ProfileSetting() {
     try {
       const res = await profileApi.getMyProfile();
       const profile = res?.individual || {};
+
+      const initialName =
+        user?.name ||
+        (user?.first_name ? `${user.first_name} ${user.last_name || ""}`.trim() : "") ||
+        (user?.email ? user.email.split("@")[0] : "");
+      const initialUsername =
+        user?.username || (user?.email ? user.email.split("@")[0] : "");
+      const cityCountry = [profile.city, profile.country].filter(Boolean).join(", ");
+      const resolvedAvailable = profile.availability
+        ? profile.availability !== "unavailable"
+        : true;
+      const resolvedHours =
+        profile.hours_per_week !== undefined &&
+        profile.hours_per_week !== null &&
+        String(profile.hours_per_week) !== ""
+          ? String(profile.hours_per_week)
+          : "40";
+
+      cachedIndividualProfile = {
+        fullName: initialName,
+        username: initialUsername,
+        headline: profile.headline || "",
+        bio: profile.bio || "",
+        website: profile.portfolio_url || "",
+        avatarUrl: profile.avatar_url || "",
+        timezone: profile.timezone || "",
+        languages: profile.preferred_language || "",
+        location: cityCountry,
+        isAvailable: resolvedAvailable,
+        hoursPerWeek: resolvedHours,
+        rawAvailability: profile.availability || null,
+      };
 
       if (profile) {
         apply("headline", setHeadline, profile.headline);
@@ -67,6 +130,7 @@ export default function ProfileSetting() {
           profile.availability &&
           (force || !touchedRef.current.has("isAvailable"))
         ) {
+          savedAvailabilityRef.current = profile.availability;
           setIsAvailable(profile.availability !== "unavailable");
         }
         if (
@@ -78,20 +142,11 @@ export default function ProfileSetting() {
           setHoursPerWeek(String(profile.hours_per_week));
         }
 
-        const cityCountry = [profile.city, profile.country].filter(Boolean).join(", ");
         apply("location", setLocation, cityCountry);
       }
 
-      const initialName =
-        user?.name ||
-        (user?.first_name ? `${user.first_name} ${user.last_name || ""}`.trim() : "") ||
-        (user?.email ? user.email.split("@")[0] : "");
       apply("fullName", setFullName, initialName);
-      apply(
-        "username",
-        setUsername,
-        user?.username || (user?.email ? user.email.split("@")[0] : "")
-      );
+      apply("username", setUsername, initialUsername);
     } catch (err) {
       console.warn("Could not fetch profile from API, using auth session:", err);
       const initialName =
@@ -108,12 +163,22 @@ export default function ProfileSetting() {
   };
 
   useEffect(() => {
-    fetchProfileData();
+    let active = true;
+    if (!settingsApi.hasValidToken()) {
+      setLoading(false);
+      return undefined;
+    }
+
+    if (!cachedIndividualProfile) setLoading(true);
+    fetchProfileData().finally(() => {
+      if (active) setLoading(false);
+    });
+    return () => {
+      active = false;
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Auth session can resolve after mount on fresh reload — fill name /
-  // username then, unless the user already typed something.
   useEffect(() => {
     if (!user) return;
     if (!touchedRef.current.has("fullName")) {
@@ -139,18 +204,18 @@ export default function ProfileSetting() {
       const res = await profileApi.uploadAvatar(file);
       const uploadedUrl = res?.avatar_url || res?.url || URL.createObjectURL(file);
       setAvatarUrl(uploadedUrl);
+      if (cachedIndividualProfile) cachedIndividualProfile.avatarUrl = uploadedUrl;
       updateUser({ avatar: uploadedUrl });
       dispatch(showSnackbar({ message: "Profile photo uploaded successfully!", type: "success" }));
     } catch (err) {
       console.error("Failed to upload avatar:", err);
-      // Local preview fallback
       const localUrl = URL.createObjectURL(file);
       setAvatarUrl(localUrl);
+      if (cachedIndividualProfile) cachedIndividualProfile.avatarUrl = localUrl;
       updateUser({ avatar: localUrl });
       dispatch(showSnackbar({ message: "Avatar preview updated.", type: "info" }));
     } finally {
       setUploadingPhoto(false);
-      // reset input so the same file can be picked again
       if (e.target) e.target.value = "";
     }
   };
@@ -162,6 +227,7 @@ export default function ProfileSetting() {
       // ignore
     }
     setAvatarUrl("");
+    if (cachedIndividualProfile) cachedIndividualProfile.avatarUrl = "";
     updateUser({ avatar: null });
     dispatch(showSnackbar({ message: "Profile photo removed.", type: "info" }));
   };
@@ -169,7 +235,6 @@ export default function ProfileSetting() {
   const validateProfile = () => {
     const newErrors = {};
 
-    // 1. Full Name validation
     const trimmedName = fullName.trim();
     if (!trimmedName) {
       newErrors.fullName = "Enter your full name";
@@ -179,15 +244,13 @@ export default function ProfileSetting() {
       newErrors.fullName = "Full name cannot exceed 500 characters";
     }
 
-    // 2. Professional Headline validation
     const trimmedHeadline = headline.trim();
     if (trimmedHeadline.length > 500) {
-    newErrors.headline = "Headline cannot exceed 500 characters";
+      newErrors.headline = "Headline cannot exceed 500 characters";
     } else if (!/^[A-Za-z0-9 ., '&()/-]*$/.test(trimmedHeadline)) {
       newErrors.headline = "Special characters are not allowed";
     }
 
-    // 3. Website / Portfolio validation
     const trimmedWebsite = website.trim();
     const urlPattern = /^(https?:\/\/)?(www\.)?([a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}(:\d+)?(\/[^\s]*)?$/;
     if (trimmedWebsite && !urlPattern.test(trimmedWebsite)) {
@@ -203,6 +266,13 @@ export default function ProfileSetting() {
     setSaving(true);
     try {
       const [city = "", country = ""] = location.split(",").map((s) => s.trim());
+      const mappedAvailability = !isAvailable
+        ? null
+        : savedAvailabilityRef.current === "contract"
+          ? "contract"
+          : Number(hoursPerWeek) >= 30
+            ? "full-time"
+            : "part-time";
 
       await profileApi.saveIndividualProfile(
         {
@@ -213,12 +283,26 @@ export default function ProfileSetting() {
           preferred_language: languages,
           city,
           country,
-          availability: isAvailable ? "available" : "unavailable",
+          availability: mappedAvailability,
         },
         true
       );
 
-      // Update auth context so headers, navbar, and layouts immediately show the live name & details
+      cachedIndividualProfile = {
+        fullName,
+        username,
+        headline,
+        bio,
+        website,
+        avatarUrl,
+        timezone,
+        languages,
+        location,
+        isAvailable,
+        hoursPerWeek,
+        rawAvailability: mappedAvailability,
+      };
+
       updateUser({
         name: fullName,
         username,
@@ -236,7 +320,6 @@ export default function ProfileSetting() {
       );
     } catch (err) {
       console.error("Save profile error:", err);
-      // Still update local context so user experience is not blocked
       updateUser({
         name: fullName,
         username,
@@ -256,8 +339,6 @@ export default function ProfileSetting() {
   };
 
   const handleCancel = () => {
-    // Revert counts as an explicit reset: clear typed-field guards and
-    // force-fill from the API.
     touchedRef.current.clear();
     fetchProfileData(true);
     dispatch(showSnackbar({ message: "Changes reverted.", type: "info" }));
@@ -271,6 +352,16 @@ export default function ProfileSetting() {
         .slice(0, 2)
         .toUpperCase()
     : "U";
+
+  if (loading) {
+    return (
+      <SettingsLoader
+        isLoading={loading}
+        withinLayout
+        containerClass="profile-settings-layout"
+      />
+    );
+  }
 
   return (
     <DashboardLayout
@@ -309,15 +400,15 @@ export default function ProfileSetting() {
                   onChange={(e) => {
                     markTouched("fullName");
                     setFullName(e.target.value);
-                    if (!/^[A-Za-z ]*$/.test(e.target.value)) { 
-                      setErrors((prev) => ({ 
-                        ...prev, 
-                        fullName: "Use letters and spaces only" 
+                    if (!/^[A-Za-z ]*$/.test(e.target.value)) {
+                      setErrors((prev) => ({
+                        ...prev,
+                        fullName: "Use letters and spaces only",
                       }));
                     } else {
-                      setErrors((prev) => ({ 
-                        ...prev, 
-                        fullName: "" 
+                      setErrors((prev) => ({
+                        ...prev,
+                        fullName: "",
                       }));
                     }
                   }}

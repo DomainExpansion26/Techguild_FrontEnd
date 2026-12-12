@@ -46,8 +46,9 @@
   min-height: 0;
 
   padding: clamp(16px, 1.6vw, 32px);
+  padding: clamp(16px, 1.6vw, 32px);
   gap: clamp(16px, 1.6vw, 32px);
-
+  overflow: hidden;
   overflow: hidden;
 
   background-color: var(--page-background);
@@ -92,12 +93,13 @@
 
 @media (min-width: 768px) and (max-height: 800px) {
   .dashboard-layout {
-    padding: 12px;
-    gap: 12px;
+    padding: 14px 18px;
+    row-gap: 12px;
+    column-gap: clamp(20px, 1.8vw, 32px);
   }
 
   .main-workspace {
-    gap: 12px;
+    gap: 14px;
   }
 }
 

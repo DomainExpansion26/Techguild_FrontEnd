@@ -5,6 +5,7 @@ import React, {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
 } from "react";
 
@@ -82,6 +83,8 @@ export function AuthProvider({ children }) {
   const [role, setRole] = useState(initial.role);
   const [isLoading, setIsLoading] = useState(false);
 
+  const isLoggingOutRef = useRef(false);
+
   // Sync user information with localStorage
   useEffect(() => {
     if (user) {
@@ -121,11 +124,22 @@ export function AuthProvider({ children }) {
     localStorage.removeItem(STORAGE_KEYS.EXPIRES_AT);
     localStorage.removeItem(STORAGE_KEYS.ROLE);
     localStorage.removeItem("techguild_pending_user");
+
+    try {
+      sessionStorage.removeItem("techguild_2fa_challenge");
+      sessionStorage.removeItem("techguild_pending_password");
+      sessionStorage.removeItem("techguild_post_login_redirect");
+    } catch {
+      // Ignore storage availability errors
+    }
   }, []);
 
   // Listen for automatic token refresh failures from apiClient
   useEffect(() => {
     const handleAuthExpired = () => {
+      // Avoid redirecting during manual logout
+      if (isLoggingOutRef.current) return;
+
       clearLocalSession();
 
       const currentPath = window.location.pathname;
@@ -226,11 +240,14 @@ export function AuthProvider({ children }) {
       STORAGE_KEYS.REFRESH_TOKEN
     );
 
+    isLoggingOutRef.current = true;
+
     try {
       // Call backend logout endpoint
       await authApi.logout(refreshToken).catch(() => {});
     } finally {
       clearLocalSession();
+      isLoggingOutRef.current = false;
 
       // Redirect to login after logout
       if (window.location.pathname !== "/login") {

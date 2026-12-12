@@ -1,12 +1,8 @@
 /* 9-11-2026 */
 /* src/Modules/Individual/Screen/Pages/Settings/AccountSecurity/AccountSecurity.css */
 /* ===========================================================
-   Layout gap (moved out of the inline style on DashboardLayout)
+   Layout alignment (uses shared DashboardLayout gap)
    =========================================================== */
-.dashboard-layout.account-security-layout {
-  gap: 12px;
-}
-
 .account-security-container {
   max-width: none;
   gap: 12px;

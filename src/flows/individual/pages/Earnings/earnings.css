@@ -1,4 +1,4 @@
-﻿/* Individual Finance — exact replica of provided mocks. */
+/* Individual Finance — exact replica of provided mocks. */
 .fin-ic { display: inline-flex; align-items: center; justify-content: center; line-height: 0; flex-shrink: 0; }
 .fin-ic svg { display: block; }
 .fin-ic svg [stroke="#6A717D"], .fin-ic svg [stroke="#6a717d"] { stroke: currentColor; }

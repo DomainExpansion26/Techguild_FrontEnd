@@ -3,13 +3,6 @@
    font stack 'SF Pro' → 'Inter' fallback, exact sizes / colors / spacing. */
 
 /* ===========================================================
-   Layout gap (moved out of the inline style on DashboardLayout)
-   =========================================================== */
-.dashboard-layout.notifications-layout {
-  gap: 12px;
-}
-
-/* ===========================================================
    Page container  (cards stacked with 12px gap like the panel)
    =========================================================== */
 .notifications-settings-container {

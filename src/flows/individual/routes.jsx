@@ -23,7 +23,7 @@ const ReputationRank = lazy(() => import("./pages/ReputationRank/ReputationRank"
 const Earnings = lazy(() => import("./pages/Earnings/Earnings"));
 const Reviews = lazy(() => import("./pages/Reviews/Reviews"));
 const GuildHall = lazy(() => import("../shared/GuildHall/GuildHall"));
-const Notifications = lazy(() => import("./pages/Notifications/Notifications"));
+const Notifications = lazy(() => import("@/flows/shared/Notifications/Notifications"));
 const HelpSupport = lazy(() => import("./pages/HelpSupport/HelpSupport"));
 const Subscription = lazy(() => import("@/flows/shared/settings/Subscription/Subscription"));
 const IndividualSettingsWrapper = lazy(() => import("./pages/Settings/Settings"));
@@ -99,6 +99,7 @@ export const individualRoutes = (
     <Route path="/individual/guild-hall" element={<GuildHall />} />
     <Route path="/individual/settings" element={<IndividualSettingsWrapper />} />
     <Route path="/individual/settings/:tab" element={<IndividualSettingsWrapper />} />
+    <Route path="/individual/notifications" element={<Notifications />} />
   </>
 );
 

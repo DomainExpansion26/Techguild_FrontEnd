@@ -30,7 +30,7 @@ export const loginUser = async ({ email, password }) => {
 // 5. LOGOUT (POST /auth/logout)
 export const logoutUser = async (refreshToken) => {
   const token = refreshToken || localStorage.getItem("techguild_refresh_token") || "";
-  return apiClient.post(ENDPOINTS.AUTH.LOGOUT, { refresh_token: token });
+  return apiClient.post(ENDPOINTS.AUTH.LOGOUT, token ? { refresh_token: token } : {});
 };
 
 // 6. REFRESH ACCESS TOKEN (POST /auth/refresh-token)

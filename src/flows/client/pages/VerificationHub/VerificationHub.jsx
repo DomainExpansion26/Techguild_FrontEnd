@@ -2,6 +2,7 @@
 import React, { useState, useEffect, useCallback } from "react";
 import { DashboardLayout } from "@/Components";
 import { verificationApi } from "@/services/api";
+import "./VerificationHub.css";
 
 export default function VerificationHub() {
   const [status, setStatus] = useState(null);
@@ -29,6 +30,7 @@ export default function VerificationHub() {
       setStatus(res?.data || res);
     } catch (err) {
       console.error("Error fetching client verification status:", err);
+
       setError(
         err?.response?.data?.message ||
           err?.message ||
@@ -58,7 +60,8 @@ export default function VerificationHub() {
     if (!regDocument && !taxId.trim()) {
       setFeedbackMsg({
         type: "error",
-        text: "Please provide a Tax ID / Registration number or upload your incorporation certificate.",
+        text:
+          "Please provide a Tax ID / Registration number or upload your incorporation certificate.",
       });
       return;
     }
@@ -100,13 +103,12 @@ export default function VerificationHub() {
     }
   };
 
-  const isApproved =
-    status?.business_status === "approved" ||
-    status?.status === "approved";
+  const verificationStatus = String(
+    status?.business_status ?? status?.status ?? ""
+  ).toLowerCase();
 
-  const isPending =
-    status?.business_status === "pending" ||
-    status?.status === "pending";
+  const isApproved = verificationStatus === "approved";
+  const isPending = verificationStatus === "pending";
 
   return (
     <DashboardLayout>
@@ -133,7 +135,7 @@ export default function VerificationHub() {
         </header>
 
         {error && (
-          <div className="alert alert-danger mb-4">
+          <div className="alert alert-danger mb-4" role="alert">
             {error}
           </div>
         )}
