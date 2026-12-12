@@ -266,8 +266,4 @@ export {
   Headphones,
   Bot,
   WandSparkles,
-<<<<<<< HEAD
 };
-=======
-};
->>>>>>> 6967f0a ( 2 errors fixed)

@@ -10,10 +10,6 @@ import { adminRoutes } from "@/flows/admin/routes";
 import { agencyRoutes } from "@/flows/agency/routes";
 import { clientRoutes } from "@/flows/client/routes";
 import { individualRoutes } from "@/flows/individual/routes";
-<<<<<<< HEAD
-=======
-
->>>>>>> 6967f0a ( 2 errors fixed)
 
 export default function AppRoutes() {
   return (
