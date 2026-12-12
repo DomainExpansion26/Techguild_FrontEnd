@@ -1,329 +1,336 @@
+/* ==================================================================
+   VerificationHub.css  (redesigned: centered + fully responsive)
+   Class names are unchanged, so you can drop this in over the old file.
+
+   NOTE: <Cards width/height/padding/bg> props are written as inline
+   styles, so every card rule below uses !important on width, height
+   and max-width. That is what lets the cards shrink on small screens.
+   ================================================================== */
 
 /* ------------------------------------------------------------------ */
-/* Verification hub starting page                                      */
-/* ----------------------------------------------------------------- */
+/* Design tokens                                                       */
+/* ------------------------------------------------------------------ */
+:root {
+  --vh-primary: #1238a5;
+  --vh-primary-hover: #0e2e88;
+  --vh-primary-soft: #e1ebff;
+  --vh-page-bg: #edf0fa;
+  --vh-card-bg: #f6f7fc;
+  --vh-surface: #ffffff;
+  --vh-border: #dfe3f0;
+  --vh-border-strong: #b9bcc8;
+  --vh-text: #0b0f1a;
+  --vh-muted: #6b7185;
+  --vh-danger: #c62828;
+  --vh-success: #16a34a;
 
-.verification-intro-card {
-  width: 100%;
-  min-height: 510px;
-  box-sizing: border-box;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 40px 24px;
-  background-color: #c63939;
-  border-radius: 7px;
+  --vh-font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+    "Inter", "Segoe UI", Roboto, sans-serif;
+
+  --vh-page-max: 1127px; /* widest a page may get            */
+  --vh-flow-max: 760px; /* wizard cards (steps 1-4)          */
+  --vh-gutter: clamp(12px, 3vw, 28px);
 }
 
-.verification-intro-content {
+/* ------------------------------------------------------------------ */
+/* Shared shell for every wizard page                                  */
+/* ------------------------------------------------------------------ */
+.verification-document-page,
+.verification-upload-page,
+.verification-selfie-page,
+.verification-review-page {
   width: 100%;
-  max-width: 440px;
+  max-width: var(--vh-page-max);
+  margin: 0 auto;
+  padding: clamp(16px, 3vw, 28px) var(--vh-gutter) clamp(24px, 4vw, 48px);
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* centers title, stepper and card */
+  box-sizing: border-box;
+  font-family: var(--vh-font);
+  color: var(--vh-text);
+  background: transparent;
+}
+
+.verification-document-page *,
+.verification-upload-page *,
+.verification-selfie-page *,
+.verification-review-page *,
+.verification-intro-card *,
+.verification-submitted-card *,
+.verification-success-card *,
+.verification-status-page * {
+  box-sizing: border-box;
+}
+
+/* Page titles */
+.verification-document-page-title,
+.verification-upload-page-title,
+.verification-selfie-page-title,
+.verification-review-page-title {
+  width: 100%;
+  margin: 0 0 clamp(14px, 2.5vw, 22px);
+  font-size: clamp(20px, 3vw, 26px);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  text-align: center;
+  color: var(--vh-text);
+}
+
+/* Steppers */
+.verification-document-stepper,
+.verification-upload-stepper,
+.verification-selfie-stepper,
+.verification-review-stepper {
+  width: 100%;
+  max-width: 650px;
+  margin: 0 auto clamp(18px, 3vw, 28px);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Wizard cards (white / pale panel that holds each step) */
+.verification-document-card,
+.verification-upload-card,
+.verification-selfie-card,
+.verification-review-card {
+  width: 100% !important;
+  max-width: var(--vh-flow-max) !important;
+  height: auto !important;
+  min-height: 0 !important;
+  margin: 0 auto !important;
+  padding: clamp(24px, 4vw, 44px) clamp(16px, 4vw, 40px) !important;
+  background: var(--vh-surface) !important;
+  border: 1px solid var(--vh-border) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 1px 2px rgba(18, 56, 165, 0.04), 0 8px 24px rgba(18, 56, 165, 0.06) !important;
+}
+
+/* Inner column of each card: always centered */
+.verification-document-content,
+.verification-upload-content,
+.verification-selfie-content,
+.verification-review-content {
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 40px;
-  
 }
-.verification-intro-div-1{
-  width: 451px;
-  height: 164px;
+
+/* Shared headings / descriptions */
+.verification-document-heading,
+.verification-upload-heading,
+.verification-selfie-heading,
+.verification-review-heading {
+  width: auto !important;
+  height: auto !important;
+  margin: 0 0 10px;
+  font-size: clamp(19px, 2.6vw, 24px);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--vh-text);
+}
+
+.verification-document-description,
+.verification-upload-description,
+.verification-selfie-description,
+.verification-review-description {
+  max-width: 440px;
+  margin: 0 auto clamp(20px, 3vw, 32px);
+  font-size: clamp(14px, 1.8vw, 16px);
+  line-height: 1.55;
+  color: var(--vh-muted);
+}
+
+/* Shared button sizing: the PrimaryButton gets these class names */
+.verification-start-button,
+.verification-document-continue,
+.verification-upload-browse,
+.verification-upload-back,
+.verification-upload-continue,
+.verification-selfie-camera,
+.verification-selfie-continue,
+.verification-review-back,
+.verification-review-continue,
+.verification-submitted-button,
+.verification-success-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-family: var(--vh-font);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--vh-primary);
+  outline-offset: 3px;
+}
+
+/* ------------------------------------------------------------------ */
+/* Step 0: Intro                                                       */
+/* ------------------------------------------------------------------ */
+.verification-intro-card {
+  width: 100% !important;
+  max-width: var(--vh-page-max) !important;
+  height: auto !important;
+  min-height: clamp(460px, 70vh, 720px) !important;
+  margin: 0 auto !important;
+  padding: clamp(32px, 6vw, 64px) clamp(16px, 4vw, 40px) !important;
   display: flex;
-  gap:30px;
+  align-items: center;
+  justify-content: center;
+  background: var(--vh-card-bg) !important;
+  border: 1px solid var(--vh-border) !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+  font-family: var(--vh-font);
+}
+
+.verification-intro-content {
+  width: 100%;
+  max-width: 460px;
+  display: flex;
   flex-direction: column;
- 
+  align-items: center;
+  text-align: center;
+  gap: clamp(24px, 4vw, 36px);
+}
+
+.verification-intro-div-1,
+.verification-intro-div-2 {
+  width: 100%;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.verification-intro-div-1 {
+  gap: 16px;
+}
+
+.verification-intro-div-2 {
+  gap: clamp(24px, 4vw, 36px);
 }
 
 .verification-intro-title {
- font-family: "SF Pro";
-font-weight: 700;
-font-style: Bold;
-font-size: 24px;
-line-height: 100%;
-letter-spacing: 0%;
-text-align: center;
-
+  margin: 0;
+  font-size: clamp(22px, 3.4vw, 28px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--vh-text);
+  -webkit-font-smoothing: antialiased;
 }
 
 .verification-intro-description {
-  font-family: SF Pro;
-font-weight: 400;
-font-style: Regular;
-font-size: 20px;
-color:#918D8D;
-line-height: 140%;
-letter-spacing: 0%;
-text-align: center;
-
+  margin: 0;
+  font-size: clamp(14px, 2vw, 18px);
+  line-height: 1.5;
+  text-align: center;
+  color: var(--vh-muted);
 }
 
-.verification-intro-div-2{
-  width: 451;
-height: 325;
-display: flex;
-flex-direction: column;
-
-opacity: 1;
-gap: 40px;
-
-}
+/* Benefits list: shrinks to its content, stays centered, text left-aligned */
 .verification-benefits {
-  width: 261px;
-  height: 138.5px;
-  box-sizing: border-box;
-  padding: 14px;
-  border: 1px solid #d9e3fa;
-  border-radius: 9px;
-  background-color: #ffffff;
+  width: fit-content;
+  max-width: 100%;
+  height: auto;
+  padding: 16px 22px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
   text-align: left;
+  background: var(--vh-surface);
+  border: 1px solid var(--vh-border);
+  border-radius: 10px;
 }
 
 .verification-benefit {
   display: flex;
   align-items: center;
   gap: 12px;
-  color: #252525;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 400;
-  line-height: 140%;
-  white-space: nowrap;
-  
+  line-height: 1.4;
+  color: #252525;
 }
 
 .verification-benefit-check {
   flex-shrink: 0;
-  color: #16439f;
+  color: var(--vh-primary);
 }
 
 .verification-intro-actions {
   width: 100%;
-  max-width: 300px;
-  margin-top: 25px;
+  max-width: 360px;
+  margin: 0 auto;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
 }
 
-.verification-start-button {
+.verification-intro-actions .verification-start-button {
   width: 100%;
-  min-height: 36px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 12px;
-  width: 451px;
-  height: 54px;
+  height: 48px;
 }
 
-.verification-skip-button {
-  padding: 3px 8px;
+.verification-skip-button,
+.verification-document-skip {
+  display: block;
+  margin: 0 auto;
+  padding: 6px 12px;
   border: none;
   background: transparent;
-  color: #16439f;
-  font-size: 13px;
+  color: var(--vh-primary);
+  font-family: var(--vh-font);
+  font-size: 14px;
   font-weight: 600;
   cursor: pointer;
 }
 
-.verification-skip-button:hover {
+.verification-skip-button:hover,
+.verification-document-skip:hover {
   text-decoration: underline;
 }
 
-.verification-skip-button:focus-visible {
-  outline: 2px solid #16439f;
-  outline-offset: 3px;
-}
-
-@media (max-width: 600px) {
-  .verification-intro-card {
-    min-height: 480px;
-    padding: 32px 16px;
-  }
-
-  .verification-intro-content {
-    max-width: 100%;
-  }
-
-  .verification-intro-description {
-    max-width: 340px;
-  }
-
-  .verification-desktop-break {
-    display: none;
-  }
-
-  .verification-intro-actions {
-    max-width: 100%;
-  }
-
-}
-
-
-
 /* ------------------------------------------------------------------ */
-/* Verification document step                                       */
-/* ----------------------------------------------------------------- */
-
-
-
-
-.verification-document-page {
-  width: 100%;
-  min-width: 0;
-  box-sizing: border-box;
-  padding: 20px 30px 18px;
-  background: #edf0fa;
-}
-
-.verification-document-page-title {
-  margin: 0 0 20px;
-  color: #111111;
-  font-size: 17px;
-  font-weight: 700;
-  line-height: 1.4;
-}
-
-.verification-document-stepper {
-  width: 100%;
-  max-width: 650px;
-  margin: 0 auto 22px;
-}
-
-/* Main white card */
-
-/* ================================
-   Verification Document Page
-================================ */
-
-
-/* =========================================
-   VERIFICATION DOCUMENT PAGE
-========================================= */
-
-.verification-document-page {
-  width: 100%;
-  min-width: 0;
-  min-height: 100vh;
-  box-sizing: border-box;
-  padding: 20px 28px 0;
-  display: flex;
-  flex-direction: column;
-  background: #edf0fa;
-}
-
-/* Page Title */
-
-.verification-document-page-title {
-  font-family:"SF Pro";
-font-weight: 1000;
-font-style: Bold;
-font-size: 24px;
-
-line-height: 100%;
-letter-spacing: 0%;
-
-}
-
-/* =========================================
-   STEPPER
-========================================= */
-
-.verification-document-stepper {
-  width: 100%;
-  max-width: 650px;
-  margin: 0 auto 28px;
-  flex-shrink: 0;
-}
-
-/* =========================================
-   MAIN WHITE CARD
-========================================= */
-
-.verification-document-card {
-  width: 100%;
-  max-width: none;
-  flex: 1 0 auto;
-  min-height: 0;
-  box-sizing: border-box;
-  padding: 36px 28px 40px;
-  background-color: #ffffff;
-  border: 1px solid #f0f1f5;
-  border-radius: 10px 10px 0 0;
-}
-
-/* =========================================
-   INNER CONTENT
-========================================= */
-
-.verification-document-content {
-  width: 100%;
-  max-width: 700px;
-  margin: 0 auto;
-}
-
-/* Main Heading */
-
-.verification-document-heading {
-  margin: 0 0 14px;
-  color: #111111;
-  font-size: 20px;
-  font-weight: 700;
-  line-height: 1.4;
-  text-align: center;
-}
-
-/* Description */
-
-.verification-document-description {
-  margin: 0 0 36px;
-  color: #171717;
-  font-size: 15px;
-  font-weight: 400;
-  line-height: 23px;
-  text-align: center;
-}
-
-/* =========================================
-   DOCUMENT SELECTION GRID
-========================================= */
-
+/* Step 1: Choose document                                             */
+/* ------------------------------------------------------------------ */
 .verification-document-grid {
+  width: 100%;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
-  width: 100%;
+  gap: 14px;
+  margin: 0 auto;
 }
-
-/* Individual Document Option */
 
 .verification-document-option {
   position: relative;
   min-width: 0;
-  min-height: 150px;
-  box-sizing: border-box;
-  padding: 20px;
-
+  min-height: 140px;
+  padding: 18px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-
-  border: 1.5px solid #e3ebfc;
-  border-radius: 10px;
-  background: #ffffff;
-  color: #171717;
-
   text-align: left;
   font: inherit;
+  color: #171717;
+  background: var(--vh-surface);
+  border: 1.5px solid #e3ebfc;
+  border-radius: 12px;
   cursor: pointer;
-
-  transition:
-    border-color 0.15s ease,
-    background-color 0.15s ease,
-    box-shadow 0.15s ease;
+  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .verification-document-option:hover {
@@ -331,346 +338,111 @@ letter-spacing: 0%;
 }
 
 .verification-document-option.selected {
-  border-color: #16439f;
-  background-color: #f8faff;
-  box-shadow: 0 0 0 1px rgba(22, 67, 159, 0.06);
+  border-color: var(--vh-primary);
+  background: #f8faff;
+  box-shadow: 0 0 0 3px rgba(18, 56, 165, 0.08);
 }
-
-.verification-document-option:focus-visible {
-  outline: 2px solid #16439f;
-  outline-offset: 3px;
-}
-
-/* Document Icon */
 
 .verification-document-icon {
-  width: 36px;
-  height: 36px;
+  width: 38px;
+  height: 38px;
   margin-bottom: 12px;
   flex-shrink: 0;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
-  border-radius: 5px;
+  border-radius: 8px;
   background: #e5edff;
-  color: #16439f;
+  color: var(--vh-primary);
 }
-
-/* Radio Circle */
 
 .verification-document-radio {
   position: absolute;
-  top: 16px;
-  right: 16px;
-
+  top: 14px;
+  right: 14px;
   width: 20px;
   height: 20px;
-  box-sizing: border-box;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
-  border: 1.5px solid #16439f;
+  border: 1.5px solid var(--vh-primary);
   border-radius: 50%;
-  background: #ffffff;
-}
-
-.verification-document-radio.checked {
-  border-color: #16439f;
+  background: #fff;
 }
 
 .verification-document-radio-dot {
-  width: 9px;
-  height: 9px;
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
-  background: #16439f;
+  background: var(--vh-primary);
 }
-
-/* Document Title */
 
 .verification-document-option-title {
   display: block;
-  margin-bottom: 5px;
-
-  color: #171717;
-  font-size: 14px;
+  margin-bottom: 4px;
+  font-size: 15px;
   font-weight: 700;
-  line-height: 19px;
+  line-height: 1.3;
 }
-
-/* Document Description */
 
 .verification-document-option-description {
   display: block;
-
-  color: #292929;
-  font-size: 12px;
-  font-weight: 400;
-  line-height: 17px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: #4a5063;
 }
-
-/* =========================================
-   ACTION BUTTONS
-========================================= */
 
 .verification-document-actions {
   width: 100%;
-  margin-top: 36px;
+  max-width: 420px;
+  margin: clamp(24px, 4vw, 36px) auto 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
 }
 
-/* Continue Button */
-
-.verification-document-continue {
+.verification-document-actions .verification-document-continue {
   width: 100%;
-  min-height: 46px;
-  box-sizing: border-box;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-
-  border-radius: 6px;
-  font-size: 14px;
+  height: 48px;
 }
 
 .verification-document-continue:disabled {
   cursor: not-allowed;
-  opacity: 0.65;
+  opacity: 0.6;
 }
-
-/* Skip Button */
-
-.verification-document-skip {
-  display: block;
-  margin: 12px auto 0;
-  padding: 5px 10px;
-
-  border: none;
-  background: transparent;
-  color: #16439f;
-
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.verification-document-skip:hover {
-  text-decoration: underline;
-}
-
-/* =========================================
-   TABLET RESPONSIVENESS
-========================================= */
-
-@media (max-width: 768px) {
-  .verification-document-page {
-    padding: 18px 18px 0;
-  }
-
-  .verification-document-stepper {
-    max-width: 600px;
-    margin-bottom: 24px;
-  }
-
-  .verification-document-card {
-    padding: 30px 22px;
-  }
-
-  .verification-document-content {
-    max-width: 620px;
-  }
-
-  .verification-document-heading {
-    font-size: 19px;
-  }
-
-  .verification-document-description {
-    margin-bottom: 28px;
-  }
-
-  .verification-document-grid {
-    gap: 14px;
-  }
-
-  .verification-document-option {
-    min-height: 140px;
-    padding: 16px;
-  }
-
-  .verification-document-actions {
-    margin-top: 28px;
-  }
-}
-
-/* =========================================
-   MOBILE RESPONSIVENESS
-========================================= */
-
-@media (max-width: 480px) {
-  .verification-document-page {
-    padding: 16px 12px 0;
-  }
-
-  .verification-document-page-title {
-    margin-bottom: 18px;
-    font-size: 16px;
-  }
-
-  .verification-document-stepper {
-    max-width: 100%;
-    margin-bottom: 22px;
-  }
-
-  .verification-document-card {
-    padding: 26px 16px 32px;
-    border-radius: 8px 8px 0 0;
-  }
-
-  .verification-document-content {
-    max-width: 100%;
-  }
-
-  .verification-document-heading {
-    margin-bottom: 12px;
-    font-size: 17px;
-  }
-
-  .verification-document-description {
-    margin-bottom: 24px;
-    font-size: 13px;
-    line-height: 20px;
-  }
-
-  .verification-document-desktop-break {
-    display: none;
-  }
-
-  .verification-document-grid {
-    grid-template-columns: 1fr;
-    gap: 12px;
-  }
-
-  .verification-document-option {
-    min-height: 125px;
-    padding: 15px;
-  }
-
-  .verification-document-option-title {
-    font-size: 13px;
-    line-height: 18px;
-  }
-
-  .verification-document-option-description {
-    font-size: 12px;
-    line-height: 17px;
-  }
-
-  .verification-document-actions {
-    margin-top: 26px;
-  }
-
-  .verification-document-continue {
-    min-height: 44px;
-    font-size: 13px;
-  }
-}
-
-
 
 /* ------------------------------------------------------------------ */
-/* Upload verification page                                  */
-/* ----------------------------------------------------------------- */
-
-
-
-
-/*  uploadverification */
-.verification-upload-page {
-  --upload-primary: #1238a5;
-  --upload-primary-hover: #0e2e88;
-  --upload-border: #dfe3f0;
-  --upload-surface: #ffffff;
-  --upload-card-bg: #f6f7fc;
-  --upload-info-bg: #dfe9fd;
-  --upload-text: #0b0f1a;
-  --upload-muted: #4a5063;
-  --upload-danger: #c62828;
-
-  padding: 8px 0 32px;
-}
-
-.verification-upload-page-title {
-  margin: 0 0 20px;
-  font-size: 20px;
-  font-weight: 700;
-  color: var(--upload-text);
-}
-
-.verification-upload-stepper {
-  max-width: 800px;
-  margin: 0 auto 28px;
-}
-
-/* ---------- Card ---------- */
-
+/* Step 2: Upload                                                      */
+/* ------------------------------------------------------------------ */
 .verification-upload-card {
-  padding: 40px 24px 48px;
-  background: var(--upload-card-bg);
-  border-radius: 8px;
-  background-color: #0b0f1a;
+  background: var(--vh-card-bg) !important; /* was dark #0b0f1a */
 }
-
-.verification-upload-content {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  max-width: 482px;
-  margin: 0 auto;
-  text-align: center;
-}
-
-.verification-upload-heading {
-  margin: 0 0 14px;
-  font-size: 20px;
-  font-weight: 700;
-  color: var(--upload-text);
-}
-
-.verification-upload-description {
-  margin: 0 0 28px;
-  font-size: 16px;
-  line-height: 1.45;
-  color: var(--upload-text);
-}
-
-/* ---------- Drop zone ---------- */
 
 .verification-upload-dropzone {
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  min-height: 240px;
+  padding: 28px clamp(16px, 5vw, 60px);
   display: flex;
   flex-direction: column;
   align-items: center;
-  width: 613px;
-  height: 271px;
-  gap:4px;
-  padding: 30px 120px;
-  background: var(--upload-surface);
-  border: 1.5px solid var(--upload-border);
-  border-radius: 12px;
+  justify-content: center;
+  gap: 4px;
+  background: var(--vh-surface);
+  border: 1.5px dashed var(--vh-border-strong);
+  border-radius: 14px;
   transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
 .verification-upload-dropzone.dragging {
-  border-style: dashed;
-  border-color: var(--upload-primary);
+  border-color: var(--vh-primary);
   background: #f1f5ff;
 }
 
 .verification-upload-dropzone.has-error {
-  border-color: var(--upload-danger);
+  border-color: var(--vh-danger);
 }
 
 .verification-upload-input {
@@ -678,64 +450,58 @@ letter-spacing: 0%;
 }
 
 .verification-upload-icon {
+  width: 40px;
+  height: 40px;
+  margin-bottom: 12px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
-  margin-bottom: 16px;
-  color: var(--upload-primary);
-  background: var(--upload-info-bg);
-  border-radius: 8px;
+  color: var(--vh-primary);
+  background: var(--vh-primary-soft);
+  border-radius: 10px;
 }
 
 .verification-upload-drop-title {
   margin: 0;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 700;
-  color: var(--upload-text);
 }
 
 .verification-upload-or {
-  margin: 4px 0 14px;
+  margin: 4px 0 12px;
   font-size: 12px;
-  color: var(--upload-text);
+  color: var(--vh-muted);
 }
 
 .verification-upload-dropzone .verification-upload-browse {
-
-  width: 311px;
-  height: 40px;
+  width: 100%;
+  max-width: 300px;
+  height: 42px;
   font-size: 14px;
-  font-weight: 600;
-  border-radius: 6px;
-
 }
 
 .verification-upload-hint {
-  margin: 16px 0 0;
+  margin: 14px 0 0;
   font-size: 12px;
-  color: var(--upload-text);
+  color: var(--vh-muted);
 }
 
 .verification-upload-error {
   margin: 10px 0 0;
-  font-size: 12px;
-  color: var(--upload-danger);
+  font-size: 12.5px;
+  color: var(--vh-danger);
 }
 
-/* ---------- Selected file ---------- */
-
 .verification-upload-file {
-  display: flex;
-  align-items: center;
-  gap: 8px;
   width: 100%;
   margin-bottom: 14px;
   padding: 8px 10px;
-  color: var(--upload-primary);
-  background: var(--upload-card-bg);
-  border: 1px solid var(--upload-border);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--vh-primary);
+  background: var(--vh-card-bg);
+  border: 1px solid var(--vh-border);
   border-radius: 8px;
 }
 
@@ -745,7 +511,7 @@ letter-spacing: 0%;
   overflow: hidden;
   font-size: 13px;
   font-weight: 600;
-  color: var(--upload-text);
+  color: var(--vh-text);
   text-align: left;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -753,14 +519,14 @@ letter-spacing: 0%;
 
 .verification-upload-file-size {
   font-size: 12px;
-  color: var(--upload-muted);
+  color: var(--vh-muted);
   white-space: nowrap;
 }
 
 .verification-upload-file-remove {
   display: inline-flex;
   padding: 2px;
-  color: var(--upload-muted);
+  color: var(--vh-muted);
   background: none;
   border: 0;
   border-radius: 4px;
@@ -768,177 +534,83 @@ letter-spacing: 0%;
 }
 
 .verification-upload-file-remove:hover {
-  color: var(--upload-danger);
+  color: var(--vh-danger);
 }
 
-/* ---------- Secure note ---------- */
-
 .verification-upload-secure {
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  margin-top: 20px;
+  padding: 18px 20px;
   display: flex;
   align-items: center;
-  gap: 27px;
-  width: 613px;
-  height: 112px;
-  margin-top: 24px;
-  padding: 20px;
-  color: var(--upload-primary);
+  gap: 18px;
   text-align: left;
-  background-color: #e1ebff;
-  background: var(--upload-info-bg);
+  color: var(--vh-primary);
+  background: var(--vh-primary-soft);
   border-radius: 12px;
 }
 
+.verification-upload-secure > svg {
+  flex-shrink: 0;
+}
+
 .verification-upload-secure-title {
-  margin: 0 0 6px;
+  margin: 0 0 4px;
   font-size: 14px;
   font-weight: 700;
-  color: var(--upload-text);
+  color: var(--vh-text);
 }
 
 .verification-upload-secure-text {
-  max-width: 250px;
+  max-width: 320px;
   margin: 0;
   font-size: 13px;
-  line-height: 1.4;
-  color: var(--upload-text);
+  line-height: 1.45;
+  color: var(--vh-text);
 }
 
-/* ---------- Actions ---------- */
-
 .verification-upload-actions {
+  width: 100%;
+  max-width: 560px;
+  margin-top: 20px;
   display: grid;
   grid-template-columns: 1fr 1.6fr;
-  gap: 24px;
-  width: 613px;
-  margin-top: 24px;
+  gap: 16px;
 }
 
 .verification-upload-actions .verification-upload-back,
 .verification-upload-actions .verification-upload-continue {
   width: 100%;
-  height: 42px;
-  font-size: 14px;
-  font-weight: 600;
-  border-radius: 6px;
+  height: 46px;
 }
 
-/* Secondary (outlined) look for Back */
 .verification-upload-actions .verification-upload-back {
-  color: var(--upload-text);
+  color: var(--vh-text);
   background: #fafbff;
-  border: 2px solid #b9bcc8;
+  border: 1.5px solid var(--vh-border-strong);
 }
 
 .verification-upload-actions .verification-upload-back:hover {
   background: #eef0f8;
 }
 
-/* ---------- Responsive ---------- */
-
-@media (max-width: 640px) {
-  .verification-upload-card {
-    padding: 28px 16px 32px;
-  }
-
-  .verification-upload-desktop-break {
-    display: none;
-  }
-
-  .verification-upload-actions {
-    grid-template-columns: 1fr;
-  }
-
-  .verification-upload-secure {
-    gap: 16px;
-    padding: 16px;
-  }
-}
-
 /* ------------------------------------------------------------------ */
-/* Verification selfie page                                       */
-/* ----------------------------------------------------------------- */
-
-
-
-/*
-/* =========================================================
-   Verification Hub: Take Selfie Step
-   ========================================================= */
-
-.verification-selfie-page {
-  --selfie-primary: #1238a5;
-  --selfie-border: #b9bcc8;
-  --selfie-card-bg: #f6f7fc;
-  --selfie-text: #0b0f1a;
-
-  padding: 8px 0 32px;
-  width: 100%;
-  box-sizing: border-box;
-}
-
-.verification-selfie-page *,
-.verification-selfie-page *::before,
-.verification-selfie-page *::after {
-  box-sizing: border-box;
-}
-
-/* ---------- Page heading ---------- */
-
-.verification-selfie-page-title {
-  margin: 0 0 20px;
-  font-size: 20px;
-  font-weight: 700;
-  line-height: 1.4;
-  color: var(--selfie-text);
-}
-
-.verification-selfie-stepper {
-  width: 100%;
-  max-width: 800px;
-  margin: 0 auto 28px;
-}
-
-/* ---------- Main card ---------- */
-
+/* Step 3: Selfie                                                      */
+/* ------------------------------------------------------------------ */
 .verification-selfie-card {
-  padding: 56px 24px 52px;
-  background: var(--selfie-card-bg);
-  border-radius: 8px;
+  background: var(--vh-card-bg) !important;
 }
-
-.verification-selfie-content {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  width: 100%;
-  text-align: center;
-}
-
-.verification-selfie-heading {
-  margin: 0 0 18px;
-  font-size: 18px;
-  font-weight: 700;
-  line-height: 1.4;
-  color: var(--selfie-text);
-}
-
-.verification-selfie-description {
-  margin: 0 0 28px;
-  font-size: 15px;
-  line-height: 1.6;
-  color: var(--selfie-text);
-}
-
-/* ---------- Selfie tips ---------- */
 
 .verification-selfie-tips {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 14px;
-  margin: 0 0 32px;
+  margin: 0 0 28px;
   padding: 0;
   list-style: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start; /* ticks line up; the block itself is centered */
+  gap: 12px;
 }
 
 .verification-selfie-tip {
@@ -946,137 +618,102 @@ letter-spacing: 0%;
   align-items: center;
   gap: 10px;
   font-size: 15px;
-  line-height: 1.5;
-  color: var(--selfie-text);
+  line-height: 1.4;
+  color: var(--vh-text);
 }
 
 .verification-selfie-tip svg {
   flex-shrink: 0;
-  color: var(--selfie-primary);
+  color: var(--vh-primary);
 }
-
-/* ---------- Round camera / photo preview ---------- */
 
 .verification-camera-circle {
   position: relative;
+  width: clamp(190px, 60vw, 260px);
+  height: clamp(190px, 60vw, 260px);
+  margin: 0 auto 24px;
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  flex-shrink: 0;
-
-  width: 260px;
-  height: 260px;
-  margin: 0 0 28px;
   overflow: hidden;
-
-  border: 2px solid var(--selfie-primary);
+  border: 2px solid var(--vh-primary);
   border-radius: 50%;
   background: #eef2fb;
   box-shadow: 0 0 0 5px #e8edfa;
 }
 
-/* Live camera feed */
-.verification-camera-video {
-  display: block;
-  width: 100%;
-  height: 100%;
-  margin: 0;
-
-  object-fit: cover;
-  object-position: center;
-  border: none;
-  border-radius: 50%;
-
-  /* Mirror the front-facing camera */
-  transform: scaleX(-1);
-}
-
-/* Captured selfie */
+.verification-camera-video,
 .verification-selfie-preview {
   display: block;
   width: 100%;
   height: 100%;
   margin: 0;
-
   object-fit: cover;
   object-position: center;
   border: none;
   border-radius: 50%;
 }
 
-/* Placeholder before the camera is opened */
+.verification-camera-video {
+  transform: scaleX(-1); /* mirror the front camera */
+}
+
 .verification-camera-placeholder {
+  width: 100%;
+  height: 100%;
+  padding: 24px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 12px;
-
-  width: 100%;
-  height: 100%;
-  padding: 24px;
-
-  color: #8290aa;
   background: #eef2fb;
+  color: #64748b;
 }
 
 .verification-camera-placeholder svg {
-  flex-shrink: 0;
-  color: var(--selfie-primary);
+  color: var(--vh-primary);
 }
 
 .verification-camera-placeholder span {
   max-width: 160px;
   font-size: 12px;
   line-height: 1.6;
-  color: #64748b;
 }
 
-/* Camera permission / capture errors */
 .verification-camera-error {
   width: 100%;
   max-width: 380px;
-  margin: -10px 0 20px;
-
-  color: #dc2626;
+  margin: 0 auto 18px;
   font-size: 13px;
   line-height: 1.6;
   text-align: center;
+  color: var(--vh-danger);
 }
 
-/* ---------- Action buttons ---------- */
-
 .verification-selfie-actions {
+  width: 100%;
+  max-width: 320px;
+  margin: 0 auto;
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  gap: 13px;
-
-  width: 100%;
-  max-width: 301px;
-  margin: 0 auto;
+  gap: 12px;
 }
 
 .verification-selfie-actions .verification-selfie-camera,
 .verification-selfie-actions .verification-selfie-continue {
   width: 100%;
-  min-height: 36px;
-  height: 36px;
-
-  font-size: 13px;
-  font-weight: 600;
-  border-radius: 6px;
-  transition:
-    background-color 150ms ease,
-    border-color 150ms ease,
-    opacity 150ms ease;
+  height: 44px;
+  font-size: 14px;
+  transition: background-color 150ms ease, border-color 150ms ease, opacity 150ms ease;
 }
 
-/* Outlined camera / retake button */
 .verification-selfie-actions .verification-selfie-camera {
-  color: var(--selfie-primary);
+  color: var(--vh-primary);
   background: #fff;
-  border: 1px solid var(--selfie-border);
+  border: 1px solid var(--vh-border-strong);
 }
 
 .verification-selfie-actions .verification-selfie-camera:hover {
@@ -1084,480 +721,282 @@ letter-spacing: 0%;
   border-color: #8c96b0;
 }
 
-/* Keyboard accessibility */
-.verification-selfie-actions button:focus-visible {
-  outline: 2px solid var(--selfie-primary);
-  outline-offset: 3px;
-}
-
-/* Disabled Continue button */
 .verification-selfie-actions .verification-selfie-continue:disabled {
   opacity: 0.55;
   cursor: not-allowed;
 }
 
-/* ---------- Responsive: tablet ---------- */
-
-@media (max-width: 768px) {
-  .verification-selfie-card {
-    padding: 44px 20px;
-  }
-
-  .verification-selfie-stepper {
-    margin-bottom: 24px;
-  }
-
-  .verification-camera-circle {
-    width: 240px;
-    height: 240px;
-  }
-}
-
-/* ---------- Responsive: mobile ---------- */
-
-@media (max-width: 640px) {
-  .verification-selfie-page {
-    padding: 8px 0 24px;
-  }
-
-  .verification-selfie-page-title {
-    margin-bottom: 16px;
-    font-size: 19px;
-  }
-
-  .verification-selfie-stepper {
-    margin-bottom: 20px;
-  }
-
-  .verification-selfie-card {
-    padding: 36px 16px;
-  }
-
-  .verification-selfie-heading {
-    margin-bottom: 12px;
-    font-size: 17px;
-  }
-
-  .verification-selfie-description {
-    max-width: 300px;
-    margin-bottom: 24px;
-    font-size: 13px;
-  }
-
-  .verification-selfie-tips {
-    gap: 12px;
-    margin-bottom: 28px;
-  }
-
-  .verification-selfie-tip {
-    gap: 9px;
-    font-size: 13px;
-  }
-
-  .verification-camera-circle {
-    width: 220px;
-    height: 220px;
-    margin-bottom: 26px;
-  }
-
-  .verification-selfie-actions {
-    max-width: 301px;
-    gap: 12px;
-  }
-
-  .verification-selfie-actions .verification-selfie-camera,
-  .verification-selfie-actions .verification-selfie-continue {
-    min-height: 40px;
-    height: 40px;
-  }
-}
-
-/* ---------- Small mobile ---------- */
-
-@media (max-width: 360px) {
-  .verification-selfie-card {
-    padding: 30px 12px;
-  }
-
-  .verification-camera-circle {
-    width: 190px;
-    height: 190px;
-  }
-
-  .verification-selfie-actions {
-    max-width: 100%;
-  }
-}
-
 /* ------------------------------------------------------------------ */
-/* Review Page                                      */
-/* ----------------------------------------------------------------- */
-/* ===== Verification Hub: Review Information step (append to VerificationHub.css) ===== */
-
-.verification-review-page {
-  --review-primary: #1238a5;
-  --review-border: #dfe3f0;
-  --review-button-border: #8b8f9c;
-  --review-card-bg: #f6f7fc;
-  --review-text: #0b0f1a;
-  --review-muted: #5b6072;
-
-  padding: 8px 0 32px;
-}
-
-.verification-review-page-title {
-  margin: 0 0 20px;
-  font-size: 20px;
-  font-weight: 700;
-  color: var(--review-text);
-}
-
-.verification-review-stepper {
-  max-width: 800px;
-  margin: 0 auto 28px;
-}
-
-/* ---------- Card ---------- */
-
+/* Step 4: Review                                                      */
+/* ------------------------------------------------------------------ */
 .verification-review-card {
-    padding: 28px 24px 20px;
-  background: var(--review-card-bg);
-  border-radius: 8px;
-  box-sizing: border-box;
+  background: var(--vh-card-bg) !important;
 }
 
-.verification-review-content {
-    display: flex;
-  flex-direction: column;
-  align-items: center;
-  max-width: 650px;
-  margin: 0 auto;
-  text-align: center;
-  height: auto;
-  width: 100%;
-  box-sizing: border-box;
-}
-.verification-review-div-1{
+/* JSX currently has the typo "verificatio-review-div-1"; both spellings work */
+.verification-review-div-1,
+.verificatio-review-div-1 {
   width: 100%;
   max-width: 465px;
-  height: auto;
+  margin: 0 auto 8px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  margin-bottom: 24px;
+  align-items: center;
+  text-align: center;
 }
-
-.verification-review-heading {
-  height: 29px;
-  width: 465px;
-  margin: 0 0 18px;
-  font-size: 24px;
-  font-weight: 700;
-  line-height: 100%;
-  letter-spacing: 0%;
-
-  color: var(--review-text);
-}
-
-.verification-review-description {
-  margin: 0 0 28px;
-  font-size: 14px;
-  line-height: 1.45;
-  font-size: 19px;
-  color: var(--review-text);
-}
-
-/* ---------- Review rows ---------- */
 
 .verification-review-list {
-   display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 13px;
   width: 100%;
   margin: 0 0 24px;
   padding: 0;
   list-style: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
 }
 
 .verification-review-item {
+  width: 100%;
+  max-width: 560px;
+  min-height: 58px;
+  height: auto;
+  padding: 12px 18px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 18.27px;
-  min-height: 36px;
-  padding: 13.7px 20px;
+  gap: 16px;
   background: #fff;
-  border: 0.91px solid var(--review-border);
-  border-radius: 9.13px;
-  width: 100%;
-  max-width: 650px;
-  height: 58px;
-  box-sizing: border-box;  
+  border: 1px solid var(--vh-border);
+  border-radius: 10px;
 }
 
 .verification-review-info {
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  min-width: 0;
+  gap: 3px;
   text-align: left;
 }
 
 .verification-review-label {
-  font-size: 17px;
-  font-weight: 590;
-  color: var(--review-text);
-  line-height: 100%;
-  font-family: SF Pro;
-   font-style: Semibold;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--vh-text);
 }
+
 .verification-review-value {
   overflow: hidden;
-  font-size: 11px;
-  color: var(--review-muted);
+  font-size: 12px;
+  color: var(--vh-muted);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .verification-review-edit {
   flex-shrink: 0;
-  padding: 4px;
-  font-size: 14.61px;
+  padding: 6px 4px;
+  font-size: 14px;
   font-weight: 700;
+  color: #103ca4;
   background: none;
   border: 0;
-  line-height: 130%;
-  letter-spacing: 0%;
   cursor: pointer;
-  color:#103CA4
 }
 
 .verification-review-edit:hover {
   text-decoration: underline;
 }
 
-/* ---------- Actions ---------- */
+.verification-review-error {
+  margin: 0 0 14px;
+  font-size: 13px;
+  color: var(--vh-danger);
+}
 
 .verification-review-actions {
-    display: grid;
-  grid-template-columns: 1fr 1.35fr;
-  gap: 20px;
   width: 100%;
-  max-width: 650px;
-  height: 54px;
-  box-sizing: border-box;
+  max-width: 560px;
+  height: auto;
+  display: grid;
+  grid-template-columns: 1fr 1.35fr;
+  gap: 16px;
 }
 
-.verification-review-actions .verification-review-back{
-   width: 100%;
-  height: 54px;
-  font-size: 16.44px;
-  font-weight: 600;
-  border-radius: 9.13px;
-  line-height: 163%;
-  border: 1px;
-  color:#000
-}
+.verification-review-actions .verification-review-back,
 .verification-review-actions .verification-review-continue {
   width: 100%;
-  height: 54px;
-  font-size: 16.44px;
-  font-weight: 600;
-  border-radius: 6px;
-  line-height: 163%;
+  height: 48px;
 }
 
-/* Outlined secondary look for Back */
 .verification-review-actions .verification-review-back {
-  color: var(--review-text);
+  color: var(--vh-text);
   background: #fafbff;
-  border: 1px solid var(--review-button-border);
+  border: 1px solid var(--vh-border-strong);
 }
 
 .verification-review-actions .verification-review-back:hover {
   background: #eef0f8;
 }
 
-/* ---------- Responsive ---------- */
-
-@media (max-width: 640px) {
-  .verification-review-content {
-  width: 100%;
-  max-width: 100%;
-}
-
-.verification-review-div-1 {
-  max-width: 100%;
-}
-
-.verification-review-item {
-  width: 100%;
-}
-
-.verification-review-actions {
-  width: 100%;
-  height: auto;
-  grid-template-columns: 1fr;
-  gap: 12px;
-}
-}
-
-
 /* ------------------------------------------------------------------ */
-/* Verification Submitted Page                                        */
-/* ----------------------------------------------------------------- */
-
-
-/* ===== Verification Hub: Submitted + Identity Verified (append to VerificationHub.css) ===== */
- 
+/* Step 5: Submitted                                                   */
+/* ------------------------------------------------------------------ */
 .verification-submitted-card,
 .verification-success-card {
-  --result-primary: #1238a5;
-  --result-primary-soft: #e8f0ff;
-  --result-text: #0b0f1a;
-  --result-muted: #8a8f9c;
-  --result-line: #c9ccd6;
- 
-  background: #f7f8fd;
-  border-radius: 8px;
+  width: 100% !important;
+  max-width: var(--vh-page-max) !important;
+  height: auto !important;
+  margin: 0 auto !important;
+  background: var(--vh-card-bg) !important;
+  border: 1px solid var(--vh-border) !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+  font-family: var(--vh-font);
 }
- 
+
 .verification-submitted-content,
 .verification-success-content {
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  width: 364px;
 }
- 
-/* ---------- Verification Submitted ---------- */
- 
+
 .verification-submitted-card {
+  min-height: clamp(460px, 70vh, 720px) !important;
+  padding: clamp(32px, 6vw, 64px) clamp(16px, 4vw, 40px) !important;
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 520px;
-  padding: 48px 24px;
 }
- 
+
 .verification-submitted-icon {
+  width: clamp(88px, 20vw, 114px);
+  height: clamp(88px, 20vw, 114px);
+  margin-bottom: clamp(20px, 4vw, 32px);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 114px;
-  height: 114px;
-  margin-bottom: 32px;
   color: #fff;
   background: linear-gradient(180deg, #3d9bff 0%, #1a62e8 100%);
   border-radius: 50%;
   box-shadow: 0 6px 14px rgba(26, 98, 232, 0.25);
 }
- 
-.verification-submitted-title {
-  margin: 0 0 16px;
-  font-size: 24px;
-  font-weight: 700;
-  color: var(--result-text);
+
+.verification-submitted-icon svg {
+  width: 55%;
+  height: 55%;
 }
+
+.verification-submitted-title {
+  margin: 0 0 14px;
+  font-size: clamp(22px, 3.4vw, 28px);
+  font-weight: 700;
+  color: var(--vh-text);
+}
+
 .verification-submitted-description {
   width: 100%;
   max-width: 364px;
-  margin: 0 0 28px;
-  font-size: 20px;
-  line-height: 1.4;
-  color: var(--result-text);
+  margin: 0 0 24px;
+  font-size: clamp(15px, 2.4vw, 18px);
+  line-height: 1.45;
   text-align: center;
-  white-space: normal;
-  overflow-wrap: normal;
-  word-break: normal;
+  color: var(--vh-muted);
 }
-
 
 .verification-submitted-label {
-  margin: 0 0 10px;
-  font-size: 20px;
-  color: var(--result-text);
+  margin: 0 0 6px;
+  font-size: clamp(15px, 2.4vw, 18px);
+  color: var(--vh-text);
 }
- 
+
 .verification-submitted-time {
-  margin: 0 0 30px;
-  font-size: 24px;
+  margin: 0 0 28px;
+  font-size: clamp(22px, 3.4vw, 28px);
   font-weight: 700;
-  color: var(--result-primary);
+  color: var(--vh-primary);
 }
- 
+
 .verification-submitted-content .verification-submitted-button {
-  width: 363px;
-  height: 54px;
-  font-size: 17px;
-  font-weight: 600;
-  border-radius: 6px;
+  width: 100%;
+  max-width: 363px;
+  height: 52px;
+  font-size: 16px;
 }
- 
-/* ---------- Identity Verified ---------- */
- 
+
+/* ------------------------------------------------------------------ */
+/* Identity Verified (celebration page)                                */
+/* ------------------------------------------------------------------ */
 .verification-success-card {
-  padding: 80px 24px 96px;
+  padding: clamp(40px, 7vw, 80px) clamp(16px, 4vw, 40px) clamp(48px, 8vw, 96px) !important;
 }
- 
+
+.verification-success-content {
+  max-width: 680px;
+}
+
 .verification-success-illustration {
   width: 100px;
   height: 112px;
   margin-bottom: 12px;
 }
- 
+
 .verification-success-title {
-  margin: 0 0 24px;
-  font-size: 20px;
+  margin: 0 0 22px;
+  font-size: clamp(20px, 3vw, 26px);
   font-weight: 700;
-  line-height: 1.2;
-  color: var(--result-text);
+  line-height: 1.25;
+  color: var(--vh-text);
 }
- 
+
 .verification-success-banner {
   width: 100%;
-  max-width: 325px;
-  padding: 10px 8px;
-  text-align: left;
-  background: var(--result-primary-soft);
-  border-radius: 6px;
+  max-width: 340px;
+  padding: 12px 14px;
+  text-align: center;
+  background: #e8f0ff;
+  border-radius: 8px;
 }
- 
+
 .verification-success-banner-title {
-  margin: 0 0 6px;
+  margin: 0 0 4px;
   font-size: 15px;
   font-weight: 700;
-  color: var(--result-primary);
+  color: var(--vh-primary);
 }
- 
+
 .verification-success-banner-text {
   margin: 0;
   font-size: 14px;
-  color: var(--result-primary);
+  color: var(--vh-primary);
 }
- 
-/* ---------- Trust tracker ---------- */
- 
+
 .verification-success-tracker {
-  display: flex;
   width: 100%;
   max-width: 624px;
-  margin: 36px 0 24px;
+  margin: 36px auto 28px;
   padding: 0;
+  display: flex;
   list-style: none;
 }
- 
+
 .verification-success-milestone {
   position: relative;
-  display: flex;
   flex: 1;
+  min-width: 0;
+  padding: 0 4px;
+  display: flex;
   flex-direction: column;
   align-items: center;
+  text-align: center;
 }
- 
-/* Line to the next milestone */
+
 .verification-success-milestone:not(:last-child)::after {
   content: "";
   position: absolute;
@@ -1565,264 +1004,221 @@ letter-spacing: 0%;
   left: 50%;
   width: 100%;
   height: 2px;
-  background: var(--result-line);
+  background: #c9ccd6;
 }
- 
+
 .verification-success-milestone.linked::after {
-  background: var(--result-primary);
+  background: var(--vh-primary);
 }
- 
+
 .verification-success-node {
   position: relative;
   z-index: 1;
+  width: 28px;
+  height: 28px;
+  margin-bottom: 12px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
-  margin-bottom: 14px;
   border-radius: 50%;
 }
- 
+
 .verification-success-milestone.completed .verification-success-node {
-  background: var(--result-primary);
+  background: var(--vh-primary);
 }
- 
+
 .verification-success-milestone.locked .verification-success-node {
-  color: var(--result-muted);
+  color: #8a8f9c;
   background: #fff;
-  border: 1.5px solid var(--result-line);
+  border: 1.5px solid #c9ccd6;
 }
- 
+
 .verification-success-node-dot {
   width: 8px;
   height: 8px;
   background: #fff;
   border-radius: 50%;
 }
- 
+
 .verification-success-milestone-label {
   font-size: 13px;
   font-weight: 500;
-  color: var(--result-text);
+  line-height: 1.3;
+  color: var(--vh-text);
 }
- 
+
 .verification-success-milestone-points {
-  margin-top: 6px;
+  margin-top: 4px;
   font-size: 12px;
-  color: var(--result-primary);
+  color: var(--vh-primary);
 }
- 
+
 .verification-success-milestone.locked .verification-success-milestone-label,
 .verification-success-milestone.locked .verification-success-milestone-points {
-  color: var(--result-muted);
+  color: #8a8f9c;
 }
- 
+
 .verification-success-content .verification-success-button {
-  width: 286px;
-  height: 42px;
-  font-size: 14px;
-  font-weight: 600;
-  border-radius: 6px;
-}
- 
-/* ---------- Responsive ---------- */
- 
-@media (max-width: 640px) {
-  .verification-submitted-card {
-    min-height: 420px;
-  }
- 
-  .verification-success-card {
-    padding: 48px 16px 56px;
-  }
- 
-  .verification-success-milestone-label {
-    font-size: 11px;
-    text-align: center;
-  }
- 
-  .verification-success-milestone-points {
-    font-size: 10px;
-    text-align: center;
-  }
-}
- 
-
-/* ------------------------------------------------------------------ */
-/* Verification Submitted Page                                        */
-/* ----------------------------------------------------------------- */
-
-
-
-/* ------------------------------------------------------------------ */
-/* Verification Status Page                                            */
-/* ------------------------------------------------------------------ */
-
-
-
-/* ------------------------/* =========================================================
-   VERIFICATION STATUS PAGE
-   ========================================================= */
-
-.verification-status-page {
   width: 100%;
-  max-width: 1127px;
-  min-height: 923px;
-  margin: 0 auto;
-  padding: 30px 20px 48px;
-  box-sizing: border-box;
-  border: none;
-  border-radius: 10px;
-  background: #f5f7fb;
+  max-width: 286px;
+  height: 46px;
+}
+
+/* ------------------------------------------------------------------ */
+/* Final: Verification Status page                                     */
+/* ------------------------------------------------------------------ */
+.verification-status-page {
+  width: 100% !important;
+  max-width: var(--vh-page-max) !important;
+  height: auto !important;
+  min-height: 0 !important;
+  margin: 0 auto !important;
+  padding: clamp(20px, 4vw, 36px) clamp(12px, 3vw, 28px) clamp(24px, 4vw, 48px) !important;
+  background: #f5f7fb !important;
+  border: none !important;
+  border-radius: 12px !important;
   color: #172b4d;
-  font-family: inherit;
+  font-family: var(--vh-font);
 }
 
-.verification-status-page,
-.verification-status-page *,
-.verification-status-page *::before,
-.verification-status-page *::after {
-  box-sizing: border-box;
-}
-
-/* =========================================================
-   HEADER
-   ========================================================= */
-
+/* Header: centered */
 .vs-page-header {
-  margin-bottom: 14px;
+  margin-bottom: clamp(18px, 3vw, 28px);
+  text-align: center;
 }
 
 .vs-heading-row {
   display: flex;
   align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
   gap: 12px;
 }
 
 .vs-page-header h1 {
   margin: 0;
-  color: #172b4d;
-  font-size: 36px;
+  font-size: clamp(22px, 4.2vw, 34px);
   font-weight: 750;
-  line-height: 1.3;
-  letter-spacing: -0.5px;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: #172b4d;
 }
 
 .vs-page-header > p {
-  max-width: 440px;
-  margin: 8px 0 0;
-  color: #7b879c;
-  font-size: 17px;
+  max-width: 520px;
+  margin: 10px auto 0;
+  font-size: clamp(13px, 1.9vw, 16px);
   line-height: 1.55;
+  color: #7b879c;
 }
 
 .vs-heading-check {
-  display: inline-flex;
   flex: 0 0 auto;
+  width: clamp(36px, 6vw, 48px);
+  height: clamp(36px, 6vw, 48px);
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 54px;
-  height: 54px;
   border-radius: 50%;
   color: #fff;
-  background: #16a34a;
+  background: var(--vh-success);
 }
 
-/* =========================================================
-   OVERVIEW GRID
-   534px + 18px gap + 535px within 1087px
-   ========================================================= */
-
+/* Overview grid */
 .vs-overview-grid {
+  width: 100%;
+  margin-bottom: 16px;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 10px;
-  margin-bottom: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
   align-items: stretch;
 }
 
-/* =========================================================
-   ESTIMATED TIME CARD
-   ========================================================= */
+.vs-status-card,
+.vs-next-card {
+  width: 100% !important;
+  height: auto !important;
+  min-width: 0;
+  min-height: 260px !important;
+  border-radius: 14px !important;
+  box-shadow: none !important;
+}
 
 .vs-status-card {
+  padding: 18px !important;
   display: flex;
   flex-direction: column;
-  width: 100%;
-  min-width: 0;
-  min-height: 281px;
-  padding: 14px;
-  border: 1.5px solid #e0e7f2;
-  border-radius: 12px;
-  background: #fff;
-  box-shadow: none;
+  border: 1.5px solid #e0e7f2 !important;
 }
 
 .vs-review-time {
+  min-height: 112px;
+  padding: 18px;
   display: flex;
   align-items: center;
-  gap: 18px;
-  min-height: 121px;
-  padding: 18px;
-  border-radius: 8px;
-  background: #e1ebff;
+  gap: 16px;
+  border-radius: 10px;
+  background: var(--vh-primary-soft);
 }
 
 .vs-clock-icon {
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
   display: flex;
-  flex: 0 0 40px;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
   border-radius: 50%;
   color: #2853a4;
   background: #f0f5ff;
 }
 
+.vs-clock-icon svg {
+  width: 26px;
+  height: 26px;
+}
+
 .vs-time-label {
-  margin: 0 0 7px;
-  color: #344563;
-  font-size: 14.5px;
+  margin: 0 0 6px;
+  font-size: 14px;
   font-weight: 500;
+  color: #344563;
 }
 
 .vs-review-time h2 {
   margin: 0;
-  color: #172b4d;
-  font-size: 30px;
+  font-size: clamp(22px, 3vw, 30px);
   font-weight: 750;
-  line-height: 45px;
-  letter-spacing: -0.4px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #172b4d;
 }
 
 .vs-status-divider {
   flex: 0 0 auto;
   height: 1px;
-  margin: 12px 0;
+  margin: 16px 0;
   background: #e5eaf2;
 }
 
 .vs-status-description {
   margin: 0;
-  color: #8490a5;
   font-size: 13.5px;
   line-height: 1.7;
-
+  color: #6f7c92;
 }
 
-/* =========================================================
-   VERIFIED SUCCESS STATE
-   ========================================================= */
-
+/* Verified state */
+.vs-status-card-success {
+  border-color: #bfe8cf !important;
+}
 
 .vs-success-overview {
-  display: flex;
-  align-items: flex-start;
-  gap: 14px;
   width: 100%;
   min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
 }
 
 .vs-success-icon {
@@ -1832,10 +1228,10 @@ letter-spacing: 0%;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 50%;
-  background: #16a34a;
+  color: #fff;
+  background: var(--vh-success);
   border: 5px solid #c8f0d8;
-  color: white;
+  border-radius: 50%;
 }
 
 .vs-success-copy {
@@ -1845,74 +1241,66 @@ letter-spacing: 0%;
 
 .vs-success-eyebrow {
   display: block;
-  margin-bottom: 8px;
-  color: #229954;
-  font-size: 15px;
-  line-height: 22.5px;
+  margin-bottom: 4px;
+  font-size: 14px;
   font-weight: 650;
+  line-height: 1.4;
+  color: #229954;
 }
 
 .vs-success-copy h2 {
   margin: 0;
-  color: #172b4d;
-  font-size: 24px;
+  font-size: clamp(18px, 2.4vw, 24px);
   font-weight: 800;
-  line-height: 36px;
-  letter-spacing: -0.4px;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  color: #172b4d;
 }
 
 .vs-status-pill {
   flex: 0 0 auto;
-  white-space: nowrap;
-  padding: 7px 10px;
-  border-radius: 9px;
+  padding: 6px 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   font-size: 12px;
-  border:1px solid #BBF0D4;
-  color:  #16A34A;
-;
+  white-space: nowrap;
+  color: var(--vh-success);
+  background: #fff;
+  border: 1px solid #bbf0d4;
+  border-radius: 9px;
 }
 
 .vs-status-card-success .vs-status-divider {
-  margin: 24px 0 20px;
+  margin: 20px 0 16px;
   background: #ccebd8;
 }
 
 .vs-status-card-success .vs-status-description {
-  margin: 0;
-  color: #718096;
-  font-size: 13px;
-  line-height: 1.7;
+  font-size: 13.5px;
+  color: #5f6f86;
   overflow-wrap: break-word;
 }
 
-
-/* =========================================================
-   WHAT HAPPENS NEXT
-   ========================================================= */
-
+/* What happens next */
 .vs-next-card {
+  padding: 24px 22px !important;
   display: flex;
   flex-direction: column;
-  gap: 20px;
-  width: 100%;
-  min-width: 0;
-  min-height: 281px;
-  padding: 30px 22px;
-  border: 1.5px solid #dbe6fb;
-  border-radius: 12px;
-  background: #e1ebff;
-  box-shadow: none;
+  gap: 18px;
+  background: var(--vh-primary-soft) !important;
+  border: 1.5px solid #dbe6fb !important;
 }
 
 .vs-section-heading {
+  margin: 0;
   display: flex;
   align-items: center;
   gap: 9px;
-  margin: 0;
-  color: #172b4d;
   font-size: 17px;
   font-weight: 700;
-  line-height: 25.5px;
+  line-height: 1.4;
+  color: #172b4d;
 }
 
 .vs-section-heading > svg {
@@ -1921,142 +1309,138 @@ letter-spacing: 0%;
 }
 
 .vs-next-list {
-  display: flex;
-  flex-direction: column;
-  gap: 13px;
   margin: 0;
   padding: 0;
   list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
 .vs-next-item {
+  min-height: 32px;
+  height: auto;
   display: grid;
-  grid-template-columns: 18px minmax(0, 1fr);
+  grid-template-columns: 28px minmax(0, 1fr);
   align-items: center;
-  gap: 18px;
-  height: 40px;
+  gap: 14px;
 }
 
 .vs-step-number {
+  width: 28px;
+  height: 28px;
   display: flex;
   align-items: center;
   justify-content: center;
-  width:28px;
-  height: 28px;
-  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 700;
   color: #344563;
   background: #fff;
-  font-size: 10px;
-  font-weight: 700;
+  border-radius: 50%;
 }
 
 .vs-next-item p {
-  margin: 1px 0 0;
-  color: #435572;
+  margin: 0;
   font-size: 13.5px;
-  line-height: 1.6;
+  line-height: 1.5;
+  color: #435572;
 }
 
-/* =========================================================
-   SUBMITTED DOCUMENTS
-   ========================================================= */
-
+/* Submitted documents */
 .vs-documents-card {
-  width: 100%;
-  min-width: 0;
-  min-height: 299px;
-  padding: 22px 24px;
-  border: 1.5px solid #e0e7f2;
-  border-radius: 12px;
-  background: #fff;
-  box-shadow: none;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  padding: clamp(14px, 2.5vw, 24px) !important;
+  border: 1.5px solid #e0e7f2 !important;
+  border-radius: 14px !important;
+  box-shadow: none !important;
 }
 
 .vs-documents-header {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 14px;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
 .vs-documents-header h2 {
-  margin: 0 0 5px;
-  color: #253858;
+  margin: 0 0 4px;
   font-size: 18px;
   font-weight: 700;
+  color: #253858;
 }
 
 .vs-documents-header p {
   margin: 0;
-  color: #8490a5;
   font-size: 13.5px;
-  line-height: 20.25px;
+  line-height: 1.5;
+  color: #7b879c;
 }
 
 .vs-documents-badge {
-  display: inline-flex;
   flex: 0 0 auto;
+  min-height: 28px;
+  padding: 5px 10px;
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
   gap: 5px;
-  min-height: 25px;
-  padding: 5px 9px;
-  border: 1px solid #dbe4f7;
-  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 600;
   color: #526483;
   background: #f1f5ff;
-  font-size: 9px;
-  font-weight: 550;
+  border: 1px solid #dbe4f7;
+  border-radius: 8px;
 }
 
 .is-verified .vs-documents-badge {
-  border-color: #d8f2e1;
   color: #229653;
   background: #e9f9ef;
+  border-color: #d8f2e1;
 }
 
 .vs-documents-divider {
   height: 1px;
-  margin: 15px 0 12px;
+  margin: 16px 0 14px;
   background: #e8edf5;
 }
 
-/* Individual document rows */
-
 .vs-document-row {
+  width: 100%;
+  height: auto;
+  min-height: 72px;
+  padding: 12px 14px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 14px;
-   width: 1039px;
-   height: 81px;
-  padding: 8px 11px;
-  border: 1px solid #e1e8f2;
-  border-radius: 8px;
   background: #fff;
+  border: 1px solid #e1e8f2;
+  border-radius: 10px;
 }
 
 .vs-document-row + .vs-document-row {
-  margin-top: 7px;
+  margin-top: 10px;
 }
 
 .vs-document-main {
+  min-width: 0;
   display: flex;
   align-items: center;
   gap: 12px;
-  min-width: 0;
 }
 
 .vs-document-icon {
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
   display: flex;
-  flex: 0 0 32px;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 7px;
   color: #3567bd;
   background: #eef3ff;
+  border-radius: 8px;
 }
 
 .vs-document-copy {
@@ -2064,165 +1448,255 @@ letter-spacing: 0%;
 }
 
 .vs-document-copy h3 {
-  overflow-wrap: anywhere;
-  margin: 0 0 3px;
-  color: #253858;
-  font-size: 15.5px;
-  line-height: 23.25px;
+  margin: 0 0 2px;
+  font-size: 15px;
   font-weight: 700;
+  line-height: 1.4;
+  color: #253858;
+  overflow-wrap: anywhere;
 }
 
 .vs-document-copy p {
-  overflow-wrap: anywhere;
   margin: 0;
-  color: #8490a5;
-  font-size: 13.5px;
-  line-height: 20.25px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #7b879c;
+  overflow-wrap: anywhere;
 }
 
 .vs-document-status {
-  display: flex;
   flex: 0 0 auto;
+  display: flex;
   align-items: center;
   gap: 9px;
 }
 
 .vs-document-check {
+  width: 20px;
+  height: 20px;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 19px;
-  height: 19px;
-  border-radius: 50%;
   color: #fff;
-  background: #16a34a;
+  background: var(--vh-success);
+  border-radius: 50%;
 }
 
 .vs-document-status-copy {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: 4px;
+  gap: 2px;
 }
 
 .vs-document-status-label {
-  color: #249956;
   font-size: 14px;
-  line-height: 21px;
   font-weight: 650;
+  line-height: 1.3;
+  color: #249956;
 }
 
 .vs-document-date {
-  color: #8490a5;
-  font-size: 9px;
+  font-size: 11px;
   text-align: right;
+  color: #7b879c;
 }
 
-/* =========================================================
-   SUPPORT BANNER
-   ========================================================= */
-
+/* Support banner */
 .vs-support-bar {
-  width: 1087px;
-  height: 86px;
-  min-height: 86px;
-  margin-top: 20px;
-  box-sizing: border-box;
-  border: 1px solid #dbe6fb;
-  border-radius: 10px;
-  background: #e1ebff;
-  box-shadow: none;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 86px !important;
+  margin-top: 16px;
+  padding: 14px clamp(14px, 2.5vw, 22px) !important;
+  background: var(--vh-primary-soft) !important;
+  border: 1px solid #dbe6fb !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
 }
 
-/* Control the three children independently */
 .vs-support-inner {
-  display: grid;
-  grid-template-columns: 36px minmax(0, 1fr) auto;
-  align-items: center;
-  column-gap: 16px;
   width: 100%;
   height: 100%;
   min-width: 0;
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 16px;
 }
 
-/* Icon */
 .vs-support-icon {
+  width: 40px;
+  height: 40px;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
   color: #3153a0;
   background: #fff;
+  border-radius: 50%;
 }
 
-/* Text */
 .vs-support-copy {
   min-width: 0;
-  align-self: center;
 }
 
 .vs-support-copy h2 {
-  margin: 0 0 5px;
-  color: #172b4d;
+  margin: 0 0 3px;
   font-size: 15.5px;
   font-weight: 700;
-  line-height: 23.25px;
+  line-height: 1.4;
+  color: #172b4d;
 }
 
 .vs-support-copy p {
   margin: 0;
-  color: #8490a5;
   font-size: 13.5px;
-  line-height: 20.25px;
+  line-height: 1.45;
+  color: #6f7c92;
 }
 
-/* Right-aligned button */
 .vs-support-button {
+  width: 173px;
+  height: 42px;
+  padding: 0 12px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 7px;
-  width: 173px;
-  height: 42px;
-  padding: 0 10px;
-  box-sizing: border-box;
-  border: 1px solid #e1e7f2;
-  border-radius: 8px;
-  background: #fff;
-  color: #244b96;
   font-family: inherit;
   font-size: 14px;
   font-weight: 600;
-  line-height: 21px;
   white-space: nowrap;
+  color: #244b96;
+  background: #fff;
+  border: 1px solid #e1e7f2;
+  border-radius: 8px;
   cursor: pointer;
 }
 
 .vs-support-button:hover {
   background: #f7f9ff;
+  border-color: #b9ccef;
 }
 
-.vs-support-button:focus-visible {
-  outline: 2px solid #3567bd;
-  outline-offset: 2px;
-}
+/* ------------------------------------------------------------------ */
+/* Responsive                                                          */
+/* ------------------------------------------------------------------ */
 
-@media (max-width: 1120px) {
-  .vs-support-bar {
-    width: 100%;
+/* Tablet */
+@media (max-width: 860px) {
+  .vs-overview-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .vs-status-card,
+  .vs-next-card {
+    min-height: 0 !important;
   }
 }
 
+/* Large phones */
+@media (max-width: 640px) {
+  .verification-document-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .verification-document-option {
+    min-height: 0;
+  }
+
+  .verification-upload-actions,
+  .verification-review-actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Primary action on top, Back underneath */
+  .verification-upload-actions .verification-upload-continue,
+  .verification-review-actions .verification-review-continue {
+    order: -1;
+  }
+
+  .verification-upload-secure {
+    gap: 14px;
+    padding: 16px;
+  }
+
+  .verification-upload-dropzone {
+    min-height: 220px;
+  }
+
+  .verification-success-milestone-label {
+    font-size: 11px;
+  }
+
+  .verification-success-milestone-points {
+    font-size: 10px;
+  }
+
+  .verification-desktop-break,
+  .verification-document-desktop-break,
+  .verification-upload-desktop-break,
+  .verification-review-desktop-break {
+    display: none;
+  }
+}
+
+/* Phones */
 @media (max-width: 480px) {
-  .vs-support-bar {
-    height: auto;
-    min-height: 86px;
+  .verification-benefit {
+    font-size: 12.5px;
+  }
+
+  .verification-review-item {
+    padding: 10px 14px;
+  }
+
+  .verification-review-label {
+    font-size: 15px;
+  }
+
+  .vs-success-overview {
+    flex-wrap: wrap;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .vs-success-copy {
+    flex: 1 1 100%;
+  }
+
+  .vs-review-time {
+    min-height: 0;
+    padding: 14px;
+    gap: 12px;
+  }
+
+  .vs-clock-icon {
+    flex-basis: 40px;
+    width: 40px;
+    height: 40px;
+  }
+
+  .vs-next-card {
+    padding: 18px 16px !important;
+  }
+
+  .vs-document-row {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .vs-document-status {
+    width: 100%;
+    padding-left: 48px;
+  }
+
+  .vs-document-status-copy {
+    align-items: flex-start;
   }
 
   .vs-support-inner {
-    grid-template-columns: 36px minmax(0, 1fr);
+    grid-template-columns: 40px minmax(0, 1fr);
     row-gap: 12px;
   }
 
@@ -2231,178 +1705,292 @@ letter-spacing: 0%;
     width: 100%;
   }
 }
-.vs-support-button:hover {
-  border-color: #b9ccef;
-  background: #f7f9ff;
-}
 
-.vs-support-button:focus-visible {
-  outline: 2px solid #3567bd;
-  outline-offset: 3px;
-}
-/* =========================================================
-   TABLET
-   ========================================================= */
-
-@media (max-width: 760px) {
-  .verification-status-page {
-    min-height: auto;
-  }
-
-  .vs-overview-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 12px;
-  }
-
-  .vs-status-card,
-  .vs-next-card {
-    min-height: 0;
-  }
-
-  .vs-documents-card {
-    min-height: 0;
-  }
-
-  .vs-next-card {
-    gap: 18px;
-  }
-
-  .vs-next-list {
-    gap: 14px;
+/* Very small phones */
+@media (max-width: 360px) {
+  .verification-camera-circle {
+    width: 180px;
+    height: 180px;
   }
 }
 
-/* =========================================================
-   MOBILE
-   ========================================================= */
-
-@media (max-width: 480px) {
-  .verification-status-page {
-    min-height: auto;
-    padding: 22px 12px 24px;
-  }
-
-  .vs-page-header {
-    margin-bottom: 18px;
-  }
-
-  .vs-page-header h1 {
-    font-size: 21px;
-    letter-spacing: -0.4px;
-  }
-
-  .vs-page-header > p {
-    margin-top: 8px;
-    font-size: 11px;
-  }
-
-  .vs-status-card,
-  .vs-status-card-success,
-  .vs-next-card {
-    padding: 16px;
-  }
-
-  .vs-review-time {
-    gap: 12px;
-    min-height: 90px;
-    padding: 14px;
-  }
-
-  .vs-clock-icon {
-    flex-basis: 38px;
-    width: 38px;
-    height: 38px;
-  }
-
-  .vs-review-time h2 {
-    font-size: 19px;
-  }
-
-  .vs-time-label {
-    font-size: 10px;
-  }
-
-  .vs-success-overview {
-    flex-wrap: wrap;
-    gap: 10px;
-  }
-
-  .vs-success-copy {
-    flex-basis: calc(100% - 60px);
-  }
-
-  .vs-success-copy h2 {
-    font-size: 17px;
-  }
-
-  .vs-status-pill {
-    margin-left: 58px;
-  }
-
-  .vs-documents-card {
-    min-height: 0;
-    padding: 14px;
-  }
-
-  .vs-documents-header {
-    flex-wrap: wrap;
-  }
-
-  .vs-documents-header h2 {
-    font-size: 13px;
-  }
-
-  .vs-documents-badge {
-    font-size: 9px;
-  }
-
-  .vs-document-row {
-    align-items: flex-start;
-    gap: 8px;
-    padding: 10px 8px;
-  }
-
-  .vs-document-main {
-    gap: 8px;
-  }
-
-  .vs-document-icon {
-    flex-basis: 30px;
-    width: 30px;
-    height: 30px;
-  }
-
-  .vs-document-status {
-    gap: 5px;
-  }
-
-  .vs-document-check {
-    width: 17px;
-    height: 17px;
-  }
-
-  .vs-document-status-label {
-    font-size: 9px;
-  }
-
-  .vs-document-date {
-    max-width: 85px;
-    font-size: 8px;
-  }
-
-  .vs-support-bar {
-    flex-wrap: wrap;
-    gap: 10px;
-    padding: 13px;
-  }
-
-  .vs-support-copy {
-    flex: 1 1 calc(100% - 50px);
-  }
-
-  .vs-support-button {
-    width: 100%;
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
   }
 }
-/* Verification Status Page                                            */
-/* ------------------------------------------------------------------ */
+
+/* ==================================================================
+   MATCH THE DESIGN SCREENSHOTS
+   Flat pale cards, left-aligned page titles, centered content inside,
+   solid borders, no shadows, 6px button radius. Overrides the above.
+   ================================================================== */
+
+/* Page: soft lavender background, content full width */
+.verification-document-page,
+.verification-upload-page,
+.verification-selfie-page,
+.verification-review-page {
+  align-items: stretch;
+  max-width: none;
+  background: var(--vh-page-bg);
+}
+
+/* Titles sit top-left like the designs */
+.verification-document-page-title,
+.verification-upload-page-title,
+.verification-selfie-page-title,
+.verification-review-page-title {
+  text-align: left;
+  font-size: clamp(18px, 2.4vw, 22px);
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+/* Stepper stays centered */
+.verification-document-stepper,
+.verification-upload-stepper,
+.verification-selfie-stepper,
+.verification-review-stepper {
+  max-width: 650px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Cards: full width, flat, pale, content centered inside */
+.verification-document-card,
+.verification-upload-card,
+.verification-selfie-card,
+.verification-review-card {
+  width: 100% !important;
+  max-width: none !important;
+  background: var(--vh-card-bg) !important;
+  border: 1px solid #f0f1f5 !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+  padding: clamp(28px, 5vw, 48px) clamp(14px, 3vw, 28px) clamp(28px, 5vw, 44px) !important;
+}
+
+.verification-document-content { max-width: 620px; }
+.verification-upload-content,
+.verification-selfie-content,
+.verification-review-content { max-width: 613px; }
+
+/* Headings / descriptions: dark text like the mockups */
+.verification-document-heading,
+.verification-upload-heading,
+.verification-selfie-heading,
+.verification-review-heading {
+  font-size: clamp(17px, 2.2vw, 20px);
+  color: var(--vh-text);
+}
+
+.verification-document-description,
+.verification-upload-description,
+.verification-selfie-description,
+.verification-review-description {
+  max-width: 480px;
+  font-size: clamp(13px, 1.7vw, 15px);
+  color: #171717;
+}
+
+/* Buttons: solid blue, 6px radius */
+.verification-start-button,
+.verification-document-continue,
+.verification-upload-browse,
+.verification-upload-back,
+.verification-upload-continue,
+.verification-selfie-camera,
+.verification-selfie-continue,
+.verification-review-back,
+.verification-review-continue,
+.verification-submitted-button,
+.verification-success-button {
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+/* ---- Intro: content centered on the pale panel, no outline ---- */
+.verification-intro-card {
+  background: var(--vh-card-bg) !important;
+  border: none !important;
+  border-radius: 8px !important;
+}
+
+.verification-intro-title { font-size: clamp(18px, 2.4vw, 22px); color: #000; }
+.verification-intro-description { font-size: clamp(14px, 1.8vw, 17px); color: #918d8d; }
+.verification-benefits { border-radius: 9px; border: 1px solid #d9e3fa; padding: 14px 18px; gap: 8px; }
+.verification-benefit { font-size: 12px; }
+.verification-intro-actions { max-width: 320px; }
+.verification-intro-actions .verification-start-button { height: 44px; }
+
+/* ---- Step 1: white option tiles on the pale card ---- */
+.verification-document-grid { gap: 14px; margin-top: 4px; }
+.verification-document-option { border-radius: 10px; padding: 16px 18px; min-height: 120px; }
+.verification-document-option.selected { box-shadow: none; background: #f8faff; }
+.verification-document-actions { max-width: none; margin-top: 28px; }
+.verification-document-actions .verification-document-continue { height: 44px; }
+
+/* ---- Step 2: solid white drop zone, light-blue secure note ---- */
+.verification-upload-dropzone {
+  max-width: 100%;
+  min-height: 230px;
+  border: 1.5px solid var(--vh-border);   /* solid, not dashed */
+  border-radius: 12px;
+}
+.verification-upload-dropzone.dragging { border-style: dashed; }
+.verification-upload-dropzone .verification-upload-browse { max-width: 311px; height: 36px; font-size: 13px; }
+.verification-upload-secure { max-width: 100%; background: #dfe9fd; border-radius: 12px; }
+.verification-upload-actions { max-width: 100%; grid-template-columns: 1fr 1.6fr; }
+.verification-upload-actions .verification-upload-back,
+.verification-upload-actions .verification-upload-continue { height: 40px; border-radius: 6px; }
+.verification-upload-actions .verification-upload-back { border: 1px solid #8b8f9c; background: #fff; }
+
+/* ---- Step 3: tips centered, outlined camera button ---- */
+.verification-selfie-tips { align-items: center; }
+.verification-selfie-actions { max-width: 301px; }
+.verification-selfie-actions .verification-selfie-camera,
+.verification-selfie-actions .verification-selfie-continue { height: 36px; font-size: 13px; }
+.verification-selfie-actions .verification-selfie-camera { border: 1px solid #8b8f9c; }
+
+/* ---- Step 4: white rows, "Edit" in blue on the right ---- */
+.verification-review-item { max-width: 100%; border-radius: 9px; }
+.verification-review-label { font-size: 15px; font-weight: 600; }
+.verification-review-actions { max-width: 100%; }
+.verification-review-actions .verification-review-back,
+.verification-review-actions .verification-review-continue { height: 46px; border-radius: 6px; }
+.verification-review-actions .verification-review-back { border: 1px solid #8b8f9c; background: #fff; }
+
+/* ---- Submitted / verified cards ---- */
+.verification-submitted-card,
+.verification-success-card {
+  background: #f7f8fd !important;
+  border: none !important;
+  border-radius: 8px !important;
+}
+
+/* ---- Status page: left-aligned header, flat cards ---- */
+.verification-status-page {
+  background: #f5f7fb !important;
+  border-radius: 10px !important;
+}
+.vs-page-header { text-align: left; }
+.vs-heading-row { justify-content: flex-start; }
+.vs-page-header > p { margin-left: 0; margin-right: 0; max-width: 440px; }
+.vs-status-card,
+.vs-next-card,
+.vs-documents-card { border-radius: 12px !important; }
+.vs-status-card,
+.vs-documents-card { background: #fff !important; }
+.vs-status-card-success { background: #e8f8ef !important; }
+.vs-support-bar { border-radius: 10px !important; }
+
+/* Phones: keep the left-aligned title but tighten everything */
+@media (max-width: 640px) {
+  .verification-document-card,
+  .verification-upload-card,
+  .verification-selfie-card,
+  .verification-review-card { padding: 24px 14px 28px !important; }
+  .verification-upload-actions .verification-upload-back { order: 1; }
+}
+
+/* ==================================================================
+   FIX: overlapping content + page not scrolling
+   ================================================================== */
+
+/* 1. Nothing inside a page may shrink or clip, so blocks can never
+      be squashed on top of each other. */
+.verification-document-page,
+.verification-upload-page,
+.verification-selfie-page,
+.verification-review-page,
+.verification-status-page {
+  flex-shrink: 0;
+  height: auto !important;
+  min-height: 0 !important;
+  overflow: visible;
+}
+
+.verification-document-page > *,
+.verification-upload-page > *,
+.verification-selfie-page > *,
+.verification-review-page > *,
+.verification-status-page > * {
+  flex-shrink: 0;
+}
+
+/* Steppers: don't clip labels vertically */
+.verification-document-stepper,
+.verification-upload-stepper,
+.verification-selfie-stepper,
+.verification-review-stepper {
+  overflow-x: auto;
+  overflow-y: visible;
+  height: auto;
+  min-height: 56px;
+  position: relative;
+}
+
+/* Cards grow with their content instead of using the fixed
+   inline heights from the <Cards> props */
+.verification-intro-card,
+.verification-document-card,
+.verification-upload-card,
+.verification-selfie-card,
+.verification-review-card,
+.verification-submitted-card,
+.verification-success-card,
+.vs-status-card,
+.vs-next-card,
+.vs-documents-card,
+.vs-support-bar {
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+  position: relative;
+}
+
+/* Everything inside a card flows normally, one block under another */
+.verification-upload-content > *,
+.verification-selfie-content > *,
+.verification-review-content > *,
+.verification-document-content > * {
+  flex-shrink: 0;
+}
+
+.verification-upload-dropzone,
+.verification-upload-secure,
+.verification-upload-actions,
+.verification-review-list,
+.verification-review-actions,
+.verification-selfie-actions,
+.vs-overview-grid,
+.vs-documents-card,
+.vs-support-bar {
+  position: relative;
+  flex-shrink: 0;
+}
+
+/* 2. Let the area that holds the page scroll. Any direct parent of a
+      verification page becomes vertically scrollable if it was clipping. */
+:has(> .verification-document-page),
+:has(> .verification-upload-page),
+:has(> .verification-selfie-page),
+:has(> .verification-review-page),
+:has(> .verification-status-page),
+:has(> .verification-intro-card),
+:has(> .verification-submitted-card),
+:has(> .verification-success-card) {
+  overflow-y: auto;
+  min-height: 0;
+}
+
+/* Keep room at the bottom so the last button is never cut off */
+.verification-document-page,
+.verification-upload-page,
+.verification-selfie-page,
+.verification-review-page,
+.verification-status-page {
+  padding-bottom: 64px !important;
+}
