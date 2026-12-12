@@ -2,6 +2,7 @@
 // 17-11-2026
 // 6-11-2026
 // [TechGuild Update: 30-09-2026] Prefetch post-login chunks + shell bg while user types / on success (no visual change).
+// [TechGuild Bug Fix: 12-12-2026] BUG-095 - Correct incorrect password error message.
 
 import { useCallback, useEffect, useMemo, useReducer, useRef } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
@@ -22,12 +23,14 @@ import { authApi, oauthApi, profileApi } from "@/services/api";
 import { useAuth } from "@/context/AuthContext";
 import { useDispatch } from "react-redux";
 import { showSnackbar } from "@/store";
+
 import {
   APP_STRINGS,
   APP_CONFIG,
   TOAST_MESSAGES,
   FORM_ERRORS,
 } from "@/constants/string";
+
 import { ROLES } from "@/permissions/roles";
 
 import {
@@ -251,31 +254,25 @@ export default function Login() {
 
       const cleanEmail = email.trim().toLowerCase();
 
-      // Email validation.
+      // 1. Email validation.
       if (
         !cleanEmail ||
         !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)
       ) {
-        fail(
-          FORM_ERRORS.INVALID_EMAIL,
-          {
-            email: FORM_ERRORS.INVALID_EMAIL,
-            password: "",
-          }
-        );
+        fail(FORM_ERRORS.INVALID_EMAIL, {
+          email: FORM_ERRORS.INVALID_EMAIL,
+          password: "",
+        });
 
         return;
       }
 
-      // Password validation.
+      // 2. Password validation.
       if (!password) {
-        fail(
-          FORM_ERRORS.AUTH.EMAIL_PASSWORD_REQUIRED,
-          {
-            email: "",
-            password: FORM_ERRORS.REQUIRED,
-          }
-        );
+        fail(FORM_ERRORS.AUTH.EMAIL_PASSWORD_REQUIRED, {
+          email: "",
+          password: FORM_ERRORS.REQUIRED,
+        });
 
         return;
       }
@@ -285,7 +282,7 @@ export default function Login() {
       });
 
       try {
-        // 1. Login API request.
+        // 3. Login API request.
         const response = await authApi.login({
           email: cleanEmail,
           password,
@@ -298,7 +295,7 @@ export default function Login() {
         console.log("LOGIN ACCOUNT TYPE:", response?.user?.account_type);
         console.log("LOGIN ROLE:", response?.user?.role);
 
-        // 2. Handle 2FA challenge.
+        // 4. Handle successful 2FA challenge.
         if (
           response?.requires_2fa ||
           response?.temporary_token
@@ -322,7 +319,7 @@ export default function Login() {
           return;
         }
 
-        // 3. Get access token.
+        // 5. Get access token.
         const token = response?.access_token;
 
         if (!token) {
@@ -334,12 +331,12 @@ export default function Login() {
 
         const resolvedName = deriveDisplayName(cleanEmail);
 
-        // 4. Detect role from login response.
+        // 6. Detect role from login response.
         let role = extractRole(response);
 
         console.log("ROLE FROM LOGIN RESPONSE:", role);
 
-        // 5. If role is missing, check points API.
+        // 7. If role is missing, check points API.
         if (!role) {
           try {
             const pointsRes = await profileApi.getPoints({
@@ -366,7 +363,7 @@ export default function Login() {
           }
         }
 
-        // 6. If role is still missing, check profile API.
+        // 8. If role is still missing, check profile API.
         if (!role) {
           try {
             const profileRes = await profileApi.getProfile({
@@ -404,12 +401,12 @@ export default function Login() {
           }
         }
 
-        // 7. Final role check.
+        // 9. Final role check.
         role = normalizeAccountType(role);
 
         console.log("FINAL DETECTED ROLE:", role);
 
-        // 8. Create authenticated session.
+        // 10. Create authenticated session.
         await login(
           {
             email: cleanEmail,
@@ -423,7 +420,7 @@ export default function Login() {
           response?.expires_in
         );
 
-        // 9. Remember email.
+        // 11. Remember email.
         if (rememberMe) {
           localStorage.setItem(
             REMEMBERED_EMAIL_KEY,
@@ -433,7 +430,7 @@ export default function Login() {
           localStorage.removeItem(REMEMBERED_EMAIL_KEY);
         }
 
-        // 10. Login success notification.
+        // 12. Login success notification.
         dispatch(
           showSnackbar({
             message: TOAST_MESSAGES.AUTH.LOGIN_SUCCESS,
@@ -441,21 +438,18 @@ export default function Login() {
           })
         );
 
-        // 11. Navigate according to detected role.
+        // 13. Navigate according to detected role.
         if (!role) {
           console.warn(
             "No account type detected. Redirecting to account type page."
           );
 
-          navigate(
-            "/account-type",
-            {
-              state: {
-                email: cleanEmail,
-              },
-              replace: true,
-            }
-          );
+          navigate("/account-type", {
+            state: {
+              email: cleanEmail,
+            },
+            replace: true,
+          });
         } else {
           const destination = resolvePostLoginPath(
             role,
@@ -478,13 +472,13 @@ export default function Login() {
       } catch (err) {
         console.error("LOGIN ERROR:", err);
 
-        const errData =
-          err?.data || err?.response?.data;
+        const errData = err?.data || err?.response?.data;
 
-        // Handle 2FA challenge returned as an error.
+        // 14. Handle 2FA challenge returned as an error.
         if (
           errData?.requires_2fa ||
-          errData?.temporary_token
+          errData?.temporary_token ||
+          errData?.temporaryToken
         ) {
           const tempToken =
             errData.temporary_token ||
@@ -509,24 +503,45 @@ export default function Login() {
           return;
         }
 
+        // 15. Normalize error message and HTTP status.
+        const status =
+          err?.status || err?.response?.status;
+
+        const errorMessage = String(
+          err?.message ||
+            errData?.message ||
+            errData?.detail ||
+            errData?.error ||
+            ""
+        ).toLowerCase();
+
+        // 16. Identify an unverified email response.
         const isUnverified =
-          err?.status === 401 &&
-          err?.message?.toLowerCase().includes(
-            "verify your email"
+          status === 401 &&
+          (
+            errorMessage.includes("verify your email") ||
+            errorMessage.includes("email not verified") ||
+            errorMessage.includes("unverified email") ||
+            errorMessage.includes("email verification")
           );
 
-        const isRejected = err?.status === 401;
-
+        // 17. Show correct message for incorrect credentials.
         const msg = isUnverified
           ? TOAST_MESSAGES.AUTH.VERIFY_EMAIL_REQUIRED
-          : isRejected
-            ? `${FORM_ERRORS.AUTH.INVALID_CREDENTIALS} If you just signed up, verify your email first.`
+          : status === 401
+            ? FORM_ERRORS.AUTH.INVALID_CREDENTIALS
             : err?.message ||
               FORM_ERRORS.AUTH.INVALID_CREDENTIALS;
 
+        // Show error only once.
         fail(msg);
 
+        // 18. Redirect only when email verification is required.
         if (isUnverified) {
+          if (redirectTimer.current) {
+            clearTimeout(redirectTimer.current);
+          }
+
           redirectTimer.current = setTimeout(() => {
             navigate("/verify-email", {
               state: {

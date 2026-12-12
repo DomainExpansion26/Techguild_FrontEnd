@@ -2110,8 +2110,7 @@ export const EXPERIENCE_LEVEL_OPTIONS = [
 export const AVAILABILITY_OPTIONS = [
   { value: "full-time", label: "Full-time (40 hrs/week)" },
   { value: "part-time", label: "Part-time (20 hrs/week)" },
-  { value: "hourly", label: "Hourly / As needed" },
-  { value: "weekends", label: "Weekends only" },
+  { value: "contract", label: "Contract" },
 ];
 
 // Country list

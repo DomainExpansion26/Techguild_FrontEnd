@@ -5,6 +5,8 @@ import { useNavigate, useParams } from "react-router-dom";
 import { DashboardLayout, Cards, PrimaryButton, SecondaryButton, TextInput, Stepper } from "@/Components";
 import Icon from "@/Components/icons/Icon";
 import { profileApi } from "@/services/api";
+import UserSquareIcon from "@/assets/icons/profile.svg";
+import VerifiedProfileIcon from "@/assets/icons/verifiedprofile.svg";
 import {
   APP_STRINGS,
   COUNTRY_OPTIONS,
@@ -766,14 +768,17 @@ const handleFinalSubmit = async (e) => {
         {errors.photo && <span className="field-error">{errors.photo}</span>}
       </div>
 
-      <TextInput
-        label={WIZARD_STRINGS.LABELS.FULL_NAME}
-        placeholder={WIZARD_STRINGS.PLACEHOLDERS.FULL_NAME}
-        maxLength={500}
-        value={formData.fullName}
-        error={errors.fullName}
-        onChange={(e) => updateField("fullName", e.target.value)}
-      />
+     <TextInput
+  label={WIZARD_STRINGS.LABELS.FULL_NAME}
+  placeholder={WIZARD_STRINGS.PLACEHOLDERS.FULL_NAME}
+  maxLength={500}
+  value={formData.fullName}
+  error={errors.fullName}
+  onChange={(e) => {
+    const name = e.target.value.replace(/[0-9]/g, "");
+    updateField("fullName", name);
+  }}
+/>
 
       <div className="profile-field-group">
         <div className="custom-dropdown-container w-100">
@@ -1149,8 +1154,14 @@ const handleFinalSubmit = async (e) => {
 
         <div className="d-flex flex-column align-items-center w-100 my-auto">
           <div className="completion-avatar-circle d-flex align-items-center justify-content-center mb-3">
-            <Icon name="User2" size={ICON_SIZES.HERO} color="#103CA4" />
-          </div>
+  <img
+    src={VerifiedProfileIcon}
+    alt="Verified profile"
+    className="completion-profile-illustration"
+    width="44"
+    height="44"
+  />
+</div>
 
           <h1 className="completion-main-title fw-bold text-center mb-3">
             {WIZARD_STRINGS.COMPLETION.MAIN_TITLE_LINE1}<br />{WIZARD_STRINGS.COMPLETION.MAIN_TITLE_LINE2}
@@ -1208,10 +1219,17 @@ const handleFinalSubmit = async (e) => {
         {/* 1. Top Hero Card */}
         <Cards className="profile-welcome-hero-card" padding="0" shadow="none">
           <div className="profile-hero-illustration-wrapper">
-            <div className="profile-hero-icon-container">
-              <Icon name="IdCard" size={36} color="#103CA4" />
-            </div>
-          </div>
+  <div className="profile-hero-icon-container">
+    <img
+  src={UserSquareIcon}
+  alt="User profile illustration"
+  className="profile-hero-illustration"
+  width="64"
+  height="64"
+  loading="eager"
+/>
+  </div>
+</div>
 
           <h1 className="profile-welcome-hero-title">
             {WELCOME_STRINGS.HERO.TITLE_PREFIX}

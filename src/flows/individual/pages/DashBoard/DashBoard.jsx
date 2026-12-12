@@ -1,6 +1,8 @@
 
 // [TechGuild Update: 09-12-2026]
 // Connected Browse Quests button to the Individual Quest Board.
+// [TechGuild Update: 12-12-2026]
+// Connected and improved Trust History modal functionality.
 
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -220,6 +222,16 @@ export default function DashBoard() {
   const [isTrustHistoryOpen, setIsTrustHistoryOpen] =
     useState(false);
 
+  // Open Trust History modal
+  const handleOpenTrustHistory = () => {
+    setIsTrustHistoryOpen(true);
+  };
+
+  // Close Trust History modal
+  const handleCloseTrustHistory = () => {
+    setIsTrustHistoryOpen(false);
+  };
+
   // Navigate to Individual Quest Board
   const handleBrowseQuests = () => {
     navigate("/quest-board");
@@ -236,7 +248,7 @@ export default function DashBoard() {
           <Cards
             variant="trust"
             delay="0.02s"
-            onLinkClick={() => setIsTrustHistoryOpen(true)}
+            onLinkClick={handleOpenTrustHistory}
           />
         </div>
 
@@ -306,7 +318,7 @@ export default function DashBoard() {
       {/* Trust History Modal */}
       {isTrustHistoryOpen && (
         <TrustHistoryModal
-          onClose={() => setIsTrustHistoryOpen(false)}
+          onClose={handleCloseTrustHistory}
         />
       )}
 

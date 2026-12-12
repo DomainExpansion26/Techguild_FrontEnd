@@ -13,11 +13,18 @@ const trustHistory = [
   { title: "Multiple Projects Completed", points: 30 },
 ];
 
+// Calculate total points from all listed activities
+const totalPoints = trustHistory.reduce(
+  (total, item) => total + item.points,
+  0
+);
+
 export default function TrustHistoryModal({ onClose }) {
+  // Close modal when Escape is pressed
   useEffect(() => {
     const handleEscape = (event) => {
       if (event.key === "Escape") {
-        onClose();
+        onClose?.();
       }
     };
 
@@ -28,9 +35,21 @@ export default function TrustHistoryModal({ onClose }) {
     };
   }, [onClose]);
 
+  // Prevent background page scrolling while modal is open
+  useEffect(() => {
+    const previousOverflow = document.body.style.overflow;
+
+    document.body.style.overflow = "hidden";
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, []);
+
+  // Close modal when clicking outside the modal
   const handleOverlayClick = (event) => {
     if (event.target === event.currentTarget) {
-      onClose();
+      onClose?.();
     }
   };
 
@@ -46,6 +65,7 @@ export default function TrustHistoryModal({ onClose }) {
         aria-modal="true"
         aria-labelledby="trust-history-title"
       >
+        {/* Close Button */}
         <button
           type="button"
           className="trust-history-close"
@@ -57,17 +77,25 @@ export default function TrustHistoryModal({ onClose }) {
 
         {/* LEFT SECTION */}
         <div className="trust-history-left">
-          <h2 id="trust-history-title">Trust History</h2>
+          <h2 id="trust-history-title">
+            Trust History
+          </h2>
 
           <p className="trust-history-description">
             Your trust points are earned through profile completion,
             verification, and project activity.
           </p>
 
+          {/* Trust History List */}
           <div className="trust-history-list">
             {trustHistory.map((item) => (
-              <div className="trust-history-item" key={item.title}>
-                <span className="trust-history-check">✓</span>
+              <div
+                className="trust-history-item"
+                key={item.title}
+              >
+                <span className="trust-history-check">
+                  ✓
+                </span>
 
                 <span className="trust-history-item-title">
                   {item.title}
@@ -81,17 +109,25 @@ export default function TrustHistoryModal({ onClose }) {
           </div>
         </div>
 
-        {/* RIGHT SECTION */}
+        {/* RIGHT SUMMARY SECTION */}
         <aside className="trust-history-summary">
-          <h3>Overall Total Points</h3>
+          <h3>
+            Overall Total Points
+          </h3>
 
           <div className="trust-history-total">
-            <span className="trust-history-star">✦</span>
-            <strong>10</strong>
+            <span className="trust-history-star">
+              ✦
+            </span>
+
+            <strong>{totalPoints}</strong>
+
             <span>TP</span>
           </div>
 
-          <p className="trust-history-rank">Rank F</p>
+          <p className="trust-history-rank">
+            Rank F
+          </p>
 
           <p className="trust-history-summary-note">
             Complete more activities to increase your Trust Points

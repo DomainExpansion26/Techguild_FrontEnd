@@ -734,3 +734,127 @@
     }
   }
 }
+
+/* =========================================================
+   RESPONSIVE INDIVIDUAL DASHBOARD
+   ========================================================= */
+
+/* Tablet */
+@media (max-width: 991px) and (min-width: 768px) {
+  .individual-dashboard-content {
+    grid-template-rows: auto auto auto auto;
+    gap: 16px;
+  }
+
+  .individual-dashboard-content .db-row-banner {
+    grid-template-columns: 1.6fr 1fr;
+    gap: 16px;
+  }
+
+  .individual-dashboard-content .db-row-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .individual-dashboard-content .db-row-activity {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .individual-dashboard-content .db-card-fill {
+    min-width: 0;
+    min-height: 150px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+  .individual-dashboard-content {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    min-height: 0;
+    gap: 12px;
+  }
+
+  .individual-dashboard-content .db-row-banner,
+  .individual-dashboard-content .db-row-activity {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 0;
+  }
+
+  .individual-dashboard-content .db-row-metrics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    min-height: 0;
+  }
+
+  .individual-dashboard-content .db-row-tip {
+    min-height: 0;
+  }
+
+  .individual-dashboard-content .db-card-fill {
+    width: 100%;
+    height: auto;
+    min-width: 0;
+    min-height: 140px;
+    flex: none;
+  }
+
+  .individual-dashboard-content .db-row-banner .db-card-fill:first-child {
+    min-height: 180px;
+  }
+
+  .individual-dashboard-content .db-row-banner .db-card-fill:last-child {
+    min-height: 150px;
+  }
+
+  .individual-dashboard-content .db-row-metrics .db-card-fill {
+    min-height: 110px;
+  }
+
+  .individual-dashboard-content .db-row-activity .db-card-fill {
+    min-height: 150px;
+  }
+
+  .individual-dashboard-content .metric-card-inner,
+  .individual-dashboard-content .trust-card-inner,
+  .individual-dashboard-content .activity-card-inner,
+  .individual-dashboard-content .quests-card-inner {
+    height: 100%;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .individual-dashboard-content .tip-banner-inner {
+    align-items: flex-start;
+  }
+
+  .db-row-activity:has(.db-my-quest-card) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .db-my-quest-card {
+    min-height: 300px;
+  }
+
+  .db-my-quest-table-wrap {
+    overflow-x: auto;
+  }
+}
+
+/* Very small mobile screens */
+@media (max-width: 380px) {
+  .individual-dashboard-content .db-row-metrics {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .individual-dashboard-content .metric-card-element,
+  .individual-dashboard-content .trust-card-element {
+    padding: 12px 14px !important;
+  }
+}

@@ -8,6 +8,7 @@ import { useAuth } from "@/context/AuthContext";
 import { profileApi } from "@/services/api";
 import { ICON_SIZES } from "@/constants/sizes";
 import "@/flows/individual/pages/DashBoard/dashboard.css";
+import VerifiedProfileIcon from "@/assets/icons/verifiedprofile.svg";
 import "./Profile.css";
 
 /**
@@ -1116,8 +1117,14 @@ export default function ClientProfile() {
     <div className="completion-screen-wrapper d-flex flex-column align-items-center h-100 w-100 py-1">
       <div className="d-flex flex-column align-items-center w-100 my-auto">
         <div className="completion-avatar-circle d-flex align-items-center justify-content-center mb-3">
-          <Icon name="User" size={ICON_SIZES.HERO} color="#103CA4" stroke="#103CA4" strokeWidth={2.2} />
-        </div>
+  <img
+    src={VerifiedProfileIcon}
+    alt="Verified Profile"
+    className="completion-profile-illustration"
+    width="44"
+    height="44"
+  />
+</div>
         <h1 className="completion-main-title fw-bold text-center mb-3">
           Profile Setup Completed<br />Successfully !
         </h1>

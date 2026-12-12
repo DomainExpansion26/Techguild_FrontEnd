@@ -776,3 +776,84 @@
     display: none !important;
   }
 }
+
+
+/* =========================================================
+   TUU-108 - BUG-107
+   FINAL SIDEBAR APPEARANCE
+   ========================================================= */
+
+.sidebar {
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+
+  border: 1.5px solid #E5E7EB !important;
+  box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.15) !important;
+
+  border-radius: 10px;
+  box-sizing: border-box;
+}
+
+/* Sidebar internal sections */
+.sidebar .card-body,
+.sidebar-logo-container,
+.sidebar-menu-container,
+.sidebar-split-body,
+.sidebar-rail,
+.sidebar-panel {
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+}
+
+/* Logo section */
+.sidebar-logo-container {
+  border-bottom: 1px solid #E5E7EB !important;
+}
+
+/* Footer */
+.sidebar-footer {
+  background: #FFFFFF !important;
+  border-top: 1px solid #E5E7EB !important;
+}
+
+/* Split sidebar separator */
+.sidebar-rail {
+  border-right: 1px solid #E5E7EB !important;
+}
+
+/* Mobile drawer */
+.mobile-drawer-content {
+  background: #FFFFFF !important;
+  border: 1.5px solid #E5E7EB;
+  box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.15) !important;
+}
+
+.mobile-drawer-header {
+  background: #FFFFFF !important;
+  border-bottom: 1px solid #E5E7EB !important;
+}
+
+.mobile-drawer-footer {
+  background: #FFFFFF !important;
+  border-top: 1px solid #E5E7EB !important;
+}
+
+/* Preserve active menu colors */
+.sidebar-item.active,
+.sidebar-rail-item.active,
+.sidebar-sub-item.active,
+.sidebar-finance-item.active,
+.mobile-drawer-item.active {
+  background-color: #E9F0FE;
+}
+
+/* Preserve mobile sidebar behavior */
+@media (max-width: 767px) {
+  .sidebar {
+    display: none !important;
+  }
+}
+
