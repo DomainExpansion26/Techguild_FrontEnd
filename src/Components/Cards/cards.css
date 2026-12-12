@@ -566,3 +566,108 @@
   font-size: clamp(0.85rem, 0.9vw, 1rem) !important;
   margin-top: 4px;
 }
+
+/* =========================================================
+   TechGuild Universal Card Appearance Update
+   11-12-2026
+   ========================================================= */
+
+:root {
+  --tg-card-bg: #FFFFFF;
+  --tg-card-border: 1.5px solid #E5E7EB;
+  --tg-card-shadow: 2px 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+/* Universal Cards */
+.tg-card,
+.card:not(.welcome-banner-card):not(.tip-banner-card):not(.tg-card--gradient):not(.tg-card--ghost),
+.card.shadow-sm:not(.welcome-banner-card):not(.tip-banner-card):not(.tg-card--gradient):not(.tg-card--ghost) {
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+
+  border: none !important;
+
+  box-shadow:
+    inset 0 0 0 1.5px #E5E7EB,
+    2px 2px 4px rgba(0, 0, 0, 0.15) !important;
+
+  box-sizing: border-box;
+}
+
+/* Metric Cards */
+.metric-card-element {
+  background-color: #FFFFFF !important;
+}
+
+/* Trust Cards */
+.trust-card-element {
+  background-color: #FFFFFF !important;
+}
+
+/* Activity Cards */
+.activity-card-element {
+  background-color: #FFFFFF !important;
+}
+
+/* Quest Cards */
+.quests-card-element {
+  background-color: #FFFFFF !important;
+}
+
+/* Default Base Card */
+.tg-card:not(.tg-card--gradient):not(.tg-card--ghost) {
+  background-color: #FFFFFF !important;
+}
+
+/* Card Header */
+.tg-card-header {
+  background-color: #FFFFFF;
+  border-bottom: 1px solid #E5E7EB;
+}
+
+/* Card Body */
+.tg-card-body {
+  background-color: #FFFFFF;
+}
+
+/* Card Footer */
+.tg-card-footer {
+  background-color: #FFFFFF;
+  border-top: 1px solid #E5E7EB;
+}
+
+/* Card Inner Sections */
+.tg-card-section {
+  border-bottom: 1px solid #E5E7EB;
+}
+
+/* Card hover effect */
+.tg-card--hoverable:hover,
+.tg-card--interactive:hover {
+  box-shadow:
+    inset 0 0 0 1.5px #E5E7EB,
+    2px 4px 8px rgba(0, 0, 0, 0.15) !important;
+
+  border-color: #E5E7EB !important;
+}
+
+/* Preserve intentional special cards */
+.tg-card--gradient {
+  background: linear-gradient(135deg, #092055 0%, #103CA4 100%);
+}
+
+.tg-card--ghost {
+  background: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+/* Tip banner retains its original yellow appearance */
+.tip-banner-card {
+  background: #FFFBEB !important;
+  border: 1px solid #FDE68A !important;
+  box-shadow: 0 2px 4px rgba(245, 158, 11, 0.08) !important;
+}

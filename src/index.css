@@ -1,48 +1,105 @@
-/* 6-11-2026 */
-/* 03-11-2026 */
-/* Global base styles and shared layout resets for the application. */
+
+/* 07-12-2026 */
+/* Global base styles and shared application design system */
+/* Merged with QA global layout resets */
+
+:root {
+  /* Page */
+  --page-bg: #F4F7FF;
+
+  /* Sidebar and Cards */
+  --surface-bg: #FFFFFF;
+  --surface-border: #E5E7EB;
+  --surface-border-width: 1.5px;
+
+  /* Shadow */
+  --surface-shadow: 2px 2px 4px rgba(0, 0, 0, 0.15);
+
+  /* Text */
+  --text-primary: #1A1A1A;
+}
+
+/* Global Reset */
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
+/* Global Application Background */
 html,
-body {
-  margin: 0;
-  padding: 0;
+body,
+#root {
   width: 100%;
   height: 100%;
-  overflow: hidden;
-  background-color: #ffffff;
-  color: #1a1a1a;
-  font-family: 'SF Pro Display', 'SF Pro Text', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  margin: 0;
+  padding: 0;
+
+  background-color: var(--page-bg);
+  color: var(--text-primary);
+
+  font-family: 'SF Pro Display', 'SF Pro Text', 'Inter',
+    system-ui, -apple-system, BlinkMacSystemFont,
+    'Segoe UI', Roboto, sans-serif;
+
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
+html,
+body,
 #root {
-  width: 100%;
-  height: 100%;
   overflow: hidden;
 }
 
-@media (max-width: 767px) {
+/* Common Page Background */
+.dashboard-layout,
+.dashboard-content,
+.main-content,
+.page-container {
+  background-color: var(--page-bg);
+}
 
+/* Common Sidebar Styling */
+.sidebar {
+  background-color: var(--surface-bg) !important;
+  border: var(--surface-border-width) solid var(--surface-border);
+  box-shadow: var(--surface-shadow);
+  box-sizing: border-box;
+}
+
+/* Common Card / Box Styling */
+.card,
+.tg-card,
+.dashboard-card,
+.content-card,
+.common-card,
+.stat-card,
+.profile-card {
+  background-color: var(--surface-bg);
+  border: var(--surface-border-width) solid var(--surface-border);
+  box-shadow: var(--surface-shadow);
+  box-sizing: border-box;
+}
+
+/* Mobile Responsive */
+@media (max-width: 767px) {
   html,
   body {
     height: auto;
+    min-height: 100%;
     overflow-x: hidden;
     overflow-y: auto;
   }
 
   #root {
     height: auto;
+    min-height: 100%;
     overflow: visible;
   }
 }
 
-/* Primary Auth Button - Same as Account Type Continue button */
+/* Primary Auth Button */
 .auth-primary-btn {
   display: flex !important;
   align-items: center !important;
@@ -74,6 +131,7 @@ body {
   transform: none !important;
 }
 
+/* SVG Icon Compatibility */
 svg [stroke="#6A717D"] {
   stroke: currentColor;
 }

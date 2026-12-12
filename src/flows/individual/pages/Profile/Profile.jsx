@@ -5,6 +5,8 @@ import { useNavigate, useParams } from "react-router-dom";
 import { DashboardLayout, Cards, PrimaryButton, SecondaryButton, TextInput, Stepper } from "@/Components";
 import Icon from "@/Components/icons/Icon";
 import { profileApi } from "@/services/api";
+import UserSquareIcon from "@/assets/icons/profile.svg";
+import VerifiedProfileIcon from "@/assets/icons/verifiedprofile.svg";
 import {
   APP_STRINGS,
   COUNTRY_OPTIONS,
@@ -540,53 +542,161 @@ export default function Profile() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState("");
 
-  const handleFinalSubmit = async (e) => {
-    e.preventDefault();
-    setIsSubmitting(true);
-    setSubmitError("");
-    try {
-      // 1. Upload avatar if selected -> capture avatar_url (UploadAvatarResponse)
-      let avatarUrl = null;
-      if (formData.profilePhoto instanceof File) {
-        const avatarRes = await profileApi.uploadAvatar(formData.profilePhoto);
-        avatarUrl = avatarRes?.avatar_url || null;
-      }
-      // 2. Upload resume if selected -> capture resume_url (UploadResumeResponse)
-      let resumeUrl = null;
-      if (formData.resumeFile instanceof File) {
-        const resumeRes = await profileApi.uploadResume(formData.resumeFile);
-        resumeUrl = resumeRes?.resume_url || null;
-      }
-      // 3. Save profile data (strict CreateIndividualProfileRequest body is
-      //    built inside saveIndividualProfile: only documented keys are sent)
-      await profileApi.saveIndividualProfile({
-        avatar_url: avatarUrl,
-        bio: formData.bio,
-        country: formData.country,
-        city: formData.city,
-        time_zone: formData.timeZone,
-        headline: formData.headline,
-        timezone: formData.timeZone,
-        experience_level: formData.experience,
-        availability: formData.availability,
-        skills: formData.skills ? formData.skills.split(",").map((s) => s.trim()).filter(Boolean) : [],
-        tools: formData.tools ? formData.tools.split(",").map((t) => t.trim()).filter(Boolean) : [],
-        categories: formData.categories ? formData.categories.split(",").map((c) => c.trim()).filter(Boolean) : [],
-        preferred_languages: formData.preferredLanguages ? formData.preferredLanguages.split(",").map((l) => l.trim()).filter(Boolean) : [],
-        portfolio_url: formData.portfolioUrl,
-        github_url: formData.githubUrl,
-        linkedin_url: formData.linkedinUrl,
-        resume_url: resumeUrl,
-      });
-      sessionStorage.setItem("ind_profile_submitted", "true");
-      goToStep(6);
-    } catch (err) {
-      console.error("Failed to save profile:", err);
-      setSubmitError(err?.message || "Failed to save profile. Please check your details and try again.");
-    } finally {
-      setIsSubmitting(false);
+  
+const handleFinalSubmit = async (e) => {
+  e.preventDefault();
+
+  // Prevent duplicate submissions.
+  if (isSubmitting) return;
+
+  setIsSubmitting(true);
+  setSubmitError("");
+
+  try {
+    // =========================================================
+    // 1. Check whether the Individual profile already exists.
+    // =========================================================
+
+    const myProfile = await profileApi.getMyProfile();
+
+    const existingIndividual =
+      myProfile?.individual &&
+      typeof myProfile.individual === "object"
+        ? myProfile.individual
+        : null;
+
+    // Existing profile = PATCH
+    // New profile = POST
+    const isUpdate = Boolean(existingIndividual);
+
+    console.log(
+      "Individual profile operation:",
+      isUpdate ? "UPDATE (PATCH)" : "CREATE (POST)"
+    );
+
+    // =========================================================
+    // 2. Upload avatar only when a new file is selected.
+    // =========================================================
+
+    let avatarUrl = existingIndividual?.avatar_url || null;
+
+    if (formData.profilePhoto instanceof File) {
+      const avatarRes = await profileApi.uploadAvatar(
+        formData.profilePhoto
+      );
+
+      avatarUrl =
+        avatarRes?.avatar_url ||
+        avatarRes?.data?.avatar_url ||
+        avatarUrl;
     }
-  };
+
+    // =========================================================
+    // 3. Upload resume only when a new file is selected.
+    // =========================================================
+
+    let resumeUrl = existingIndividual?.resume_url || null;
+
+    if (formData.resumeFile instanceof File) {
+      const resumeRes = await profileApi.uploadResume(
+        formData.resumeFile
+      );
+
+      resumeUrl =
+        resumeRes?.resume_url ||
+        resumeRes?.data?.resume_url ||
+        resumeUrl;
+    }
+
+    // =========================================================
+    // 4. Prepare the Individual profile payload.
+    // =========================================================
+
+    const profileData = {
+      // Basic information
+      phone: existingIndividual?.phone ?? null,
+      date_of_birth: existingIndividual?.date_of_birth ?? null,
+      gender: existingIndividual?.gender ?? null,
+
+      avatar_url: avatarUrl,
+      bio: formData.bio,
+      country: formData.country,
+      city: formData.city,
+      headline: formData.headline,
+
+      // Professional information
+      preferred_language: formData.preferredLanguages
+        .split(",")
+        .map((language) => language.trim())
+        .filter(Boolean)
+        .join(", "),
+
+      timezone: formData.timeZone,
+      experience_level: formData.experience,
+      availability: formData.availability,
+
+      // Skills and tools
+      skills: formData.skills
+        .split(",")
+        .map((skill) => skill.trim())
+        .filter(Boolean),
+
+      tools_technologies: formData.tools
+        .split(",")
+        .map((tool) => tool.trim())
+        .filter(Boolean),
+
+      service_categories: formData.categories
+        .split(",")
+        .map((category) => category.trim())
+        .filter(Boolean),
+
+      // Portfolio information
+      portfolio_url: formData.portfolioUrl || null,
+      github_url: formData.githubUrl || null,
+      linkedin_url: formData.linkedinUrl || null,
+
+      // Resume
+      resume_url: resumeUrl,
+
+      // Preserve existing confirmation.
+      terms_confirmed:
+        existingIndividual?.terms_confirmed ?? null,
+    };
+
+    // =========================================================
+    // 5. Create or update the profile.
+    // =========================================================
+
+    await profileApi.saveIndividualProfile(
+      profileData,
+      isUpdate
+    );
+
+    // =========================================================
+    // 6. Save submission status.
+    // =========================================================
+
+    sessionStorage.setItem(
+      "ind_profile_submitted",
+      "true"
+    );
+
+    goToStep(6);
+
+  } catch (err) {
+    console.error("Failed to save profile:", err);
+
+    setSubmitError(
+      err?.message ||
+      "Failed to save profile. Please check your details and try again."
+    );
+
+  } finally {
+    setIsSubmitting(false);
+  }
+};
+
 
   const renderActionButtons = (isComplete) => (
     <div className="profile-form-actions d-flex justify-content-end shrink-0 gap-3">
@@ -658,14 +768,17 @@ export default function Profile() {
         {errors.photo && <span className="field-error">{errors.photo}</span>}
       </div>
 
-      <TextInput
-        label={WIZARD_STRINGS.LABELS.FULL_NAME}
-        placeholder={WIZARD_STRINGS.PLACEHOLDERS.FULL_NAME}
-        maxLength={500}
-        value={formData.fullName}
-        error={errors.fullName}
-        onChange={(e) => updateField("fullName", e.target.value)}
-      />
+     <TextInput
+  label={WIZARD_STRINGS.LABELS.FULL_NAME}
+  placeholder={WIZARD_STRINGS.PLACEHOLDERS.FULL_NAME}
+  maxLength={500}
+  value={formData.fullName}
+  error={errors.fullName}
+  onChange={(e) => {
+    const name = e.target.value.replace(/[0-9]/g, "");
+    updateField("fullName", name);
+  }}
+/>
 
       <div className="profile-field-group">
         <div className="custom-dropdown-container w-100">
@@ -1041,8 +1154,14 @@ export default function Profile() {
 
         <div className="d-flex flex-column align-items-center w-100 my-auto">
           <div className="completion-avatar-circle d-flex align-items-center justify-content-center mb-3">
-            <Icon name="User2" size={ICON_SIZES.HERO} color="#103CA4" />
-          </div>
+  <img
+    src={VerifiedProfileIcon}
+    alt="Verified profile"
+    className="completion-profile-illustration"
+    width="44"
+    height="44"
+  />
+</div>
 
           <h1 className="completion-main-title fw-bold text-center mb-3">
             {WIZARD_STRINGS.COMPLETION.MAIN_TITLE_LINE1}<br />{WIZARD_STRINGS.COMPLETION.MAIN_TITLE_LINE2}
@@ -1100,10 +1219,17 @@ export default function Profile() {
         {/* 1. Top Hero Card */}
         <Cards className="profile-welcome-hero-card" padding="0" shadow="none">
           <div className="profile-hero-illustration-wrapper">
-            <div className="profile-hero-icon-container">
-              <Icon name="IdCard" size={36} color="#103CA4" />
-            </div>
-          </div>
+  <div className="profile-hero-icon-container">
+    <img
+  src={UserSquareIcon}
+  alt="User profile illustration"
+  className="profile-hero-illustration"
+  width="64"
+  height="64"
+  loading="eager"
+/>
+  </div>
+</div>
 
           <h1 className="profile-welcome-hero-title">
             {WELCOME_STRINGS.HERO.TITLE_PREFIX}

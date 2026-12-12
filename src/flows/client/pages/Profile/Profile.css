@@ -1404,3 +1404,10 @@
     padding: 10px 18px;
   }
 }
+
+.completion-profile-illustration {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  display: block;
+}

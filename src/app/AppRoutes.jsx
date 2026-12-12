@@ -1,3 +1,4 @@
+
 // 6-11-2026
 import { Suspense } from "react";
 import { Route, Routes } from "react-router-dom";
@@ -10,9 +11,17 @@ import { agencyRoutes } from "@/flows/agency/routes";
 import { clientRoutes } from "@/flows/client/routes";
 import { individualRoutes } from "@/flows/individual/routes";
 import AuthGuard from "@/permissions/guards/AuthGuard";
+
 export default function AppRoutes() {
   return (
-    <Suspense fallback={<LoadingSpinner fullScreen text="Loading TechGuild..." />}>
+    <Suspense
+      fallback={
+        <LoadingSpinner
+          fullScreen
+          text="Loading TechGuild..."
+        />
+      }
+    >
       <Routes>
         {landingRoutes}
 

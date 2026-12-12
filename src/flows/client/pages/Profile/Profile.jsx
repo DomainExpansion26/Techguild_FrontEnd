@@ -8,6 +8,7 @@ import { useAuth } from "@/context/AuthContext";
 import { profileApi } from "@/services/api";
 import { ICON_SIZES } from "@/constants/sizes";
 import "@/flows/individual/pages/DashBoard/dashboard.css";
+import VerifiedProfileIcon from "@/assets/icons/verifiedprofile.svg";
 import "./Profile.css";
 
 /**
@@ -364,6 +365,22 @@ const splitStoredPhone = (full) => {
   };
 };
 
+const normalizeTeamSize = (value) => {
+  const normalized = String(value || "").trim().replace(/\s+/g, "");
+  const values = {
+    "1-5": "1-10",
+    "6-20": "10-50",
+    "21-50": "10-50",
+    "50-plus": "50-200",
+    "50+": "50-200",
+    "1-10": "1-10",
+    "10-50": "10-50",
+    "50-200": "50-200",
+    "200+": "200+",
+  };
+  return values[normalized] || "";
+};
+
 export default function ClientProfile() {
   const navigate = useNavigate();
   const { step } = useParams();
@@ -463,7 +480,7 @@ export default function ClientProfile() {
         if (initialName) setClientName(initialName);
         if (p?.industry) setIndustry(p.industry);
         if (p?.website_url || p?.website) setWebsite(p.website_url || p.website);
-        if (p?.team_size || p?.company_size || p?.size) setTeamSize(p.team_size || p.company_size || p.size);
+        if (p?.team_size || p?.company_size || p?.size) setTeamSize(normalizeTeamSize(p.team_size || p.company_size || p.size));
         if (p?.budget_range || p?.budget) setBudget(p.budget_range || p.budget);
         if (p?.project_types) {
           const pt = Array.isArray(p.project_types) ? p.project_types[0] : p.project_types;
@@ -960,10 +977,10 @@ export default function ClientProfile() {
           <div className={`custom-dropdown-box ${step2Errors.teamSize ? "dropdown-error" : ""}`}>
             <select id="cp-team-size" className={`custom-dropdown-select ${teamSize === "" ? "is-placeholder" : ""}`} value={teamSize} onChange={(e) => { setTeamSize(e.target.value); setStep2Errors((p) => ({ ...p, teamSize: "" })); }}>
               <option value="" disabled hidden>Select team size</option>
-              <option value="1-5">1-5 Employees</option>
-              <option value="6-20">6-20 Employees</option>
-              <option value="21-50">21-50 Employees</option>
-              <option value="50-plus">50+ Employees</option>
+              <option value="1-10">1-10 Employees</option>
+              <option value="10-50">10-50 Employees</option>
+              <option value="50-200">50-200 Employees</option>
+              <option value="200+">200+ Employees</option>
             </select>
             <Icon name="ChevronDown" size={ICON_SIZES.DEFAULT} className="dropdown-chevron-icon position-absolute" />
           </div>
@@ -1100,8 +1117,14 @@ export default function ClientProfile() {
     <div className="completion-screen-wrapper d-flex flex-column align-items-center h-100 w-100 py-1">
       <div className="d-flex flex-column align-items-center w-100 my-auto">
         <div className="completion-avatar-circle d-flex align-items-center justify-content-center mb-3">
-          <Icon name="User" size={ICON_SIZES.HERO} color="#103CA4" stroke="#103CA4" strokeWidth={2.2} />
-        </div>
+  <img
+    src={VerifiedProfileIcon}
+    alt="Verified Profile"
+    className="completion-profile-illustration"
+    width="44"
+    height="44"
+  />
+</div>
         <h1 className="completion-main-title fw-bold text-center mb-3">
           Profile Setup Completed<br />Successfully !
         </h1>
