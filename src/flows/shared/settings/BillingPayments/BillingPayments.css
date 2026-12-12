@@ -1,9 +1,6 @@
-/* 9-11-2026 */
+/* 7-12-2026 */
 /* billingpayments.css */
 
-/* ===========================================================
-   Custom Badge for SBI Bank
-   =========================================================== */
 .bank-badge-sbi {
   background-color: #103CA4;
   color: #ffffff;
@@ -18,9 +15,6 @@
   white-space: nowrap;
 }
 
-/* ===========================================================
-   Payout method box matches the .settings-input metrics
-   =========================================================== */
 .payout-method-container {
   display: flex;
   flex-wrap: wrap;
@@ -33,12 +27,11 @@
   padding: 8px 12px;
 }
 
-/* ===========================================================
-   Keep the TextInput wrapper aligned to the original box
-   =========================================================== */
 .payout-method-wrap {
   flex: 1;
   min-width: 0;
+  position: relative;
+  z-index: 50;
 }
 
 .payout-method-row {
@@ -58,8 +51,15 @@
 
 .payout-method-wrap .text-input-field {
   font-weight: 700;
-  padding-left: 0;
   padding-right: 6px;
+}
+
+.payout-method-wrap .text-input-wrapper.has-left-icon .text-input-field {
+  padding-left: 0;
+}
+
+.payout-method-wrap .text-input-field::placeholder {
+  font-weight: 400;
 }
 
 .payout-method-wrap .text-input-icon.left-icon {
@@ -70,9 +70,195 @@
   padding-right: 0;
 }
 
-/* =========================================================
-   Narrow right-aligned inputs (Payout Schedule, GST / Tax ID)
-   ========================================================= */
+.billing-settings-container .billing-payment-card.card.tg-card.settings-section.billing-settings-section,
+.billing-settings-section.tg-card.card,
+.billing-settings-section {
+  position: relative;
+  z-index: 30;
+  overflow: visible;
+}
+
+.billing-settings-container .settings-section.billing-settings-section:not(.billing-payment-card) {
+  position: relative;
+  z-index: 1;
+}
+
+.payout-method-trigger {
+  width: 100%;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 12px 0 10px;
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  color: #111827;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.payout-method-trigger:hover:not(:disabled),
+.payout-method-trigger.is-open:not(:disabled) {
+  border-color: #cbd5e1;
+}
+
+.payout-method-trigger:focus-visible {
+  outline: none;
+  border-color: #103ca4;
+  box-shadow: 0 0 0 3px rgba(16, 60, 164, 0.12);
+}
+
+.payout-method-trigger:disabled {
+  background-color: #f9fafb;
+  cursor: not-allowed;
+  opacity: 0.85;
+}
+
+.payout-method-trigger-left,
+.payout-method-trigger-right,
+.payout-method-trigger .bank-badge-sbi,
+.payout-method-trigger-label,
+.payout-method-trigger .payout-method-primary-tag,
+.payout-method-chevron {
+  pointer-events: none;
+}
+
+.payout-method-trigger-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+}
+
+.payout-method-trigger-label {
+  font-size: 14px;
+  font-weight: 700;
+  color: #111827;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.payout-method-trigger.is-empty .payout-method-trigger-label {
+  font-weight: 400;
+  color: #6b7280;
+}
+
+.payout-method-trigger-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.payout-method-chevron {
+  color: #6b7280;
+  transition: transform 0.15s ease;
+}
+
+.payout-method-trigger.is-open .payout-method-chevron {
+  transform: rotate(180deg);
+}
+
+.payout-method-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 50;
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+  padding: 6px;
+  max-height: 220px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.payout-method-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.payout-method-option:hover,
+.payout-method-option:focus-visible {
+  outline: none;
+  background-color: #f3f6ff;
+}
+
+.payout-method-option.is-selected {
+  background-color: #eff4ff;
+}
+
+.payout-method-option-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+}
+
+.payout-method-option-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #111827;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.payout-method-primary-tag {
+  flex-shrink: 0;
+}
+
+.payout-method-delete-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #6b7280;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.payout-method-delete-btn:hover:not(:disabled) {
+  background-color: #fee2e2;
+  color: #dc2626;
+}
+
+.payout-method-delete-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.payout-method-error {
+  margin: 6px 0 0;
+  font-size: 12px;
+  color: #dc2626;
+  max-width: 420px;
+  margin-left: auto;
+}
+
 .billing-settings-section .settings-input-narrow {
   width: 100%;
   max-width: 351px;
@@ -82,17 +268,6 @@
 .billing-settings-section .settings-input-narrow .text-input-group,
 .billing-settings-section .settings-input-narrow .text-input-wrapper {
   width: 100%;
-}
-
-/* ===========================================================
-   Layout (matches ProfileSetting alignment)
-   =========================================================== */
-
-/* ===========================================================
-   Layout gap (moved out of the inline style on DashboardLayout)
-   =========================================================== */
-.dashboard-layout.billing-payments-layout {
-  gap: 12px;
 }
 
 .billing-settings-container {
@@ -108,10 +283,6 @@
 .billing-settings-section .settings-section-header {
   width: 100%;
 }
-
-/* ===========================================================
-   Buttons (override Verifyemail.css .secondary-btn)
-   =========================================================== */
 
 .billing-settings-section .secondary-btn {
   width: fit-content;
@@ -139,9 +310,27 @@
   border-color: #dee2e6;
 }
 
-/* ===========================================================
-   Responsive tweaks for mobile
-   =========================================================== */
+.billing-schedule-dropdown.dropdown-wrapper {
+  height: 40px;
+  border-color: #e5e7eb;
+}
+
+.cpm-brand-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 6px;
+  border: 1px solid #e5e7eb;
+  border-radius: 5px;
+  background-color: #f9fafb;
+  height: 24px;
+}
+
+.cpm-ifsc-bank-info {
+  color: #4b5563;
+  font-weight: 500;
+}
+
 @media (max-width: 768px) {
   .billing-settings-container {
     gap: 12px;
@@ -151,186 +340,4 @@
     font-size: 12px;
     padding: 6px 12px;
   }
-}
-
-.billing-schedule-dropdown.dropdown-wrapper {
-  height: 40px;
-  border-color: #e5e7eb;
-}
-
-.payout-popup-card {
-  max-width: 640px;
-  border-radius: 16px;
-  padding: 28px 32px;
-  gap: 20px;
-}
-
-.payout-popup-header {
-  align-items: flex-start;
-}
-
-.payout-popup-title {
-  text-align: left;
-  font-size: 20px;
-  line-height: 28px;
-  color: #0f172a;
-}
-
-.payout-popup-sections {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-.payout-popup-group-title {
-  margin: 0 0 10px;
-  font-size: 14px;
-  font-weight: 600;
-  color: #0f172a;
-}
-
-.payout-popup-list {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.payout-option-card {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 14px 16px;
-  background: #ffffff;
-  border: 1px solid #e5e7eb;
-  border-radius: 12px;
-  cursor: pointer;
-  transition: border-color 0.15s ease, background-color 0.15s ease;
-}
-
-.payout-option-card:hover:not(.is-unverified) {
-  border-color: #93c5fd;
-  background: #f8fafc;
-}
-
-.payout-option-card.is-selected {
-  border-color: #103ca4;
-  background: #f8faff;
-}
-
-.payout-option-card.is-unverified {
-  cursor: default;
-}
-
-.payout-option-left {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-width: 0;
-}
-
-.payout-option-radio {
-  flex: none;
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  border: 1.5px solid #cbd5e1;
-  background: #ffffff;
-  position: relative;
-}
-
-.payout-option-radio.is-checked {
-  border-color: #103ca4;
-}
-
-.payout-option-radio.is-checked::after {
-  content: "";
-  position: absolute;
-  inset: 3px;
-  border-radius: 50%;
-  background: #103ca4;
-}
-
-.payout-option-icon {
-  flex: none;
-  padding: 6px 8px;
-  border-radius: 8px;
-  font-size: 11px;
-  font-weight: 700;
-  background: #eff6ff;
-  color: #103ca4;
-}
-
-.payout-option-icon.is-upi {
-  background: #f3e8ff;
-  color: #7e22ce;
-}
-
-.payout-option-title {
-  font-size: 14px;
-  font-weight: 600;
-  color: #0f172a;
-}
-
-.payout-option-subtitle {
-  font-size: 12px;
-  color: #64748b;
-  margin-top: 2px;
-}
-
-.payout-option-badges {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-shrink: 0;
-}
-
-.payout-badge {
-  padding: 4px 10px;
-  border-radius: 6px;
-  font-size: 11px;
-  font-weight: 600;
-}
-
-.payout-badge--primary {
-  background: #eff6ff;
-  color: #103ca4;
-}
-
-.payout-badge--verified {
-  background: #ecfdf5;
-  color: #16a34a;
-}
-
-.payout-badge--unverified {
-  background: #fef3c7;
-  color: #b45309;
-}
-
-.payout-verify-btn {
-  border: none;
-  background: transparent;
-  color: #103ca4;
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-  padding: 4px 6px;
-}
-
-.payout-verify-btn:hover {
-  text-decoration: underline;
-}
-
-.payout-popup-footer {
-  flex-direction: row;
-  justify-content: flex-end;
-}
-
-.payout-popup-continue {
-  width: auto;
-  min-width: 110px;
-  height: 38px;
-  padding: 8px 20px;
-  border-radius: 8px;
-  font-size: 13px;
 }

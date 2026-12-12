@@ -21,7 +21,7 @@ export const CLIENT_MENU_ITEMS = [
   { id: "communication", label: "Communication", icon: "MessageSquareMore", path: "/client-communication", aliases: ["/client-applications", "/client/applications", "/client/communication"] },
   { id: "task-management", label: "Task Management", icon: "NotebookText", path: "/client/taskmanagement", aliases: ["/client-task-management", "/client-active-quests", "/client/active-quests", "/client/task-management"] },
   { id: "analytics", label: "Analytics", icon: "BarChart3", path: "/client-analytics", aliases: ["/client-company-reputation", "/client/company-reputation", "/client/analytics"] },
-  { id: "finance", label: "Finance", icon: "IndianRupee", path: "/client-finance", aliases: ["/client-payouts", "/client/payouts", "/client/finance"] },
+  { id: "finance", label: "Finance", icon: "IndianRupee", path: "/client-finance", aliases: ["/client-payments", "/client-payouts", "/client/payments", "/client/payouts", "/client/finance"] },
   { id: "party-formation", label: "Party Formation", icon: "Group", path: "/client-party-formation", aliases: ["/client/party-formation"] },
   { id: "guild-hall", label: "Guild Hall", icon: "Building2", path: "/client-guild-hall", aliases: ["/client/guild-hall"] },
   { id: "subscription", label: "Subscription", icon: "Star", path: "/client-subscription", aliases: ["/client/subscription"] },

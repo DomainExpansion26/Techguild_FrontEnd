@@ -4,6 +4,7 @@ import { useDispatch } from "react-redux";
 import Cards from "@/Components/Cards/cards";
 import Icon from "@/Components/icons/Icon";
 import SearchBar from "@/Components/SearchBar/SearchBar";
+import AvatarContent from "@/Components/Common/AvatarContent";
 import { useAuth } from "@/context/AuthContext";
 import { showSnackbar } from "@/store";
 // [Solved 15-10-2026] Removed unused authApi import (lint no-unused-vars).
@@ -42,6 +43,13 @@ export default function Header({
     : isClientFlow
     ? "/client-settings"
     : "/settings";
+  const notificationsPath = isAdminFlow
+    ? "/admin/notifications"
+    : isAgencyFlow
+    ? "/agency/notifications"
+    : isClientFlow
+    ? "/client-notifications"
+    : "/notifications";
   const displayName = user?.name || (user?.first_name ? `${user.first_name} ${user.last_name || ""}`.trim() : null) || user?.email?.split("@")[0] || "My Account";
   const displayAvatar = avatarInitial || user?.avatar || displayName.charAt(0).toUpperCase();
 
@@ -54,6 +62,14 @@ export default function Header({
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
+
+  const handleBellClick = (e) => {
+    if (onBellClick) {
+      onBellClick(e);
+    } else {
+      navigate(notificationsPath);
+    }
+  };
 
   const handleAvatarClick = (e) => {
     if (onAvatarClick) {
@@ -95,7 +111,7 @@ export default function Header({
             customActions
           ) : (
             <>
-              <button className="icon-btn" onClick={onBellClick} aria-label="Notifications">
+              <button type="button" className="icon-btn" onClick={handleBellClick} aria-label="Notifications">
                 <Icon name="Bell" size={18} />
               </button>
               <button className="icon-btn" onClick={onMailClick} aria-label="Messages">
@@ -108,7 +124,7 @@ export default function Header({
                   onClick={handleAvatarClick}
                   title={displayName}
                 >
-                  {displayAvatar}
+                  <AvatarContent value={displayAvatar} fallbackName={displayName} />
                 </div>
 
                 {dropdownOpen && (

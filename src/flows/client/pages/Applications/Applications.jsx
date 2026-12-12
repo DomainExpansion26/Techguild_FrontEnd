@@ -1,213 +1,1026 @@
-// 25-11-2026
-// 9-11-2026
-import React, { useState, useEffect, useCallback } from "react";
-import { DashboardLayout } from "@/Components";
-import { projectsApi, applicationsApi } from "@/services/api";
+// 08-12-2026
+import React, { useState, useEffect, useCallback, useMemo, useRef } from "react";
+import { useNavigate, useLocation } from "react-router-dom";
+import { useDispatch } from "react-redux";
+import { DashboardLayout, Cards } from "@/Components";
+import Icon from "@/Components/icons/Icon";
+import { ICON_SIZES } from "@/constants/sizes";
+import { questsApi } from "@/services/api";
+import { showSnackbar } from "@/store";
+import {
+  USE_MOCK_APPLICATIONS_DATA,
+  MOCK_CLIENT_APPLICATIONS_QUESTS,
+  ROWS_PER_PAGE_OPTIONS,
+  extractQuestsList,
+  extractApplicationsList,
+  buildQuestApplicationGroups,
+  filterAndSortApplications,
+  paginateApplications,
+  normalizeApplicationRecord,
+  formatBudgetInr,
+  getAvailabilityVariant,
+  getRankVariant,
+} from "./applicationsData";
+import "./Applications.css";
+
+const PENDING_STATUSES = new Set(["submitted", "pending", "shortlisted", "under_review"]);
 
 export default function Applications() {
-  const [projects, setProjects] = useState([]);
-  const [selectedProjectId, setSelectedProjectId] = useState("");
-  const [applications, setApplications] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [actionLoading, setActionLoading] = useState(null);
-  const [error, setError] = useState(null);
+  const navigate = useNavigate();
+  const location = useLocation();
+  const dispatch = useDispatch();
 
-  const fetchProjectApplications = useCallback(async (projectId) => {
+  const questBoardBase = location.pathname.startsWith("/client/")
+    ? "/client/quest-board"
+    : "/client-quest-board";
+
+  const [questGroups, setQuestGroups] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [coldStart, setColdStart] = useState(false);
+  const [error, setError] = useState(null);
+  const [usingMockData, setUsingMockData] = useState(false);
+
+  const [searchQuery, setSearchQuery] = useState("");
+  const [sortOrderByQuest, setSortOrderByQuest] = useState({});
+  const [pageByQuest, setPageByQuest] = useState({});
+  const [rowsPerPageByQuest, setRowsPerPageByQuest] = useState({});
+  const [selectedByQuest, setSelectedByQuest] = useState({});
+  const [expandedRowKey, setExpandedRowKey] = useState(null);
+
+  const [confirmState, setConfirmState] = useState(null);
+  const [actionNote, setActionNote] = useState("");
+  const [actionLoadingId, setActionLoadingId] = useState(null);
+
+  const requestIdRef = useRef(0);
+  const modalRef = useRef(null);
+  const modalTriggerRef = useRef(null);
+
+  const fetchApplicationsData = useCallback(async () => {
+    const reqId = ++requestIdRef.current;
     setLoading(true);
     setError(null);
+    setColdStart(false);
+
+    const coldStartTimer = setTimeout(() => {
+      if (requestIdRef.current === reqId) {
+        setColdStart(true);
+      }
+    }, 5000);
+
     try {
-      const res = await applicationsApi.getProjectApplications(projectId);
-      const list = res?.data?.applications || res?.data || res?.applications || [];
-      setApplications(Array.isArray(list) ? list : []);
+      const questsRes = await questsApi.getClientQuests({ status: "all", sort: "default" });
+      if (requestIdRef.current !== reqId) return;
+
+      const rawQuests = extractQuestsList(questsRes).filter((q) => {
+        const st = String(q.status || "").toLowerCase();
+        return st !== "cancelled" && st !== "closed";
+      });
+
+      if (rawQuests.length === 0) {
+        if (USE_MOCK_APPLICATIONS_DATA) {
+          setQuestGroups(MOCK_CLIENT_APPLICATIONS_QUESTS);
+          setUsingMockData(true);
+        } else {
+          setQuestGroups([]);
+          setUsingMockData(false);
+        }
+        return;
+      }
+
+      const appResponses = await Promise.allSettled(
+        rawQuests.map((q) => {
+          const qId = q.quest_id || q.id || q._id;
+          return qId ? questsApi.getQuestApplications(qId) : Promise.resolve([]);
+        })
+      );
+
+      if (requestIdRef.current !== reqId) return;
+
+      const normalizedGroups = buildQuestApplicationGroups(rawQuests, appResponses);
+      setQuestGroups(normalizedGroups);
+      setUsingMockData(false);
     } catch (err) {
-      console.error("Failed to load applications for project:", err);
-      setError(err?.message || "Failed to load candidate proposals.");
-      setApplications([]);
+      if (requestIdRef.current !== reqId) return;
+      console.error("Failed to load client quest applications:", err);
+      setError(err?.message || "Failed to load quest applications.");
+      setQuestGroups([]);
+      setUsingMockData(false);
     } finally {
-      setLoading(false);
+      clearTimeout(coldStartTimer);
+      if (requestIdRef.current === reqId) {
+        setColdStart(false);
+        setLoading(false);
+      }
     }
   }, []);
 
-  const fetchClientProjects = useCallback(async () => {
-    setLoading(true);
-    try {
-      const res = await projectsApi.getMyProjects();
-      const list = res?.data?.projects || res?.data || res?.projects || [];
-      const arr = Array.isArray(list) ? list : [];
-      setProjects(arr);
-      if (arr.length > 0) {
-        const firstId = arr[0].id || arr[0]._id;
-        setSelectedProjectId(firstId);
-        fetchProjectApplications(firstId);
-      } else {
-        setLoading(false);
-      }
-    } catch (err) {
-      console.error("Failed to load client projects:", err);
-      setError(err?.message || "Failed to load projects.");
-      setLoading(false);
-    }
-  }, [fetchProjectApplications]);
+  useEffect(() => {
+    fetchApplicationsData();
+  }, [fetchApplicationsData]);
+
+  const closeConfirmModal = useCallback(() => {
+    setConfirmState(null);
+    setActionNote("");
+    requestAnimationFrame(() => {
+      modalTriggerRef.current?.focus();
+    });
+  }, []);
 
   useEffect(() => {
-    fetchClientProjects();
-  }, [fetchClientProjects]);
+    if (!confirmState) return;
+    const modalEl = modalRef.current;
+    const getFocusable = () =>
+      modalEl
+        ? Array.from(
+            modalEl.querySelectorAll(
+              'button:not([disabled]), input:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+            )
+          )
+        : [];
 
-  const handleProjectChange = (e) => {
-    const id = e.target.value;
-    setSelectedProjectId(id);
-    fetchProjectApplications(id);
-  };
+    const firstFocusable = getFocusable()[0];
+    requestAnimationFrame(() => firstFocusable?.focus());
 
-  const handleAcceptProposal = async (applicationId) => {
-    if (!window.confirm("Accept this proposal and initiate contract agreement?")) return;
-    setActionLoading(applicationId);
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") {
+        if (!actionLoadingId) closeConfirmModal();
+        return;
+      }
+      if (e.key !== "Tab") return;
+      const focusables = getFocusable();
+      if (focusables.length === 0) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [confirmState, actionLoadingId, closeConfirmModal]);
+
+  const [retryingQuestId, setRetryingQuestId] = useState(null);
+
+  const handleRetryQuestApplications = async (quest) => {
+    if (!quest?.id || quest.isMock) return;
+    setRetryingQuestId(quest.id);
     try {
-      await applicationsApi.acceptApplication(applicationId);
-      alert("Application accepted! Contract created.");
-      fetchProjectApplications(selectedProjectId);
+      const res = await questsApi.getQuestApplications(quest.id);
+      const normalizedApps = extractApplicationsList(res).map((app, idx) =>
+        normalizeApplicationRecord(app, idx)
+      );
+      setQuestGroups((prev) =>
+        prev.map((q) =>
+          q.id === quest.id
+            ? { ...q, applications: normalizedApps, applicationsError: null }
+            : q
+        )
+      );
     } catch (err) {
-      console.error("Accept application error:", err);
-      alert(err?.message || "Failed to accept application.");
+      setQuestGroups((prev) =>
+        prev.map((q) =>
+          q.id === quest.id
+            ? {
+                ...q,
+                applicationsError: err?.message || "Failed to load applications for this quest.",
+              }
+            : q
+        )
+      );
     } finally {
-      setActionLoading(null);
+      setRetryingQuestId(null);
     }
   };
 
-  const handleRejectProposal = async (applicationId) => {
-    if (!window.confirm("Decline this application?")) return;
-    setActionLoading(applicationId);
+  const hasQuestFetchErrors = useMemo(
+    () => questGroups.some((q) => Boolean(q.applicationsError)),
+    [questGroups]
+  );
+
+  const totalApplicationsCount = useMemo(
+    () => questGroups.reduce((sum, q) => sum + q.applications.length, 0),
+    [questGroups]
+  );
+
+  const processedGroups = useMemo(() => {
+    return questGroups.map((quest) => {
+      const sortDir = sortOrderByQuest[quest.id] || "desc";
+      const filteredApplications = filterAndSortApplications(
+        quest.applications,
+        searchQuery,
+        sortDir
+      );
+
+      return {
+        ...quest,
+        sortDir,
+        filteredApplications,
+      };
+    });
+  }, [questGroups, searchQuery, sortOrderByQuest]);
+
+  const visibleApplicationsCount = useMemo(
+    () => processedGroups.reduce((sum, q) => sum + q.filteredApplications.length, 0),
+    [processedGroups]
+  );
+
+  const handleSearchChange = (e) => {
+    setSearchQuery(e.target.value);
+    setPageByQuest({});
+  };
+
+  const handleToggleSort = (questId) => {
+    setSortOrderByQuest((prev) => ({
+      ...prev,
+      [questId]: prev[questId] === "asc" ? "desc" : "asc",
+    }));
+    setPageByQuest((prev) => ({ ...prev, [questId]: 1 }));
+  };
+
+  const handleRowsPerPageChange = (questId, value) => {
+    const nextRows = Number(value) || 5;
+    setRowsPerPageByQuest((prev) => ({ ...prev, [questId]: nextRows }));
+    setPageByQuest((prev) => ({ ...prev, [questId]: 1 }));
+  };
+
+  const handlePageChange = (questId, nextPage) => {
+    setPageByQuest((prev) => ({ ...prev, [questId]: nextPage }));
+  };
+
+  const handleToggleRowSelect = (questId, appId) => {
+    setSelectedByQuest((prev) => {
+      const current = new Set(prev[questId] || []);
+      if (current.has(appId)) current.delete(appId);
+      else current.add(appId);
+      return { ...prev, [questId]: Array.from(current) };
+    });
+  };
+
+  const handleToggleSelectAll = (questId, visibleApps) => {
+    const visibleIds = visibleApps.map((a) => a.id);
+    setSelectedByQuest((prev) => {
+      const current = new Set(prev[questId] || []);
+      const allSelected = visibleIds.length > 0 && visibleIds.every((id) => current.has(id));
+      if (allSelected) {
+        visibleIds.forEach((id) => current.delete(id));
+      } else {
+        visibleIds.forEach((id) => current.add(id));
+      }
+      return { ...prev, [questId]: Array.from(current) };
+    });
+  };
+
+  const handleQuestAction = (quest) => {
+    if (quest.status === "draft") {
+      if (quest.isMock) {
+        navigate(`${questBoardBase}/create/basic-info`);
+        return;
+      }
+      navigate(`${questBoardBase}/view/${quest.id}`);
+      return;
+    }
+
+    if (quest.isMock) {
+      dispatch(
+        showSnackbar({
+          message: "Sample preview quest — create a real quest to view live details.",
+          type: "info",
+        })
+      );
+      return;
+    }
+
+    navigate(`${questBoardBase}/view/${quest.id}`);
+  };
+
+  const openConfirmModal = (type, quest, app, triggerEl) => {
+    modalTriggerRef.current = triggerEl || null;
+    setActionNote("");
+    setConfirmState({ type, quest, app });
+  };
+
+  const updateApplicationStatusInState = (questId, appId, nextStatus) => {
+    setQuestGroups((prev) =>
+      prev.map((q) =>
+        q.id !== questId
+          ? q
+          : {
+              ...q,
+              applications: q.applications.map((a) =>
+                a.id === appId ? { ...a, status: nextStatus } : a
+              ),
+            }
+      )
+    );
+  };
+
+  const handleConfirmAction = async () => {
+    if (!confirmState) return;
+    const { type, quest, app } = confirmState;
+    const nextStatus = type === "accept" ? "accepted" : "rejected";
+    const isMockRecord = Boolean(quest.isMock || app.isMock);
+
+    setActionLoadingId(app.id);
     try {
-      await applicationsApi.rejectApplication(applicationId);
-      fetchProjectApplications(selectedProjectId);
+      if (!isMockRecord) {
+        if (type === "accept") {
+          await questsApi.acceptApplication(quest.id, app.id);
+        } else {
+          await questsApi.rejectApplication(
+            quest.id,
+            app.id,
+            actionNote.trim() ? { reason: actionNote.trim() } : {}
+          );
+        }
+      }
+
+      updateApplicationStatusInState(quest.id, app.id, nextStatus);
+      dispatch(
+        showSnackbar({
+          message:
+            type === "accept"
+              ? `${app.freelancerName}'s application accepted${isMockRecord ? " (preview)" : "!"}`
+              : `${app.freelancerName}'s application rejected${isMockRecord ? " (preview)" : "."}`,
+          type: "success",
+        })
+      );
+      closeConfirmModal();
     } catch (err) {
-      console.error("Reject application error:", err);
-      alert(err?.message || "Failed to decline application.");
+      console.error(`Failed to ${type} application:`, err);
+      dispatch(
+        showSnackbar({
+          message:
+            err?.message ||
+            `Could not ${type} application. Please try again.`,
+          type: "error",
+        })
+      );
     } finally {
-      setActionLoading(null);
+      setActionLoadingId(null);
     }
   };
 
   return (
     <DashboardLayout>
-      <div className="applications-page" style={{ padding: "32px 40px", maxWidth: "1380px", margin: "0 auto", width: "100%", flex: 1, minHeight: 0, overflowY: "auto" }}>
-        <header className="d-flex justify-content-between align-items-center mb-4">
-          <div>
-            <h1 className="fs-3 fw-bold mb-1">Candidate Applications</h1>
-            <p className="text-secondary mb-0">Review proposals, freelancer credentials, and hire the top talent.</p>
-          </div>
+      <div className="qa-page-container">
+        <div className="qa-content-wrap">
+          {/* Back Navigation */}
+          <button
+            type="button"
+            className="qa-back-link"
+            onClick={() => navigate(questBoardBase)}
+          >
+            <Icon name="ArrowLeft" size={ICON_SIZES.XS} color="#103ca4" strokeWidth={2.2} />
+            <span>Back to Quest Board</span>
+          </button>
 
-          {projects.length > 0 && (
-            <div className="d-flex align-items-center gap-2">
-              <label className="fw-semibold text-secondary fs-6">Select Quest:</label>
-              <select
-                className="form-select form-select-sm"
-                style={{ minWidth: "220px" }}
-                value={selectedProjectId}
-                onChange={handleProjectChange}
-              >
-                {projects.map((p) => {
-                  const pId = p.id || p._id;
-                  return (
-                    <option key={pId} value={pId}>
-                      {p.title}
-                    </option>
-                  );
-                })}
-              </select>
+          {/* Page Header + Total Applications Summary Card */}
+          <header className="qa-header-row">
+            <div className="qa-header-text">
+              <h1 className="qa-header-title">Quest Applications</h1>
+              <p className="qa-header-subtitle">
+                Review and manage all applications received for your quests. Compare profiles,
+                skills, and experience to find the best fit.
+              </p>
             </div>
-          )}
-        </header>
 
-        {error && <div className="alert alert-danger mb-4">{error}</div>}
+            <Cards shadow="none" className="qa-total-card" aria-label="Total Applications">
+              <div className="qa-total-icon-wrap">
+                <Icon name="Users" size={ICON_SIZES.MD} color="#103ca4" />
+              </div>
+              <div className="qa-total-meta">
+                <span className="qa-total-label">Total Applications</span>
+                <span className="qa-total-value">
+                  {loading
+                    ? "…"
+                    : error
+                      ? "—"
+                      : hasQuestFetchErrors && totalApplicationsCount === 0
+                        ? "—"
+                        : totalApplicationsCount}
+                </span>
+              </div>
+            </Cards>
+          </header>
 
-        {loading ? (
-          <div className="text-center py-5">
-            <div className="spinner-border text-primary" role="status"></div>
-            <p className="text-secondary mt-2">Loading applications from backend...</p>
-          </div>
-        ) : projects.length === 0 ? (
-          <div className="text-center py-5 bg-white rounded-3 border p-5">
-            <h4 className="fw-bold mb-2">No Quests Posted</h4>
-            <p className="text-secondary mb-0">Post a quest to start receiving applications from verified talent.</p>
-          </div>
-        ) : applications.length === 0 ? (
-          <div className="text-center py-5 bg-white rounded-3 border p-5">
-            <h4 className="fw-bold mb-2">No Applications Received Yet</h4>
-            <p className="text-secondary mb-0">No freelancers have applied to this specific quest yet.</p>
-          </div>
-        ) : (
-          <div className="row g-4">
-            {applications.map((app) => {
-              const appId = app.id || app._id;
-              const applicantName = app.freelancer?.full_name || app.applicant_name || app.user?.full_name || "Applicant";
-              const rate = app.proposed_rate || app.bid_amount || "0";
-              const coverLetter = app.cover_letter || "No cover letter provided.";
-              const status = (app.status || "submitted").toLowerCase();
+          {/* Filter / Search Bar */}
+          <Cards shadow="none" className="qa-toolbar-card">
+            <div className="qa-toolbar-left">
+              <Icon name="FileText" size={ICON_SIZES.SM} color="#103ca4" />
+              <span className="qa-toolbar-title">
+                All Applications ({loading ? "…" : visibleApplicationsCount})
+              </span>
+              {usingMockData && !loading && (
+                <span className="qa-preview-badge">Preview Data</span>
+              )}
+            </div>
 
-              return (
-                <div key={appId} className="col-12">
-                  <div className="card p-4 border rounded-3 shadow-sm bg-white">
-                    <div className="d-flex justify-content-between align-items-start mb-3">
-                      <div className="d-flex align-items-center gap-3">
-                        <div
-                          className="rounded-circle bg-primary-subtle text-primary d-flex align-items-center justify-content-center fw-bold fs-5"
-                          style={{ width: "48px", height: "48px" }}
-                        >
-                          {applicantName.substring(0, 2).toUpperCase()}
-                        </div>
-                        <div>
-                          <h3 className="fs-5 fw-bold mb-0">{applicantName}</h3>
-                          <span className="text-muted fs-6">
-                            Applied: {app.created_at ? new Date(app.created_at).toLocaleDateString() : "Recent"}
-                          </span>
-                        </div>
+            <div className="qa-search-wrap">
+              <Icon name="Search" size={ICON_SIZES.SM} color="#94a3b8" className="qa-search-icon" />
+              <input
+                type="search"
+                className="qa-search-input"
+                placeholder="Search applicants..."
+                aria-label="Search applicants"
+                value={searchQuery}
+                onChange={handleSearchChange}
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  className="qa-search-clear"
+                  aria-label="Clear applicant search"
+                  onClick={() => {
+                    setSearchQuery("");
+                    setPageByQuest({});
+                  }}
+                >
+                  <Icon name="X" size={ICON_SIZES.XS} color="#64748b" />
+                </button>
+              )}
+            </div>
+          </Cards>
+
+          {/* Main Content Body */}
+          {loading ? (
+            <Cards shadow="none" className="qa-state-card" role="status">
+              <div className="qa-spinner" aria-hidden="true" />
+              <h2 className="qa-state-title">Loading quest applications...</h2>
+              <p className="qa-state-sub">
+                {coldStart
+                  ? "Server is waking up — this can take a few seconds on first load."
+                  : "Fetching your posted quests and received proposals."}
+              </p>
+            </Cards>
+          ) : error ? (
+            <Cards shadow="none" className="qa-state-card" role="alert">
+              <h2 className="qa-state-title">Unable to load applications</h2>
+              <p className="qa-state-sub">{error}</p>
+              <button
+                type="button"
+                className="qa-retry-btn"
+                onClick={fetchApplicationsData}
+              >
+                Retry
+              </button>
+            </Cards>
+          ) : processedGroups.length === 0 ? (
+            <Cards shadow="none" className="qa-state-card">
+              <div className="qa-empty-icon-circle">
+                <Icon name="FileText" size={ICON_SIZES.MD} color="#94a3b8" />
+              </div>
+              <h2 className="qa-state-title">No quests posted yet</h2>
+              <p className="qa-state-sub">
+                Create and publish a quest on your Quest Board to start receiving applications.
+              </p>
+              <button
+                type="button"
+                className="qa-primary-btn"
+                onClick={() => navigate(questBoardBase)}
+              >
+                Go to Quest Board
+              </button>
+            </Cards>
+          ) : (
+            <div className="qa-quests-stack">
+              {processedGroups.map((quest) => {
+                const allApps = quest.applications;
+                const filteredApps = quest.filteredApplications;
+                const rowsPerPage = rowsPerPageByQuest[quest.id] || 5;
+                const requestedPage = pageByQuest[quest.id] || 1;
+                const {
+                  items: paginatedApps,
+                  currentPage,
+                  totalPages,
+                  startIndex,
+                  endIndex,
+                } = paginateApplications(filteredApps, requestedPage, rowsPerPage);
+
+                const selectedIds = new Set(selectedByQuest[quest.id] || []);
+                const allVisibleSelected =
+                  paginatedApps.length > 0 && paginatedApps.every((a) => selectedIds.has(a.id));
+
+                const isDraft = quest.status === "draft";
+
+                return (
+                  <Cards key={quest.id} shadow="none" className="qa-quest-card">
+                    {/* Quest Summary Header */}
+                    <div className="qa-quest-head">
+                      <div className="qa-quest-info">
+                        <h2 className="qa-quest-title">{quest.title}</h2>
+                        <p className="qa-quest-meta">
+                          <span>{quest.category}</span>
+                          {quest.subCategory && (
+                            <>
+                              <span className="qa-dot" aria-hidden="true">•</span>
+                              <span>{quest.subCategory}</span>
+                            </>
+                          )}
+                          {quest.dateLabel && (
+                            <>
+                              <span className="qa-dot" aria-hidden="true">•</span>
+                              <span>{quest.dateLabel}</span>
+                            </>
+                          )}
+                        </p>
                       </div>
 
-                      <div className="text-end">
-                        <span className="badge bg-success-subtle text-success fs-6 px-3 py-2 border border-success-subtle d-block mb-1">
-                          Proposed: ${rate}
+                      <div className="qa-quest-right">
+                        <div className="qa-quest-metrics">
+                          <div className="qa-metric-item">
+                            <Icon name="IndianRupee" size={ICON_SIZES.SM} color="#64748b" />
+                            <div>
+                              <span className="qa-metric-val">{formatBudgetInr(quest.budgetInr)}</span>
+                              <span className="qa-metric-lbl">Budget</span>
+                            </div>
+                          </div>
+
+                          <div className="qa-metric-item">
+                            <Icon name="Clock" size={ICON_SIZES.SM} color="#64748b" />
+                            <div>
+                              <span className="qa-metric-val">{quest.timelineLabel}</span>
+                              <span className="qa-metric-lbl">Timeline</span>
+                            </div>
+                          </div>
+
+                          <div className="qa-metric-item">
+                            <Icon name="Users" size={ICON_SIZES.SM} color="#64748b" />
+                            <div>
+                              <span className="qa-metric-val">
+                                {quest.applicationsError ? "—" : allApps.length}
+                              </span>
+                              <span className="qa-metric-lbl">Applications</span>
+                            </div>
+                          </div>
+                        </div>
+
+                        <button
+                          type="button"
+                          className="qa-quest-action-btn"
+                          onClick={() => handleQuestAction(quest)}
+                        >
+                          <span>{isDraft ? "Edit Quest" : "View Quest Details"}</span>
+                          <Icon name="ArrowRight" size={ICON_SIZES.XS} color="#334155" />
+                        </button>
+                      </div>
+                    </div>
+
+                    {/* Applicant Table Box */}
+                    <div className="qa-table-shell">
+                      <div className="qa-table-scroll">
+                        <table className="qa-table">
+                          <thead>
+                            <tr>
+                              <th className="qa-col-check">
+                                {allApps.length > 0 && (
+                                  <input
+                                    type="checkbox"
+                                    className="qa-checkbox"
+                                    aria-label={`Select all visible applicants for ${quest.title}`}
+                                    checked={allVisibleSelected}
+                                    onChange={() => handleToggleSelectAll(quest.id, paginatedApps)}
+                                  />
+                                )}
+                              </th>
+                              <th className="qa-col-index">#</th>
+                              <th className="qa-col-applicant">Applicant</th>
+                              <th className="qa-col-applied">
+                                <button
+                                  type="button"
+                                  className="qa-sort-btn"
+                                  onClick={() => handleToggleSort(quest.id)}
+                                  aria-label={`Sort by Applied On (${quest.sortDir === "asc" ? "oldest first" : "newest first"})`}
+                                >
+                                  <span>Applied On</span>
+                                  <span className="qa-sort-arrow" aria-hidden="true">
+                                    {quest.sortDir === "asc" ? "↑" : "↓"}
+                                  </span>
+                                </button>
+                              </th>
+                              <th className="qa-col-availability">Availability</th>
+                              <th className="qa-col-skills">Relevant Skills</th>
+                              <th className="qa-col-experience">Experience</th>
+                              <th className="qa-col-actions">Actions</th>
+                            </tr>
+                          </thead>
+
+                          {paginatedApps.length > 0 && (
+                            <tbody>
+                              {paginatedApps.map((app, rowIdx) => {
+                                const rowNumber = startIndex + rowIdx + 1;
+                                const isChecked = selectedIds.has(app.id);
+                                const rowKey = `${quest.id}:${app.id}`;
+                                const isExpanded = expandedRowKey === rowKey;
+                                const visibleSkills = app.skills.slice(0, 3);
+                                const extraSkillsCount = Math.max(0, app.skills.length - 3);
+                                const isPending = PENDING_STATUSES.has(app.status);
+                                const trustParts = [];
+                                if (app.trustScore != null) {
+                                  trustParts.push(`${app.trustScore}% Trust`);
+                                }
+                                if (app.completedQuests != null) {
+                                  trustParts.push(
+                                    `${app.completedQuests} ${app.completedQuests === 1 ? "Quest" : "Quests"}`
+                                  );
+                                }
+
+                                return (
+                                  <React.Fragment key={app.id}>
+                                    <tr className={`qa-row ${isChecked ? "selected" : ""}`}>
+                                      <td className="qa-col-check qa-cell-check" data-label="Select">
+                                        <input
+                                          type="checkbox"
+                                          className="qa-checkbox"
+                                          aria-label={`Select ${app.freelancerName}`}
+                                          checked={isChecked}
+                                          onChange={() => handleToggleRowSelect(quest.id, app.id)}
+                                        />
+                                      </td>
+
+                                      <td className="qa-col-index qa-cell-index" data-label="#">
+                                        {rowNumber}
+                                      </td>
+
+                                      <td className="qa-col-applicant" data-label="Applicant">
+                                        <div className="qa-applicant-cell">
+                                          {app.avatarUrl ? (
+                                            <img
+                                              src={app.avatarUrl}
+                                              alt={app.freelancerName}
+                                              className="qa-avatar-img"
+                                            />
+                                          ) : (
+                                            <span
+                                              className="qa-avatar-circle"
+                                              style={{
+                                                backgroundColor: app.avatarBg,
+                                                color: app.avatarColor,
+                                              }}
+                                              aria-hidden="true"
+                                            >
+                                              {app.initials}
+                                            </span>
+                                          )}
+
+                                          <div className="qa-applicant-details">
+                                            <div className="qa-applicant-name-line">
+                                              <span className="qa-applicant-name">
+                                                {app.freelancerName}
+                                              </span>
+                                              {app.isVerified && (
+                                                <Icon
+                                                  name="BadgeCheckFill"
+                                                  size={ICON_SIZES.XS}
+                                                  color="#2563eb"
+                                                  fill="#2563eb"
+                                                  className="qa-verified-icon"
+                                                />
+                                              )}
+                                              {app.rank && (
+                                                <span
+                                                  className={`qa-rank-pill ${getRankVariant(app.rank)}`}
+                                                >
+                                                  {app.rank}
+                                                </span>
+                                              )}
+                                            </div>
+                                            {trustParts.length > 0 && (
+                                              <div className="qa-applicant-trust">
+                                                {trustParts.join("  |  ")}
+                                              </div>
+                                            )}
+                                          </div>
+                                        </div>
+                                      </td>
+
+                                      <td className="qa-col-applied" data-label="Applied On">
+                                        <span className="qa-applied-text">{app.appliedLabel}</span>
+                                      </td>
+
+                                      <td className="qa-col-availability" data-label="Availability">
+                                        <span
+                                          className={`qa-avail-pill ${getAvailabilityVariant(app.availability)}`}
+                                        >
+                                          {app.availability}
+                                        </span>
+                                      </td>
+
+                                      <td className="qa-col-skills" data-label="Relevant Skills">
+                                        {visibleSkills.length === 0 ? (
+                                          <span className="qa-muted-dash">—</span>
+                                        ) : (
+                                          <div className="qa-skills-list">
+                                            {visibleSkills.map((skill) => (
+                                              <span key={skill} className="qa-skill-chip">
+                                                {skill}
+                                              </span>
+                                            ))}
+                                            {extraSkillsCount > 0 && (
+                                              <span className="qa-skill-overflow">
+                                                +{extraSkillsCount}
+                                              </span>
+                                            )}
+                                          </div>
+                                        )}
+                                      </td>
+
+                                      <td className="qa-col-experience" data-label="Experience">
+                                        <span className="qa-exp-text">{app.experience}</span>
+                                      </td>
+
+                                      <td className="qa-col-actions" data-label="Actions">
+                                        <div className="qa-actions-group">
+                                          {isPending ? (
+                                            <>
+                                              <button
+                                                type="button"
+                                                className="qa-btn-accept"
+                                                disabled={actionLoadingId === app.id}
+                                                onClick={(e) =>
+                                                  openConfirmModal("accept", quest, app, e.currentTarget)
+                                                }
+                                              >
+                                                Accept
+                                              </button>
+                                              <button
+                                                type="button"
+                                                className="qa-btn-reject"
+                                                disabled={actionLoadingId === app.id}
+                                                onClick={(e) =>
+                                                  openConfirmModal("reject", quest, app, e.currentTarget)
+                                                }
+                                              >
+                                                Reject
+                                              </button>
+                                            </>
+                                          ) : (
+                                            <span className={`qa-status-badge ${app.status}`}>
+                                              {app.status === "accepted"
+                                                ? "Accepted"
+                                                : app.status === "rejected"
+                                                  ? "Rejected"
+                                                  : app.status.replace(/_/g, " ")}
+                                            </span>
+                                          )}
+
+                                          <button
+                                            type="button"
+                                            className={`qa-expand-btn ${isExpanded ? "open" : ""}`}
+                                            aria-expanded={isExpanded}
+                                            aria-label={`View proposal details for ${app.freelancerName}`}
+                                            onClick={() =>
+                                              setExpandedRowKey(isExpanded ? null : rowKey)
+                                            }
+                                          >
+                                            <Icon
+                                              name="ChevronRight"
+                                              size={ICON_SIZES.SM}
+                                              color="#64748b"
+                                            />
+                                          </button>
+                                        </div>
+                                      </td>
+                                    </tr>
+
+                                    {isExpanded && (
+                                      <tr className="qa-detail-row">
+                                        <td colSpan={8}>
+                                          <div className="qa-detail-drawer">
+                                            <div className="qa-detail-block">
+                                              <span className="qa-detail-label">
+                                                Proposal &amp; Cover Letter
+                                              </span>
+                                              <p className="qa-detail-copy">
+                                                {app.coverLetter || "No cover letter provided."}
+                                              </p>
+                                            </div>
+                                            <div className="qa-detail-side">
+                                              <div className="qa-detail-stat">
+                                                <span className="qa-detail-label">
+                                                  Proposed Budget
+                                                </span>
+                                                <span className="qa-detail-val">
+                                                  {app.proposedBudget != null
+                                                    ? formatBudgetInr(app.proposedBudget)
+                                                    : "Matches quest budget"}
+                                                </span>
+                                              </div>
+                                              <div className="qa-detail-stat">
+                                                <span className="qa-detail-label">
+                                                  Estimated Duration
+                                                </span>
+                                                <span className="qa-detail-val">
+                                                  {app.estimatedDuration || quest.timelineLabel}
+                                                </span>
+                                              </div>
+                                              {app.skills.length > 3 && (
+                                                <div className="qa-detail-stat">
+                                                  <span className="qa-detail-label">All Skills</span>
+                                                  <div className="qa-skills-list">
+                                                    {app.skills.map((sk) => (
+                                                      <span key={sk} className="qa-skill-chip">
+                                                        {sk}
+                                                      </span>
+                                                    ))}
+                                                  </div>
+                                                </div>
+                                              )}
+                                            </div>
+                                          </div>
+                                        </td>
+                                      </tr>
+                                    )}
+                                  </React.Fragment>
+                                );
+                              })}
+                            </tbody>
+                          )}
+                        </table>
+                      </div>
+
+                      {/* Empty / Per-quest Error State inside Table Shell */}
+                      {quest.applicationsError ? (
+                        <div className="qa-table-empty" role="alert">
+                          <div>
+                            <p className="qa-table-empty-title">
+                              Unable to load applications for this quest
+                            </p>
+                            <p className="qa-table-empty-sub">{quest.applicationsError}</p>
+                          </div>
+                          <button
+                            type="button"
+                            className="qa-retry-btn"
+                            disabled={retryingQuestId === quest.id}
+                            onClick={() => handleRetryQuestApplications(quest)}
+                          >
+                            {retryingQuestId === quest.id ? "Retrying..." : "Retry"}
+                          </button>
+                        </div>
+                      ) : allApps.length === 0 ? (
+                        <div className="qa-table-empty">
+                          <div className="qa-empty-icon-circle">
+                            <Icon name="FileText" size={ICON_SIZES.SM} color="#94a3b8" />
+                          </div>
+                          <div>
+                            <p className="qa-table-empty-title">No applications yet</p>
+                            <p className="qa-table-empty-sub">
+                              {isDraft
+                                ? "Share your draft to start receiving applications."
+                                : "Share your quest to start receiving applications."}
+                            </p>
+                          </div>
+                        </div>
+                      ) : (
+                        filteredApps.length === 0 && (
+                          <div className="qa-table-empty">
+                            <div>
+                              <p className="qa-table-empty-title">No matching applicants</p>
+                              <p className="qa-table-empty-sub">
+                                No applicants matched &ldquo;{searchQuery}&rdquo; for this quest.
+                              </p>
+                            </div>
+                            <button
+                              type="button"
+                              className="qa-quest-action-btn"
+                              onClick={() => {
+                                setSearchQuery("");
+                                setPageByQuest({});
+                              }}
+                            >
+                              Clear Search
+                            </button>
+                          </div>
+                        )
+                      )}
+                    </div>
+
+                    {/* Pagination Footer */}
+                    {filteredApps.length > 0 && (
+                      <div className="qa-pagination-bar">
+                        <label className="qa-rows-label">
+                          <span>Rows per page:</span>
+                          <select
+                            className="qa-rows-select"
+                            value={rowsPerPage}
+                            onChange={(e) => handleRowsPerPageChange(quest.id, e.target.value)}
+                            aria-label={`Rows per page for ${quest.title}`}
+                          >
+                            {ROWS_PER_PAGE_OPTIONS.map((opt) => (
+                              <option key={opt} value={opt}>
+                                {opt}
+                              </option>
+                            ))}
+                          </select>
+                        </label>
+
+                        <span className="qa-page-range">
+                          {startIndex + 1}–{endIndex} of {filteredApps.length}
                         </span>
-                        <span className="badge bg-light text-dark border text-capitalize">{status}</span>
-                      </div>
-                    </div>
 
-                    <div className="p-3 bg-light rounded-3 mb-3">
-                      <h6 className="fw-bold text-secondary mb-1">Cover Letter &amp; Proposal Pitch:</h6>
-                      <p className="mb-0 text-dark" style={{ whiteSpace: "pre-line" }}>
-                        {coverLetter}
-                      </p>
-                    </div>
-
-                    {status === "submitted" || status === "pending" ? (
-                      <div className="d-flex justify-content-end gap-2 pt-2 border-top">
-                        <button
-                          type="button"
-                          className="btn btn-outline-danger btn-sm"
-                          onClick={() => handleRejectProposal(appId)}
-                          disabled={actionLoading === appId}
-                        >
-                          Decline
-                        </button>
-                        <button
-                          type="button"
-                          className="btn btn-primary btn-sm"
-                          style={{ backgroundColor: "#103CA4", borderColor: "#103CA4" }}
-                          onClick={() => handleAcceptProposal(appId)}
-                          disabled={actionLoading === appId}
-                        >
-                          {actionLoading === appId ? "Accepting..." : "Accept & Hire"}
-                        </button>
-                      </div>
-                    ) : (
-                      <div className="pt-2 border-top text-end text-muted fs-6">
-                        Application Status: <strong className="text-capitalize">{status}</strong>
+                        <div className="qa-page-nav">
+                          <button
+                            type="button"
+                            className="qa-page-btn"
+                            disabled={currentPage <= 1}
+                            aria-label="Previous page"
+                            onClick={() => handlePageChange(quest.id, currentPage - 1)}
+                          >
+                            <Icon name="ChevronLeft" size={ICON_SIZES.XS} color="currentColor" />
+                          </button>
+                          <button
+                            type="button"
+                            className="qa-page-btn"
+                            disabled={currentPage >= totalPages}
+                            aria-label="Next page"
+                            onClick={() => handlePageChange(quest.id, currentPage + 1)}
+                          >
+                            <Icon name="ChevronRight" size={ICON_SIZES.XS} color="currentColor" />
+                          </button>
+                        </div>
                       </div>
                     )}
-                  </div>
-                </div>
-              );
-            })}
+                  </Cards>
+                );
+              })}
+            </div>
+          )}
+        </div>
+
+        {/* Accept / Reject Confirmation Modal */}
+        {confirmState && (
+          <div
+            className="qa-modal-backdrop"
+            role="presentation"
+            onClick={(e) => {
+              if (e.target === e.currentTarget && !actionLoadingId) {
+                closeConfirmModal();
+              }
+            }}
+          >
+            <div
+              ref={modalRef}
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="qa-modal-title"
+              aria-describedby="qa-modal-desc"
+              className="qa-modal-card"
+            >
+              <h3 id="qa-modal-title" className="qa-modal-title">
+                {confirmState.type === "accept"
+                  ? "Accept Application"
+                  : "Reject Application"}
+              </h3>
+              <p id="qa-modal-desc" className="qa-modal-desc">
+                {confirmState.type === "accept"
+                  ? `Are you sure you want to accept ${confirmState.app.freelancerName}'s application for "${confirmState.quest.title}"?`
+                  : `Are you sure you want to reject ${confirmState.app.freelancerName}'s application for "${confirmState.quest.title}"?`}
+              </p>
+
+              {confirmState.type === "reject" && (
+                <input
+                  type="text"
+                  className="qa-modal-input"
+                  aria-label="Rejection reason (optional)"
+                  placeholder="Reason for declining (optional)"
+                  maxLength={500}
+                  value={actionNote}
+                  onChange={(e) => setActionNote(e.target.value)}
+                  disabled={Boolean(actionLoadingId)}
+                />
+              )}
+
+              <div className="qa-modal-actions">
+                <button
+                  type="button"
+                  className="qa-modal-btn"
+                  disabled={Boolean(actionLoadingId)}
+                  onClick={closeConfirmModal}
+                >
+                  Cancel
+                </button>
+                <button
+                  type="button"
+                  className={`qa-modal-btn ${
+                    confirmState.type === "reject" ? "danger" : "primary"
+                  }`}
+                  disabled={Boolean(actionLoadingId)}
+                  onClick={handleConfirmAction}
+                >
+                  {actionLoadingId
+                    ? confirmState.type === "accept"
+                      ? "Accepting..."
+                      : "Rejecting..."
+                    : confirmState.type === "accept"
+                      ? "Confirm Accept"
+                      : "Confirm Reject"}
+                </button>
+              </div>
+            </div>
           </div>
         )}
       </div>
