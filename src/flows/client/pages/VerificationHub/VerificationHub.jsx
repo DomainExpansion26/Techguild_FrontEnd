@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback, useRef } from "react";
-import {ArrowLeft, Check, IdCard, CreditCard,Contact,ArrowRight,FileUp,FileText,X, ShieldCheck, Clock3, CheckCircle2,ExternalLink,Info, MessageSquareText, UserRound,  Lock } from "lucide-react";
+import { ArrowLeft, Check, IdCard, CreditCard, Contact, ArrowRight, FileUp, FileText, X, ShieldCheck, Clock3, CheckCircle2, ExternalLink, Info, MessageSquareText, UserRound, Lock } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { Cards, DashboardLayout } from "@/Components";
 import Stepper from "@/Components/Stepper/Stepper";
@@ -10,7 +10,26 @@ import "./VerificationHub.css";
 /* ------------------------------------------------------------------ */
 /* Constants                                                           */
 /* ------------------------------------------------------------------ */
-
+const cardProps = {
+  variant: "base",
+  width: "1079px",
+  height: "772px",
+  radius: "md",
+  shadow: "none",
+  border: "1.5px solid #E5E7EB",
+  bg: "#FFFFFF",
+  className: "verification-card",
+};
+const cardProps2 = {
+  variant: "base",
+  width: "100%",
+  height: "auto",
+  radius: "12px",
+  padding: "45px",
+  bg: "#FFFFFF",
+  shadow: "none",
+  className: "verification-document-card",
+};
 const VERIFICATION_STEPS = [
   "Verification Document",
   "Upload Documents",
@@ -107,12 +126,15 @@ export default function VerificationHub() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [submitting, setSubmitting] = useState(false);
+  const [isVerified,setIsverified] = useState(false)
 
   const [currentStep, setCurrentStep] = useState(0);
   const [selectedDocumentType, setSelectedDocumentType] = useState("");
   const [idFile, setIdFile] = useState(null);
   const [selfieFile, setSelfieFile] = useState(null);
 
+
+  // check verification status 
   const fetchVerificationStatus = useCallback(async () => {
     setLoading(true);
     try {
@@ -129,57 +151,81 @@ export default function VerificationHub() {
     fetchVerificationStatus();
   }, [fetchVerificationStatus]);
 
+
+ // submit document 
   const handleSubmitVerification = async () => {
-    // setSubmitting(true);
-    // setError(null);
-
-    // try {
-    //   const formData = new FormData();
-    //   formData.append("document_type", selectedDocumentType);
-    //   formData.append("document", idFile);
-    //   formData.append("selfie", selfieFile);
-
-    //   await verificationApi.submitIdentity(formData); // use your real API method
-    //   setCurrentStep(SUBMITTED_STEP);
-    //   await fetchVerificationStatus();
-    // } catch (err) {
-    //   setError(err?.message || "Failed to submit verification. Please try again.");
-    // } finally {
-    //   setSubmitting(false);
-    // }
-      setError(null);
+    setError(null);
+    setSubmitting(true);
+    try {
+      // await verificationApi.submit({ documentType: selectedDocumentType, idFile, selfieFile });
       setCurrentStep(SUBMITTED_STEP);
-   
-        setCurrentStep(5);
+    } catch (err) {
+      setError("Failed to submit verification. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
-  const goToDashboard = () => navigate(DASHBOARD_PATH);
+  // go to verfication after submiting
+  const handleGoToVerificationStatus = () => {
+    setCurrentStep(6);
+    
 
-const renderContent = () => {
+  };
+
+
+  // verified status 
+  const handleVerificationResult = (response) => {
+  console.log("[Verification] Handling result:", response);
+
+  // TODO: Read the actual status from the API response.
+  // TODO: If verified, show the verified page.
+  // TODO: If pending, show the pending page.
+  // TODO: If rejected, show the rejection/resubmission page.
+};
+
+ const renderContent = () => {
+  const verificationStatus = String(
+    status?.status ?? status?.data?.status ?? ""
+  ).toLowerCase();
+
+  // Show the verified page when the API confirms verification.
   if (
-    status?.status === "approved" ||
-    status?.status === "verified"
+    verificationStatus === "approved" ||
+    verificationStatus === "verified"
   ) {
     return <VerificationStatusPage isVerified={true} />;
   }
 
- if (
-  currentStep === SUBMITTED_STEP ||
-  status?.status === "pending"
-) {
-  return (
-    <VerificationStatusPage
-      isVerified={false}
-      documentType={
-        getDocumentTitle(selectedDocumentType) || "Aadhaar Card"
-      }
-    />
-  );
-}
+  // Show the submitted confirmation immediately after submission.
+  if (currentStep === SUBMITTED_STEP) {
+    return (
+      <VerificationSubmittedPage
+        onContinue={handleGoToVerificationStatus}
+      />
+    );
+  }
+
+  // Show the pending status page after clicking Next.
+  if (
+    currentStep === 6 ||
+    verificationStatus === "pending"
+  ) {
+    return (
+      <VerificationStatusPage
+        isVerified={true}
+        documentType={
+          getDocumentTitle(selectedDocumentType) || "Aadhaar Card"
+        }
+      />
+
+    );
+  }
 
   switch (currentStep) {
     case 1:
       return (
+        
         <VerificationDocumentStep
           initialDocument={selectedDocumentType}
           onContinue={(documentType) => {
@@ -187,6 +233,8 @@ const renderContent = () => {
             setCurrentStep(2);
           }}
         />
+      
+
       );
 
     case 2:
@@ -238,49 +286,55 @@ const renderContent = () => {
 /* ------------------------------------------------------------------ */
 
 const VerificationHubPage = ({ onGetStarted, onSkip }) => (
-  <Cards variant="base" className="verification-intro-card">
+  <Cards {...cardProps} className="verification-intro-card">
     <div className="verification-intro-content">
-      <h1 className="verification-intro-title">Verify Your Identity</h1>
+      <div className="verification-intro-div-1">
+        <h1 className="verification-intro-title">Verify Your Identity</h1>
 
-      <p className="verification-intro-description">
-        To build a trusted marketplace, every member
-        <br className="verification-desktop-break" />
-        complete a quick identity verification, Your
-        <br className="verification-desktop-break" />
-        information is securely encrypted and used only
-        <br className="verification-desktop-break" />
-        to verify your account.
-      </p>
+        <p className="verification-intro-description">
+          To build a trusted marketplace, every member
+          <br className="verification-desktop-break" />
+          complete a quick identity verification, Your
+          <br className="verification-desktop-break" />
+          information is securely encrypted and used only
+          <br className="verification-desktop-break" />
+          to verify your account.
+        </p>
 
-      <div className="verification-benefits">
-        {INTRO_BENEFITS.map((benefit) => (
-          <div className="verification-benefit" key={benefit}>
-            <Check
-              size={14}
-              strokeWidth={1.8}
-              className="verification-benefit-check"
-            />
-            <span>{benefit}</span>
-          </div>
-        ))}
       </div>
+      <div className="verification-intro-div-2">
+        <div className="verification-benefits">
+          {INTRO_BENEFITS.map((benefit) => (
+            <div className="verification-benefit" key={benefit}>
+              <Check
+                size={14}
+                strokeWidth={1.8}
+                className="verification-benefit-check"
+              />
+              <span>{benefit}</span>
+            </div>
+          ))}
+        </div>
 
-      <div className="verification-intro-actions">
-        <PrimaryButton
-          text="Let's Get Started"
-          onClick={onGetStarted}
-          className="verification-start-button"
-        />
+        <div className="verification-intro-actions">
+          <PrimaryButton
+            text="Let's Get Started"
+            onClick={onGetStarted}
+            className="verification-start-button"
+          />
 
-        {onSkip && (
-          <button
-            type="button"
-            className="verification-skip-button"
-            onClick={onSkip}
-          >
-            Skip for now
-          </button>
-        )}
+
+          <div className="div-3">
+            <button
+              type="button"
+              className="verification-skip-button"
+              onClick={onSkip}
+            >
+              Skip for now
+            </button>
+          </div>
+
+        </div>
       </div>
     </div>
   </Cards>
@@ -313,7 +367,7 @@ const VerificationDocumentStep = ({
         className="verification-document-stepper"
       />
 
-      <Cards variant="base" className="verification-document-card">
+      <Cards {...cardProps2} variant="base" className="verification-document-card">
         <div className="verification-document-content">
           <h2 className="verification-document-heading">
             Choose Verification Document
@@ -443,7 +497,7 @@ const VerificationUploadStep = ({ file, onFileSelect, onBack, onContinue }) => {
         className="verification-upload-stepper"
       />
 
-      <Cards variant="base" className="verification-upload-card">
+      <Cards {...cardProps2} variant="base" className="verification-upload-card">
         <div className="verification-upload-content">
           <h2 className="verification-upload-heading">Upload Government ID</h2>
 
@@ -695,7 +749,7 @@ const VerificationSelfieStep = ({ selfie, onSelfieChange, onContinue }) => {
         className="verification-selfie-stepper"
       />
 
-      <Cards variant="base" className="verification-selfie-card">
+      <Cards {...cardProps} variant="base" className="verification-selfie-card">
         <div className="verification-selfie-content">
           <h2 className="verification-selfie-heading">Take A Selfie</h2>
 
@@ -713,28 +767,28 @@ const VerificationSelfieStep = ({ selfie, onSelfieChange, onContinue }) => {
           </ul>
 
           {/* Round camera / photo preview */}
-      {/* Show the camera or selfie only after Open Camera is clicked */}
-{(cameraOpen || selfie) && (
-  <div className="verification-camera-circle">
-    {cameraOpen ? (
-      <video
-        ref={videoRef}
-        className="verification-camera-video"
-        autoPlay
-        playsInline
-        muted
-      />
-    ) : previewUrl ? (
-      <img
-        src={previewUrl}
-        alt="Captured identity selfie"
-        className="verification-selfie-preview"
-      />
-    ) : null}
-  </div>
-)}
+          {/* Show the camera or selfie only after Open Camera is clicked */}
+          {(cameraOpen || selfie) && (
+            <div className="verification-camera-circle">
+              {cameraOpen ? (
+                <video
+                  ref={videoRef}
+                  className="verification-camera-video"
+                  autoPlay
+                  playsInline
+                  muted
+                />
+              ) : previewUrl ? (
+                <img
+                  src={previewUrl}
+                  alt="Captured identity selfie"
+                  className="verification-selfie-preview"
+                />
+              ) : null}
+            </div>
+          )}
 
-<canvas ref={canvasRef} hidden />
+          <canvas ref={canvasRef} hidden />
 
           {cameraError && (
             <p className="verification-camera-error" role="alert">
@@ -742,34 +796,34 @@ const VerificationSelfieStep = ({ selfie, onSelfieChange, onContinue }) => {
             </p>
           )}
 
-     <div className="verification-selfie-actions">
-  {cameraOpen ? (
-    <PrimaryButton
-      text="Capture Photo"
-      onClick={handleCapture}
-      className="verification-selfie-camera"
-    />
-  ) : selfie ? (
-    <PrimaryButton
-      text="Retake Photo"
-      onClick={handleRetake}
-      className="verification-selfie-camera"
-    />
-  ) : (
-    <PrimaryButton
-      text="Open Camera"
-      onClick={handleOpenCamera}
-      className="verification-selfie-camera"
-    />
-  )}
+          <div className="verification-selfie-actions">
+            {cameraOpen ? (
+              <PrimaryButton
+                text="Capture Photo"
+                onClick={handleCapture}
+                className="verification-selfie-camera"
+              />
+            ) : selfie ? (
+              <PrimaryButton
+                text="Retake Photo"
+                onClick={handleRetake}
+                className="verification-selfie-camera"
+              />
+            ) : (
+              <PrimaryButton
+                text="Open Camera"
+                onClick={handleOpenCamera}
+                className="verification-selfie-camera"
+              />
+            )}
 
-  <PrimaryButton
-    text="Continue"
-    onClick={onContinue}
-    disabled={!selfie || cameraOpen}
-    className="verification-selfie-continue"
-  />
-</div>
+            <PrimaryButton
+              text="Continue"
+              onClick={onContinue}
+              disabled={!selfie || cameraOpen}
+              className="verification-selfie-continue"
+            />
+          </div>
         </div>
       </Cards>
     </div>
@@ -801,6 +855,16 @@ const VerificationReviewStep = ({
     { label: "Selfie", value: selfie ? "Photo captured" : "", step: 3 },
   ];
 
+  const cardProps3 = {
+    variant: "base",
+    width: "1127px",
+    height: "523px",
+    radius: "12px",
+    bg: "#FFFFFF",
+    shadow: "none",
+    padding: "45px",
+    className: "verification-document-card",
+  };
   const isComplete = reviewItems.every((item) => item.value);
 
   return (
@@ -814,24 +878,24 @@ const VerificationReviewStep = ({
         className="verification-review-stepper"
       />
 
-      <Cards variant="base" className="verification-review-card">
+      <Cards {...cardProps3} variant="base" className="verification-review-card">
         <div className="verification-review-content">
-          <h2 className="verification-review-heading">Review Your Information</h2>
+          <div className="verificatio-review-div-1">
+            <h2 className="verification-review-heading">Review Your Information</h2>
 
-          <p className="verification-review-description">
-            Please review the details below.
-            <br className="verification-review-desktop-break" />
-            Make sure everything is correct before you submit.
-          </p>
+            <p className="verification-review-description">
+              Please review the details below.
+              <br className="verification-review-desktop-break" />
+              Make sure everything is correct before you submit.
+            </p>
+          </div>
 
           <ul className="verification-review-list">
             {reviewItems.map(({ label, value, step }) => (
               <li className="verification-review-item" key={label}>
                 <div className="verification-review-info">
                   <span className="verification-review-label">{label}</span>
-                  <span className="verification-review-value">
-                    {value || "Not provided"}
-                  </span>
+
                 </div>
 
                 <button
@@ -875,32 +939,48 @@ const VerificationReviewStep = ({
 /* Step 5: Verification submitted                                      */
 /* ------------------------------------------------------------------ */
 
-const VerificationSubmittedPage = ({ onGoToDashboard }) => (
-  <Cards variant="base" className="verification-submitted-card">
-    <div className="verification-submitted-content">
-      <span className="verification-submitted-icon">
-        <Check size={34} strokeWidth={3} />
-      </span>
+const VerificationSubmittedPage = ({ onContinue }) => {
 
-      <h1 className="verification-submitted-title">Verification Submitted</h1>
+  const cardPropsSubmitted = {
+    variant: "base",
+    width: "1127px",
+    height: "876px",
+    radius: "12px",
+    padding: "45px",
+    bg: "#FFFFFF",
+    shadow: "none",
+    className: "verification-document-card",
+  };
+  return (
 
-      <p className="verification-submitted-description">
-        Your documents have been received successfully.
-      </p>
+    <Cards {...cardPropsSubmitted} variant="base" className="verification-submitted-card">
+      <div className="verification-submitted-content">
+        <span className="verification-submitted-icon">
+          <Check size={84} strokeWidth={4} />
+        </span>
 
-      <p className="verification-submitted-label">Estimated Review</p>
-      <p className="verification-submitted-time">24-48 Hours</p>
+        <h1 className="verification-submitted-title">Verification Submitted</h1>
 
-      <PrimaryButton
-        text="Next"
-        icon={<ArrowRight size={19} />}
-        iconPosition="right"
-        onClick={onGoToDashboard}
-        className="verification-submitted-button"
-      />
-    </div>
-  </Cards>
-);
+        <p className="verification-submitted-description">
+          Your documents have been received
+          <br />
+          successfully.
+        </p>
+
+        <p className="verification-submitted-label">Estimated Review</p>
+        <p className="verification-submitted-time">24-48 Hours</p>
+
+        <PrimaryButton
+          text="Next"
+          icon={<ArrowRight size={19} />}
+          iconPosition="right"
+          onClick={onContinue}
+          className="verification-submitted-button"
+        />
+      </div>
+    </Cards>
+  )
+};
 
 
 /* ------------------------------------------------------------------ */
@@ -946,7 +1026,7 @@ const VerifiedShieldIllustration = () => (
   </svg>
 );
 const VerificationSuccessPage = ({ onGoToDashboard }) => (
-  <Cards variant="base" className="verification-success-card">
+  <Cards {...cardProps} variant="base" className="verification-success-card">
     <div className="verification-success-content">
       <VerifiedShieldIllustration />
 
@@ -1001,7 +1081,7 @@ const VerificationSuccessPage = ({ onGoToDashboard }) => (
 /* ------------------------------------------------------------------ */
 /* Fianl: Verification status dashboard                                          */
 /* ------------------------------------------------------------------ */
-  const REVIEW_STEPS = [
+const REVIEW_STEPS = [
   "Our team will review your submitted documents",
   "We may contact you if additional information is needed",
   "You'll receive a notification once verified",
@@ -1015,20 +1095,26 @@ const VERIFIED_STEPS = [
   "If you ever need to update your information, you can manage it in settings",
 ];
 const VerificationStatusPage = ({
-  isVerified = false,
+  isVerified = true,
   documentType = "Aadhaar Card",
   onContactSupport,
 }) => {
   const nextSteps = isVerified ? VERIFIED_STEPS : REVIEW_STEPS;
 
-
-
   return (
-    <div
+    <Cards
+      variant="base"
+      width="100%"
+      height="auto"
+      radius="10px"
+      padding="30px 20px 48px"
+      bg="#F5F7FB"
+      shadow="none"
       className={`verification-status-page ${
         isVerified ? "is-verified" : "is-under-review"
       }`}
     >
+      {/* Page heading */}
       <header className="vs-page-header">
         <div className="vs-heading-row">
           <h1>
@@ -1039,7 +1125,7 @@ const VerificationStatusPage = ({
 
           {isVerified && (
             <span className="vs-heading-check">
-              <Check size={23} strokeWidth={2.8} />
+              <Check size={33} strokeWidth={2.8} />
             </span>
           )}
         </div>
@@ -1051,8 +1137,17 @@ const VerificationStatusPage = ({
         </p>
       </header>
 
+      {/* Overview cards */}
       <section className="vs-overview-grid">
-        <div
+        {/* Estimated verification time / verified success */}
+        <Cards
+          variant="base"
+          width="100%"
+          height="auto"
+          padding={isVerified ? "20px" : "24px"}
+          radius="12px"
+          shadow="none"
+          bg={isVerified ? "#E8F8EF" : "#FFFFFF"}
           className={`vs-status-card ${
             isVerified ? "vs-status-card-success" : ""
           }`}
@@ -1061,14 +1156,16 @@ const VerificationStatusPage = ({
             <>
               <div className="vs-success-overview">
                 <div className="vs-success-icon">
-                  <Check size={30} strokeWidth={2.5} />
+                   <Check size={30} strokeWidth={2.8} />
                 </div>
 
                 <div className="vs-success-copy">
                   <span className="vs-success-eyebrow">
                     Verified Successfully
                   </span>
-                  <h2>Your identity is verified</h2>
+                  <h2>Your identity is 
+                    <br />
+                    verified</h2>
                 </div>
 
                 <span className="vs-status-pill">
@@ -1088,7 +1185,7 @@ const VerificationStatusPage = ({
             <>
               <div className="vs-review-time">
                 <div className="vs-clock-icon">
-                  <Clock3 size={27} strokeWidth={1.6} />
+                  <Clock3 size={44} strokeWidth={1.6} />
                 </div>
 
                 <div>
@@ -1108,9 +1205,19 @@ const VerificationStatusPage = ({
               </p>
             </>
           )}
-        </div>
+        </Cards>
 
-        <div className="vs-next-card">
+        {/* What happens next */}
+        <Cards
+          variant="base"
+          width="534px"
+          height="281px"
+          padding="30px 22px"
+          radius="12px"
+          shadow="none"
+          bg="#E1EBFF"
+          className="vs-next-card"
+        >
           <h2 className="vs-section-heading">
             <Info size={17} />
             {isVerified ? "What's next?" : "What happens next?"}
@@ -1124,10 +1231,20 @@ const VerificationStatusPage = ({
               </li>
             ))}
           </ol>
-        </div>
+        </Cards>
       </section>
 
-      <section className="vs-documents-card">
+      {/* Submitted documents */}
+      <Cards
+        variant="base"
+        width="1087px"
+        height="299px"
+        padding="22px 24px"
+        radius="12px"
+        shadow="none"
+        bg="#FFFFFF"
+        className="vs-documents-card"
+      >
         <div className="vs-documents-header">
           <div>
             <h2>Submitted Documents</h2>
@@ -1178,13 +1295,14 @@ const VerificationStatusPage = ({
 
             <div className="vs-document-status">
               <span className="vs-document-check">
-                <Check size={13} strokeWidth={2.8} />
+                <Check size={8} strokeWidth={4} />
               </span>
 
               <div className="vs-document-status-copy">
                 <span className="vs-document-status-label">
                   {isVerified ? "Verified" : "Submitted"}
                 </span>
+
                 <span className="vs-document-date">
                   {isVerified ? "Identity confirmed" : "Awaiting review"}
                 </span>
@@ -1192,29 +1310,41 @@ const VerificationStatusPage = ({
             </div>
           </div>
         ))}
-      </section>
+      </Cards>
 
-      <section className="vs-support-bar">
-        <span className="vs-support-icon">
-          <MessageSquareText size={20} />
-        </span>
+      {/* Support banner */}
+      <Cards
+  variant="base"
+  width="1087px"
+  height="86px"
+  padding="14px 20px"
+  radius="10px"
+  shadow="none"
+  bg="#E1EBFF"
+  className="vs-support-bar"
+>
+  <div className="vs-support-inner">
+    <span className="vs-support-icon">
+      <MessageSquareText size={19} strokeWidth={1.8} />
+    </span>
 
-        <div className="vs-support-copy">
-          <h2>Need help?</h2>
-          <p>
-            If you have any questions, feel free to contact our support team.
-          </p>
-        </div>
-
-        <button
-          type="button"
-          className="vs-support-button"
-          onClick={onContactSupport}
-        >
-          Contact Support
-          <ExternalLink size={13} />
-        </button>
-      </section>
+    <div className="vs-support-copy">
+      <h2>Need help?</h2>
+      <p>
+        If you have any questions, feel free to contact our support team.
+      </p>
     </div>
+
+    <button
+      type="button"
+      className="vs-support-button"
+      onClick={onContactSupport}
+    >
+      Contact Support
+      <ExternalLink size={13} />
+    </button>
+  </div>
+</Cards>
+    </Cards>
   );
 };
