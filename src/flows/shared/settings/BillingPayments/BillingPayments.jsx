@@ -194,7 +194,7 @@ export default function BillingPayments() {
     };
   }, [methodApi, isClient, dispatch]);
 
-  const handleScheduleChange = (e) => {
+  const handleScheduleChange = async (e) => {
     const value = e.target.value;
     const isValid = PAYOUT_SCHEDULE_OPTIONS.some((opt) => opt.value === value);
 
@@ -203,9 +203,21 @@ export default function BillingPayments() {
       return;
     }
 
+    const prevSchedule = payoutSchedule;
     setScheduleError("");
     setPayoutSchedule(value);
-    methodApi.updateSettings({ payoutSchedule: value });
+    try {
+      await methodApi.updateSettings({ payoutSchedule: value });
+      dispatch(showSnackbar({ message: "Payout schedule updated.", type: "success" }));
+    } catch (err) {
+      setPayoutSchedule(prevSchedule);
+      const status = err?.status || err?.response?.status;
+      const message =
+        status === 404 || status === 405 || status === 501
+          ? "Payout schedule is not integrated on the server yet."
+          : err?.response?.data?.errors?.[0]?.message || err?.response?.data?.message || "Unable to update payout schedule. Please try again.";
+      dispatch(showSnackbar({ message, type: "error" }));
+    }
   };
 
   const handleTaxIdChange = (e) => {

@@ -195,25 +195,71 @@ export default function ProfileSetting() {
     }
   }, [user]);
 
+  const mapSaveErrorMessage = (err, fallback = "Unable to save right now. Please try again later.") => {
+    const status = err?.status || err?.response?.status;
+    const rawMsg = err?.response?.data?.errors?.[0]?.message || err?.response?.data?.message || err?.message || "";
+    if (status === 404 || status === 405 || status === 501 || (status === 422 && /unexpected property/i.test(rawMsg))) {
+      return "This feature is not integrated on the server yet.";
+    }
+    if (status === 400 || status === 422) {
+      return err?.response?.data?.errors?.[0]?.message || err?.response?.data?.message || "Please check your details and try again.";
+    }
+    return fallback;
+  };
+
+  const validateImageFile = (file) =>
+    new Promise((resolve) => {
+      const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
+      if (!allowedTypes.includes(file.type)) {
+        resolve("Only JPEG, PNG, and WebP images are allowed.");
+        return;
+      }
+      if (file.size > 5 * 1024 * 1024) {
+        resolve("Image size must be 5 MB or less.");
+        return;
+      }
+      const objectUrl = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
+        URL.revokeObjectURL(objectUrl);
+        if (img.width < 150 || img.height < 150 || img.width > 4096 || img.height > 4096) {
+          resolve("Image dimensions must be between 150×150 and 4096×4096 pixels.");
+          return;
+        }
+        resolve(null);
+      };
+      img.onerror = () => {
+        URL.revokeObjectURL(objectUrl);
+        resolve("Unable to read image file. Please choose a valid image.");
+      };
+      img.src = objectUrl;
+    });
+
   const handlePhotoUpload = async (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
 
+    const validationError = await validateImageFile(file);
+    if (validationError) {
+      dispatch(showSnackbar({ message: validationError, type: "error" }));
+      if (e.target) e.target.value = "";
+      return;
+    }
+
     setUploadingPhoto(true);
     try {
       const res = await profileApi.uploadAvatar(file);
-      const uploadedUrl = res?.avatar_url || res?.url || URL.createObjectURL(file);
+      const uploadedUrl = res?.avatar_url || res?.url;
+      if (!uploadedUrl) {
+        throw new Error("No avatar URL returned");
+      }
       setAvatarUrl(uploadedUrl);
       if (cachedIndividualProfile) cachedIndividualProfile.avatarUrl = uploadedUrl;
       updateUser({ avatar: uploadedUrl });
       dispatch(showSnackbar({ message: "Profile photo uploaded successfully!", type: "success" }));
     } catch (err) {
       console.error("Failed to upload avatar:", err);
-      const localUrl = URL.createObjectURL(file);
-      setAvatarUrl(localUrl);
-      if (cachedIndividualProfile) cachedIndividualProfile.avatarUrl = localUrl;
-      updateUser({ avatar: localUrl });
-      dispatch(showSnackbar({ message: "Avatar preview updated.", type: "info" }));
+      dispatch(showSnackbar({ message: mapSaveErrorMessage(err), type: "error" }));
     } finally {
       setUploadingPhoto(false);
       if (e.target) e.target.value = "";
@@ -238,8 +284,8 @@ export default function ProfileSetting() {
     const trimmedName = fullName.trim();
     if (!trimmedName) {
       newErrors.fullName = "Enter your full name";
-    } else if (!/^[A-Za-z]+(?: [A-Za-z]+)*$/.test(trimmedName)) {
-      newErrors.fullName = "Use letters and spaces only";
+    } else if (!/^[A-Za-z][A-Za-z .'-]*$/.test(trimmedName)) {
+      newErrors.fullName = "Use letters, spaces, dots, hyphens, or apostrophes only";
     } else if (trimmedName.length > 500) {
       newErrors.fullName = "Full name cannot exceed 500 characters";
     }
@@ -265,7 +311,9 @@ export default function ProfileSetting() {
     if (!validateProfile()) return;
     setSaving(true);
     try {
-      const [city = "", country = ""] = location.split(",").map((s) => s.trim());
+      const locationParts = location.split(",").map((s) => s.trim()).filter(Boolean);
+      const city = locationParts[0] || "";
+      const country = locationParts.length > 1 ? locationParts[locationParts.length - 1] : "";
       const mappedAvailability = !isAvailable
         ? null
         : savedAvailabilityRef.current === "contract"
@@ -320,17 +368,10 @@ export default function ProfileSetting() {
       );
     } catch (err) {
       console.error("Save profile error:", err);
-      updateUser({
-        name: fullName,
-        username,
-        headline,
-        location,
-        timezone,
-      });
       dispatch(
         showSnackbar({
-          message: err?.message || "Profile updated locally.",
-          type: "info",
+          message: mapSaveErrorMessage(err),
+          type: "error",
         })
       );
     } finally {
@@ -400,10 +441,10 @@ export default function ProfileSetting() {
                   onChange={(e) => {
                     markTouched("fullName");
                     setFullName(e.target.value);
-                    if (!/^[A-Za-z ]*$/.test(e.target.value)) {
+                    if (!/^[A-Za-z .'-]*$/.test(e.target.value)) {
                       setErrors((prev) => ({
                         ...prev,
-                        fullName: "Use letters and spaces only",
+                        fullName: "Use letters, spaces, dots, hyphens, or apostrophes only",
                       }));
                     } else {
                       setErrors((prev) => ({
