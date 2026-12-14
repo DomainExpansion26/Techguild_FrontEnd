@@ -1,16 +1,25 @@
-// 9-11-2026
+
 import React from 'react';
 import BaseCard from './BaseCard';
 import Icon from '@/Components/icons/Icon';
 
 function renderIcon(icon, defaultSize = 14) {
   if (!icon) return null;
+
   if (React.isValidElement(icon)) {
     return icon;
   }
+
   if (typeof icon === 'string') {
-    return <Icon name={icon} size={defaultSize} style={{ flexShrink: 0 }} />;
+    return (
+      <Icon
+        name={icon}
+        size={defaultSize}
+        style={{ flexShrink: 0 }}
+      />
+    );
   }
+
   return null;
 }
 
@@ -30,9 +39,18 @@ export default function ChipsCard({
   ...props
 }) {
   const chipList = chips || items;
+
   const combinedStyle = {
     ...(delay ? { animationDelay: delay } : {}),
     ...style,
+  };
+
+  // Open the All Service Categories modal
+  // instead of navigating to another page.
+  const handleActionLinkClick = (e) => {
+    e.preventDefault();
+
+    onActionLinkClick?.(e);
   };
 
   return (
@@ -42,26 +60,77 @@ export default function ChipsCard({
       padding={padding}
       {...props}
     >
-      <div className="chips-card-inner" style={{ display: 'flex', flexDirection: 'column', height: '100%', gap: '10px' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          {title && <h4 style={{ fontSize: 'clamp(0.82rem, 0.9vw, 1.15rem)', fontWeight: 600, color: '#111827', margin: 0 }}>{title}</h4>}
+      <div
+        className="chips-card-inner"
+        style={{
+          display: 'flex',
+          flexDirection: 'column',
+          height: '100%',
+          gap: '10px',
+        }}
+      >
+        {/* CARD HEADER */}
+        <div
+          style={{
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+          }}
+        >
+          {title && (
+            <h4
+              style={{
+                fontSize: 'clamp(0.82rem, 0.9vw, 1.15rem)',
+                fontWeight: 600,
+                color: '#111827',
+                margin: 0,
+              }}
+            >
+              {title}
+            </h4>
+          )}
+
+          {/* BROWSE ALL CATEGORIES */}
           {actionLinkText && (
-            <a href={actionLinkHref} onClick={onActionLinkClick} className="trust-card-link" style={{ fontSize: '0.75rem' }}>
+            <a
+              href={actionLinkHref || '#'}
+              onClick={handleActionLinkClick}
+              className="trust-card-link"
+              style={{ fontSize: '0.75rem' }}
+            >
               {actionLinkText}
             </a>
           )}
         </div>
+
+        {/* DESCRIPTION */}
         {description && (
-          <p style={{ fontSize: 'clamp(0.72rem, 0.78vw, 0.98rem)', color: '#6b7280', margin: 0, lineHeight: 1.3 }}>
+          <p
+            style={{
+              fontSize: 'clamp(0.72rem, 0.78vw, 0.98rem)',
+              color: '#6b7280',
+              margin: 0,
+              lineHeight: 1.3,
+            }}
+          >
             {description}
           </p>
         )}
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginTop: '4px' }}>
+
+        {/* CATEGORY CHIPS */}
+        <div
+          style={{
+            display: 'flex',
+            flexWrap: 'wrap',
+            gap: '8px',
+            marginTop: '4px',
+          }}
+        >
           {chipList.map((chip, idx) => (
             <button
               key={idx}
               type="button"
-              onClick={() => onItemClick && onItemClick(chip)}
+              onClick={() => onItemClick?.(chip)}
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
@@ -88,7 +157,10 @@ export default function ChipsCard({
               }}
             >
               {chip.icon && renderIcon(chip.icon, 13)}
-              <span>{chip.label || chip.name || chip}</span>
+
+              <span>
+                {chip.label || chip.name || chip}
+              </span>
             </button>
           ))}
         </div>

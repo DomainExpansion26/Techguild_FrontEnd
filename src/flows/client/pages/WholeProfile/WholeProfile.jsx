@@ -1884,9 +1884,9 @@ export default function WholeProfile() {
                           value={editForm.team_size}
                           onChange={(e) => setEditForm({ ...editForm, team_size: e.target.value })}
                         >
-                          <option value="1 - 10">1 - 10 Employees</option>
-                          <option value="10 - 50">10 - 50 Employees</option>
-                          <option value="50 - 200">50 - 200 Employees</option>
+                          <option value="1-10">1-10 Employees</option>
+                          <option value="10-50">10-50 Employees</option>
+                          <option value="50-200">50-200 Employees</option>
                           <option value="200+">200+ Employees</option>
                         </select>
                       </div>
@@ -2034,9 +2034,9 @@ export default function WholeProfile() {
                           value={editForm.team_size}
                           onChange={(e) => setEditForm({ ...editForm, team_size: e.target.value })}
                         >
-                          <option value="1 - 10">1 - 10 Employees</option>
-                          <option value="10 - 50">10 - 50 Employees</option>
-                          <option value="50 - 200">50 - 200 Employees</option>
+                          <option value="1-10">1-10 Employees</option>
+                          <option value="10-50">10-50 Employees</option>
+                          <option value="50-200">50-200 Employees</option>
                           <option value="200+">200+ Employees</option>
                         </select>
                       </div>

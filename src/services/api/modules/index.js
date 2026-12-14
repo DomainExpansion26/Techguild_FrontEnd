@@ -15,6 +15,10 @@ export { notificationsApi, default as notifications } from "./notificationsApi";
 export { payoutMethodApi, default as payoutMethod } from "./payoutMethodApi";
 export { paymentMethodApi, default as paymentMethod } from "./paymentMethodApi";
 export { settingsApi, default as settings } from "./settingsApi";
+<<<<<<< HEAD
+=======
+export { communicationApi, default as communication } from "./communicationApi";
+>>>>>>> origin/qa
 export {
   razorpayPaymentsApi,
   default as razorpayPayments,

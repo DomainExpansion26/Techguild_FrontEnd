@@ -1,3 +1,4 @@
+
 /**
  * Application centralized string constants, UI copy, options, form errors, and configuration.
  */
@@ -124,7 +125,17 @@ export const APP_STRINGS = {
         TITLE_LABEL: "Quest Title",
         TITLE_PLACEHOLDER: "Enterprise-Grade Multi-Tenant Dashboard",
         TITLE_VALID_MSG: "Great title! It's specific and professional.",
-        TITLE_MAX_LEN: 80,
+        TITLE_MAX_LEN: 100,
+        VALIDATION: {
+          TITLE_REQUIRED: "Quest title is required.",
+          TITLE_MIN: "Quest title must be at least 5 characters.",
+          TITLE_MAX: "Quest title cannot exceed 100 characters.",
+          DESC_REQUIRED: "Quest description is required.",
+          DESC_MIN: "Quest description must be at least 20 characters.",
+          DESC_MAX: "Quest description cannot exceed 2000 characters.",
+          CATEGORY_REQUIRED: "Please select a category.",
+          COMPLEXITY_REQUIRED: "Please select a project complexity.",
+        },
         DESC_LABEL: "Quest Description",
         DESC_PLACEHOLDER: "Explain the technical challenges, goals, and specific outcomes you expect from this quest...",
         DESC_HINT: "Provide context on architecture, legacy systems, and integration points.",
@@ -195,6 +206,7 @@ export const APP_STRINGS = {
         PREVIOUS: "Previous",
         SAVE_DRAFT: "Save Draft",
         NEXT_STEP: "Next Step",
+        COLD_START_NOTICE: "This may take up to a minute on the first request",
       },
       STEP_2: {
         HEADER: {
@@ -219,6 +231,15 @@ export const APP_STRINGS = {
           DAY_OPTIONS: ["7 Days", "14 Days", "20 Days", "30 Days", "60 Days", "90 Days"],
           COMPLETION_LABEL: "Estimated Completion Date:",
           DEFAULT_DATE: "Nov 28, 2024",
+        },
+        VALIDATION: {
+          BUDGET_REQUIRED: "Please enter a valid budget amount.",
+          BUDGET_MIN: "Minimum budget is Rs 1,000",
+          BUDGET_MAX: "Budget cannot exceed ₹1,00,00,000.",
+          TIMELINE_REQUIRED: "Please enter the number of days.",
+          TIMELINE_MIN: "Timeline must be at least 1 day.",
+          TIMELINE_MAX: "Timeline cannot exceed 365 days.",
+          QUEST_TYPE_REQUIRED: "Please select a quest type.",
         },
         QUEST_TYPE_SECTION: {
           TITLE: "Quest Type",
@@ -441,10 +462,10 @@ export const APP_STRINGS = {
         ACTIONS_CARD: {
           TITLE: "ACTIONS",
           ITEMS: [
-            { icon: "Eye", label: "View My Quest" },
-            { icon: "UserRoundCog", label: "Manage Applications" },
-            { icon: "Share2", label: "Share Quest" },
-            { icon: "Copy", label: "Duplicate Quest" },
+            { id: "view-quest", icon: "Eye", label: "View My Quest" },
+            { id: "manage-applications", icon: "UserRoundCog", label: "Manage Applications", route: "/client-applications" },
+            { id: "share-quest", icon: "Share2", label: "Share Quest" },
+            { id: "duplicate-quest", icon: "Copy", label: "Duplicate Quest" },
           ],
         },
         PRO_TIP_CARD: {
@@ -550,7 +571,6 @@ export const APP_STRINGS = {
 
   // Authentication flows
   AUTH: {
-    // Left hero screen / branding
     HOME_SCREEN: {
       TITLE_LINE1: "Every quest you complete",
       TITLE_LINE2_PREFIX: "builds your ",
@@ -561,7 +581,6 @@ export const APP_STRINGS = {
       BRAND_GUILD: "Guild",
     },
 
-    // Login screen
     LOGIN: {
       TITLE: "Welcome back",
       SUBTITLE: "Log in to continue your journey.",
@@ -580,7 +599,6 @@ export const APP_STRINGS = {
       FOOTER_LINK: "Sign up",
     },
 
-    // Signup / Register screen
     SIGNUP: {
       TITLE: "Sign Up",
       SUBTITLE: "Start your TechGuild Journey",
@@ -607,7 +625,6 @@ export const APP_STRINGS = {
       FOOTER_LINK: "Login",
     },
 
-    // Forgot password screen
     FORGOT_PASSWORD: {
       TITLE: "Forgot Password ?",
       SUBTITLE: "Enter your email address and we'll send you a link to reset your password.",
@@ -627,7 +644,6 @@ export const APP_STRINGS = {
       },
     },
 
-    // Reset password screen
     RESET_PASSWORD: {
       TITLE: "Reset Your Password",
       SUBTITLE_LINE1: "Enter your new password below.",
@@ -652,7 +668,6 @@ export const APP_STRINGS = {
       },
     },
 
-    // Verify email screen (waiting state)
     VERIFY_EMAIL: {
       TITLE: "Verify Your Email To Continue.",
       INFO_SENT: "We just sent an email to the address :",
@@ -667,7 +682,6 @@ export const APP_STRINGS = {
       NO_EMAIL: "We couldn't find your email address. Please sign up again.",
     },
 
-    // Email verified confirmation screen
     EMAIL_VERIFIED: {
       VERIFYING_TITLE: "Verifying your email...",
       SUCCESS_TITLE: "Email Verified Successfully !",
@@ -687,7 +701,6 @@ export const APP_STRINGS = {
       INVALID_TOKEN_ERROR: "Verification link is invalid or expired.",
     },
 
-    // Account type selection screen
     ACCOUNT_TYPE: {
       TITLE: "Choose Your Account Type",
       SUBTITLE: "Select the option that best describes you",
@@ -727,7 +740,6 @@ export const APP_STRINGS = {
       },
     },
 
-    // OAuth callback screen
     OAUTH: {
       ERROR_TITLE: "Authentication Error",
       RETURN_TO_LOGIN: "Return to Login",
@@ -735,7 +747,6 @@ export const APP_STRINGS = {
       DEFAULT_ERROR: "Failed to authenticate with OAuth provider",
     },
 
-    // Two-factor login challenge screen (Figma: "for 6- digit code" / "for 8 digit code")
     TWO_FACTOR: {
       TITLE: "Enter your code",
       SUBTITLE_AUTHENTICATOR: "Enter 6 Digit code from your Authenticator app",
@@ -747,7 +758,6 @@ export const APP_STRINGS = {
     },
   },
 
-  // Profile section (Individual / Client / Agency)
   PROFILE: {
     PAGE_TITLE: "Guild Profile",
     PAGE_SUBTITLE: "Manage your adventurer card, credentials, and achievements",
@@ -759,7 +769,6 @@ export const APP_STRINGS = {
     RESUME_UPLOAD_HINT: "Upload PDF or DOCX (Max 5MB)",
     AVATAR_UPLOAD_HINT: "Upload PNG, JPG or WEBP (Max 2MB)",
 
-    // Individual Profile Welcome / Intro Screen (Initial Landing)
     WELCOME_SCREEN: {
       HERO: {
         TITLE_PREFIX: "Let's build your ",
@@ -821,7 +830,6 @@ export const APP_STRINGS = {
       FOOTER_NOTE: "Your data is safe with us. You can update your profile anytime.",
     },
 
-    // Individual Setup Wizard
     WIZARD: {
       MAIN_TITLE: "Complete Your Profile",
       MAIN_SUBTITLE: "Lets build your profile step by step.",
@@ -897,7 +905,6 @@ export const APP_STRINGS = {
     },
   },
 
-  // Dashboard & Navigation
   DASHBOARD: {
     WELCOME_BACK: "Welcome back",
     ACTIVE_QUESTS: "Active Quests",
@@ -942,7 +949,6 @@ export const APP_STRINGS = {
     },
   },
 
-  // Quest Board & Tasks
   QUESTS: {
     BOARD_TITLE: "Quest Board",
     BOARD_SUBTITLE: "Browse and apply for active guild quests",
@@ -953,7 +959,6 @@ export const APP_STRINGS = {
     FILTER_BY_SKILL: "Filter by Skill",
   },
 
-  // Guild Hall (individual community feed)
   GUILD_HALL: {
     TITLE: "Guild Hall",
     SUBTITLE: "Connect, share, learn and grow with the TechGuild community.",
@@ -1304,7 +1309,6 @@ export const APP_STRINGS = {
     },
   },
 
-  // Cards defaults and static labels
   CARDS: {
     GUILD: {
       BRAND_FIRST: "Tech",
@@ -1337,7 +1341,6 @@ export const APP_STRINGS = {
     },
   },
 
-  // Party Formation (freelancer guild-party landing flow)
   PARTY: {
     PAGE: {
       TITLE: "Party Management",
@@ -1452,7 +1455,6 @@ export const APP_STRINGS = {
     },
   },
 
-  // Create Party — 5-step wizard reached from the Party Formation landing page
   CREATE_PARTY: {
     HEADER: {
       TITLE: "Create Your Party",
@@ -1469,9 +1471,6 @@ export const APP_STRINGS = {
       },
     },
     STEPS: [
-      // `number` is required: the shared Stepper reads `step.number || step.id`,
-      // so an object without it falls back to the id string and no step ever
-      // matches `currentStep`.
       { number: 1, id: "details", label: "Party Details" },
       { number: 2, id: "members", label: "Invite Members" },
       { number: 3, id: "skills", label: "Skills & Expertise" },
@@ -1551,10 +1550,6 @@ export const APP_STRINGS = {
       COPY_LINK: "Copy Link",
       LINK_COPIED: "Link copied",
     },
-    // Step 3: positions with per-position required skills (Figma "step-3" 223:117
-    // + "popup" 223:596). The old party-level skill picker is gone — skills now
-    // belong to each position card. Step id stays "skills" so the URL / the
-    // review step's edit link do not change.
     POSITIONS: {
       CARD_TITLE: "Add Positions",
       CARD_SUBTITLE:
@@ -1569,8 +1564,6 @@ export const APP_STRINGS = {
         TITLE: "Add Position",
         EDIT_TITLE: "Edit Position",
         NAME_LABEL: "Position Name *",
-        // Verbatim from Figma — "milestone" is a designer copy-slip ("position"
-        // was meant), preserved until the copy is corrected in the design.
         NAME_PLACEHOLDER: "Write milestone name here",
         SKILLS_LABEL: "Add Skills *",
         SKILLS_PLACEHOLDER: "Write Skill here..",
@@ -1610,9 +1603,6 @@ export const APP_STRINGS = {
       NEXT_BODY_2: "You will be notified once your party is verified and ready to accept quests.",
       EMPTY: "Nothing to review yet.",
     },
-    // Step 5 (Figma "party created success" 225:28). There is no verification-
-    // waiting phase — the card is title + one line + submission ID + the two
-    // actions, both routing to /party-formation/lead.
     SUCCESS: {
       TITLE: "Party Submitted Successfully!",
       BODY: 'Your party "{name}" has been submitted.',
@@ -1630,9 +1620,6 @@ export const APP_STRINGS = {
     },
   },
 
-  // Party Lead dashboard — the "party created" landing page. Reached after the
-  // Create Party wizard submits; only rendered for the user who owns the party,
-  // because approve/decline of join requests is a lead-only action.
   PARTY_LEAD: {
     HEADER: {
       TITLE: "Party Management",
@@ -1723,9 +1710,6 @@ export const APP_STRINGS = {
     },
   },
 
-  // Party Management — applicant state (Figma "Party management for Applied
-  // party screen" 230:1216). Shown after the user submits a join request and
-  // until a party responds; there is no active party yet.
   PARTY_APPLIED: {
     HEADER: {
       TITLE: "Party Management",
@@ -1765,9 +1749,6 @@ export const APP_STRINGS = {
     },
   },
 
-  // Party Management — member state (Figma "Party management Joined screen"
-  // 230:1663). Shown once a join request has been accepted and the user is a
-  // party member (not the lead — that view lives in PARTY_LEAD).
   PARTY_MEMBER: {
     HEADER: {
       TITLE: "Party Management",
@@ -1849,9 +1830,6 @@ export const APP_STRINGS = {
     },
   },
 
-  // Leave Party — two confirmation screens (Figma "Leave Party(Member)" 207:1389
-  // and "Leave Party(Lead)" 207:1632). One component renders both; `variant`
-  // decides whether the leadership-transfer section is shown.
   PARTY_EXIT: {
     BACK: "Back to Party",
     MEMBER: {
@@ -1885,7 +1863,6 @@ export const APP_STRINGS = {
     },
   },
 
-  // Delete Party — lead-only, irreversible (Figma "Delete Party(Lead)" 207:1989).
   PARTY_DELETE: {
     BACK: "Back to Party",
     TITLE: "Delete Party",
@@ -1923,10 +1900,6 @@ export const APP_STRINGS = {
     },
   },
 
-  // Join Party — 4-step drill-down reached from the Party Formation landing page.
-  // NOTE: these frames use the slate palette (#0f172a / #64748b / #334155 / #475467 /
-  // #94a3b8), which differs from the Create Party frames' #111827 / #667085 set.
-  // Each flow follows its own design.
   JOIN_PARTY: {
     HEADER: {
       BROWSE_TITLE: "Join a Party",
@@ -2020,9 +1993,6 @@ export const APP_STRINGS = {
       STEP_ROLE: "Select a Role",
       STEP_ROLE_SUB: "Choose which open position you're applying for in this party.",
       ROLES: [
-        // `match` is a backend-computed skills-match score, not a simple
-        // overlap ratio — mock it rather than deriving it (an overlap ratio
-        // yields 100/0/100 here, which reads far too binary next to the design).
         { key: "ui", title: "UI Designer", skills: ["Figma", "UI Design", "Wireframing"], match: 94 },
         { key: "react", title: "React Developer", skills: ["React", "TypeScript"], match: 72 },
         { key: "ux", title: "UX Researcher", skills: ["UX Design", "Prototyping"], match: 88 },
@@ -2107,7 +2077,6 @@ export const APP_STRINGS = {
       URL_INVALID: "Enter a valid URL (starting with http:// or https://).",
     },
     MOCK: {
-      // Sample directory used until teamsApi exposes a public party search.
       LEAD: { name: "Arjun Mehta", handle: "@arjun.mehta", role: "Full Stack Developer" },
       ME: { name: "You", handle: "@siddhi", role: "UI/UX Designer" },
       MY_SKILLS: ["Figma", "UI Design", "UX Design", "Wireframing", "Prototyping"],
@@ -2120,7 +2089,6 @@ export const APP_STRINGS = {
     },
   },
 
-  // Settings & Account
   SETTINGS: {
     TITLE: "Settings",
     ACCOUNT_SETTINGS: "Account Settings",
@@ -2142,20 +2110,27 @@ export const ACCOUNT_TYPES = {
   AGENCY: "agency",
 };
 
-// Experience levels for profiles and job filters
+// Experience levels accepted by the backend API
+export const VALID_EXPERIENCE_LEVELS = [
+  "junior",
+  "mid",
+  "senior",
+  "lead",
+];
+
+// Experience level dropdown options
 export const EXPERIENCE_LEVEL_OPTIONS = [
-  { value: "entry", label: "Entry Level (0-2 years)" },
+  { value: "junior", label: "Junior (0-2 years)" },
   { value: "mid", label: "Mid Level (3-5 years)" },
   { value: "senior", label: "Senior (5-8 years)" },
-  { value: "expert", label: "Expert (8+ years)" },
+  { value: "lead", label: "Lead (8+ years)" },
 ];
 
 // Availability options for freelancers / profiles
 export const AVAILABILITY_OPTIONS = [
   { value: "full-time", label: "Full-time (40 hrs/week)" },
   { value: "part-time", label: "Part-time (20 hrs/week)" },
-  { value: "hourly", label: "Hourly / As needed" },
-  { value: "weekends", label: "Weekends only" },
+  { value: "contract", label: "Contract" },
 ];
 
 // Country list
@@ -2272,14 +2247,6 @@ export const QUEST_CATEGORY_OPTIONS = [
   { value: "blockchain", label: "Web3 & Blockchain" },
 ];
 
-// Currency options
-export const CURRENCY_OPTIONS = [
-  { value: "INR", label: "₹ INR (Indian Rupee)", symbol: "₹" },
-  { value: "USD", label: "$ USD (US Dollar)", symbol: "$" },
-  { value: "EUR", label: "€ EUR (Euro)", symbol: "€" },
-  { value: "GBP", label: "£ GBP (British Pound)", symbol: "£" },
-];
-
 // Gender / Pronoun options
 export const GENDER_OPTIONS = [
   { value: "male", label: "Male" },
@@ -2381,7 +2348,6 @@ export const APP_CONFIG = {
   SUPPORT_EMAIL: "support@techguild.io",
   HELP_CENTER_URL: "https://support.techguild.io",
 
-  // File upload restrictions
   UPLOADS: {
     MAX_AVATAR_SIZE_MB: 2,
     MAX_RESUME_SIZE_MB: 5,
@@ -2393,14 +2359,12 @@ export const APP_CONFIG = {
     ],
   },
 
-  // Pagination defaults
   PAGINATION: {
     DEFAULT_PAGE: 1,
     DEFAULT_PAGE_SIZE: 10,
     PAGE_SIZE_OPTIONS: [10, 20, 50],
   },
 
-  // Auth flow: storage keys, validation rules, timings
   AUTH: {
     STORAGE_KEYS: {
       PENDING_USER: "techguild_pending_user",
@@ -2408,18 +2372,13 @@ export const APP_CONFIG = {
       TWO_FA_CHALLENGE: "techguild_2fa_challenge",
     },
     PASSWORD_MIN_LENGTH: 8,
-    /** Delay before navigating after a successful signup (lets the toast read) */
     SIGNUP_REDIRECT_DELAY_MS: 1000,
-    /** Login-time 2FA challenge lengths: 6-digit TOTP, and 9 exact chars
-        for recovery codes (e.g. "Zpp_-Sf2s" — mixed case, "_" and "-"
-        included, sent verbatim — see TwoFactor.jsx). */
     TWO_FA_CODE_LENGTHS: {
       AUTHENTICATOR: 6,
       RECOVERY: 9,
     },
   },
 
-  // Social / Community links
   SOCIAL_LINKS: {
     DISCORD: "https://discord.gg/techguild",
     TWITTER: "https://twitter.com/techguild",
