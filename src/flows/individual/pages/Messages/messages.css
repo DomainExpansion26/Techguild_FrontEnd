@@ -2285,3 +2285,188 @@
     margin: 0 10px 10px;
   }
 }
+
+/* WhatsApp-style direct and party conversations */
+.communication-conversation--dm .communication-channel-badge,
+.communication-conversation--party .communication-channel-badge,
+.communication-conversation--dm .communication-detail-icon,
+.communication-conversation--party .communication-detail-icon,
+.communication-conversation--dm .communication-pinned-messages,
+.communication-conversation--party .communication-pinned-messages,
+.communication-conversation--dm .communication-message-history-heading,
+.communication-conversation--party .communication-message-history-heading,
+.communication-conversation--dm .communication-date-divider,
+.communication-conversation--party .communication-date-divider {
+  display: none;
+}
+
+.communication-conversation--dm .communication-conversation-header,
+.communication-conversation--party .communication-conversation-header {
+  min-height: 62px;
+  padding: 9px 16px;
+  border-bottom: 1px solid #e8edf3;
+  background: #f7f9fc;
+}
+
+.communication-conversation--dm .communication-quest-avatar-large,
+.communication-conversation--party .communication-quest-avatar-large {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #22c55e;
+  font-size: 16px;
+}
+
+.communication-conversation--dm .communication-title-line h2,
+.communication-conversation--party .communication-title-line h2 {
+  font-size: 14px;
+}
+
+.communication-conversation--dm .communication-conversation-title p,
+.communication-conversation--party .communication-conversation-title p {
+  color: #8693a4;
+  font-size: 11px;
+}
+
+.communication-conversation--dm .communication-conversation-content,
+.communication-conversation--party .communication-conversation-content,
+.communication-conversation--quest .communication-conversation-content {
+  background-color: #efeae2;
+  background-image:
+    radial-gradient(circle at 25% 25%, rgba(255, 255, 255, 0.38) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 75% 75%, rgba(255, 255, 255, 0.28) 0 1px, transparent 1.5px);
+  background-size: 24px 24px;
+  padding: 18px 24px;
+}
+
+.communication-conversation--dm .communication-message-history,
+.communication-conversation--party .communication-message-history,
+.communication-conversation--quest .communication-message-history {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.communication-conversation--dm .communication-message-list,
+.communication-conversation--party .communication-message-list,
+.communication-conversation--quest .communication-message-list {
+  gap: 7px;
+  min-height: 100%;
+  justify-content: flex-end;
+}
+
+.communication-conversation--dm .communication-message,
+.communication-conversation--party .communication-message,
+.communication-conversation--quest .communication-message {
+  grid-template-columns: 28px minmax(0, 1fr);
+  max-width: min(72%, 520px);
+  column-gap: 7px;
+}
+
+.communication-conversation--dm .communication-message.is-own,
+.communication-conversation--party .communication-message.is-own,
+.communication-conversation--quest .communication-message.is-own {
+  grid-template-columns: minmax(0, 1fr) 28px;
+  max-width: min(72%, 520px);
+}
+
+.communication-conversation--dm .communication-message-avatar,
+.communication-conversation--party .communication-message-avatar,
+.communication-conversation--quest .communication-message-avatar {
+  width: 28px;
+  height: 28px;
+  background: #dfe7f1;
+  color: #526174;
+}
+
+.communication-conversation--dm .communication-message.is-own .communication-message-avatar,
+.communication-conversation--party .communication-message.is-own .communication-message-avatar,
+.communication-conversation--quest .communication-message.is-own .communication-message-avatar {
+  background: #21c063;
+}
+
+.communication-conversation--dm .communication-message-meta strong,
+.communication-conversation--party .communication-message-meta strong,
+.communication-conversation--quest .communication-message-meta strong {
+  color: #526174;
+  font-size: 10.5px;
+}
+
+.communication-conversation--dm .communication-message.is-own .communication-message-meta strong,
+.communication-conversation--party .communication-message.is-own .communication-message-meta strong,
+.communication-conversation--quest .communication-message.is-own .communication-message-meta strong {
+  display: none;
+}
+
+.communication-conversation--dm .communication-message-meta,
+.communication-conversation--party .communication-message-meta,
+.communication-conversation--quest .communication-message-meta {
+  margin-bottom: 2px;
+}
+
+.communication-conversation--dm .communication-message > p,
+.communication-conversation--party .communication-message > p,
+.communication-conversation--quest .communication-message > p {
+  max-width: 100%;
+  padding: 7px 10px 6px;
+  border: 0;
+  border-radius: 0 8px 8px 8px;
+  background: #ffffff;
+  color: #20272f;
+  box-shadow: 0 1px 2px rgba(11, 20, 26, 0.12);
+}
+
+.communication-conversation--dm .communication-message.is-own > p,
+.communication-conversation--party .communication-message.is-own > p,
+.communication-conversation--quest .communication-message.is-own > p {
+  border-radius: 8px 0 8px 8px;
+  background: #d9fdd3;
+  color: #20272f;
+  box-shadow: 0 1px 2px rgba(11, 20, 26, 0.12);
+}
+
+.communication-conversation--dm .communication-message.is-deleted > p,
+.communication-conversation--party .communication-message.is-deleted > p,
+.communication-conversation--quest .communication-message.is-deleted > p {
+  color: #82909e;
+  font-style: italic;
+}
+
+.communication-conversation--dm .communication-composer,
+.communication-conversation--party .communication-composer,
+.communication-conversation--quest .communication-composer {
+  min-height: 52px;
+  margin: 0 12px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: #f0f2f5;
+  box-shadow: none;
+}
+
+.communication-conversation--dm .communication-composer input,
+.communication-conversation--party .communication-composer input,
+.communication-conversation--quest .communication-composer input {
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 9px 12px;
+  font-size: 12px;
+}
+
+.communication-conversation--dm .communication-composer button[type="submit"],
+.communication-conversation--party .communication-composer button[type="submit"],
+.communication-conversation--quest .communication-composer button[type="submit"] {
+  background: #21c063;
+}
+
+@media (max-width: 767px) {
+  .communication-conversation--dm .communication-conversation-content,
+  .communication-conversation--party .communication-conversation-content {
+    padding: 12px;
+  }
+
+  .communication-conversation--dm .communication-message,
+  .communication-conversation--party .communication-message,
+  .communication-conversation--dm .communication-message.is-own,
+  .communication-conversation--party .communication-message.is-own {
+    max-width: 88%;
+  }
+}
