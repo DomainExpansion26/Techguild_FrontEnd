@@ -1,16 +1,17 @@
-import { ROLE_PERMISSIONS } from "./rolePermissions";
-import { ROLES } from "./roles";
+import { ROLE_PERMISSIONS } from "./rolePermissions.js";
+import { ROLES, normalizeRole } from "./roles.js";
 
 /**
  * Check if a user with a given role has a specific permission.
- * @param {string} role - The user's role (e.g., 'individual', 'client', 'agency', 'admin')
+ * @param {string} role - The user's role (e.g., 'individual', 'freelancer', 'client', 'agency', 'admin')
  * @param {string} permission - The permission key to check
  * @returns {boolean}
  */
 export function hasPermission(role, permission) {
-  if (!role || !permission) return false;
-  if (role === ROLES.ADMIN) return true;
-  const permissions = ROLE_PERMISSIONS[role] || [];
+  const normalizedRole = normalizeRole(role);
+  if (!normalizedRole || !permission) return false;
+  if (normalizedRole === ROLES.ADMIN) return true;
+  const permissions = ROLE_PERMISSIONS[normalizedRole] || [];
   return permissions.includes(permission);
 }
 
@@ -21,9 +22,10 @@ export function hasPermission(role, permission) {
  * @returns {boolean}
  */
 export function hasAllPermissions(role, requiredPermissions = []) {
-  if (!role) return false;
-  if (role === ROLES.ADMIN) return true;
-  return requiredPermissions.every((perm) => hasPermission(role, perm));
+  const normalizedRole = normalizeRole(role);
+  if (!normalizedRole) return false;
+  if (normalizedRole === ROLES.ADMIN) return true;
+  return requiredPermissions.every((perm) => hasPermission(normalizedRole, perm));
 }
 
 /**
@@ -33,7 +35,8 @@ export function hasAllPermissions(role, requiredPermissions = []) {
  * @returns {boolean}
  */
 export function hasAnyPermission(role, permissionsList = []) {
-  if (!role) return false;
-  if (role === ROLES.ADMIN) return true;
-  return permissionsList.some((perm) => hasPermission(role, perm));
+  const normalizedRole = normalizeRole(role);
+  if (!normalizedRole) return false;
+  if (normalizedRole === ROLES.ADMIN) return true;
+  return permissionsList.some((perm) => hasPermission(normalizedRole, perm));
 }

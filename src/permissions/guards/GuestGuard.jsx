@@ -1,19 +1,20 @@
 import React from "react";
 import { Navigate, Outlet } from "react-router-dom";
 import { useAuth } from "@/context/AuthContext";
-import { ROLES } from "@/permissions/roles";
+import { ROLES, normalizeRole } from "@/permissions/roles";
 
 function resolveDashboardPath(role) {
-  if (role === ROLES.CLIENT || role === "client" || role === "client_admin" || role === "client_member") {
+  const normalized = normalizeRole(role);
+  if (normalized === ROLES.CLIENT || normalized === "client_admin" || normalized === "client_member") {
     return "/client-dashboard";
   }
-  if (role === ROLES.AGENCY || role === "agency" || role === "agency_admin") {
+  if (normalized === ROLES.AGENCY || normalized === "agency_admin") {
     return "/agency/dashboard";
   }
-  if (role === ROLES.INDIVIDUAL || role === "individual") {
+  if (normalized === ROLES.INDIVIDUAL) {
     return "/dashboard";
   }
-  if (role === ROLES.ADMIN || role === "admin") {
+  if (normalized === ROLES.ADMIN) {
     return "/admin/dashboard";
   }
   return "/account-type";

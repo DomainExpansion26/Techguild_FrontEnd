@@ -6,7 +6,7 @@ import { oauthApi, profileApi } from "@/services/api";
 import { LoadingSpinner } from "@/Components/feedback";
 import { prefetchPostLogin } from "@/app/prefetch";
 import { APP_STRINGS, APP_CONFIG } from "@/constants/string";
-import { ROLES } from "@/permissions/roles";
+import { ROLES, normalizeRole } from "@/permissions/roles";
 import { resolvePostLoginPath, readPendingRedirect, clearPendingRedirect } from "@/utils/postLoginRoute";
 
 function decodeJwtPayload(token) {
@@ -28,31 +28,34 @@ function decodeJwtPayload(token) {
 }
 
 async function resolveUserAccountType(token, directAccountType) {
-  if (directAccountType && typeof directAccountType === "string" && directAccountType.trim()) {
-    return directAccountType.trim().toLowerCase();
+  const directNormalized = normalizeRole(directAccountType);
+  if (directNormalized) {
+    return directNormalized;
   }
 
   // 1. Check decoded JWT payload claims (quickest offline check)
   const jwt = decodeJwtPayload(token);
-  const jwtType =
+  const jwtType = normalizeRole(
     jwt?.role ||
     jwt?.account_type ||
     jwt?.user?.role ||
-    jwt?.user?.account_type;
-  if (jwtType && typeof jwtType === "string" && jwtType.trim()) {
-    return jwtType.trim().toLowerCase();
+    jwt?.user?.account_type
+  );
+  if (jwtType) {
+    return jwtType;
   }
 
   // 2. Probe points endpoint with explicit token (quickest check for user.AccountType)
   try {
     const pointsRes = await profileApi.getPoints({ token });
-    const resType =
+    const resType = normalizeRole(
       pointsRes?.account_type ||
       pointsRes?.data?.account_type ||
       pointsRes?.role ||
-      pointsRes?.data?.role;
-    if (resType && typeof resType === "string" && resType.trim()) {
-      return resType.trim().toLowerCase();
+      pointsRes?.data?.role
+    );
+    if (resType) {
+      return resType;
     }
   } catch {
     // Ignore points check error and proceed to profile probe
@@ -61,7 +64,7 @@ async function resolveUserAccountType(token, directAccountType) {
   // 3. Probe profile endpoint with explicit token
   try {
     const profileRes = await profileApi.getProfile({ token });
-    const resType =
+    const resType = normalizeRole(
       profileRes?.account_type ||
       profileRes?.data?.account_type ||
       profileRes?.role ||
@@ -72,9 +75,10 @@ async function resolveUserAccountType(token, directAccountType) {
       profileRes?.data?.user?.role ||
       (profileRes?.client || profileRes?.data?.client ? ROLES.CLIENT : null) ||
       (profileRes?.agency || profileRes?.data?.agency ? ROLES.AGENCY : null) ||
-      (profileRes?.individual || profileRes?.data?.individual ? ROLES.INDIVIDUAL : null);
-    if (resType && typeof resType === "string" && resType.trim()) {
-      return resType.trim().toLowerCase();
+      (profileRes?.individual || profileRes?.data?.individual ? ROLES.INDIVIDUAL : null)
+    );
+    if (resType) {
+      return resType;
     }
   } catch {
     // Profile not found or account type not set yet

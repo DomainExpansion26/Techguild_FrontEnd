@@ -18,7 +18,7 @@ import {
   TOAST_MESSAGES,
 } from "@/constants/string";
 import { AUTH_ROUTES } from "@/constants/navigation";
-import { ROLES } from "@/permissions/roles";
+import { ROLES, normalizeRole } from "@/permissions/roles";
 import {
   resolvePostLoginPath,
   readPendingRedirect,
@@ -368,10 +368,7 @@ export default function TwoFactor() {
       }
 
       // Normalize role before storing and navigating.
-      const normalizedRole =
-        typeof role === "string"
-          ? role.trim().toLowerCase()
-          : null;
+      const normalizedRole = normalizeRole(role);
 
       // Extract refresh token and expiry.
       const refreshToken =
@@ -421,12 +418,8 @@ export default function TwoFactor() {
         return;
       }
 
-      // Individual users should land on their dashboard.
-      // Other roles use the shared post-login route resolver.
-      const destination =
-        normalizedRole === ROLES.INDIVIDUAL
-          ? "/dashboard"
-          : resolvePostLoginPath(normalizedRole, redirectFrom);
+      // Resolve destination using the shared post-login route resolver.
+      const destination = resolvePostLoginPath(normalizedRole, redirectFrom);
 
       prefetchPostLogin(normalizedRole);
 

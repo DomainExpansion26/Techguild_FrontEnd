@@ -9,7 +9,6 @@ const Contact = lazy(() => import("./pages/Contact/contactus"));
 const Features = lazy(() => import("./pages/Features/Features"));
 const LearnMoreQuest = lazy(() => import("./pages/LearnMoreQuest/learnmoreQuest"));
 const Pricing = lazy(() => import("./pages/Pricing/pricing"));
-const QuestBoard = lazy(() => import("./LandingLink/QuestBoard/QuestBoard"));
 const VerifyOrganization = lazy(() => import("./LandingLink/VerifyOrganization/VerifyOrganization"));
 const GetVerified = lazy(() => import("./LandingLink/GetVerified/GetVerified"));
 const TrustPoints = lazy(() => import("./LandingLink/TrustPoints/TrustPoints"));
@@ -43,7 +42,6 @@ export const landingRoutes = (
     <Route path="/features" element={<Features />} />
     <Route path="/features/quest-board" element={<LearnMoreQuest />} />
     <Route path="/pricing" element={<Pricing />} />
-    <Route path="/quest-board" element={<QuestBoard />} />
     <Route path="/verify-organization" element={<VerifyOrganization />} />
     <Route path="/get-verified" element={<GetVerified />} />
     <Route path="/trust-points" element={<TrustPoints />} />
