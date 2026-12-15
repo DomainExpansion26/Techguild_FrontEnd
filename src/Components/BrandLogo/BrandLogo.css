@@ -1,27 +1,31 @@
+
 /* 9-11-2026 */
-/* 6-11-2026 */
+/* 8-12-2026 - unified TechGuild logo styling */
+
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  font-size: 21px;
-  font-weight: 700;
-  line-height: 1;
-  margin-bottom: 4px;
+  gap: 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.25;
+  margin-bottom: 0;
   letter-spacing: -0.02em;
+  white-space: nowrap;
+  color: #111827;
 }
 
 .brand-mark {
   display: block;
   flex-shrink: 0;
   width: auto;
-  height: 30px;
+  height: 24px;
+  margin-right: 7px;
 }
 
-.tech {
-  color: #111827;
-}
-
+.tech,
 .guild {
-  color: #103CA4;
+  color: #111827 !important;
+  font-size: inherit;
+  font-weight: inherit;
 }

@@ -1,0 +1,202 @@
+
+/* =========================================
+   ALL SERVICE CATEGORIES MODAL
+========================================= */
+
+.service-categories-modal {
+  width: min(720px, calc(100vw - 32px));
+  max-width: 720px;
+  border-radius: 14px;
+}
+
+.service-categories-modal-body {
+  width: 100%;
+  padding: 0;
+}
+
+.service-categories-content {
+  width: 100%;
+  padding: 30px 32px 26px;
+  box-sizing: border-box;
+  background: #ffffff;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.service-categories-header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.service-categories-header h2 {
+  margin: 0 0 9px;
+  color: #111827;
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.service-categories-header p {
+  margin: 0;
+  color: #737b8c;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+/* =========================================
+   CATEGORY CHIPS
+========================================= */
+
+.service-categories-grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 14px 12px;
+  padding: 20px;
+  background: #ffffff;
+  border-radius: 10px;
+}
+
+.service-category-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 9px;
+
+  min-height: 44px;
+  padding: 11px 15px;
+
+  border: 1px solid transparent;
+  border-radius: 9px;
+
+  background: #f3f4f6;
+  color: #374151;
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.3;
+
+  white-space: nowrap;
+  cursor: pointer;
+
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.service-category-chip svg {
+  width: 17px;
+  height: 17px;
+  color: #697386;
+  stroke-width: 1.7;
+  flex-shrink: 0;
+}
+
+.service-category-chip:hover {
+  background: #edf2ff;
+  border-color: #b7c9f5;
+}
+
+.service-category-chip.selected {
+  background: #ffffff;
+  border: 1px solid #2855c5;
+  color: #19469f;
+}
+
+.service-category-chip.selected svg {
+  color: #2855c5;
+}
+
+/* =========================================
+   FOOTER ACTIONS
+========================================= */
+
+.service-categories-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.service-categories-footer button {
+  min-height: 42px;
+  padding: 10px 21px;
+
+  border: none;
+  border-radius: 8px;
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.service-categories-cancel {
+  background: #eaf1ff;
+  color: #2454a6;
+}
+
+.service-categories-cancel:hover {
+  background: #dce8ff;
+}
+
+.service-categories-select {
+  background: #173f9f;
+  color: #ffffff;
+}
+
+.service-categories-select:hover {
+  background: #123582;
+}
+
+.service-categories-select:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 600px) {
+  .service-categories-content {
+    padding: 24px 16px 20px;
+  }
+
+  .service-categories-header h2 {
+    font-size: 20px;
+  }
+
+  .service-categories-header p {
+    font-size: 12px;
+  }
+
+  .service-categories-grid {
+    gap: 10px;
+    padding: 12px 0;
+  }
+
+  .service-category-chip {
+    min-height: 40px;
+    padding: 9px 11px;
+    font-size: 12px;
+  }
+
+  .service-categories-footer {
+    gap: 8px;
+  }
+
+  .service-categories-footer button {
+    padding: 10px 14px;
+    font-size: 12px;
+  }
+}

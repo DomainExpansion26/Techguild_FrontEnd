@@ -66,6 +66,23 @@ export default function DeactivateAccount() {
         res = await settingsApi.deleteAccount({ password });
       }
 
+      if (res?.status >= 400) {
+        const errDetail = res?.errors?.[0]?.message || res?.detail || res?.message || "";
+        if (res.status === 401 || res.status === 400 || res.status === 422) {
+          setPasswordError("Invalid password.");
+          dispatch(showSnackbar({ message: "Invalid password. Please try again.", type: "error" }));
+          return;
+        }
+        const fallbackMsg =
+          errDetail ||
+          (confirmMode === "deactivate"
+            ? "Failed to deactivate account."
+            : "Failed to delete account.");
+        setPasswordError(fallbackMsg);
+        dispatch(showSnackbar({ message: fallbackMsg, type: "error" }));
+        return;
+      }
+
       const defaultMsg =
         confirmMode === "deactivate"
           ? "Your account has been deactivated."

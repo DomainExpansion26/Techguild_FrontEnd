@@ -8,11 +8,11 @@ import { ICON_SIZES } from "@/constants/sizes";
 import { showSnackbar } from "@/store";
 import {
   openRazorpayCheckout,
-  payoutMethodApi,
+  paymentMethodApi,
   razorpayPaymentsApi,
   triggerReceiptDownload,
 } from "@/services/api";
-import "./Payouts.css";
+import "./Payments.css";
 
 /* Icon tones follow the client-profile pattern (whole_Profile hiringStats):
    badgeBg + iconColor with explicit Icon size/color/stroke/fill props. */
@@ -1569,7 +1569,7 @@ function FinanceBackButton({ onBack }) {
   );
 }
 
-export default function Payouts() {
+export default function Payments() {
   const location = useLocation();
   const navigate = useNavigate();
   const dispatch = useDispatch();
@@ -1664,7 +1664,7 @@ export default function Payouts() {
       return;
     }
     if (ctx.payload) {
-      await payoutMethodApi.initiateVerification({
+      await paymentMethodApi.initiateVerification({
         method: "bank",
         bank: {
           accountHolder: ctx.payload.bank,
@@ -1698,9 +1698,9 @@ export default function Payouts() {
   const handleAddSave = (payload) => {
     setAddTab(null);
     if (payload.kind === "upi") {
-      payoutMethodApi.initiateVerification({ method: "upi", upi: { upiId: payload.handle } });
+      paymentMethodApi.initiateVerification({ method: "upi", upi: { upiId: payload.handle } });
     } else if (payload.kind === "card") {
-      payoutMethodApi.initiateVerification({ method: "card", card: { cardName: payload.title } });
+      paymentMethodApi.initiateVerification({ method: "card", card: { cardName: payload.title } });
     }
     startVerify({ kind: payload.kind, payload, bankId: null });
   };

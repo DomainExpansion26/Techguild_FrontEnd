@@ -1,8 +1,8 @@
+
 import React from "react";
 import Navbar from "@/Components/Navbar/Navbar";
 import Header from "@/Components/Header/Header";
 import { useAuth } from "@/context/AuthContext";
-import dashboardBg from "@/assets/dashboard.bg.jpg";
 import "./dashboard-layout.css";
 
 export default function DashboardLayout({
@@ -27,13 +27,30 @@ export default function DashboardLayout({
   style = {},
 }) {
   const { user, role } = useAuth();
-  const displayName = user?.name || (user?.first_name ? `${user.first_name} ${user.last_name || ""}`.trim() : null) || user?.email || "U";
-  const resolvedAvatar = avatarInitial || user?.avatar || displayName.charAt(0).toUpperCase();
+
+  const displayName =
+    user?.name ||
+    (user?.first_name
+      ? `${user.first_name} ${user.last_name || ""}`.trim()
+      : null) ||
+    user?.email ||
+    "U";
+
+  const resolvedAvatar =
+    avatarInitial ||
+    user?.avatar ||
+    displayName.charAt(0).toUpperCase();
+
   const resolvedUserRole = userRole || role;
+
   return (
     <div
       className={`dashboard-layout ${containerClass}`}
-      style={{ backgroundImage: `url(${dashboardBg})`, ...style }}
+      style={{
+        ...style,
+        backgroundColor: "#F4F7FF",
+        backgroundImage: "none",
+      }}
     >
       {!hideNavbar && (
         <Navbar
