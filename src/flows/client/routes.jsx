@@ -16,6 +16,7 @@ const Subscription = lazy(() => import("@/flows/shared/settings/Subscription/Sub
 const ClientSettingsWrapper = lazy(() => import("./pages/Settings/Settings"));
 const GuildHall = lazy(() => import("../shared/GuildHall/GuildHall"));
 const Client_TM = lazy(() => import("./pages/Taskmanagement/1_Client_TM"));
+const ClientMessages = lazy(() => import("./pages/Messages/Messages"));
 
 export const clientRoutes = (
   <>
@@ -31,7 +32,7 @@ export const clientRoutes = (
     <Route path="/client-quest-board/view/:questId" element={<ClientQuestBoard />} />
     <Route path="/client-quest-board/:questId" element={<ClientQuestBoard />} />
     {/* Semantic menu paths (parallel to Individual); implementation paths kept as aliases */}
-    <Route path="/client-communication" element={<ClientApplications />} />
+    <Route path="/client-communication" element={<ClientMessages />} />
     <Route path="/client-applications" element={<ClientApplications />} />
     <Route path="/client-task-management" element={<Client_TM />} />
     <Route path="/client-active-quests" element={<ClientActiveQuests />} />
@@ -64,7 +65,7 @@ export const clientRoutes = (
     <Route path="/client/projects/create/:step" element={<ClientQuestBoard />} />
     <Route path="/client/projects/view/:questId" element={<ClientQuestBoard />} />
     <Route path="/client/projects/:questId" element={<ClientQuestBoard />} />
-    <Route path="/client/communication" element={<ClientApplications />} />
+    <Route path="/client/communication" element={<ClientMessages />} />
     <Route path="/client/applications" element={<ClientApplications />} />
     <Route path="/client/task-management" element={<Client_TM />} />
     <Route path="/client/active-quests" element={<ClientActiveQuests />} />

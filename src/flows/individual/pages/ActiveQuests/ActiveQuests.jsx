@@ -912,21 +912,21 @@ export default function ActiveQuests() {
         {!viewingQuestMilestones && <section className="task-welcome-banner">
           <div className="task-welcome-copy">
             <h1>
-              Welcome to your Task Management Dashboard!
+              Task Management
             </h1>
             <p>
-              Create milestones to organize deliverables, then add tasks under each milestone to track progress and manage statuses effectively.
+              Manage deliverables, tasks, progress, and client approvals for your active quests.
             </p>
             <div className="task-welcome-flow" aria-label="Milestone workflow">
               {[
-                ["Plus", "Create Milestones"],
-                ["Upload", "Submit to Client"],
-                ["Eye", "Review Requested"],
-                ["CircleCheck", "Work after approval"],
-                ["CheckCircle2", "Deliver completed milestones"],
-                ["IndianRupee", "Payment released"],
-              ].map(([icon, text]) => (
-                <span key={text}><Icon name={icon} size={13} />{text}</span>
+                ["ClipboardList", "Active Quest"],
+                ["Pencil", "Plan Milestones"],
+                ["Upload", "Submit Work"],
+                ["Eye", "Client Review"],
+                ["CircleCheck", "Approval"],
+                ["IndianRupee", "Payment"],
+              ].map(([icon, text], index) => (
+                <span key={text}><Icon name={icon} size={13} />{text}{index < 5 && <i aria-hidden="true" />}</span>
               ))}
             </div>
           </div>

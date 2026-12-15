@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Centrifuge } from "centrifuge";
-import { DashboardLayout, Cards, PrimaryButton } from "@/Components";
+import { DashboardLayout, Cards, PrimaryButton, Popup } from "@/Components";
 import Icon from "@/Components/icons/Icon";
 import { useAuth } from "@/context/AuthContext";
 import { communicationApi, taskManagementApi } from "@/services/api";
@@ -33,6 +33,52 @@ function getQuestId(quest) {
   return quest?.quest_id || quest?.id || quest?._id;
 }
 
+function isQuestAssignedToUser(quest, userId) {
+  if (!userId) return true;
+
+  const possibleAssignees = [
+    quest?.assignee,
+    quest?.freelancer,
+    quest?.accepted_party,
+    quest?.individual,
+    quest?.assigned_to,
+  ];
+
+  const explicitAssigneeIds = possibleAssignees.flatMap((assignee) => {
+    if (!assignee) return [];
+    if (typeof assignee === "string" || typeof assignee === "number") return [String(assignee)];
+    return [
+      assignee.id,
+      assignee.user_id,
+      assignee.individual_id,
+      assignee.freelancer_id,
+      assignee.party_id,
+      assignee._id,
+    ].filter((value) => value != null).map((value) => String(value));
+  });
+
+  const directAssigneeIds = [
+    quest?.assignee_id,
+    quest?.freelancer_id,
+    quest?.individual_id,
+    quest?.assigned_user_id,
+  ].filter((value) => value != null).map((value) => String(value));
+
+  const allAssigneeIds = [...new Set([...explicitAssigneeIds, ...directAssigneeIds])];
+  if (allAssigneeIds.length === 0) return true;
+
+  return allAssigneeIds.includes(String(userId));
+}
+
+function getQuestChannelId(questChannels, questId, channelId = null) {
+  if (channelId) return channelId;
+  const listedChannel = questChannels?.find(
+    (channel) => String(channel?.quest_id) === String(questId)
+      || String(channel?.id) === `quest-${questId}`
+  );
+  return listedChannel?.id || `quest-${questId}`;
+}
+
 function getDisplayText(value, fallback = "") {
   if (typeof value === "string" || typeof value === "number" || typeof value === "boolean") {
     return String(value);
@@ -41,12 +87,26 @@ function getDisplayText(value, fallback = "") {
     return value.map((item) => getDisplayText(item)).filter(Boolean).join(", ") || fallback;
   }
   if (value && typeof value === "object") {
-    for (const key of ["name", "title", "label", "value", "company_name", "display_name"]) {
+    for (const key of ["name", "title", "label", "value", "company_name", "display_name", "full_name"]) {
       const text = getDisplayText(value[key]);
       if (text) return text;
     }
   }
   return fallback;
+}
+
+function getCounterpartyName(quest, role) {
+  if (role === "client") {
+    return getDisplayText(
+      quest?.freelancer?.full_name ||
+        quest?.freelancer?.name ||
+        quest?.freelancer_name ||
+        quest?.assignee_name ||
+        quest?.individual_name,
+      "Not assigned",
+    );
+  }
+  return getDisplayText(quest?.client_name, "Not specified");
 }
 
 function formatBudget(quest) {
@@ -90,11 +150,78 @@ function sortMessagesByCreatedAt(messages) {
   });
 }
 
+async function fetchAllChannelMessages(channelId) {
+  const messagesById = new Map();
+  const messagesWithoutId = [];
+  let cursor = null;
+  let hasMore = true;
+  const seenCursors = new Set();
+
+  while (hasMore) {
+    const response = await communicationApi.getChannelMessages(channelId, {
+      limit: 100,
+      ...(cursor ? { cursor } : {}),
+    });
+    const page = Array.isArray(response)
+      ? response
+      : Array.isArray(response?.messages)
+        ? response.messages
+        : [];
+
+    page.forEach((message) => {
+      if (message?.id) messagesById.set(message.id, message);
+      else messagesWithoutId.push(message);
+    });
+
+    cursor = response?.next_cursor || null;
+    if (!cursor || seenCursors.has(String(cursor))) {
+      hasMore = false;
+    } else {
+      seenCursors.add(String(cursor));
+      hasMore = Boolean(response?.has_more);
+    }
+  }
+
+  return sortMessagesByCreatedAt([
+    ...messagesById.values(),
+    ...messagesWithoutId,
+  ]);
+}
+
 function formatMessageTimestamp(value) {
   const timestamp = new Date(value);
   return Number.isNaN(timestamp.getTime())
     ? ""
-    : timestamp.toLocaleString();
+    : timestamp.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+}
+
+function getMessageAttachment(message) {
+  const candidates = [
+    message?.content_ref,
+    message?.attachment,
+    message?.file,
+    message?.message?.attachment,
+  ];
+  const attachment = candidates.find((candidate) =>
+    candidate && typeof candidate === "object"
+  );
+  if (!attachment) return null;
+
+  return {
+    name: getDisplayText(
+      attachment.file_name ||
+        attachment.name ||
+        attachment.filename ||
+        attachment.title,
+      "Attachment"
+    ),
+    url: getSafeFileUrl(
+      attachment.file_url ||
+        attachment.url ||
+        attachment.download_url ||
+        attachment.path
+    ),
+  };
 }
 
 function getPublishedMessage(data) {
@@ -104,10 +231,45 @@ function getPublishedMessage(data) {
   ) || null;
 }
 
-export default function Messages() {
+function getMemberProfile(member) {
+  const account = member?.user || member?.profile || member?.account || member;
+  const fullName = [account?.first_name, account?.last_name].filter(Boolean).join(" ").trim();
+  const name = getDisplayText(
+    account?.full_name ||
+      account?.name ||
+      account?.display_name ||
+      fullName ||
+      account?.company_name ||
+      account?.email,
+    ""
+  );
+  const roleLabel = getDisplayText(
+    account?.role_label ||
+      account?.role ||
+      account?.designation ||
+      account?.profile_type,
+    ""
+  );
+  return {
+    id: String(
+      member?.user_id ||
+        member?.id ||
+        account?.user_id ||
+        account?.id ||
+        ""
+    ),
+    name,
+    role: roleLabel,
+  };
+}
+
+export default function Messages({ role = "individual" }) {
+  const isClient = role === "client";
   const { user, token } = useAuth();
   const [quests, setQuests] = useState([]);
   const [selectedQuestId, setSelectedQuestId] = useState(null);
+  const [selectedDmChannel, setSelectedDmChannel] = useState(null);
+  const [selectedPartyChannel, setSelectedPartyChannel] = useState(null);
   const [search, setSearch] = useState("");
   const [messageSearchResults, setMessageSearchResults] = useState([]);
   const [messageSearchLoading, setMessageSearchLoading] = useState(false);
@@ -117,12 +279,9 @@ export default function Messages() {
   const [questDetails, setQuestDetails] = useState(null);
   const [detailsLoading, setDetailsLoading] = useState(false);
   const [detailsError, setDetailsError] = useState("");
-  const [subscriptionLoading, setSubscriptionLoading] = useState(false);
-  const [subscriptionError, setSubscriptionError] = useState("");
-  const [subscriptionConnected, setSubscriptionConnected] = useState(false);
   const [channelDetails, setChannelDetails] = useState(null);
   const [channelDetailsLoading, setChannelDetailsLoading] = useState(false);
-  const [channelDetailsError, setChannelDetailsError] = useState("");
+  const [channelAccessError, setChannelAccessError] = useState("");
   const [mutingChannel, setMutingChannel] = useState(false);
   const [muteChannelError, setMuteChannelError] = useState("");
   const [channelMembers, setChannelMembers] = useState([]);
@@ -142,6 +301,8 @@ export default function Messages() {
   const [sendMessageError, setSendMessageError] = useState("");
   const [deletingMessageId, setDeletingMessageId] = useState(null);
   const [deleteMessageError, setDeleteMessageError] = useState("");
+  const [openMessageMenuId, setOpenMessageMenuId] = useState(null);
+  const [deleteMessageTarget, setDeleteMessageTarget] = useState(null);
   const [editingMessageId, setEditingMessageId] = useState(null);
   const [editMessageDraft, setEditMessageDraft] = useState("");
   const [savingMessage, setSavingMessage] = useState(false);
@@ -151,11 +312,10 @@ export default function Messages() {
   const [reactingMessageId, setReactingMessageId] = useState(null);
   const [messageReactionError, setMessageReactionError] = useState("");
   const [channels, setChannels] = useState({ dm: [], party: [], quest: [] });
-  const [channelsLoading, setChannelsLoading] = useState(true);
-  const [channelsError, setChannelsError] = useState("");
-  const [recipientId, setRecipientId] = useState("");
-  const [creatingChannel, setCreatingChannel] = useState(false);
-  const [createChannelError, setCreateChannelError] = useState("");
+  const [dmProfiles, setDmProfiles] = useState({});
+  const [dmMessagesByChannel, setDmMessagesByChannel] = useState({});
+  const [questMessagesByChannel, setQuestMessagesByChannel] = useState({});
+  const [partyMessagesByChannel, setPartyMessagesByChannel] = useState({});
   const [uploadingFile, setUploadingFile] = useState(false);
   const [fileUploadError, setFileUploadError] = useState("");
   const [uploadedFile, setUploadedFile] = useState(null);
@@ -163,12 +323,21 @@ export default function Messages() {
   const selectedQuestIdRef = useRef(selectedQuestId);
 
   useEffect(() => {
-    selectedQuestIdRef.current = selectedQuestId;
-  }, [selectedQuestId]);
+    selectedQuestIdRef.current = selectedDmChannel?.id || selectedPartyChannel?.id || selectedQuestId;
+  }, [selectedDmChannel, selectedPartyChannel, selectedQuestId]);
+
+  useEffect(() => {
+    if (!openMessageMenuId) return undefined;
+    const closeMenu = (event) => {
+      if (!event.target.closest(".communication-message-menu")) {
+        setOpenMessageMenuId(null);
+      }
+    };
+    document.addEventListener("pointerdown", closeMenu);
+    return () => document.removeEventListener("pointerdown", closeMenu);
+  }, [openMessageMenuId]);
 
   const fetchChannels = useCallback(async () => {
-    setChannelsLoading(true);
-    setChannelsError("");
     try {
       const response = await communicationApi.getChannels();
       if (
@@ -179,93 +348,242 @@ export default function Messages() {
       ) {
         throw new Error("The communication channels API returned an invalid response.");
       }
+
+      const currentUserId = getAuthenticatedUserId(user, token);
+      const dmProfilesByChannel = {};
+      const dmChannels = await Promise.all(response.dm.map(async (channel) => {
+        if (!channel?.id) return channel;
+        try {
+          const memberResponse = await communicationApi.getChannelMembers(channel.id);
+          const members = Array.isArray(memberResponse)
+            ? memberResponse
+            : memberResponse?.members;
+          const profiles = (Array.isArray(members) ? members : [])
+            .map(getMemberProfile)
+            .filter((profile) => profile.name);
+          const profile = profiles.find((item) => !currentUserId || item.id !== String(currentUserId))
+            || profiles[0]
+            || null;
+          dmProfilesByChannel[String(channel.id)] = profile;
+          return profile ? { ...channel, profile } : channel;
+        } catch (requestError) {
+          console.error(`Error loading DM profile for channel ${channel.id}:`, requestError);
+          return channel;
+        }
+      }));
+
+      setDmProfiles(dmProfilesByChannel);
       setChannels({
-        dm: response.dm,
+        dm: dmChannels,
         party: response.party,
         quest: response.quest,
       });
     } catch (requestError) {
       console.error("Error fetching communication channels:", requestError);
-      setChannelsError(requestError?.message || "Unable to load communication channels.");
-      setChannels({ dm: [], party: [], quest: [] });
-    } finally {
-      setChannelsLoading(false);
+      setChannels((currentChannels) => ({
+        dm: currentChannels.dm,
+        party: currentChannels.party,
+        quest: currentChannels.quest,
+      }));
     }
-  }, []);
+  }, [token, user]);
 
   useEffect(() => {
     fetchChannels();
+    return undefined;
   }, [fetchChannels]);
 
-  const createDirectMessageChannel = async (event) => {
-    event.preventDefault();
-    const cleanRecipientId = recipientId.trim();
-    if (!cleanRecipientId) {
-      setCreateChannelError("Enter a recipient user ID.");
-      return;
-    }
+  useEffect(() => {
+    if (!selectedDmChannel?.id) return undefined;
 
-    setCreatingChannel(true);
-    setCreateChannelError("");
-    try {
-      await communicationApi.createDirectMessageChannel(cleanRecipientId);
-      setRecipientId("");
-      await fetchChannels();
-    } catch (requestError) {
-      console.error("Error creating a direct message channel:", requestError);
-      setCreateChannelError(requestError?.message || "Unable to create the direct message channel.");
-    } finally {
-      setCreatingChannel(false);
-    }
-  };
+    let active = true;
+    const cachedMessages = dmMessagesByChannel[String(selectedDmChannel.id)] || [];
+    setChannelDetails(selectedDmChannel);
+    setChannelAccessError("");
+    setChannelMessagesLoading(cachedMessages.length === 0);
+    setChannelMessagesError("");
+    setChannelMessages(cachedMessages);
+
+    Promise.allSettled([
+      communicationApi.getChannelDetails(selectedDmChannel.id),
+      fetchAllChannelMessages(selectedDmChannel.id),
+      communicationApi.getPinnedChannelMessages(selectedDmChannel.id),
+      communicationApi.getChannelMembers(selectedDmChannel.id),
+    ]).then((results) => {
+      if (!active) return;
+
+      const [detailsResult, messagesResult, pinnedResult, membersResult] = results;
+      if (detailsResult.status === "fulfilled") {
+        setChannelDetails(detailsResult.value?.channel || detailsResult.value || selectedDmChannel);
+      }
+      if (messagesResult.status === "fulfilled") {
+        const messages = Array.isArray(messagesResult.value)
+          ? messagesResult.value
+          : [];
+        if (messages.length > 0) {
+          setChannelMessages((currentMessages) => {
+            const messagesById = new Map(
+              currentMessages.filter((message) => message?.id).map((message) => [message.id, message])
+            );
+            messages.forEach((message) => {
+              if (message?.id) messagesById.set(message.id, message);
+            });
+            const mergedMessages = [
+              ...messagesById.values(),
+              ...messages.filter((message) => !message?.id),
+            ];
+            const sortedMessages = sortMessagesByCreatedAt(mergedMessages);
+            setDmMessagesByChannel((current) => ({
+              ...current,
+              [String(selectedDmChannel.id)]: sortedMessages,
+            }));
+            return sortedMessages;
+          });
+        }
+      } else {
+        setChannelMessagesError("Unable to load direct messages.");
+      }
+      if (pinnedResult.status === "fulfilled") {
+        setPinnedMessages(Array.isArray(pinnedResult.value?.messages) ? pinnedResult.value.messages : []);
+      }
+      if (membersResult.status === "fulfilled") {
+        const members = Array.isArray(membersResult.value)
+          ? membersResult.value
+          : membersResult.value?.members;
+        setChannelMembers(Array.isArray(members) ? members : []);
+      }
+    }).finally(() => {
+      if (active) setChannelMessagesLoading(false);
+    });
+
+    return () => {
+      active = false;
+    };
+  }, [selectedDmChannel]);
+
+  useEffect(() => {
+    if (!selectedPartyChannel?.id) return undefined;
+
+    let active = true;
+    const channelId = selectedPartyChannel.id;
+    const cachedMessages = partyMessagesByChannel[String(channelId)] || [];
+    setChannelDetails(selectedPartyChannel);
+    setChannelAccessError("");
+    setChannelMessagesLoading(cachedMessages.length === 0);
+    setChannelMessagesError("");
+    setChannelMessages(cachedMessages);
+
+    Promise.allSettled([
+      communicationApi.getChannelDetails(channelId),
+      fetchAllChannelMessages(channelId),
+      communicationApi.getPinnedChannelMessages(channelId),
+      communicationApi.getChannelMembers(channelId),
+    ]).then((results) => {
+      if (!active) return;
+      const [detailsResult, messagesResult, pinnedResult, membersResult] = results;
+      if (detailsResult.status === "fulfilled") {
+        setChannelDetails(detailsResult.value?.channel || detailsResult.value || selectedPartyChannel);
+      }
+      if (messagesResult.status === "fulfilled" && Array.isArray(messagesResult.value)) {
+        setChannelMessages((currentMessages) => {
+          const messagesById = new Map(
+            currentMessages.filter((message) => message?.id).map((message) => [message.id, message])
+          );
+          messagesResult.value.forEach((message) => {
+            if (message?.id) messagesById.set(message.id, message);
+          });
+          const sortedMessages = sortMessagesByCreatedAt([...messagesById.values()]);
+          setPartyMessagesByChannel((current) => ({
+            ...current,
+            [String(channelId)]: sortedMessages,
+          }));
+          return sortedMessages;
+        });
+      }
+      if (pinnedResult.status === "fulfilled") {
+        setPinnedMessages(Array.isArray(pinnedResult.value?.messages) ? pinnedResult.value.messages : []);
+      }
+      if (membersResult.status === "fulfilled") {
+        const members = Array.isArray(membersResult.value)
+          ? membersResult.value
+          : membersResult.value?.members;
+        setChannelMembers(Array.isArray(members) ? members : []);
+      }
+    }).finally(() => {
+      if (active) setChannelMessagesLoading(false);
+    });
+
+    return () => {
+      active = false;
+    };
+  }, [selectedPartyChannel]);
 
   const fetchQuests = useCallback(async () => {
     setLoading(true);
     setError("");
 
     try {
-      const response = await taskManagementApi.getMyWork();
-      if (!Array.isArray(response?.quests)) {
+      const response = isClient
+        ? await taskManagementApi.getClientActiveQuests()
+        : await taskManagementApi.getMyWork();
+      const questList = Array.isArray(response)
+        ? response
+        : response?.quests || response?.active_quests;
+      if (!Array.isArray(questList)) {
         throw new Error("The active quests API returned an invalid response.");
       }
 
-      const activeQuests = await Promise.all(response.quests.map(async (quest) => {
+      const loggedInUserId = getAuthenticatedUserId(user, token);
+      const assignedQuestList = isClient
+        ? questList
+        : questList.filter((quest) => isQuestAssignedToUser(quest, loggedInUserId));
+
+      const activeQuests = await Promise.all(assignedQuestList.map(async (quest) => {
         const questId = getQuestId(quest);
         if (!questId) {
           throw new Error(`The active quest "${quest.title || "Untitled"}" is missing its quest ID.`);
         }
 
-        const milestoneResponse = await taskManagementApi.getQuestMilestones(questId);
-        if (!Array.isArray(milestoneResponse?.milestones)) {
+        const milestoneResponse = isClient
+          ? await taskManagementApi.getClientQuestMilestones(questId)
+          : await taskManagementApi.getQuestMilestones(questId);
+        const milestones = Array.isArray(milestoneResponse)
+          ? milestoneResponse
+          : milestoneResponse?.milestones;
+        if (!Array.isArray(milestones)) {
           throw new Error(`Milestones for quest "${quest.title || questId}" could not be loaded.`);
         }
 
         return {
           ...quest,
           id: questId,
-          milestones: milestoneResponse.milestones,
-          milestone_count: quest.milestone_count ?? milestoneResponse.milestones.length,
+          milestones,
+          milestone_count: quest.milestone_count ?? milestones.length,
         };
       }));
 
       setQuests(activeQuests);
       setSelectedQuestId((current) =>
-        activeQuests.some((quest) => String(getQuestId(quest)) === String(current))
+        selectedDmChannel
+          ? null
+          : activeQuests.some((quest) => String(getQuestId(quest)) === String(current))
           ? current
           : getQuestId(activeQuests[0]) || null,
       );
     } catch (requestError) {
-      console.error("Error fetching active quests for communication:", requestError);
+      console.error(`Error fetching ${isClient ? "client" : "individual"} active quests for communication:`, requestError);
       setError(requestError?.message || "Unable to load quests. Please try again.");
       setQuests([]);
       setSelectedQuestId(null);
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [isClient, selectedDmChannel, token, user]);
 
   useEffect(() => {
     fetchQuests();
+    const intervalId = window.setInterval(fetchQuests, 30000);
+    return () => window.clearInterval(intervalId);
   }, [fetchQuests]);
 
   useEffect(() => {
@@ -307,7 +625,7 @@ export default function Messages() {
   }, [search]);
 
   useEffect(() => {
-    if (!selectedQuestId) {
+    if (!selectedQuestId || selectedDmChannel) {
       setQuestDetails(null);
       setDetailsError("");
       setDetailsLoading(false);
@@ -339,51 +657,63 @@ export default function Messages() {
     return () => {
       active = false;
     };
-  }, [selectedQuestId]);
+  }, [selectedDmChannel, selectedQuestId]);
 
   useEffect(() => {
-    if (!selectedQuestId) {
+    if (!selectedQuestId || selectedDmChannel) {
       setChannelDetails(null);
-      setChannelDetailsError("");
       setChannelDetailsLoading(false);
+      setChannelAccessError("");
       return undefined;
     }
 
     const listedChannel = channels.quest.find(
-      (channel) => String(channel.quest_id) === String(selectedQuestId)
-        || String(channel.id) === `quest-${selectedQuestId}`
+      (channel) => String(channel?.quest_id) === String(selectedQuestId)
+        || String(channel?.id) === `quest-${selectedQuestId}`
     );
-    const channelId = listedChannel?.id || `quest-${selectedQuestId}`;
+    const channelCandidates = [
+      listedChannel?.id,
+      listedChannel?.channel_id,
+      listedChannel?.name,
+      `quest-${selectedQuestId}`,
+    ].filter((channelId, index, all) =>
+      channelId && all.findIndex((candidate) => String(candidate) === String(channelId)) === index
+    );
     let active = true;
     setChannelDetails(null);
     setChannelDetailsLoading(true);
-    setChannelDetailsError("");
 
-    communicationApi.getChannelDetails(channelId)
-      .then((response) => {
-        if (!active) return;
+    Promise.allSettled(
+      channelCandidates.map((channelId) => communicationApi.getChannelDetails(channelId))
+    ).then((results) => {
+      if (!active) return;
+      const fulfilled = results.find((result) => result.status === "fulfilled");
+      if (!fulfilled) {
+        console.error("Error fetching quest channel details:", results);
+        setChannelAccessError("This quest channel has not been created or your account has not been added as a member.");
+        return;
+      }
+      const response = fulfilled.value;
         const details = response?.channel || response;
         if (!details || typeof details !== "object") {
           throw new Error("The communication channel details API returned an invalid response.");
         }
         setChannelDetails(details);
-      })
-      .catch((requestError) => {
-        if (!active) return;
-        console.error("Error fetching quest channel details:", requestError);
-        setChannelDetailsError(requestError?.message || "Unable to load quest channel details.");
-      })
-      .finally(() => {
-        if (active) setChannelDetailsLoading(false);
-      });
+        setChannelAccessError("");
+    }).catch((requestError) => {
+      if (!active) return;
+      console.error("Error fetching quest channel details:", requestError);
+    }).finally(() => {
+      if (active) setChannelDetailsLoading(false);
+    });
 
     return () => {
       active = false;
     };
-  }, [channels.quest, selectedQuestId]);
+  }, [channels.quest, selectedDmChannel, selectedQuestId]);
 
   useEffect(() => {
-    if (!selectedQuestId) {
+    if (!selectedQuestId || selectedDmChannel) {
       setChannelMembers([]);
       setChannelMembersError("");
       setChannelMembersLoading(false);
@@ -419,10 +749,10 @@ export default function Messages() {
     return () => {
       active = false;
     };
-  }, [channelDetails?.id, selectedQuestId]);
+  }, [channelDetails?.id, selectedDmChannel, selectedQuestId]);
 
   useEffect(() => {
-    if (!selectedQuestId) {
+    if (!selectedQuestId || selectedDmChannel) {
       setPinnedMessages([]);
       setPinnedMessagesError("");
       setPinnedMessagesLoading(false);
@@ -459,9 +789,13 @@ export default function Messages() {
     return () => {
       active = false;
     };
-  }, [channelDetails?.id, channels.quest, selectedQuestId]);
+  }, [channelDetails?.id, channels.quest, selectedDmChannel, selectedQuestId]);
 
   useEffect(() => {
+    if (selectedDmChannel || selectedPartyChannel) {
+      return undefined;
+    }
+
     if (!selectedQuestId) {
       setChannelMessages([]);
       setChannelMessagesError("");
@@ -471,27 +805,29 @@ export default function Messages() {
       return undefined;
     }
 
-    const listedChannel = channels.quest.find(
-      (channel) => String(channel.quest_id) === String(selectedQuestId)
-        || String(channel.id) === `quest-${selectedQuestId}`
-    );
-    const channelId = channelDetails?.id || listedChannel?.id || `quest-${selectedQuestId}`;
+    const channelId = getQuestChannelId(channels.quest, selectedQuestId, channelDetails?.id);
     let active = true;
-    setChannelMessages([]);
-    setChannelMessagesLoading(true);
+    const cachedMessages = questMessagesByChannel[String(channelId)] || [];
+    setChannelMessages(cachedMessages);
+    setChannelMessagesLoading(cachedMessages.length === 0);
     setChannelMessagesError("");
-    setHasMoreMessages(false);
-    setNextMessagesCursor(null);
-
-    communicationApi.getChannelMessages(channelId)
-      .then((response) => {
+    fetchAllChannelMessages(channelId)
+      .then((messages) => {
         if (!active) return;
-        if (!Array.isArray(response?.messages)) {
-          throw new Error("The communication channel messages API returned an invalid response.");
-        }
-        setChannelMessages(sortMessagesByCreatedAt(response.messages));
-        setHasMoreMessages(Boolean(response.has_more));
-        setNextMessagesCursor(response.next_cursor || null);
+        setChannelMessages((currentMessages) => {
+          const messagesById = new Map(
+            currentMessages.filter((message) => message?.id).map((message) => [message.id, message])
+          );
+          messages.forEach((message) => {
+            if (message?.id) messagesById.set(message.id, message);
+          });
+          const sortedMessages = sortMessagesByCreatedAt([...messagesById.values()]);
+          setQuestMessagesByChannel((current) => ({
+            ...current,
+            [String(channelId)]: sortedMessages,
+          }));
+          return sortedMessages;
+        });
       })
       .catch((requestError) => {
         if (!active) return;
@@ -505,7 +841,7 @@ export default function Messages() {
     return () => {
       active = false;
     };
-  }, [channelDetails?.id, channels.quest, selectedQuestId]);
+  }, [channelDetails?.id, channels.quest, selectedDmChannel, selectedPartyChannel, selectedQuestId]);
 
   const loadOlderMessages = async () => {
     if (!selectedQuestId || !nextMessagesCursor || loadingOlderMessages) return;
@@ -549,31 +885,63 @@ export default function Messages() {
   const sendChannelMessage = async (event) => {
     event.preventDefault();
     const contentText = messageDraft.trim();
-    if (!selectedQuestId || !contentText || sendingMessage) return;
+    if ((!selectedQuestId && !selectedDmChannel?.id && !selectedPartyChannel?.id) || !contentText || sendingMessage) return;
 
-    const questId = String(selectedQuestId);
-    const listedChannel = channels.quest.find(
-      (channel) => String(channel.quest_id) === questId
-        || String(channel.id) === `quest-${questId}`
+    const channelKey = String(selectedDmChannel?.id || selectedPartyChannel?.id || selectedQuestId);
+    const listedChannel = selectedDmChannel
+      ? selectedDmChannel
+      : selectedPartyChannel
+        ? selectedPartyChannel
+        : channels.quest.find((channel) =>
+          String(channel?.quest_id) === channelKey
+          || String(channel?.id) === `quest-${channelKey}`
+        );
+    const channelId = channelDetails?.id || listedChannel?.id;
+    if (!channelId) {
+      setSendMessageError("This channel is unavailable or your account has not been added as a member.");
+      return;
+    }
+    const channelCandidates = [
+      channelDetails?.id,
+      listedChannel?.id,
+      listedChannel?.channel_id,
+      listedChannel?.name,
+    ].filter((channelId, index, all) =>
+      channelId && all.findIndex((candidate) => String(candidate) === String(channelId)) === index
     );
-    const channelId = channelDetails?.id || listedChannel?.id || `quest-${questId}`;
     setSendingMessage(true);
     setSendMessageError("");
     try {
-      const response = await communicationApi.sendChannelMessage(channelId, {
-        content_text: contentText,
-        message_type: "text",
-      });
+      let response = null;
+      let lastError = null;
+      for (const channelId of channelCandidates) {
+        try {
+          response = await communicationApi.sendChannelMessage(channelId, {
+            content_text: contentText,
+            message_type: "text",
+          });
+          if (response?.id) break;
+        } catch (requestError) {
+          lastError = requestError;
+        }
+      }
       if (!response || typeof response !== "object" || !response.id) {
-        throw new Error("The communication send-message API returned an invalid response.");
+        throw lastError || new Error("The communication send-message API returned an invalid response.");
       }
 
-      if (String(selectedQuestIdRef.current) === questId) {
+      if (String(selectedQuestIdRef.current) === channelKey) {
         setChannelMessages((currentMessages) => {
           const nextMessages = currentMessages.some((message) => message?.id === response.id)
             ? currentMessages
             : [...currentMessages, response];
-          return sortMessagesByCreatedAt(nextMessages);
+          const sortedMessages = sortMessagesByCreatedAt(nextMessages);
+          if (selectedDmChannel?.id) {
+            setDmMessagesByChannel((current) => ({
+              ...current,
+              [String(selectedDmChannel.id)]: sortedMessages,
+            }));
+          }
+          return sortedMessages;
         });
         setMessageDraft("");
       }
@@ -586,14 +954,16 @@ export default function Messages() {
   };
 
   const deleteChannelMessage = async (messageId) => {
-    if (!selectedQuestId || !messageId || deletingMessageId) return;
+    if ((!selectedQuestId && !selectedDmChannel?.id) || !messageId || deletingMessageId) return;
 
-    const questId = String(selectedQuestId);
-    const listedChannel = channels.quest.find(
-      (channel) => String(channel.quest_id) === questId
-        || String(channel.id) === `quest-${questId}`
-    );
-    const channelId = channelDetails?.id || listedChannel?.id || `quest-${questId}`;
+    const channelKey = String(selectedDmChannel?.id || selectedQuestId);
+    const listedChannel = selectedDmChannel
+      ? selectedDmChannel
+      : channels.quest.find(
+          (channel) => String(channel.quest_id) === channelKey
+            || String(channel.id) === `quest-${channelKey}`
+        );
+    const channelId = channelDetails?.id || listedChannel?.id || channelKey;
     setDeletingMessageId(messageId);
     setDeleteMessageError("");
     try {
@@ -602,14 +972,21 @@ export default function Messages() {
         throw new Error("The communication delete-message API returned an invalid response.");
       }
 
-      if (String(selectedQuestIdRef.current) === questId) {
-        setChannelMessages((currentMessages) =>
-          currentMessages.map((message) =>
+      if (String(selectedQuestIdRef.current) === channelKey) {
+        setChannelMessages((currentMessages) => {
+          const nextMessages = currentMessages.map((message) =>
             message.id === messageId
               ? { ...message, deleted: true, content_text: "" }
               : message
-          )
-        );
+          );
+          if (selectedDmChannel?.id) {
+            setDmMessagesByChannel((current) => ({
+              ...current,
+              [String(selectedDmChannel.id)]: nextMessages,
+            }));
+          }
+          return nextMessages;
+        });
         setPinnedMessages((currentMessages) =>
           currentMessages.filter((message) => message.id !== messageId)
         );
@@ -637,14 +1014,16 @@ export default function Messages() {
   const saveEditedMessage = async (event, messageId) => {
     event.preventDefault();
     const contentText = editMessageDraft.trim();
-    if (!selectedQuestId || !contentText || savingMessage) return;
+    if ((!selectedQuestId && !selectedDmChannel?.id) || !contentText || savingMessage) return;
 
-    const questId = String(selectedQuestId);
-    const listedChannel = channels.quest.find(
-      (channel) => String(channel.quest_id) === questId
-        || String(channel.id) === `quest-${questId}`
-    );
-    const channelId = channelDetails?.id || listedChannel?.id || `quest-${questId}`;
+    const channelKey = String(selectedDmChannel?.id || selectedQuestId);
+    const listedChannel = selectedDmChannel
+      ? selectedDmChannel
+      : channels.quest.find(
+          (channel) => String(channel.quest_id) === channelKey
+            || String(channel.id) === `quest-${channelKey}`
+        );
+    const channelId = channelDetails?.id || listedChannel?.id || channelKey;
     setSavingMessage(true);
     setEditMessageError("");
     try {
@@ -656,7 +1035,7 @@ export default function Messages() {
         throw new Error("The communication update-message API returned an invalid response.");
       }
 
-      if (String(selectedQuestIdRef.current) === questId) {
+      if (String(selectedQuestIdRef.current) === channelKey) {
         setChannelMessages((currentMessages) =>
           currentMessages.map((message) =>
             message.id === messageId ? updatedMessage : message
@@ -678,14 +1057,16 @@ export default function Messages() {
   };
 
   const setChannelMessagePinned = async (messageId, isPinned) => {
-    if (!selectedQuestId || !messageId || pinningMessageId) return;
+    if ((!selectedQuestId && !selectedDmChannel?.id) || !messageId || pinningMessageId) return;
 
-    const questId = String(selectedQuestId);
-    const listedChannel = channels.quest.find(
-      (channel) => String(channel.quest_id) === questId
-        || String(channel.id) === `quest-${questId}`
-    );
-    const channelId = channelDetails?.id || listedChannel?.id || `quest-${questId}`;
+    const channelKey = String(selectedDmChannel?.id || selectedQuestId);
+    const listedChannel = selectedDmChannel
+      ? selectedDmChannel
+      : channels.quest.find(
+          (channel) => String(channel.quest_id) === channelKey
+            || String(channel.id) === `quest-${channelKey}`
+        );
+    const channelId = channelDetails?.id || listedChannel?.id || channelKey;
     setPinningMessageId(messageId);
     setPinMessageError("");
     try {
@@ -696,7 +1077,7 @@ export default function Messages() {
         throw new Error("The communication pin status API returned an invalid response.");
       }
 
-      if (String(selectedQuestIdRef.current) === questId) {
+      if (String(selectedQuestIdRef.current) === channelKey) {
         setChannelMessages((currentMessages) =>
           currentMessages.map((message) =>
             message.id === messageId ? { ...message, is_pinned: isPinned } : message
@@ -725,14 +1106,16 @@ export default function Messages() {
   };
 
   const reactToChannelMessage = async (messageId, emoji) => {
-    if (!selectedQuestId || !messageId || reactingMessageId) return;
+    if ((!selectedQuestId && !selectedDmChannel?.id) || !messageId || reactingMessageId) return;
 
-    const questId = String(selectedQuestId);
-    const listedChannel = channels.quest.find(
-      (channel) => String(channel.quest_id) === questId
-        || String(channel.id) === `quest-${questId}`
-    );
-    const channelId = channelDetails?.id || listedChannel?.id || `quest-${questId}`;
+    const channelKey = String(selectedDmChannel?.id || selectedQuestId);
+    const listedChannel = selectedDmChannel
+      ? selectedDmChannel
+      : channels.quest.find(
+          (channel) => String(channel.quest_id) === channelKey
+            || String(channel.id) === `quest-${channelKey}`
+        );
+    const channelId = channelDetails?.id || listedChannel?.id || channelKey;
     setReactingMessageId(messageId);
     setMessageReactionError("");
     try {
@@ -741,7 +1124,7 @@ export default function Messages() {
         throw new Error("The communication add-reaction API returned an invalid response.");
       }
 
-      if (String(selectedQuestIdRef.current) === questId) {
+      if (String(selectedQuestIdRef.current) === channelKey) {
         setChannelMessages((currentMessages) =>
           currentMessages.map((message) => {
             if (message.id !== messageId) return message;
@@ -782,14 +1165,16 @@ export default function Messages() {
   };
 
   const removeChannelMessageReaction = async (messageId, reactionId) => {
-    if (!selectedQuestId || !messageId || !reactionId || reactingMessageId) return;
+    if ((!selectedQuestId && !selectedDmChannel?.id) || !messageId || !reactionId || reactingMessageId) return;
 
-    const questId = String(selectedQuestId);
-    const listedChannel = channels.quest.find(
-      (channel) => String(channel.quest_id) === questId
-        || String(channel.id) === `quest-${questId}`
-    );
-    const channelId = channelDetails?.id || listedChannel?.id || `quest-${questId}`;
+    const channelKey = String(selectedDmChannel?.id || selectedQuestId);
+    const listedChannel = selectedDmChannel
+      ? selectedDmChannel
+      : channels.quest.find(
+          (channel) => String(channel.quest_id) === channelKey
+            || String(channel.id) === `quest-${channelKey}`
+        );
+    const channelId = channelDetails?.id || listedChannel?.id || channelKey;
     setReactingMessageId(messageId);
     setMessageReactionError("");
     try {
@@ -798,7 +1183,7 @@ export default function Messages() {
         throw new Error("The communication remove-reaction API returned an invalid response.");
       }
 
-      if (String(selectedQuestIdRef.current) === questId) {
+      if (String(selectedQuestIdRef.current) === channelKey) {
         setChannelMessages((currentMessages) =>
           currentMessages.map((message) => {
             if (message.id !== messageId) return message;
@@ -825,7 +1210,7 @@ export default function Messages() {
   };
 
   const toggleChannelMute = async () => {
-    if (!selectedQuestId || !channelDetails?.id || mutingChannel) return;
+    if ((!selectedQuestId && !selectedDmChannel?.id) || !channelDetails?.id || mutingChannel) return;
     const muted = channelDetails.is_muted !== true;
 
     setMutingChannel(true);
@@ -858,13 +1243,13 @@ export default function Messages() {
     setPinMessageError("");
     setMessageReactionError("");
     setMuteChannelError("");
-  }, [selectedQuestId]);
+  }, [selectedDmChannel, selectedQuestId]);
 
   const uploadChannelFile = async (event) => {
     const file = event.target.files?.[0];
-    if (!file || !selectedQuestId) return;
+    if (!file || (!selectedQuestId && !selectedDmChannel?.id)) return;
 
-    const channelId = channelDetails?.id || `quest-${selectedQuestId}`;
+    const channelId = channelDetails?.id || selectedDmChannel?.id || `quest-${selectedQuestId}`;
     setUploadingFile(true);
     setFileUploadError("");
     try {
@@ -873,7 +1258,7 @@ export default function Messages() {
         throw new Error("The communication file upload API returned an invalid response.");
       }
       setUploadedFile({
-        questId: String(selectedQuestId),
+        questId: String(selectedDmChannel?.id || selectedQuestId),
         response,
       });
       setChannelMessages((currentMessages) => {
@@ -893,33 +1278,20 @@ export default function Messages() {
   };
 
   useEffect(() => {
-    if (!selectedQuestId) {
-      setSubscriptionError("");
-      setSubscriptionLoading(false);
-      setSubscriptionConnected(false);
+    if (!selectedQuestId || selectedDmChannel) {
       return undefined;
     }
 
     const userId = getAuthenticatedUserId(user, token);
     if (!userId) {
-      setSubscriptionError("Unable to identify the signed-in user for the quest channel.");
-      setSubscriptionLoading(false);
-      setSubscriptionConnected(false);
       return undefined;
     }
 
     const questId = String(selectedQuestId);
-    const listedChannel = channels.quest.find(
-      (channel) => String(channel.quest_id) === questId
-        || String(channel.id) === `quest-${questId}`
-    );
-    const channelName = channelDetails?.id || listedChannel?.id || `quest-${questId}`;
+    const channelName = getQuestChannelId(channels.quest, questId, channelDetails?.id);
     let active = true;
     let centrifugeClient = null;
     let channelSubscription = null;
-    setSubscriptionLoading(true);
-    setSubscriptionError("");
-    setSubscriptionConnected(false);
 
     const connectToChannel = async () => {
       const [, tokenResponse] = await Promise.all([
@@ -975,31 +1347,17 @@ export default function Messages() {
       });
       channelSubscription.on("subscribed", () => {
         if (!active) return;
-        setSubscriptionLoading(false);
-        setSubscriptionConnected(true);
-        setSubscriptionError("");
       });
       channelSubscription.on("subscribing", () => {
         if (!active) return;
-        setSubscriptionLoading(true);
-        setSubscriptionConnected(false);
       });
       channelSubscription.on("error", (context) => {
         if (!active) return;
-        const message = context?.error?.message || "Unable to subscribe to this quest channel.";
         console.error("Quest channel subscription error:", context?.error || context);
-        setSubscriptionError(message);
-        setSubscriptionLoading(false);
       });
       centrifugeClient.on("disconnected", (context) => {
         if (!active) return;
-        setSubscriptionConnected(false);
-        setSubscriptionLoading(false);
-        setSubscriptionError(
-          context?.reason
-            ? `Live connection disconnected: ${context.reason}`
-            : "Live connection disconnected."
-        );
+        console.warn("Quest channel live connection disconnected:", context?.reason || "Disconnected");
       });
       centrifugeClient.on("error", (context) => {
         console.error("Centrifugo client error:", context?.error || context);
@@ -1011,8 +1369,6 @@ export default function Messages() {
     connectToChannel().catch((requestError) => {
       if (!active) return;
       console.error("Error connecting to the quest communication channel:", requestError);
-      setSubscriptionError(requestError?.message || "Unable to connect to this quest channel.");
-      setSubscriptionLoading(false);
     });
 
     return () => {
@@ -1022,35 +1378,74 @@ export default function Messages() {
       centrifugeClient?.disconnect();
       centrifugeClient?.removeAllListeners();
     };
-  }, [channelDetails?.id, channels.quest, selectedQuestId, token, user]);
+  }, [channelDetails?.id, channels.quest, selectedDmChannel, selectedQuestId, token, user]);
 
   const filteredQuests = useMemo(() => {
     const query = search.trim().toLowerCase();
     if (!query) return quests;
     return quests.filter((quest) =>
-      [quest.title, quest.client_name, quest.category, ...(Array.isArray(quest.skills) ? quest.skills : [])]
+      [quest.title, getCounterpartyName(quest, role), quest.category, ...(Array.isArray(quest.skills) ? quest.skills : [])]
         .filter(Boolean)
         .some((value) => getDisplayText(value).toLowerCase().includes(query))
     );
-  }, [quests, search]);
+  }, [quests, search, role]);
 
   const listedQuest = quests.find(
     (quest) => String(getQuestId(quest)) === String(selectedQuestId)
-  ) || filteredQuests[0] || null;
-  const selectedQuest = listedQuest && questDetails?.id === String(selectedQuestId)
+  ) || (!selectedDmChannel ? filteredQuests[0] : null);
+  const selectedQuest = selectedDmChannel
+    ? {
+        id: selectedDmChannel.id,
+        title: getDisplayText(
+          selectedDmChannel.profile?.name ||
+            dmProfiles[String(selectedDmChannel.id)]?.name ||
+            selectedDmChannel.name,
+          "Direct message"
+        ).replace(/^DM:\s*/i, ""),
+        client_name: getDisplayText(
+          selectedDmChannel.profile?.name ||
+            dmProfiles[String(selectedDmChannel.id)]?.name ||
+            selectedDmChannel.name,
+          "Direct message"
+        ).replace(/^DM:\s*/i, ""),
+      }
+    : selectedPartyChannel
+    ? {
+        id: selectedPartyChannel.id,
+        title: getDisplayText(selectedPartyChannel.name, "Party channel"),
+        client_name: getDisplayText(selectedPartyChannel.name, "Party channel"),
+      }
+    : listedQuest && questDetails?.id === String(selectedQuestId)
     ? { ...listedQuest, ...questDetails.details }
     : listedQuest;
   const selectedQuestTitle = getDisplayText(selectedQuest?.title, "Untitled quest");
-  const selectedClientName = getDisplayText(selectedQuest?.client_name, "Not specified");
+  const selectedCounterpartyName = selectedDmChannel
+    ? getDisplayText(
+        selectedDmChannel.profile?.name ||
+          dmProfiles[String(selectedDmChannel.id)]?.name ||
+          selectedDmChannel.name,
+        "Direct message"
+      ).replace(/^DM:\s*/i, "")
+    : selectedPartyChannel
+    ? getDisplayText(selectedPartyChannel.name, "Party channel")
+    : getCounterpartyName(selectedQuest, role);
   const selectedCategory = getDisplayText(selectedQuest?.category);
   const currentUserId = getAuthenticatedUserId(user, token);
+  const activeQuestChannelId = selectedDmChannel?.id
+    || selectedPartyChannel?.id
+    || channelDetails?.id
+    || channels.quest.find((channel) =>
+      String(channel?.quest_id) === String(selectedQuestId)
+      || String(channel?.id) === `quest-${selectedQuestId}`
+    )?.id
+    || null;
   const selectedSkills = Array.isArray(selectedQuest?.skills)
     ? selectedQuest.skills.map((skill) => getDisplayText(skill)).filter(Boolean)
     : [];
 
   return (
     <DashboardLayout>
-      <div className="communication-app">
+      <div className={`communication-app communication-app--${role}`}>
         <aside className="communication-browser">
           <div className="communication-browser-heading">
             <h1>Communication</h1>
@@ -1128,14 +1523,18 @@ export default function Messages() {
                     className={`communication-quest-row${active ? " is-active" : ""}`}
                     key={questId || quest.title}
                     type="button"
-                    onClick={() => setSelectedQuestId(questId)}
+                    onClick={() => {
+                      setSelectedDmChannel(null);
+                      setSelectedPartyChannel(null);
+                      setSelectedQuestId(questId);
+                    }}
                   >
                     <span className="communication-quest-avatar">
-                      {getDisplayText(quest.client_name || questTitle, "Q").charAt(0).toUpperCase()}
+                      {getDisplayText(getCounterpartyName(quest, role) || questTitle, "Q").charAt(0).toUpperCase()}
                     </span>
                     <span className="communication-quest-copy">
                       <strong>{questTitle}</strong>
-                      <small>{getDisplayText(quest.client_name || quest.category, "Quest channel")}</small>
+                      <small>{getDisplayText(getCounterpartyName(quest, role) || quest.category, "Quest channel")}</small>
                     </span>
                     {quest.status && <span className="communication-quest-status">{getDisplayText(quest.status)}</span>}
                   </button>
@@ -1146,59 +1545,74 @@ export default function Messages() {
           </div>
 
           <div className="communication-channel-section communication-empty-section">
-            <div className="communication-section-heading"><span>Party Channels</span><span className="communication-count">{channels.party.length}</span></div>
-            {channelsLoading && <div className="communication-list-state" role="status">Loading party channels...</div>}
-            {!channelsLoading && channelsError && <p className="communication-inline-error" role="alert">{channelsError}</p>}
-            {!channelsLoading && !channelsError && channels.party.length === 0 && (
+            <div className="communication-section-heading">
+              <span>Party Channels</span>
+              <span className="communication-count">{channels.party.length}</span>
+            </div>
+            {channels.party.length === 0 ? (
               <Cards className="communication-placeholder-card" padding="md" shadow="none">
                 <strong>No party channels yet</strong>
                 <p>Party conversations will appear here when available.</p>
               </Cards>
-            )}
-            {channels.party.map((channel) => (
-              <div className="communication-quest-row" key={channel.id}>
+            ) : channels.party.map((channel) => (
+              <button
+                type="button"
+                className={`communication-quest-row${selectedPartyChannel?.id === channel.id ? " is-active" : ""}`}
+                key={channel.id}
+                onClick={() => {
+                  setSelectedQuestId(null);
+                  setSelectedDmChannel(null);
+                  setSelectedPartyChannel(channel);
+                }}
+              >
                 <span className="communication-quest-avatar">{getDisplayText(channel.name, "P").charAt(0).toUpperCase()}</span>
                 <span className="communication-quest-copy">
                   <strong>{getDisplayText(channel.name, "Party channel")}</strong>
                   <small>{channel.last_message || `${getDisplayText(channel.member_count, "0")} members`}</small>
                 </span>
-              </div>
+              </button>
             ))}
           </div>
-          <div className="communication-channel-section communication-empty-section">
-            <div className="communication-section-heading"><span>Direct Messages</span><span className="communication-count">{channels.dm.length}</span></div>
-            <form className="communication-create-channel" onSubmit={createDirectMessageChannel}>
-              <input
-                type="text"
-                value={recipientId}
-                onChange={(event) => setRecipientId(event.target.value)}
-                placeholder="Recipient user ID"
-                aria-label="Recipient user ID"
-                disabled={creatingChannel}
-              />
-              <button type="submit" disabled={creatingChannel || !recipientId.trim()}>
-                {creatingChannel ? "Creating..." : "New DM"}
-              </button>
-            </form>
-            {createChannelError && <p className="communication-inline-error" role="alert">{createChannelError}</p>}
-            {channelsLoading && <div className="communication-list-state" role="status">Loading direct messages...</div>}
-            {!channelsLoading && channelsError && <p className="communication-inline-error" role="alert">{channelsError}</p>}
-            {!channelsLoading && !channelsError && channels.dm.length === 0 && (
+
+          <div className="communication-channel-section communication-direct-messages">
+            <div className="communication-section-heading">
+              <span>Direct Messages</span>
+              <span className="communication-count">{channels.dm.length}</span>
+            </div>
+            {channels.dm.length === 0 ? (
               <Cards className="communication-placeholder-card" padding="md" shadow="none">
                 <strong>No direct messages yet</strong>
                 <p>Private conversations will appear here when available.</p>
               </Cards>
-            )}
-            {channels.dm.map((channel) => (
-              <div className="communication-quest-row" key={channel.id}>
-                <span className="communication-quest-avatar">{getDisplayText(channel.name, "D").charAt(0).toUpperCase()}</span>
-                <span className="communication-quest-copy">
-                  <strong>{getDisplayText(channel.name, "Direct message")}</strong>
-                  <small>{channel.last_message || `${getDisplayText(channel.member_count, "0")} members`}</small>
-                </span>
-              </div>
+            ) : channels.dm.map((channel) => (
+              (() => {
+                const profile = channel.profile || dmProfiles[String(channel.id)];
+                const profileName = getDisplayText(profile?.name || channel.name, "Direct message")
+                  .replace(/^DM:\s*/i, "");
+                return (
+                  <button
+                    type="button"
+                    className={`communication-quest-row${selectedDmChannel?.id === channel.id ? " is-active" : ""}`}
+                    key={channel.id}
+                    onClick={() => {
+                      setSelectedQuestId(null);
+                      setSelectedPartyChannel(null);
+                      setSelectedDmChannel({ ...channel, profile });
+                    }}
+                  >
+                    <span className="communication-quest-avatar">
+                      {profileName.charAt(0).toUpperCase()}
+                    </span>
+                    <span className="communication-quest-copy">
+                      <strong>{profileName}</strong>
+                      <small>{profile?.role || channel.last_message || "Direct message"}</small>
+                    </span>
+                  </button>
+                );
+              })()
             ))}
           </div>
+
         </aside>
 
         <section className="communication-conversation" aria-label="Quest channel details">
@@ -1206,29 +1620,47 @@ export default function Messages() {
             <>
               <header className="communication-conversation-header">
                 <span className="communication-quest-avatar communication-quest-avatar-large">
-                  {getDisplayText(selectedQuest.client_name || selectedQuestTitle, "Q").charAt(0).toUpperCase()}
+                  {getDisplayText(getCounterpartyName(selectedQuest, role) || selectedQuestTitle, "Q").charAt(0).toUpperCase()}
                 </span>
                 <div className="communication-conversation-title">
                   <div className="communication-title-line">
-                    <h2>{selectedQuestTitle}</h2>
-                    <span className="communication-channel-badge">Quest Channel</span>
+                    <h2>{selectedCounterpartyName}</h2>
+                    <span className="communication-channel-badge">
+                      {selectedDmChannel
+                        ? "Direct message"
+                        : selectedPartyChannel
+                          ? "Party channel"
+                          : (isClient ? "Client conversation" : "Quest conversation")}
+                    </span>
                   </div>
-                  <p>{selectedClientName}{selectedCategory ? ` · ${selectedCategory}` : ""}</p>
+                  <p>
+                    {selectedDmChannel
+                      ? getDisplayText(
+                          selectedDmChannel.profile?.role ||
+                            dmProfiles[String(selectedDmChannel.id)]?.role,
+                          "Private conversation"
+                        )
+                      : selectedPartyChannel
+                        ? "Party conversation"
+                      : `${isClient ? "Freelancer" : "Client"}${selectedCategory ? ` · ${selectedCategory}` : ` · ${selectedQuestTitle}`}`}
+                  </p>
                 </div>
                 <span className="communication-detail-icon" title="Quest details">
                   <Icon name="FileText" size={18} />
                 </span>
               </header>
 
-              <div className="communication-date-divider"><span>Quest details</span></div>
+              <div className="communication-date-divider"><span>Today</span></div>
               <div className="communication-conversation-content">
-                <div className="communication-system-event">
-                  <span className="communication-system-icon"><Icon name="NotebookText" size={16} color="#1d5bc4" /></span>
-                  <div>
-                    <strong>Quest channel preview</strong>
-                    <p>Quest information is loaded from the quests API.</p>
+                {!selectedDmChannel && (
+                  <div className="communication-system-event">
+                    <span className="communication-system-icon"><Icon name="NotebookText" size={16} color="#1d5bc4" /></span>
+                    <div>
+                      <strong>Quest channel created automatically</strong>
+                      <p>This channel is available to the assigned individual and client.</p>
+                    </div>
                   </div>
-                </div>
+                )}
 
                 {detailsLoading && (
                   <p className="communication-detail-status" role="status">Loading full quest details...</p>
@@ -1247,7 +1679,7 @@ export default function Messages() {
                     </p>
                   )}
                   <div className="communication-detail-grid">
-                    <div><span>Client</span><strong>{selectedClientName}</strong></div>
+                    <div><span>{isClient ? "Freelancer" : "Client"}</span><strong>{selectedCounterpartyName}</strong></div>
                     <div><span>Budget</span><strong>{formatBudget(selectedQuest)}</strong></div>
                     <div><span>Duration</span><strong>{formatDuration(selectedQuest)}</strong></div>
                     <div><span>Milestones</span><strong>{getDisplayText(selectedQuest.milestone_count, "Not specified")}</strong></div>
@@ -1390,8 +1822,15 @@ export default function Messages() {
                           );
                       const isOwnMessage = currentUserId
                         && String(message.from_user_id) === String(currentUserId);
+                      const attachment = getMessageAttachment(message);
                       return (
-                        <article className="communication-message" key={message.id || `${message.created_at}-${index}`}>
+                        <article
+                          className={`communication-message${isOwnMessage ? " is-own" : ""}${message.deleted ? " is-deleted" : ""}${message.is_pinned ? " is-pinned" : ""}`}
+                          key={message.id || `${message.created_at}-${index}`}
+                        >
+                          <span className="communication-message-avatar" aria-hidden="true">
+                            {sender.charAt(0).toUpperCase()}
+                          </span>
                           <div className="communication-message-meta">
                             <strong>{sender}</strong>
                             {formatMessageTimestamp(message.created_at) && (
@@ -1399,43 +1838,67 @@ export default function Messages() {
                                 {formatMessageTimestamp(message.created_at)}
                               </time>
                             )}
-                            {message.is_pinned && (
-                              <span className="communication-message-pinned">Pinned</span>
-                            )}
                             {message.id && !message.deleted && (
-                              <button
-                                type="button"
-                                className={`communication-message-action${message.is_pinned ? " is-danger" : ""}`}
-                                onClick={() => setChannelMessagePinned(message.id, !message.is_pinned)}
-                                disabled={Boolean(pinningMessageId)}
-                                aria-label={message.is_pinned ? "Unpin message" : "Pin message"}
-                              >
-                                {pinningMessageId === message.id
-                                  ? (message.is_pinned ? "Unpinning..." : "Pinning...")
-                                  : (message.is_pinned ? "Unpin" : "Pin")}
-                              </button>
-                            )}
-                            {isOwnMessage && message.id && !message.deleted && editingMessageId !== message.id && (
-                              <>
+                              <div className="communication-message-menu">
                                 <button
                                   type="button"
-                                  className="communication-message-action"
-                                  onClick={() => startEditingMessage(message)}
-                                  disabled={Boolean(deletingMessageId)}
-                                  aria-label={`Edit message from ${sender}`}
+                                  className="communication-message-more"
+                                  onClick={() => setOpenMessageMenuId((current) =>
+                                    current === message.id ? null : message.id
+                                  )}
+                                  aria-label="Message actions"
+                                  aria-expanded={openMessageMenuId === message.id}
                                 >
-                                  Edit
+                                  <Icon name="MoreHorizontal" size={15} />
                                 </button>
-                                <button
-                                  type="button"
-                                  className="communication-message-action is-danger"
-                                  onClick={() => deleteChannelMessage(message.id)}
-                                  disabled={deletingMessageId === message.id}
-                                  aria-label={`Delete message from ${sender}`}
-                                >
-                                  {deletingMessageId === message.id ? "Deleting..." : "Delete"}
-                                </button>
-                              </>
+                                {openMessageMenuId === message.id && (
+                                  <div className="communication-message-menu-popover" role="menu">
+                                    <button
+                                      type="button"
+                                      role="menuitem"
+                                      onClick={() => {
+                                        setOpenMessageMenuId(null);
+                                        setChannelMessagePinned(message.id, !message.is_pinned);
+                                      }}
+                                      disabled={Boolean(pinningMessageId)}
+                                    >
+                                      <Icon name="MapPin" size={14} />
+                                      {pinningMessageId === message.id
+                                        ? "Updating..."
+                                        : message.is_pinned
+                                          ? "Unpin message"
+                                          : "Pin message"}
+                                    </button>
+                                    {isOwnMessage && editingMessageId !== message.id && (
+                                      <>
+                                        <button
+                                          type="button"
+                                          role="menuitem"
+                                          onClick={() => {
+                                            setOpenMessageMenuId(null);
+                                            startEditingMessage(message);
+                                          }}
+                                        >
+                                          <Icon name="Pencil" size={14} />
+                                          Edit
+                                        </button>
+                                        <button
+                                          type="button"
+                                          role="menuitem"
+                                          className="is-danger"
+                                          onClick={() => {
+                                            setOpenMessageMenuId(null);
+                                            setDeleteMessageTarget(message);
+                                          }}
+                                        >
+                                          <Icon name="Trash" size={14} />
+                                          Delete
+                                        </button>
+                                      </>
+                                    )}
+                                  </div>
+                                )}
+                              </div>
                             )}
                           </div>
                           {editingMessageId === message.id ? (
@@ -1459,6 +1922,40 @@ export default function Messages() {
                             </form>
                           ) : (
                             <p>{body}</p>
+                          )}
+                          {message.is_pinned && (
+                            <span className="communication-message-pinned-badge">
+                              <Icon name="MapPin" size={10} />
+                              Pinned
+                            </span>
+                          )}
+                          {attachment && (
+                            <div className="communication-message-attachment">
+                              <span className="communication-message-attachment-icon">
+                                <Icon name="FileText" size={16} />
+                              </span>
+                              <div>
+                                {attachment.url ? (
+                                  <a href={attachment.url} target="_blank" rel="noreferrer">
+                                    {attachment.name}
+                                  </a>
+                                ) : (
+                                  <strong>{attachment.name}</strong>
+                                )}
+                                <small>Shared attachment</small>
+                              </div>
+                              {attachment.url && (
+                                <a
+                                  className="communication-message-attachment-download"
+                                  href={attachment.url}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                  aria-label={`Download ${attachment.name}`}
+                                >
+                                  <Icon name="Download" size={14} />
+                                </a>
+                              )}
+                            </div>
                           )}
                           {Array.isArray(message.reactions) && message.reactions.length > 0 && (
                             <div className="communication-message-reactions">
@@ -1501,27 +1998,11 @@ export default function Messages() {
                   </div>
                 </section>
 
-                <div className="communication-chat-unavailable" role="status">
-                  <Icon name="CircleQuestionMark" size={17} color="#6880a6" />
-                  {channelDetailsLoading && <p>Loading channel information...</p>}
-                  {!channelDetailsLoading && channelDetailsError && (
-                    <p>{channelDetailsError}</p>
-                  )}
-                  {subscriptionLoading && !channelDetailsLoading && !channelDetailsError && (
-                    <p>Connecting to the quest communication channel...</p>
-                  )}
-                  {!subscriptionLoading && !channelDetailsLoading && !channelDetailsError && subscriptionError && (
-                    <p>{subscriptionError}</p>
-                  )}
-                  {!subscriptionLoading && !channelDetailsLoading && !channelDetailsError && !subscriptionError && subscriptionConnected && (
-                    <p>Live updates are connected for this quest channel.</p>
-                  )}
-                </div>
 
                 {fileUploadError && (
                   <p className="communication-detail-error" role="alert">{fileUploadError}</p>
                 )}
-                {uploadedFile?.questId === String(selectedQuestId) && (
+                {uploadedFile?.questId === String(selectedDmChannel?.id || selectedQuestId) && (
                   <div className="communication-uploaded-file" role="status">
                     <Icon name="FileText" size={16} color="#1d5bc4" />
                     {getSafeFileUrl(uploadedFile.response.file_url) ? (
@@ -1547,14 +2028,14 @@ export default function Messages() {
                   type="file"
                   onChange={uploadChannelFile}
                   aria-label="Upload a file to this quest channel"
-                  disabled={uploadingFile || !selectedQuestId}
+                  disabled={uploadingFile || (!selectedQuestId && !selectedDmChannel?.id && !selectedPartyChannel?.id)}
                 />
                 <button
                   type="button"
                   aria-label="Attach file"
                   title={uploadingFile ? "Uploading file..." : "Attach file"}
                   onClick={() => fileInputRef.current?.click()}
-                  disabled={uploadingFile || !selectedQuestId}
+                  disabled={uploadingFile || (!selectedQuestId && !selectedDmChannel?.id && !selectedPartyChannel?.id) || !activeQuestChannelId}
                 >
                   <Icon name="Upload" size={16} color="#ffffff" />
                 </button>
@@ -1562,16 +2043,22 @@ export default function Messages() {
                   type="text"
                   value={messageDraft}
                   onChange={(event) => setMessageDraft(event.target.value)}
-                  placeholder={uploadingFile ? "Uploading file..." : "Write a message..."}
+                  placeholder={channelAccessError
+                    ? "Quest channel access unavailable"
+                    : uploadingFile
+                      ? "Uploading file..."
+                      : "Write a message..."}
                   aria-label="Message"
-                  disabled={sendingMessage || !selectedQuestId}
+                  disabled={sendingMessage || (!selectedQuestId && !selectedDmChannel?.id && !selectedPartyChannel?.id) || !activeQuestChannelId}
                 />
-                <button type="submit" disabled={sendingMessage || !messageDraft.trim()} aria-label="Send message">
+                <button type="submit" disabled={sendingMessage || !messageDraft.trim() || !activeQuestChannelId} aria-label="Send message">
                   <Icon name="Send" size={17} color="#ffffff" />
                 </button>
               </form>
-              {sendMessageError && (
-                <p className="communication-send-error" role="alert">{sendMessageError}</p>
+              {(channelAccessError || sendMessageError) && (
+                <p className="communication-send-error" role="alert">
+                  {sendMessageError || channelAccessError}
+                </p>
               )}
             </>
           ) : (
@@ -1584,6 +2071,57 @@ export default function Messages() {
           )}
         </section>
       </div>
+      <Popup
+        open={Boolean(deleteMessageTarget)}
+        onClose={() => setDeleteMessageTarget(null)}
+        cardClassName="communication-delete-popup"
+        overlayClassName="communication-delete-popup-overlay"
+        closeClassName="communication-delete-popup-close"
+        showCloseButton
+        icon={
+          <span className="communication-delete-popup-icon">
+            <svg
+              width="34"
+              height="34"
+              viewBox="0 0 24 24"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path d="M3 6h18" />
+              <path d="M8 6V4h8v2" />
+              <path d="M19 6l-1 14H6L5 6" />
+              <path d="M10 10v6M14 10v6" />
+            </svg>
+          </span>
+        }
+        footer={
+          <div className="communication-delete-popup-actions">
+            <button
+              type="button"
+              className="communication-delete-popup-cancel"
+              onClick={() => setDeleteMessageTarget(null)}
+            >
+              Cancel
+            </button>
+            <button
+              type="button"
+              className="communication-delete-popup-confirm"
+              onClick={() => {
+                const messageId = deleteMessageTarget?.id;
+                setDeleteMessageTarget(null);
+                if (messageId) deleteChannelMessage(messageId);
+              }}
+              disabled={Boolean(deletingMessageId)}
+            >
+              {deletingMessageId ? "Deleting..." : "Delete"}
+            </button>
+          </div>
+        }
+      >
+        <p className="communication-delete-popup-copy">
+          Are you sure you want to delete this Message?
+        </p>
+      </Popup>
     </DashboardLayout>
   );
 }
