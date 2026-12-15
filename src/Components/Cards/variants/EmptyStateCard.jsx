@@ -1,3 +1,4 @@
+
 import React from 'react';
 import BaseCard from './BaseCard';
 import Icon from '@/Components/icons/Icon';
@@ -6,14 +7,17 @@ import { ICON_SIZES } from '@/constants/sizes';
 
 function renderIcon(icon, defaultSize = ICON_SIZES.LG, className = '') {
   if (!icon) return null;
+
   if (React.isValidElement(icon)) {
     return React.cloneElement(icon, {
       className: `${icon.props.className || ''} ${className}`.trim(),
     });
   }
+
   if (typeof icon === 'string') {
     return <Icon name={icon} size={defaultSize} className={className} />;
   }
+
   return null;
 }
 
@@ -39,6 +43,7 @@ export default function EmptyStateCard({
 }) {
   const displayTitle = title || mainText;
   const displayDesc = description || subText;
+
   const combinedStyle = {
     ...(delay ? { animationDelay: delay } : {}),
     ...style,
@@ -55,19 +60,34 @@ export default function EmptyStateCard({
       >
         <div className="activity-card-inner">
           <p className="activity-card-title">{headerTitle}</p>
+
           <div className="activity-card-body">
-            {icon && renderIcon(icon, iconSize, 'activity-card-icon-centered')}
-            {displayTitle && <h4 className="activity-card-text-main">{displayTitle}</h4>}
-            {displayDesc && <p className="activity-card-text-sub">{displayDesc}</p>}
+            {icon &&
+              renderIcon(icon, iconSize, 'activity-card-icon-centered')}
+
+            {displayTitle && (
+              <h4 className="activity-card-text-main">{displayTitle}</h4>
+            )}
+
+            {displayDesc && (
+              <p className="activity-card-text-sub">{displayDesc}</p>
+            )}
+
             {buttonText && (
               <PrimaryButton
+                type="button"
                 className={buttonClassName}
                 onClick={onButtonClick}
                 text={buttonText}
               />
             )}
+
             {linkText && (
-              <a href={linkHref} onClick={onLinkClick} className="trust-card-link">
+              <a
+                href={linkHref}
+                onClick={onLinkClick}
+                className="trust-card-link"
+              >
                 {linkText} <span className="trust-card-arrow">&gt;</span>
               </a>
             )}
@@ -85,18 +105,32 @@ export default function EmptyStateCard({
       {...props}
     >
       <div className="quests-card-inner">
-        {icon && renderIcon(icon, iconSize, 'quests-card-icon-centered')}
-        {displayTitle && <h4 className="quests-card-text-main">{displayTitle}</h4>}
-        {displayDesc && <p className="quests-card-text-sub">{displayDesc}</p>}
+        {icon &&
+          renderIcon(icon, iconSize, 'quests-card-icon-centered')}
+
+        {displayTitle && (
+          <h4 className="quests-card-text-main">{displayTitle}</h4>
+        )}
+
+        {displayDesc && (
+          <p className="quests-card-text-sub">{displayDesc}</p>
+        )}
+
         {buttonText && (
           <PrimaryButton
+            type="button"
             className={buttonClassName}
             onClick={onButtonClick}
             text={buttonText}
           />
         )}
+
         {linkText && (
-          <a href={linkHref} onClick={onLinkClick} className="trust-card-link">
+          <a
+            href={linkHref}
+            onClick={onLinkClick}
+            className="trust-card-link"
+          >
             {linkText} <span className="trust-card-arrow">&gt;</span>
           </a>
         )}
