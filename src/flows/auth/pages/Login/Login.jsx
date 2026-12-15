@@ -3,8 +3,9 @@
 // 6-11-2026
 // [TechGuild Update: 30-09-2026] Prefetch post-login chunks + shell bg while user types / on success (no visual change).
 // [TechGuild Bug Fix: 12-12-2026] BUG-095 - Correct incorrect password error message.
+// [TechGuild Bug Fix: 15-12-2026] Fixed Login component ReferenceError.
 
-import { useCallback, useEffect, useMemo, useReducer, useRef } from "react";
+import { useCallback, useEffect, useReducer, useRef } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Google, GitHub, Mail, Lock, Eye, EyeOff } from "@/Components/icons";
 import "./login.css";
@@ -607,17 +608,17 @@ export default function Login() {
     oauthApi.redirectToGithub();
   }, [redirectFrom]);
 
-  const canSubmit = useMemo(
-    () =>
-      email.trim().length > 0 &&
-      password.length > 0 &&
-      !loading,
-    [email, password, loading]
-  );
+  // Check whether the login button should be enabled.
+  const canSubmit =
+    email.trim().length > 0 &&
+    password.length > 0 &&
+    !loading;
 
   return (
     <div className="login-page">
-      <AuthHomeScreen />
+      <div className="login-background">
+        <AuthHomeScreen />
+      </div>
 
       <div className="auth-card-wrapper">
         <SignupCard>
@@ -838,6 +839,7 @@ export default function Login() {
 
             <p className="login-footer">
               {STRINGS.FOOTER_PROMPT}{" "}
+
               <Link to="/signup">
                 {STRINGS.FOOTER_LINK}
               </Link>

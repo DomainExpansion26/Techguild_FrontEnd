@@ -2741,8 +2741,70 @@
 
 
 /* =========================================
-   END OF BUG-107 APPEARANCE FIX
+   TUUGUILD - REMOVE ALL ANIMATIONS & EFFECTS
+   Individual Profile Page
 ========================================= */
+
+/* Disable all animations and transitions */
+.dashboard-layout.individual-profile-page *,
+.dashboard-layout.individual-profile-page *::before,
+.dashboard-layout.individual-profile-page *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
+/* Remove hover transformations and visual effects */
+.dashboard-layout.individual-profile-page *:hover,
+.dashboard-layout.individual-profile-page *:active,
+.dashboard-layout.individual-profile-page *:focus {
+  transform: none !important;
+}
+
+/* Remove card hover effects */
+.dashboard-layout.individual-profile-page .profile-main-card,
+.dashboard-layout.individual-profile-page .profile-welcome-hero-card,
+.dashboard-layout.individual-profile-page .profile-benefit-card,
+.dashboard-layout.individual-profile-page .profile-steps-container-card,
+.dashboard-layout.individual-profile-page .review-summary-card {
+  animation: none !important;
+  transition: none !important;
+  transform: none !important;
+}
+
+/* Preserve existing card appearance on hover */
+.dashboard-layout.individual-profile-page .profile-main-card:hover,
+.dashboard-layout.individual-profile-page .profile-welcome-hero-card:hover,
+.dashboard-layout.individual-profile-page .profile-benefit-card:hover,
+.dashboard-layout.individual-profile-page .profile-steps-container-card:hover,
+.dashboard-layout.individual-profile-page .review-summary-card:hover {
+  transform: none !important;
+  transition: none !important;
+}
+
+/* Remove button hover animations */
+.dashboard-layout.individual-profile-page button,
+.dashboard-layout.individual-profile-page .upload-photo-btn,
+.dashboard-layout.individual-profile-page .profile-welcome-cta-btn,
+.dashboard-layout.individual-profile-page .completion-cta-btn {
+  animation: none !important;
+  transition: none !important;
+  transform: none !important;
+}
+
+/* Remove tag and suggestion hover animations */
+.dashboard-layout.individual-profile-page .profile-tag-pill-close,
+.dashboard-layout.individual-profile-page .profile-suggested-chip-btn,
+.dashboard-layout.individual-profile-page .profile-suggestion-item {
+  animation: none !important;
+  transition: none !important;
+  transform: none !important;
+}
+
+/* =========================================
+   END - ANIMATION & TRANSITION REMOVAL
+========================================= */
+
 
 /* =========================================
    END OF INDIVIDUAL PROFILE STYLES

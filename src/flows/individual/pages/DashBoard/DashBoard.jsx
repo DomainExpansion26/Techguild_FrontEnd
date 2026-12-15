@@ -3,6 +3,8 @@
 // Connected Browse Quests button to the Individual Quest Board.
 // [TechGuild Update: 12-12-2026]
 // Connected and improved Trust History modal functionality.
+// [TechGuild Bug Fix: 15-12-2026]
+// Connected Complete Profile button to the Individual Profile page.
 
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -237,6 +239,11 @@ export default function DashBoard() {
     navigate("/quest-board");
   };
 
+  // Navigate to Individual Profile page
+  const handleCompleteProfile = () => {
+    navigate("/profile");
+  };
+
   return (
     <DashboardLayout>
       <div className="individual-dashboard-content">
@@ -308,7 +315,7 @@ export default function DashBoard() {
             variant="tip"
             message={DASHBOARD_STRINGS.TIP_BANNER.MESSAGE}
             actionText={DASHBOARD_STRINGS.TIP_BANNER.ACTION_TEXT}
-            actionHref="/profile/basic-info"
+            onActionClick={handleCompleteProfile}
             delay="0.14s"
           />
         </div>
