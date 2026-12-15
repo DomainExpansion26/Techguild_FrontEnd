@@ -31,7 +31,7 @@ import {
   FORM_ERRORS,
 } from "@/constants/string";
 
-import { ROLES } from "@/permissions/roles";
+import { ROLES, normalizeRole } from "@/permissions/roles";
 
 import {
   resolvePostLoginPath,
@@ -149,13 +149,28 @@ function deriveDisplayName(cleanEmail) {
   );
 }
 
+// Decode JWT payload safely so account_type/role claims can be inspected offline.
+function decodeJwtPayload(token) {
+  try {
+    if (!token || typeof token !== "string") return null;
+    const parts = token.split(".");
+    if (parts.length !== 3) return null;
+    const base64 = parts[1].replace(/-/g, "+").replace(/_/g, "/");
+    const json = decodeURIComponent(
+      atob(base64)
+        .split("")
+        .map((c) => "%" + ("00" + c.charCodeAt(0).toString(16)).slice(-2))
+        .join("")
+    );
+    return JSON.parse(json);
+  } catch {
+    return null;
+  }
+}
+
 // Normalize account type from backend.
 function normalizeAccountType(value) {
-  if (typeof value !== "string") return null;
-
-  const normalized = value.trim().toLowerCase();
-
-  return normalized || null;
+  return normalizeRole(value);
 }
 
 // Extract role from different possible backend response structures.
@@ -331,8 +346,18 @@ export default function Login() {
 
         const resolvedName = deriveDisplayName(cleanEmail);
 
-        // 6. Detect role from login response.
+        // 6. Detect role from login response or JWT claims.
         let role = extractRole(response);
+
+        if (!role) {
+          const jwtPayload = decodeJwtPayload(token);
+          role = normalizeAccountType(
+            jwtPayload?.account_type ||
+              jwtPayload?.role ||
+              jwtPayload?.user?.account_type ||
+              jwtPayload?.user?.role
+          );
+        }
 
         console.log("ROLE FROM LOGIN RESPONSE:", role);
 
@@ -380,7 +405,9 @@ export default function Login() {
             role =
               normalizeAccountType(
                 profileData?.account_type ||
-                  profileData?.role
+                  profileData?.role ||
+                  profileData?.user?.account_type ||
+                  profileData?.user?.role
               ) ||
               (profileData?.client
                 ? ROLES.CLIENT

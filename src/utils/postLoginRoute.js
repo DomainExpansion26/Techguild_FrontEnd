@@ -1,5 +1,5 @@
 
-import { ROLES } from "@/permissions/roles";
+import { ROLES, normalizeRole as canonicalizeRole } from "../permissions/roles.js";
 
 export const POST_LOGIN_REDIRECT_KEY = "techguild_post_login_redirect";
 
@@ -10,8 +10,78 @@ const QUEST_BOARD_PATHS = new Set([
   "/individual/projects",
 ]);
 
+const AUTH_EXEMPT_PREFIXES = [
+  "/login",
+  "/signup",
+  "/account-type",
+  "/verify",
+  "/emailverify",
+  "/email-verify",
+  "/forgot-password",
+  "/reset",
+  "/oauth",
+];
+
+function extractRedirectTarget(from) {
+  const raw =
+    typeof from === "string"
+      ? from
+      : from && typeof from === "object" && typeof from.pathname === "string"
+      ? `${from.pathname}${from.search || ""}${from.hash || ""}`
+      : null;
+
+  return raw && raw.startsWith("/") && !raw.startsWith("//") ? raw : null;
+}
+
 function normalizeRole(role) {
-  return typeof role === "string" ? role.trim().toLowerCase() : "";
+  return canonicalizeRole(role) || "";
+}
+
+function isClientRole(normalized) {
+  return (
+    normalized === ROLES.CLIENT ||
+    normalized === "client_admin" ||
+    normalized === "client_member"
+  );
+}
+
+function isAgencyRole(normalized) {
+  return normalized === ROLES.AGENCY || normalized === "agency_admin";
+}
+
+function isTargetAllowedForRole(normalized, target) {
+  if (AUTH_EXEMPT_PREFIXES.some((prefix) => target.startsWith(prefix))) {
+    return false;
+  }
+
+  if (normalized === ROLES.INDIVIDUAL) {
+    return !(
+      target.startsWith("/client") ||
+      target.startsWith("/agency") ||
+      target.startsWith("/admin")
+    );
+  }
+
+  if (isClientRole(normalized)) {
+    return !(
+      target.startsWith("/individual") ||
+      target.startsWith("/agency") ||
+      target.startsWith("/admin") ||
+      target === "/dashboard" ||
+      target === "/quest-board" ||
+      target.startsWith("/quest-board/")
+    );
+  }
+
+  if (isAgencyRole(normalized)) {
+    return !(
+      target.startsWith("/client") ||
+      target.startsWith("/individual") ||
+      target.startsWith("/admin")
+    );
+  }
+
+  return true;
 }
 
 /**
@@ -20,18 +90,11 @@ function normalizeRole(role) {
 export function resolveDashboardPath(role) {
   const normalized = normalizeRole(role);
 
-  if (
-    normalized === ROLES.CLIENT ||
-    normalized === "client_admin" ||
-    normalized === "client_member"
-  ) {
+  if (isClientRole(normalized)) {
     return "/client-dashboard";
   }
 
-  if (
-    normalized === ROLES.AGENCY ||
-    normalized === "agency_admin"
-  ) {
+  if (isAgencyRole(normalized)) {
     return "/agency/dashboard";
   }
 
@@ -52,22 +115,15 @@ export function resolveDashboardPath(role) {
 export function resolveQuestBoardPath(role) {
   const normalized = normalizeRole(role);
 
-  if (
-    normalized === ROLES.CLIENT ||
-    normalized === "client_admin" ||
-    normalized === "client_member"
-  ) {
+  if (isClientRole(normalized)) {
     return "/client-quest-board";
   }
 
   if (normalized === ROLES.INDIVIDUAL) {
-    return "/individual/quest-board";
+    return "/quest-board";
   }
 
-  if (
-    normalized === ROLES.AGENCY ||
-    normalized === "agency_admin"
-  ) {
+  if (isAgencyRole(normalized)) {
     return "/agency/projects";
   }
 
@@ -77,32 +133,27 @@ export function resolveQuestBoardPath(role) {
 /**
  * Resolves the destination after successful login.
  *
- * Individual users always land on their dashboard.
- * Other roles retain their previous redirect behavior.
+ * Preserves deep-link targets (such as Quest Board routes) when valid for the
+ * user's role, while preventing auth-page loops or cross-role redirects.
  */
 export function resolvePostLoginPath(role, from) {
   const normalized = normalizeRole(role);
-
-  // Always send Individual users to the dashboard after login.
-  if (normalized === ROLES.INDIVIDUAL) {
-    return "/dashboard";
-  }
-
-  const target =
-    typeof from === "string" &&
-    from.startsWith("/") &&
-    !from.startsWith("//")
-      ? from
-      : null;
+  const target = extractRedirectTarget(from);
 
   // No previous destination: open the role-based dashboard.
   if (!target) {
     return resolveDashboardPath(role);
   }
 
+  const targetPathname = target.split(/[?#]/)[0];
+
   // Handle role-specific Quest Board navigation.
-  if (QUEST_BOARD_PATHS.has(target)) {
+  if (QUEST_BOARD_PATHS.has(targetPathname)) {
     return resolveQuestBoardPath(role) ?? resolveDashboardPath(role);
+  }
+
+  if (!isTargetAllowedForRole(normalized, targetPathname)) {
+    return resolveDashboardPath(role);
   }
 
   return target;
@@ -112,12 +163,7 @@ export function resolvePostLoginPath(role, from) {
  * Saves a pending redirect for OAuth login.
  */
 export function savePendingRedirect(from) {
-  const target =
-    typeof from === "string" &&
-    from.startsWith("/") &&
-    !from.startsWith("//")
-      ? from
-      : null;
+  const target = extractRedirectTarget(from);
 
   if (!target) return;
 

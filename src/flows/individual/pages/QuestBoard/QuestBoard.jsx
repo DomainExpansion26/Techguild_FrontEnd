@@ -3,7 +3,7 @@
 // PrimaryButton, SecondaryButton, Icon) like client WholeProfile / QuestBoard.
 // Flow: intro -> list (+ filter / sort drawers) -> details -> apply modal -> success modal -> home
 import React, { useCallback, useEffect, useMemo, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import { DashboardLayout, Cards, PrimaryButton, SecondaryButton } from "@/Components";
 import Icon from "@/Components/icons/Icon";
@@ -245,11 +245,51 @@ function QuestCard({ q, onView, onApply, onSave }) {
 /* ---------------- main page ---------------- */
 export default function QuestBoard() {
   const dispatch = useDispatch();
+  const location = useLocation();
   const navigate = useNavigate();
+  const { questId } = useParams();
+  const [searchParams] = useSearchParams();
   const { user } = useAuth();
 
-  // step: intro | list | details | home
-  const [step, setStep] = useState("intro");
+  const basePath = useMemo(() => {
+    if (location.pathname.startsWith("/individual/quest-board")) {
+      return "/individual/quest-board";
+    }
+    if (location.pathname.startsWith("/individual/projects")) {
+      return "/individual/projects";
+    }
+    return "/quest-board";
+  }, [location.pathname]);
+
+  // step: intro | list | details | home (synced with nested URL paths / params)
+  const step = useMemo(() => {
+    if (questId) return "details";
+    const tail = location.pathname.replace(/\/+$/, "").split("/").pop();
+    const viewParam = searchParams.get("view");
+    if (tail === "explore" || viewParam === "list") return "list";
+    if (tail === "overview" || viewParam === "home") return "home";
+    return "intro";
+  }, [location.pathname, questId, searchParams]);
+
+  const setStep = useCallback(
+    (nextStep, targetQuestId) => {
+      if (nextStep === "details" && targetQuestId) {
+        navigate(`${basePath}/${targetQuestId}`);
+        return;
+      }
+      if (nextStep === "list") {
+        navigate(`${basePath}/explore`);
+        return;
+      }
+      if (nextStep === "home") {
+        navigate(`${basePath}/overview`);
+        return;
+      }
+      navigate(basePath);
+    },
+    [basePath, navigate]
+  );
+
   const [quests, setQuests] = useState([]);
   const [selected, setSelected] = useState(null);
   const [detail, setDetail] = useState(null);
@@ -360,20 +400,52 @@ export default function QuestBoard() {
     return undefined;
   }, [step, fetchQuests]);
 
-  const openDetails = async (q) => {
+  useEffect(() => {
+    if (!questId) return undefined;
+    let ignore = false;
+    setDetailLoading(true);
+    setDetail((prev) => (prev?.id === questId ? prev : null));
+
+    questsApi
+      .getQuestById(questId)
+      .then((res) => {
+        if (ignore) return;
+        setDetail(res || null);
+        if (res) {
+          const mapped = mapQuest(res);
+          setSelected((prev) => ({
+            ...prev,
+            ...mapped,
+            match: mapped.match || prev?.match || null,
+            matchPercent: mapped.matchPercent ?? prev?.matchPercent ?? null,
+            raw: res,
+          }));
+        }
+      })
+      .catch((err) => {
+        if (!ignore) {
+          dispatch(
+            showSnackbar({
+              message: err?.message || "Failed to load quest details.",
+              type: "error",
+            })
+          );
+        }
+      })
+      .finally(() => {
+        if (!ignore) setDetailLoading(false);
+      });
+
+    return () => {
+      ignore = true;
+    };
+  }, [questId, dispatch]);
+
+  const openDetails = (q) => {
     if (!q?.id) return;
     setSelected(q);
     setDetail(null);
-    setStep("details");
-    setDetailLoading(true);
-    try {
-      const res = await questsApi.getQuestById(q.id);
-      setDetail(res || null);
-    } catch (err) {
-      dispatch(showSnackbar({ message: err?.message || "Failed to load quest details.", type: "error" }));
-    } finally {
-      setDetailLoading(false);
-    }
+    setStep("details", q.id);
   };
 
   const openApply = (q) => {

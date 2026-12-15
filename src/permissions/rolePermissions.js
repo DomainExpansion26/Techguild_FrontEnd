@@ -1,5 +1,5 @@
-import { ROLES } from "./roles";
-import { PERMISSIONS } from "./permissions";
+import { ROLES } from "./roles.js";
+import { PERMISSIONS } from "./permissions.js";
 
 export const ROLE_PERMISSIONS = {
   [ROLES.INDIVIDUAL]: [
