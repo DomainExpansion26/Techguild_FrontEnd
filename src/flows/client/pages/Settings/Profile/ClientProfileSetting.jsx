@@ -168,11 +168,14 @@ export default function ClientProfileSetting() {
   const mapSaveErrorMessage = (err, fallback = "Unable to save right now. Please try again later.") => {
     const status = err?.status || err?.response?.status;
     const rawMsg = err?.response?.data?.errors?.[0]?.message || err?.response?.data?.message || err?.message || "";
-    if (status === 404 || status === 405 || status === 501 || (status === 422 && /unexpected property/i.test(rawMsg))) {
+    if (status === 405 || status === 501 || (status === 422 && /unexpected property/i.test(rawMsg))) {
       return "This feature is not integrated on the server yet.";
     }
     if (status === 400 || status === 422) {
       return err?.response?.data?.errors?.[0]?.message || err?.response?.data?.message || "Please check your details and try again.";
+    }
+    if (status === 404) {
+      return err?.response?.data?.detail || err?.response?.data?.message || fallback;
     }
     return fallback;
   };
@@ -229,7 +232,12 @@ export default function ClientProfileSetting() {
       dispatch(showSnackbar({ message: "Company logo uploaded successfully!", type: "success" }));
     } catch (err) {
       console.error("Logo upload error:", err);
-      dispatch(showSnackbar({ message: mapSaveErrorMessage(err), type: "error" }));
+      const status = err?.status || err?.response?.status;
+      const msg =
+        status === 404 || status === 405 || status === 501
+          ? "Logo upload is not integrated on the server yet."
+          : mapSaveErrorMessage(err, "Unable to upload logo. Please try again.");
+      dispatch(showSnackbar({ message: msg, type: "error" }));
     } finally {
       setUploadingLogo(false);
       if (fileInputRef.current) fileInputRef.current.value = "";
@@ -270,7 +278,16 @@ export default function ClientProfileSetting() {
         patchData.logo_url = logoUrl;
       }
 
-      await profileApi.saveClientProfile(patchData, true);
+      try {
+        await profileApi.saveClientProfile(patchData, true);
+      } catch (patchErr) {
+        const patchStatus = patchErr?.status || patchErr?.response?.status;
+        if (patchStatus === 404) {
+          await profileApi.saveClientProfile(patchData, false);
+        } else {
+          throw patchErr;
+        }
+      }
 
       cachedClientProfile = {
         companyName: trimmedName,
