@@ -160,7 +160,11 @@
 .task-metrics {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: clamp(8px, 1vw, 14px);
+  gap: 16px;
+  width: min(1122px, 100%);
+  height: 142px;
+  flex: 0 0 142px;
+  margin-left: -3px;
   flex-shrink: 0;
 }
 
@@ -2696,14 +2700,23 @@
 }
 
 .task-metric-card {
+  position: relative;
+  height: 142px;
   min-width: 0;
-  min-height: 106px;
+  min-height: 142px;
   border: 1px solid #e8ebf2 !important;
-  border-left: 4px solid var(--task-accent) !important;
-  border-radius: 14px !important;
-  padding: 12px 14px !important;
-  background: #fff !important;
-  box-shadow: 0 5px 14px rgba(32, 49, 82, 0.1) !important;
+  border-left: 5px solid var(--task-accent) !important;
+  border-radius: 16px !important;
+  padding: 16px 18px 14px !important;
+  background: rgba(255, 255, 255, 0.85) !important;
+  box-shadow: 0 4px 14px rgba(37, 58, 99, 0.08) !important;
+  backdrop-filter: blur(14px);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.task-metric-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(37, 58, 99, 0.12) !important;
 }
 
 .task-metric-card .metric-card-inner {
@@ -2720,33 +2733,35 @@
 .task-metric-card .metric-card-title {
   overflow: hidden;
   color: #263248;
-  font-size: clamp(0.56rem, 0.68vw, 0.68rem);
-  font-weight: 650;
-  letter-spacing: 0.025em;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .task-metric-card .metric-card-value {
   color: #4b5565;
-  font-size: clamp(1.05rem, 1.45vw, 1.35rem);
+  font-size: 24px;
   font-weight: 700;
-  line-height: 1;
+  line-height: 32px;
+  margin: 4px 0 0;
 }
 
 .task-metric-card .metric-card-desc {
   overflow: hidden;
   color: var(--task-accent);
-  font-size: clamp(0.5rem, 0.58vw, 0.61rem);
-  line-height: 1.3;
+  margin: 8px 0 0;
+  font-size: 11px;
+  line-height: 1.35;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .task-metric-card .metric-card-icon {
-  width: 29px;
-  height: 29px;
-  border-radius: 6px;
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
   color: #fff;
   background: var(--task-accent);
   flex-shrink: 0;
@@ -2759,6 +2774,10 @@
 
 .task-metric-blue {
   --task-accent: #3564e9;
+}
+
+.task-metric-blue {
+  border-left-width: 7.5px !important;
 }
 
 .task-metric-green {
@@ -3139,5 +3158,238 @@
   .milestone-item>div:last-child {
     flex-wrap: wrap;
     justify-content: flex-start;
+  }
+}
+
+/* Client task-management visual system applied to the individual workroom. */
+.active-quests-page {
+  position: relative;
+  isolation: isolate;
+  min-height: 100%;
+  padding: 18px 20px 96px;
+  background:
+    radial-gradient(ellipse at 92% 8%, rgba(128, 178, 228, 0.42), transparent 34%),
+    radial-gradient(ellipse at 5% 88%, rgba(187, 207, 238, 0.55), transparent 36%),
+    linear-gradient(132deg, #ebeaf0 0%, #f7f7f9 48%, #dae4f3 100%);
+}
+
+.active-quests-page::before,
+.active-quests-page::after {
+  position: fixed;
+  z-index: -1;
+  content: "";
+  pointer-events: none;
+  border-radius: 50%;
+}
+
+.active-quests-page::before {
+  top: 16%;
+  right: 4%;
+  width: 420px;
+  height: 420px;
+  border: 1px solid rgba(255, 255, 255, 0.58);
+  background: rgba(211, 224, 244, 0.14);
+  transform: rotate(18deg);
+}
+
+.active-quests-page::after {
+  bottom: 8%;
+  left: 8%;
+  width: 500px;
+  height: 260px;
+  border: 1px solid rgba(255, 255, 255, 0.64);
+  background: rgba(255, 255, 255, 0.12);
+  transform: rotate(-14deg);
+}
+
+.task-welcome-banner {
+  min-height: 132px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 10px;
+  background:
+    radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.13) 1px, transparent 1.5px) 0 0 / 16px 16px,
+    linear-gradient(112deg, #123f9f 0%, #2764d2 55%, #7394df 100%);
+  box-shadow: 0 8px 20px rgba(29, 66, 146, 0.19);
+}
+
+.task-welcome-copy h1 {
+  font-size: clamp(1.15rem, 1.8vw, 1.55rem);
+  letter-spacing: 0;
+}
+
+.task-welcome-copy > p {
+  max-width: 620px;
+  font-size: 0.68rem;
+}
+
+.task-welcome-flow {
+  gap: 7px 10px;
+  margin-top: 15px;
+}
+
+.task-welcome-flow span {
+  gap: 5px;
+  font-size: 0.64rem;
+}
+
+.task-welcome-flow span i {
+  width: clamp(10px, 2vw, 28px);
+  border-top: 1px dashed rgba(255, 255, 255, 0.48);
+  margin-left: 3px;
+}
+
+.task-metrics {
+  gap: 16px;
+  width: min(1122px, 100%);
+  height: 142px;
+  flex: 0 0 142px;
+}
+
+.task-metric-card {
+  height: 142px;
+  min-height: 142px;
+  border: 1px solid rgba(255, 255, 255, 0.95) !important;
+  border-left: 5px solid var(--task-accent) !important;
+  border-radius: 16px !important;
+  padding: 16px 18px 14px !important;
+  background: rgba(255, 255, 255, 0.85) !important;
+  box-shadow: 0 4px 14px rgba(37, 58, 99, 0.08) !important;
+  backdrop-filter: blur(14px);
+}
+
+.task-metric-card .metric-card-title {
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+.task-metric-card .metric-card-value {
+  font-size: 24px;
+  line-height: 32px;
+}
+
+.task-metric-card .metric-card-desc {
+  margin: 8px 0 0;
+  padding-top: 0;
+  border-top: 0;
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.task-metric-card .metric-card-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+}
+
+.task-my-quests-panel,
+.task-milestones-panel,
+.task-guide-card,
+.task-empty-state {
+  border: 1px solid rgba(255, 255, 255, 0.78) !important;
+  background: rgba(255, 255, 255, 0.78) !important;
+  box-shadow: 0 8px 22px rgba(37, 58, 99, 0.1), 0 2px 4px rgba(44, 64, 101, 0.08) !important;
+  backdrop-filter: blur(18px);
+}
+
+.task-my-quests-panel,
+.task-milestones-panel {
+  border-radius: 9px !important;
+}
+
+.task-my-quests-heading h2,
+.task-milestones-heading h2,
+.task-guide-heading h2 {
+  color: #1d2637;
+  letter-spacing: 0;
+}
+
+.task-my-quests-table-wrap,
+.task-milestone-card,
+.task-quest-card,
+.task-guide-step {
+  border-color: #dfe6f1;
+}
+
+.task-my-quests-table th {
+  height: 38px;
+  color: #59677e;
+  background: #f5f8fd;
+}
+
+.task-my-quests-table tbody tr:hover,
+.task-my-quests-table tbody tr.is-selected {
+  background: #edf3ff;
+}
+
+.task-create-quest-milestone,
+.task-small-button.primary-btn,
+.task-milestone-refresh,
+.task-details-button {
+  border-radius: 7px;
+  background: #1748bd;
+  box-shadow: 0 3px 8px rgba(23, 72, 189, 0.16);
+}
+
+.task-selected-quest-header {
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 10px;
+  background:
+    radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.13) 1px, transparent 1.5px) 0 0 / 16px 16px,
+    linear-gradient(112deg, #123f9f 0%, #2764d2 55%, #7394df 100%);
+  box-shadow: 0 8px 20px rgba(29, 66, 146, 0.19);
+}
+
+.task-milestone-card {
+  border-radius: 9px;
+  box-shadow: 0 6px 16px rgba(37, 58, 99, 0.08);
+}
+
+.task-guide-card {
+  border-radius: 9px !important;
+}
+
+.task-guide-step {
+  border: 1px solid #e2e8f2;
+  border-radius: 8px;
+  background: rgba(248, 250, 255, 0.78);
+}
+
+.task-empty-state-default,
+.task-status-card {
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  border-radius: 9px !important;
+  background: rgba(255, 255, 255, 0.78) !important;
+  box-shadow: 0 8px 22px rgba(37, 58, 99, 0.1) !important;
+}
+
+@media (max-width: 900px) {
+  .task-welcome-flow span i {
+    display: none;
+  }
+
+  .task-welcome-flow {
+    gap: 8px 12px;
+  }
+
+  .task-metrics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    height: auto;
+    flex-basis: auto;
+  }
+
+  .task-metric-card {
+    height: 118px;
+    min-height: 118px;
+  }
+}
+
+@media (max-width: 767px) {
+  .task-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .task-metric-card {
+    height: 112px;
+    min-height: 112px;
   }
 }

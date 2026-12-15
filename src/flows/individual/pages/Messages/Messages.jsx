@@ -33,6 +33,52 @@ function getQuestId(quest) {
   return quest?.quest_id || quest?.id || quest?._id;
 }
 
+function isQuestAssignedToUser(quest, userId) {
+  if (!userId) return true;
+
+  const possibleAssignees = [
+    quest?.assignee,
+    quest?.freelancer,
+    quest?.accepted_party,
+    quest?.individual,
+    quest?.assigned_to,
+  ];
+
+  const explicitAssigneeIds = possibleAssignees.flatMap((assignee) => {
+    if (!assignee) return [];
+    if (typeof assignee === "string" || typeof assignee === "number") return [String(assignee)];
+    return [
+      assignee.id,
+      assignee.user_id,
+      assignee.individual_id,
+      assignee.freelancer_id,
+      assignee.party_id,
+      assignee._id,
+    ].filter((value) => value != null).map((value) => String(value));
+  });
+
+  const directAssigneeIds = [
+    quest?.assignee_id,
+    quest?.freelancer_id,
+    quest?.individual_id,
+    quest?.assigned_user_id,
+  ].filter((value) => value != null).map((value) => String(value));
+
+  const allAssigneeIds = [...new Set([...explicitAssigneeIds, ...directAssigneeIds])];
+  if (allAssigneeIds.length === 0) return true;
+
+  return allAssigneeIds.includes(String(userId));
+}
+
+function getQuestChannelId(questChannels, questId, channelId = null) {
+  if (channelId) return channelId;
+  const listedChannel = questChannels?.find(
+    (channel) => String(channel?.quest_id) === String(questId)
+      || String(channel?.id) === `quest-${questId}`
+  );
+  return listedChannel?.id || `quest-${questId}`;
+}
+
 function getDisplayText(value, fallback = "") {
   if (typeof value === "string" || typeof value === "number" || typeof value === "boolean") {
     return String(value);
@@ -41,12 +87,26 @@ function getDisplayText(value, fallback = "") {
     return value.map((item) => getDisplayText(item)).filter(Boolean).join(", ") || fallback;
   }
   if (value && typeof value === "object") {
-    for (const key of ["name", "title", "label", "value", "company_name", "display_name"]) {
+    for (const key of ["name", "title", "label", "value", "company_name", "display_name", "full_name"]) {
       const text = getDisplayText(value[key]);
       if (text) return text;
     }
   }
   return fallback;
+}
+
+function getCounterpartyName(quest, role) {
+  if (role === "client") {
+    return getDisplayText(
+      quest?.freelancer?.full_name ||
+        quest?.freelancer?.name ||
+        quest?.freelancer_name ||
+        quest?.assignee_name ||
+        quest?.individual_name,
+      "Not assigned",
+    );
+  }
+  return getDisplayText(quest?.client_name, "Not specified");
 }
 
 function formatBudget(quest) {
@@ -108,6 +168,8 @@ export default function Messages() {
   const { user, token } = useAuth();
   const [quests, setQuests] = useState([]);
   const [selectedQuestId, setSelectedQuestId] = useState(null);
+  const [selectedDmChannel, setSelectedDmChannel] = useState(null);
+  const [selectedPartyChannel, setSelectedPartyChannel] = useState(null);
   const [search, setSearch] = useState("");
   const [messageSearchResults, setMessageSearchResults] = useState([]);
   const [messageSearchLoading, setMessageSearchLoading] = useState(false);
@@ -224,48 +286,67 @@ export default function Messages() {
     setError("");
 
     try {
-      const response = await taskManagementApi.getMyWork();
-      if (!Array.isArray(response?.quests)) {
+      const response = isClient
+        ? await taskManagementApi.getClientActiveQuests()
+        : await taskManagementApi.getMyWork();
+      const questList = Array.isArray(response)
+        ? response
+        : response?.quests || response?.active_quests;
+      if (!Array.isArray(questList)) {
         throw new Error("The active quests API returned an invalid response.");
       }
 
-      const activeQuests = await Promise.all(response.quests.map(async (quest) => {
+      const loggedInUserId = getAuthenticatedUserId(user, token);
+      const assignedQuestList = isClient
+        ? questList
+        : questList.filter((quest) => isQuestAssignedToUser(quest, loggedInUserId));
+
+      const activeQuests = await Promise.all(assignedQuestList.map(async (quest) => {
         const questId = getQuestId(quest);
         if (!questId) {
           throw new Error(`The active quest "${quest.title || "Untitled"}" is missing its quest ID.`);
         }
 
-        const milestoneResponse = await taskManagementApi.getQuestMilestones(questId);
-        if (!Array.isArray(milestoneResponse?.milestones)) {
+        const milestoneResponse = isClient
+          ? await taskManagementApi.getClientQuestMilestones(questId)
+          : await taskManagementApi.getQuestMilestones(questId);
+        const milestones = Array.isArray(milestoneResponse)
+          ? milestoneResponse
+          : milestoneResponse?.milestones;
+        if (!Array.isArray(milestones)) {
           throw new Error(`Milestones for quest "${quest.title || questId}" could not be loaded.`);
         }
 
         return {
           ...quest,
           id: questId,
-          milestones: milestoneResponse.milestones,
-          milestone_count: quest.milestone_count ?? milestoneResponse.milestones.length,
+          milestones,
+          milestone_count: quest.milestone_count ?? milestones.length,
         };
       }));
 
       setQuests(activeQuests);
       setSelectedQuestId((current) =>
-        activeQuests.some((quest) => String(getQuestId(quest)) === String(current))
+        selectedDmChannel
+          ? null
+          : activeQuests.some((quest) => String(getQuestId(quest)) === String(current))
           ? current
           : getQuestId(activeQuests[0]) || null,
       );
     } catch (requestError) {
-      console.error("Error fetching active quests for communication:", requestError);
+      console.error(`Error fetching ${isClient ? "client" : "individual"} active quests for communication:`, requestError);
       setError(requestError?.message || "Unable to load quests. Please try again.");
       setQuests([]);
       setSelectedQuestId(null);
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [isClient, selectedDmChannel, token, user]);
 
   useEffect(() => {
     fetchQuests();
+    const intervalId = window.setInterval(fetchQuests, 30000);
+    return () => window.clearInterval(intervalId);
   }, [fetchQuests]);
 
   useEffect(() => {
@@ -339,7 +420,728 @@ export default function Messages() {
     return () => {
       active = false;
     };
-  }, [selectedQuestId]);
+  }, [selectedDmChannel, selectedQuestId]);
+
+  useEffect(() => {
+    if (!selectedQuestId || selectedDmChannel) {
+      setChannelDetails(null);
+      setChannelDetailsLoading(false);
+      setChannelAccessError("");
+      return undefined;
+    }
+
+    const listedChannel = channels.quest.find(
+      (channel) => String(channel?.quest_id) === String(selectedQuestId)
+        || String(channel?.id) === `quest-${selectedQuestId}`
+    );
+    const channelCandidates = [
+      listedChannel?.id,
+      listedChannel?.channel_id,
+      listedChannel?.name,
+      `quest-${selectedQuestId}`,
+    ].filter((channelId, index, all) =>
+      channelId && all.findIndex((candidate) => String(candidate) === String(channelId)) === index
+    );
+    let active = true;
+    setChannelDetails(null);
+    setChannelDetailsLoading(true);
+
+    Promise.allSettled(
+      channelCandidates.map((channelId) => communicationApi.getChannelDetails(channelId))
+    ).then((results) => {
+      if (!active) return;
+      const fulfilled = results.find((result) => result.status === "fulfilled");
+      if (!fulfilled) {
+        console.error("Error fetching quest channel details:", results);
+        setChannelAccessError("This quest channel has not been created or your account has not been added as a member.");
+        return;
+      }
+      const response = fulfilled.value;
+        const details = response?.channel || response;
+        if (!details || typeof details !== "object") {
+          throw new Error("The communication channel details API returned an invalid response.");
+        }
+        setChannelDetails(details);
+        setChannelAccessError("");
+    }).catch((requestError) => {
+      if (!active) return;
+      console.error("Error fetching quest channel details:", requestError);
+    }).finally(() => {
+      if (active) setChannelDetailsLoading(false);
+    });
+
+    return () => {
+      active = false;
+    };
+  }, [channels.quest, selectedDmChannel, selectedQuestId]);
+
+  useEffect(() => {
+    if (!selectedQuestId || selectedDmChannel) {
+      setChannelMembers([]);
+      setChannelMembersError("");
+      setChannelMembersLoading(false);
+      return undefined;
+    }
+
+    const channelId = channelDetails?.id || `quest-${selectedQuestId}`;
+    let active = true;
+    setChannelMembers([]);
+    setChannelMembersLoading(true);
+    setChannelMembersError("");
+
+    communicationApi.getChannelMembers(channelId)
+      .then((response) => {
+        if (!active) return;
+        const members = Array.isArray(response)
+          ? response
+          : response?.members;
+        if (!Array.isArray(members)) {
+          throw new Error("The communication channel members API returned an invalid response.");
+        }
+        setChannelMembers(members);
+      })
+      .catch((requestError) => {
+        if (!active) return;
+        console.error("Error fetching quest channel members:", requestError);
+        setChannelMembersError(requestError?.message || "Unable to load channel members.");
+      })
+      .finally(() => {
+        if (active) setChannelMembersLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [channelDetails?.id, selectedDmChannel, selectedQuestId]);
+
+  useEffect(() => {
+    if (!selectedQuestId || selectedDmChannel) {
+      setPinnedMessages([]);
+      setPinnedMessagesError("");
+      setPinnedMessagesLoading(false);
+      return undefined;
+    }
+
+    const listedChannel = channels.quest.find(
+      (channel) => String(channel.quest_id) === String(selectedQuestId)
+        || String(channel.id) === `quest-${selectedQuestId}`
+    );
+    const channelId = channelDetails?.id || listedChannel?.id || `quest-${selectedQuestId}`;
+    let active = true;
+    setPinnedMessages([]);
+    setPinnedMessagesLoading(true);
+    setPinnedMessagesError("");
+
+    communicationApi.getPinnedChannelMessages(channelId)
+      .then((response) => {
+        if (!active) return;
+        if (!Array.isArray(response?.messages)) {
+          throw new Error("The pinned channel messages API returned an invalid response.");
+        }
+        setPinnedMessages(response.messages);
+      })
+      .catch((requestError) => {
+        if (!active) return;
+        console.error("Error fetching pinned quest channel messages:", requestError);
+        setPinnedMessagesError(requestError?.message || "Unable to load pinned messages.");
+      })
+      .finally(() => {
+        if (active) setPinnedMessagesLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [channelDetails?.id, channels.quest, selectedDmChannel, selectedQuestId]);
+
+  useEffect(() => {
+    if (selectedDmChannel || selectedPartyChannel) {
+      return undefined;
+    }
+
+    if (!selectedQuestId) {
+      setChannelMessages([]);
+      setChannelMessagesError("");
+      setChannelMessagesLoading(false);
+      setHasMoreMessages(false);
+      setNextMessagesCursor(null);
+      return undefined;
+    }
+
+    const channelId = getQuestChannelId(channels.quest, selectedQuestId, channelDetails?.id);
+    let active = true;
+    const cachedMessages = questMessagesByChannel[String(channelId)] || [];
+    setChannelMessages(cachedMessages);
+    setChannelMessagesLoading(cachedMessages.length === 0);
+    setChannelMessagesError("");
+    fetchAllChannelMessages(channelId)
+      .then((messages) => {
+        if (!active) return;
+        setChannelMessages((currentMessages) => {
+          const messagesById = new Map(
+            currentMessages.filter((message) => message?.id).map((message) => [message.id, message])
+          );
+          messages.forEach((message) => {
+            if (message?.id) messagesById.set(message.id, message);
+          });
+          const sortedMessages = sortMessagesByCreatedAt([...messagesById.values()]);
+          setQuestMessagesByChannel((current) => ({
+            ...current,
+            [String(channelId)]: sortedMessages,
+          }));
+          return sortedMessages;
+        });
+      })
+      .catch((requestError) => {
+        if (!active) return;
+        console.error("Error fetching quest channel messages:", requestError);
+        setChannelMessagesError(requestError?.message || "Unable to load channel messages.");
+      })
+      .finally(() => {
+        if (active) setChannelMessagesLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [channelDetails?.id, channels.quest, selectedDmChannel, selectedPartyChannel, selectedQuestId]);
+
+  const loadOlderMessages = async () => {
+    if (!selectedQuestId || !nextMessagesCursor || loadingOlderMessages) return;
+
+    const listedChannel = channels.quest.find(
+      (channel) => String(channel.quest_id) === String(selectedQuestId)
+        || String(channel.id) === `quest-${selectedQuestId}`
+    );
+    const channelId = channelDetails?.id || listedChannel?.id || `quest-${selectedQuestId}`;
+    setLoadingOlderMessages(true);
+    setChannelMessagesError("");
+    try {
+      const response = await communicationApi.getChannelMessages(channelId, {
+        cursor: nextMessagesCursor,
+      });
+      if (!Array.isArray(response?.messages)) {
+        throw new Error("The communication channel messages API returned an invalid response.");
+      }
+
+      setChannelMessages((currentMessages) => {
+        const messagesById = new Map(
+          currentMessages.filter((message) => message?.id).map((message) => [message.id, message])
+        );
+        const messagesWithoutId = currentMessages.filter((message) => !message?.id);
+        response.messages.forEach((message) => {
+          if (message?.id) messagesById.set(message.id, message);
+          else messagesWithoutId.push(message);
+        });
+        return sortMessagesByCreatedAt([...messagesById.values(), ...messagesWithoutId]);
+      });
+      setHasMoreMessages(Boolean(response.has_more));
+      setNextMessagesCursor(response.next_cursor || null);
+    } catch (requestError) {
+      console.error("Error loading older quest channel messages:", requestError);
+      setChannelMessagesError(requestError?.message || "Unable to load older messages.");
+    } finally {
+      setLoadingOlderMessages(false);
+    }
+  };
+
+  const sendChannelMessage = async (event) => {
+    event.preventDefault();
+    const contentText = messageDraft.trim();
+    if ((!selectedQuestId && !selectedDmChannel?.id && !selectedPartyChannel?.id) || !contentText || sendingMessage) return;
+
+    const channelKey = String(selectedDmChannel?.id || selectedPartyChannel?.id || selectedQuestId);
+    const listedChannel = selectedDmChannel
+      ? selectedDmChannel
+      : selectedPartyChannel
+        ? selectedPartyChannel
+        : channels.quest.find((channel) =>
+          String(channel?.quest_id) === channelKey
+          || String(channel?.id) === `quest-${channelKey}`
+        );
+    const channelId = channelDetails?.id || listedChannel?.id;
+    if (!channelId) {
+      setSendMessageError("This channel is unavailable or your account has not been added as a member.");
+      return;
+    }
+    const channelCandidates = [
+      channelDetails?.id,
+      listedChannel?.id,
+      listedChannel?.channel_id,
+      listedChannel?.name,
+    ].filter((channelId, index, all) =>
+      channelId && all.findIndex((candidate) => String(candidate) === String(channelId)) === index
+    );
+    setSendingMessage(true);
+    setSendMessageError("");
+    try {
+      let response = null;
+      let lastError = null;
+      for (const channelId of channelCandidates) {
+        try {
+          response = await communicationApi.sendChannelMessage(channelId, {
+            content_text: contentText,
+            message_type: "text",
+          });
+          if (response?.id) break;
+        } catch (requestError) {
+          lastError = requestError;
+        }
+      }
+      if (!response || typeof response !== "object" || !response.id) {
+        throw lastError || new Error("The communication send-message API returned an invalid response.");
+      }
+
+      if (String(selectedQuestIdRef.current) === channelKey) {
+        setChannelMessages((currentMessages) => {
+          const nextMessages = currentMessages.some((message) => message?.id === response.id)
+            ? currentMessages
+            : [...currentMessages, response];
+          const sortedMessages = sortMessagesByCreatedAt(nextMessages);
+          if (selectedDmChannel?.id) {
+            setDmMessagesByChannel((current) => ({
+              ...current,
+              [String(selectedDmChannel.id)]: sortedMessages,
+            }));
+          }
+          return sortedMessages;
+        });
+        setMessageDraft("");
+      }
+    } catch (requestError) {
+      console.error("Error sending a quest channel message:", requestError);
+      setSendMessageError(requestError?.message || "Unable to send this message.");
+    } finally {
+      setSendingMessage(false);
+    }
+  };
+
+  const deleteChannelMessage = async (messageId) => {
+    if ((!selectedQuestId && !selectedDmChannel?.id) || !messageId || deletingMessageId) return;
+
+    const channelKey = String(selectedDmChannel?.id || selectedQuestId);
+    const listedChannel = selectedDmChannel
+      ? selectedDmChannel
+      : channels.quest.find(
+          (channel) => String(channel.quest_id) === channelKey
+            || String(channel.id) === `quest-${channelKey}`
+        );
+    const channelId = channelDetails?.id || listedChannel?.id || channelKey;
+    setDeletingMessageId(messageId);
+    setDeleteMessageError("");
+    try {
+      const response = await communicationApi.deleteChannelMessage(channelId, messageId);
+      if (!response || response.tombstone !== true) {
+        throw new Error("The communication delete-message API returned an invalid response.");
+      }
+
+      if (String(selectedQuestIdRef.current) === channelKey) {
+        setChannelMessages((currentMessages) => {
+          const nextMessages = currentMessages.map((message) =>
+            message.id === messageId
+              ? { ...message, deleted: true, content_text: "" }
+              : message
+          );
+          if (selectedDmChannel?.id) {
+            setDmMessagesByChannel((current) => ({
+              ...current,
+              [String(selectedDmChannel.id)]: nextMessages,
+            }));
+          }
+          return nextMessages;
+        });
+        setPinnedMessages((currentMessages) =>
+          currentMessages.filter((message) => message.id !== messageId)
+        );
+      }
+    } catch (requestError) {
+      console.error("Error deleting a quest channel message:", requestError);
+      setDeleteMessageError(requestError?.message || "Unable to delete this message.");
+    } finally {
+      setDeletingMessageId(null);
+    }
+  };
+
+  const startEditingMessage = (message) => {
+    setEditingMessageId(message.id);
+    setEditMessageDraft(message.content_text || "");
+    setEditMessageError("");
+  };
+
+  const cancelEditingMessage = () => {
+    setEditingMessageId(null);
+    setEditMessageDraft("");
+    setEditMessageError("");
+  };
+
+  const saveEditedMessage = async (event, messageId) => {
+    event.preventDefault();
+    const contentText = editMessageDraft.trim();
+    if ((!selectedQuestId && !selectedDmChannel?.id) || !contentText || savingMessage) return;
+
+    const channelKey = String(selectedDmChannel?.id || selectedQuestId);
+    const listedChannel = selectedDmChannel
+      ? selectedDmChannel
+      : channels.quest.find(
+          (channel) => String(channel.quest_id) === channelKey
+            || String(channel.id) === `quest-${channelKey}`
+        );
+    const channelId = channelDetails?.id || listedChannel?.id || channelKey;
+    setSavingMessage(true);
+    setEditMessageError("");
+    try {
+      const response = await communicationApi.updateChannelMessage(channelId, messageId, {
+        content_text: contentText,
+      });
+      const updatedMessage = response?.message || response;
+      if (!updatedMessage || updatedMessage.id !== messageId) {
+        throw new Error("The communication update-message API returned an invalid response.");
+      }
+
+      if (String(selectedQuestIdRef.current) === channelKey) {
+        setChannelMessages((currentMessages) =>
+          currentMessages.map((message) =>
+            message.id === messageId ? updatedMessage : message
+          )
+        );
+        setPinnedMessages((currentMessages) =>
+          currentMessages.map((message) =>
+            message.id === messageId ? updatedMessage : message
+          )
+        );
+        cancelEditingMessage();
+      }
+    } catch (requestError) {
+      console.error("Error updating a quest channel message:", requestError);
+      setEditMessageError(requestError?.message || "Unable to update this message.");
+    } finally {
+      setSavingMessage(false);
+    }
+  };
+
+  const setChannelMessagePinned = async (messageId, isPinned) => {
+    if ((!selectedQuestId && !selectedDmChannel?.id) || !messageId || pinningMessageId) return;
+
+    const channelKey = String(selectedDmChannel?.id || selectedQuestId);
+    const listedChannel = selectedDmChannel
+      ? selectedDmChannel
+      : channels.quest.find(
+          (channel) => String(channel.quest_id) === channelKey
+            || String(channel.id) === `quest-${channelKey}`
+        );
+    const channelId = channelDetails?.id || listedChannel?.id || channelKey;
+    setPinningMessageId(messageId);
+    setPinMessageError("");
+    try {
+      const response = isPinned
+        ? await communicationApi.pinChannelMessage(channelId, messageId)
+        : await communicationApi.unpinChannelMessage(channelId, messageId);
+      if (!response || typeof response !== "object" || response.message_id !== messageId) {
+        throw new Error("The communication pin status API returned an invalid response.");
+      }
+
+      if (String(selectedQuestIdRef.current) === channelKey) {
+        setChannelMessages((currentMessages) =>
+          currentMessages.map((message) =>
+            message.id === messageId ? { ...message, is_pinned: isPinned } : message
+          )
+        );
+        if (isPinned) {
+          const pinnedMessage = channelMessages.find((message) => message.id === messageId);
+          if (pinnedMessage) {
+            setPinnedMessages((currentMessages) => [
+              ...currentMessages.filter((message) => message.id !== messageId),
+              { ...pinnedMessage, is_pinned: true },
+            ]);
+          }
+        } else {
+          setPinnedMessages((currentMessages) =>
+            currentMessages.filter((message) => message.id !== messageId)
+          );
+        }
+      }
+    } catch (requestError) {
+      console.error("Error updating a quest channel message pin:", requestError);
+      setPinMessageError(requestError?.message || "Unable to update this message's pin status.");
+    } finally {
+      setPinningMessageId(null);
+    }
+  };
+
+  const reactToChannelMessage = async (messageId, emoji) => {
+    if ((!selectedQuestId && !selectedDmChannel?.id) || !messageId || reactingMessageId) return;
+
+    const channelKey = String(selectedDmChannel?.id || selectedQuestId);
+    const listedChannel = selectedDmChannel
+      ? selectedDmChannel
+      : channels.quest.find(
+          (channel) => String(channel.quest_id) === channelKey
+            || String(channel.id) === `quest-${channelKey}`
+        );
+    const channelId = channelDetails?.id || listedChannel?.id || channelKey;
+    setReactingMessageId(messageId);
+    setMessageReactionError("");
+    try {
+      const response = await communicationApi.addMessageReaction(channelId, messageId, emoji);
+      if (!response || !response.id || response.message_id !== messageId || response.emoji !== emoji) {
+        throw new Error("The communication add-reaction API returned an invalid response.");
+      }
+
+      if (String(selectedQuestIdRef.current) === channelKey) {
+        setChannelMessages((currentMessages) =>
+          currentMessages.map((message) => {
+            if (message.id !== messageId) return message;
+            const reactions = Array.isArray(message.reactions) ? message.reactions : [];
+            const existing = reactions.find((reaction) => reaction.emoji === emoji);
+            if (existing?.me) return message;
+
+            const reactionUserId = response.user_id || currentUserId;
+            const updatedReaction = existing
+              ? {
+                  ...existing,
+                  count: (Number(existing.count) || 0) + 1,
+                  me: true,
+                  users: [
+                    ...(Array.isArray(existing.users) ? existing.users : []),
+                    ...(reactionUserId ? [reactionUserId] : []),
+                  ],
+                }
+              : {
+                  ...response,
+                  count: 1,
+                  me: true,
+                  users: reactionUserId ? [reactionUserId] : [],
+                };
+            const nextReactions = existing
+              ? reactions.map((reaction) => reaction.emoji === emoji ? updatedReaction : reaction)
+              : [...reactions, updatedReaction];
+            return { ...message, reactions: nextReactions };
+          })
+        );
+      }
+    } catch (requestError) {
+      console.error("Error reacting to a quest channel message:", requestError);
+      setMessageReactionError(requestError?.message || "Unable to add this reaction.");
+    } finally {
+      setReactingMessageId(null);
+    }
+  };
+
+  const removeChannelMessageReaction = async (messageId, reactionId) => {
+    if ((!selectedQuestId && !selectedDmChannel?.id) || !messageId || !reactionId || reactingMessageId) return;
+
+    const channelKey = String(selectedDmChannel?.id || selectedQuestId);
+    const listedChannel = selectedDmChannel
+      ? selectedDmChannel
+      : channels.quest.find(
+          (channel) => String(channel.quest_id) === channelKey
+            || String(channel.id) === `quest-${channelKey}`
+        );
+    const channelId = channelDetails?.id || listedChannel?.id || channelKey;
+    setReactingMessageId(messageId);
+    setMessageReactionError("");
+    try {
+      const response = await communicationApi.removeMessageReaction(channelId, messageId, reactionId);
+      if (!response || response.reaction_id !== reactionId) {
+        throw new Error("The communication remove-reaction API returned an invalid response.");
+      }
+
+      if (String(selectedQuestIdRef.current) === channelKey) {
+        setChannelMessages((currentMessages) =>
+          currentMessages.map((message) => {
+            if (message.id !== messageId) return message;
+            const remainingReactions = (Array.isArray(message.reactions) ? message.reactions : [])
+              .flatMap((reaction) => {
+                if (reaction.id !== reactionId) return [reaction];
+                const nextUsers = (Array.isArray(reaction.users) ? reaction.users : [])
+                  .filter((userId) => String(userId) !== String(currentUserId));
+                const nextCount = Math.max(0, (Number(reaction.count) || 0) - 1);
+                return nextCount > 0
+                  ? [{ ...reaction, count: nextCount, me: false, users: nextUsers }]
+                  : [];
+              });
+            return { ...message, reactions: remainingReactions };
+          })
+        );
+      }
+    } catch (requestError) {
+      console.error("Error removing a quest channel message reaction:", requestError);
+      setMessageReactionError(requestError?.message || "Unable to remove this reaction.");
+    } finally {
+      setReactingMessageId(null);
+    }
+  };
+
+  const toggleChannelMute = async () => {
+    if ((!selectedQuestId && !selectedDmChannel?.id) || !channelDetails?.id || mutingChannel) return;
+    const muted = channelDetails.is_muted !== true;
+
+    setMutingChannel(true);
+    setMuteChannelError("");
+    try {
+      const response = await communicationApi.setChannelMuted(channelDetails.id, muted);
+      if (!response || response.muted !== muted) {
+        throw new Error("The communication mute-channel API returned an invalid response.");
+      }
+      setChannelDetails((currentDetails) =>
+        currentDetails ? { ...currentDetails, is_muted: muted } : currentDetails
+      );
+    } catch (requestError) {
+      console.error("Error updating quest channel mute status:", requestError);
+      setMuteChannelError(requestError?.message || "Unable to update channel notifications.");
+    } finally {
+      setMutingChannel(false);
+    }
+  };
+
+  useEffect(() => {
+    setUploadedFile(null);
+    setFileUploadError("");
+    setMessageDraft("");
+    setSendMessageError("");
+    setDeleteMessageError("");
+    setEditingMessageId(null);
+    setEditMessageDraft("");
+    setEditMessageError("");
+    setPinMessageError("");
+    setMessageReactionError("");
+    setMuteChannelError("");
+  }, [selectedDmChannel, selectedQuestId]);
+
+  const uploadChannelFile = async (event) => {
+    const file = event.target.files?.[0];
+    if (!file || (!selectedQuestId && !selectedDmChannel?.id)) return;
+
+    const channelId = channelDetails?.id || selectedDmChannel?.id || `quest-${selectedQuestId}`;
+    setUploadingFile(true);
+    setFileUploadError("");
+    try {
+      const response = await communicationApi.uploadChannelFile(channelId, file);
+      if (!response || typeof response !== "object" || !response.message) {
+        throw new Error("The communication file upload API returned an invalid response.");
+      }
+      setUploadedFile({
+        questId: String(selectedDmChannel?.id || selectedQuestId),
+        response,
+      });
+      setChannelMessages((currentMessages) => {
+        const nextMessages = response.message?.id
+          && currentMessages.some((message) => message?.id === response.message.id)
+          ? currentMessages
+          : [...currentMessages, response.message];
+        return sortMessagesByCreatedAt(nextMessages);
+      });
+    } catch (requestError) {
+      console.error("Error uploading a communication file:", requestError);
+      setFileUploadError(requestError?.message || "Unable to upload this file.");
+    } finally {
+      setUploadingFile(false);
+      event.target.value = "";
+    }
+  };
+
+  useEffect(() => {
+    if (!selectedQuestId || selectedDmChannel) {
+      return undefined;
+    }
+
+    const userId = getAuthenticatedUserId(user, token);
+    if (!userId) {
+      return undefined;
+    }
+
+    const questId = String(selectedQuestId);
+    const channelName = getQuestChannelId(channels.quest, questId, channelDetails?.id);
+    let active = true;
+    let centrifugeClient = null;
+    let channelSubscription = null;
+
+    const connectToChannel = async () => {
+      const [, tokenResponse] = await Promise.all([
+        communicationApi.subscribeCentrifugoChannel({
+          user: userId,
+          channel: channelName,
+        }),
+        communicationApi.getCentrifugoToken(),
+      ]);
+      if (!active) return;
+      if (!tokenResponse?.token || !tokenResponse?.ws_url) {
+        throw new Error("The Centrifugo token API returned an invalid response.");
+      }
+
+      const socketUrl = new URL(tokenResponse.ws_url);
+      if (socketUrl.protocol !== "ws:" && socketUrl.protocol !== "wss:") {
+        throw new Error("The Centrifugo token API returned an invalid WebSocket URL.");
+      }
+
+      centrifugeClient = new Centrifuge(tokenResponse.ws_url, {
+        token: tokenResponse.token,
+        getToken: async () => {
+          const refreshedToken = await communicationApi.getCentrifugoToken();
+          if (!refreshedToken?.token) {
+            throw new Error("The Centrifugo token API did not return a refreshed token.");
+          }
+          return refreshedToken.token;
+        },
+      });
+
+      channelSubscription = centrifugeClient.newSubscription(channelName);
+      channelSubscription.on("publication", (context) => {
+        if (!active || String(selectedQuestIdRef.current) !== questId) return;
+        const publishedMessage = getPublishedMessage(context?.data);
+        if (!publishedMessage) return;
+
+        setChannelMessages((currentMessages) => {
+          const nextMessages = currentMessages.some((message) => message.id === publishedMessage.id)
+            ? currentMessages.map((message) =>
+                message.id === publishedMessage.id ? publishedMessage : message
+              )
+            : [...currentMessages, publishedMessage];
+          return sortMessagesByCreatedAt(nextMessages);
+        });
+        setPinnedMessages((currentMessages) =>
+          publishedMessage.is_pinned
+            ? [
+                ...currentMessages.filter((message) => message.id !== publishedMessage.id),
+                publishedMessage,
+              ]
+            : currentMessages.filter((message) => message.id !== publishedMessage.id)
+        );
+      });
+      channelSubscription.on("subscribed", () => {
+        if (!active) return;
+      });
+      channelSubscription.on("subscribing", () => {
+        if (!active) return;
+      });
+      channelSubscription.on("error", (context) => {
+        if (!active) return;
+        console.error("Quest channel subscription error:", context?.error || context);
+      });
+      centrifugeClient.on("disconnected", (context) => {
+        if (!active) return;
+        console.warn("Quest channel live connection disconnected:", context?.reason || "Disconnected");
+      });
+      centrifugeClient.on("error", (context) => {
+        console.error("Centrifugo client error:", context?.error || context);
+      });
+      channelSubscription.subscribe();
+      centrifugeClient.connect();
+    };
+
+    connectToChannel().catch((requestError) => {
+      if (!active) return;
+      console.error("Error connecting to the quest communication channel:", requestError);
+    });
+
+    return () => {
+      active = false;
+      channelSubscription?.unsubscribe();
+      channelSubscription?.removeAllListeners();
+      centrifugeClient?.disconnect();
+      centrifugeClient?.removeAllListeners();
+    };
+  }, [channelDetails?.id, channels.quest, selectedDmChannel, selectedQuestId, token, user]);
 
   useEffect(() => {
     if (!selectedQuestId) {
@@ -1028,20 +1830,51 @@ export default function Messages() {
     const query = search.trim().toLowerCase();
     if (!query) return quests;
     return quests.filter((quest) =>
-      [quest.title, quest.client_name, quest.category, ...(Array.isArray(quest.skills) ? quest.skills : [])]
+      [quest.title, getCounterpartyName(quest, role), quest.category, ...(Array.isArray(quest.skills) ? quest.skills : [])]
         .filter(Boolean)
         .some((value) => getDisplayText(value).toLowerCase().includes(query))
     );
-  }, [quests, search]);
+  }, [quests, search, role]);
 
   const listedQuest = quests.find(
     (quest) => String(getQuestId(quest)) === String(selectedQuestId)
-  ) || filteredQuests[0] || null;
-  const selectedQuest = listedQuest && questDetails?.id === String(selectedQuestId)
+  ) || (!selectedDmChannel ? filteredQuests[0] : null);
+  const selectedQuest = selectedDmChannel
+    ? {
+        id: selectedDmChannel.id,
+        title: getDisplayText(
+          selectedDmChannel.profile?.name ||
+            dmProfiles[String(selectedDmChannel.id)]?.name ||
+            selectedDmChannel.name,
+          "Direct message"
+        ).replace(/^DM:\s*/i, ""),
+        client_name: getDisplayText(
+          selectedDmChannel.profile?.name ||
+            dmProfiles[String(selectedDmChannel.id)]?.name ||
+            selectedDmChannel.name,
+          "Direct message"
+        ).replace(/^DM:\s*/i, ""),
+      }
+    : selectedPartyChannel
+    ? {
+        id: selectedPartyChannel.id,
+        title: getDisplayText(selectedPartyChannel.name, "Party channel"),
+        client_name: getDisplayText(selectedPartyChannel.name, "Party channel"),
+      }
+    : listedQuest && questDetails?.id === String(selectedQuestId)
     ? { ...listedQuest, ...questDetails.details }
     : listedQuest;
   const selectedQuestTitle = getDisplayText(selectedQuest?.title, "Untitled quest");
-  const selectedClientName = getDisplayText(selectedQuest?.client_name, "Not specified");
+  const selectedCounterpartyName = selectedDmChannel
+    ? getDisplayText(
+        selectedDmChannel.profile?.name ||
+          dmProfiles[String(selectedDmChannel.id)]?.name ||
+          selectedDmChannel.name,
+        "Direct message"
+      ).replace(/^DM:\s*/i, "")
+    : selectedPartyChannel
+    ? getDisplayText(selectedPartyChannel.name, "Party channel")
+    : getCounterpartyName(selectedQuest, role);
   const selectedCategory = getDisplayText(selectedQuest?.category);
   const currentUserId = getAuthenticatedUserId(user, token);
   const selectedSkills = Array.isArray(selectedQuest?.skills)
@@ -1050,7 +1883,7 @@ export default function Messages() {
 
   return (
     <DashboardLayout>
-      <div className="communication-app">
+      <div className={`communication-app communication-app--${role}`}>
         <aside className="communication-browser">
           <div className="communication-browser-heading">
             <h1>Communication</h1>
@@ -1128,14 +1961,18 @@ export default function Messages() {
                     className={`communication-quest-row${active ? " is-active" : ""}`}
                     key={questId || quest.title}
                     type="button"
-                    onClick={() => setSelectedQuestId(questId)}
+                    onClick={() => {
+                      setSelectedDmChannel(null);
+                      setSelectedPartyChannel(null);
+                      setSelectedQuestId(questId);
+                    }}
                   >
                     <span className="communication-quest-avatar">
-                      {getDisplayText(quest.client_name || questTitle, "Q").charAt(0).toUpperCase()}
+                      {getDisplayText(getCounterpartyName(quest, role) || questTitle, "Q").charAt(0).toUpperCase()}
                     </span>
                     <span className="communication-quest-copy">
                       <strong>{questTitle}</strong>
-                      <small>{getDisplayText(quest.client_name || quest.category, "Quest channel")}</small>
+                      <small>{getDisplayText(getCounterpartyName(quest, role) || quest.category, "Quest channel")}</small>
                     </span>
                     {quest.status && <span className="communication-quest-status">{getDisplayText(quest.status)}</span>}
                   </button>
@@ -1199,6 +2036,7 @@ export default function Messages() {
               </div>
             ))}
           </div>
+
         </aside>
 
         <section className="communication-conversation" aria-label="Quest channel details">
@@ -1206,29 +2044,47 @@ export default function Messages() {
             <>
               <header className="communication-conversation-header">
                 <span className="communication-quest-avatar communication-quest-avatar-large">
-                  {getDisplayText(selectedQuest.client_name || selectedQuestTitle, "Q").charAt(0).toUpperCase()}
+                  {getDisplayText(getCounterpartyName(selectedQuest, role) || selectedQuestTitle, "Q").charAt(0).toUpperCase()}
                 </span>
                 <div className="communication-conversation-title">
                   <div className="communication-title-line">
-                    <h2>{selectedQuestTitle}</h2>
-                    <span className="communication-channel-badge">Quest Channel</span>
+                    <h2>{selectedCounterpartyName}</h2>
+                    <span className="communication-channel-badge">
+                      {selectedDmChannel
+                        ? "Direct message"
+                        : selectedPartyChannel
+                          ? "Party channel"
+                          : (isClient ? "Client conversation" : "Quest conversation")}
+                    </span>
                   </div>
-                  <p>{selectedClientName}{selectedCategory ? ` · ${selectedCategory}` : ""}</p>
+                  <p>
+                    {selectedDmChannel
+                      ? getDisplayText(
+                          selectedDmChannel.profile?.role ||
+                            dmProfiles[String(selectedDmChannel.id)]?.role,
+                          "Private conversation"
+                        )
+                      : selectedPartyChannel
+                        ? "Party conversation"
+                      : `${isClient ? "Freelancer" : "Client"}${selectedCategory ? ` · ${selectedCategory}` : ` · ${selectedQuestTitle}`}`}
+                  </p>
                 </div>
                 <span className="communication-detail-icon" title="Quest details">
                   <Icon name="FileText" size={18} />
                 </span>
               </header>
 
-              <div className="communication-date-divider"><span>Quest details</span></div>
+              <div className="communication-date-divider"><span>Today</span></div>
               <div className="communication-conversation-content">
-                <div className="communication-system-event">
-                  <span className="communication-system-icon"><Icon name="NotebookText" size={16} color="#1d5bc4" /></span>
-                  <div>
-                    <strong>Quest channel preview</strong>
-                    <p>Quest information is loaded from the quests API.</p>
+                {!selectedDmChannel && (
+                  <div className="communication-system-event">
+                    <span className="communication-system-icon"><Icon name="NotebookText" size={16} color="#1d5bc4" /></span>
+                    <div>
+                      <strong>Quest channel created automatically</strong>
+                      <p>This channel is available to the assigned individual and client.</p>
+                    </div>
                   </div>
-                </div>
+                )}
 
                 {detailsLoading && (
                   <p className="communication-detail-status" role="status">Loading full quest details...</p>
@@ -1247,7 +2103,7 @@ export default function Messages() {
                     </p>
                   )}
                   <div className="communication-detail-grid">
-                    <div><span>Client</span><strong>{selectedClientName}</strong></div>
+                    <div><span>{isClient ? "Freelancer" : "Client"}</span><strong>{selectedCounterpartyName}</strong></div>
                     <div><span>Budget</span><strong>{formatBudget(selectedQuest)}</strong></div>
                     <div><span>Duration</span><strong>{formatDuration(selectedQuest)}</strong></div>
                     <div><span>Milestones</span><strong>{getDisplayText(selectedQuest.milestone_count, "Not specified")}</strong></div>
@@ -1584,6 +2440,57 @@ export default function Messages() {
           )}
         </section>
       </div>
+      <Popup
+        open={Boolean(deleteMessageTarget)}
+        onClose={() => setDeleteMessageTarget(null)}
+        cardClassName="communication-delete-popup"
+        overlayClassName="communication-delete-popup-overlay"
+        closeClassName="communication-delete-popup-close"
+        showCloseButton
+        icon={
+          <span className="communication-delete-popup-icon">
+            <svg
+              width="34"
+              height="34"
+              viewBox="0 0 24 24"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path d="M3 6h18" />
+              <path d="M8 6V4h8v2" />
+              <path d="M19 6l-1 14H6L5 6" />
+              <path d="M10 10v6M14 10v6" />
+            </svg>
+          </span>
+        }
+        footer={
+          <div className="communication-delete-popup-actions">
+            <button
+              type="button"
+              className="communication-delete-popup-cancel"
+              onClick={() => setDeleteMessageTarget(null)}
+            >
+              Cancel
+            </button>
+            <button
+              type="button"
+              className="communication-delete-popup-confirm"
+              onClick={() => {
+                const messageId = deleteMessageTarget?.id;
+                setDeleteMessageTarget(null);
+                if (messageId) deleteChannelMessage(messageId);
+              }}
+              disabled={Boolean(deletingMessageId)}
+            >
+              {deletingMessageId ? "Deleting..." : "Delete"}
+            </button>
+          </div>
+        }
+      >
+        <p className="communication-delete-popup-copy">
+          Are you sure you want to delete this Message?
+        </p>
+      </Popup>
     </DashboardLayout>
   );
 }
