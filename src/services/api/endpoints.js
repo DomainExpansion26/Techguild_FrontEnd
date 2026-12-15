@@ -259,8 +259,6 @@ export const ENDPOINTS = {
     MARK_ALL_READ: "/v1/notifications/read-all",
     DELETE: (id) => `/v1/notifications/${id}`,
   },
-<<<<<<< HEAD
-=======
 
   // 17. Communication
   COMMUNICATION: {
@@ -288,7 +286,6 @@ export const ENDPOINTS = {
       `/v1/communication/channels/${encodeURIComponent(channelId)}/files`,
     CENTRIFUGO_SUBSCRIBE_PROXY: "/v1/communication/centrifugo/subscribe-proxy",
   },
->>>>>>> origin/qa
 };
 
 export default ENDPOINTS;

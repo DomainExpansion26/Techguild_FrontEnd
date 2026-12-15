@@ -1,6 +1,3 @@
-<<<<<<< HEAD
-import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
-=======
 
 import React, {
   createContext,
@@ -12,7 +9,6 @@ import React, {
   useState,
 } from "react";
 
->>>>>>> origin/qa
 import { ROLES } from "@/permissions/roles";
 import { authApi } from "@/services/api";
 
@@ -88,7 +84,6 @@ export function AuthProvider({ children }) {
   const [isLoading, setIsLoading] = useState(false);
   const isLoggingOutRef = useRef(false);
 
-  const isLoggingOutRef = useRef(false);
 
   // Sync user information with localStorage
   useEffect(() => {
@@ -129,10 +124,6 @@ export function AuthProvider({ children }) {
     localStorage.removeItem(STORAGE_KEYS.EXPIRES_AT);
     localStorage.removeItem(STORAGE_KEYS.ROLE);
     localStorage.removeItem("techguild_pending_user");
-<<<<<<< HEAD
-=======
-
->>>>>>> origin/qa
     try {
       sessionStorage.removeItem("techguild_2fa_challenge");
       sessionStorage.removeItem("techguild_pending_password");
@@ -146,14 +137,10 @@ export function AuthProvider({ children }) {
   useEffect(() => {
     const handleAuthExpired = () => {
       clearLocalSession();
-<<<<<<< HEAD
-      if (isLoggingOutRef.current) return;
-=======
 
       // Avoid automatic redirect while manual logout is running
       if (isLoggingOutRef.current) return;
 
->>>>>>> origin/qa
       const currentPath = window.location.pathname;
 
       // Do not redirect repeatedly if already on a public authentication page
@@ -247,15 +234,6 @@ export function AuthProvider({ children }) {
 
   // Manual logout
   const logout = useCallback(async () => {
-<<<<<<< HEAD
-    const refreshToken = localStorage.getItem(STORAGE_KEYS.REFRESH_TOKEN);
-    isLoggingOutRef.current = true;
-    try {
-      // Call documented POST /auth/logout endpoint (omits empty refresh_token)
-      await authApi.logout(refreshToken).catch(() => {});
-    } finally {
-      clearLocalSession();
-=======
     const refreshToken = localStorage.getItem(
       STORAGE_KEYS.REFRESH_TOKEN
     );
@@ -273,7 +251,6 @@ export function AuthProvider({ children }) {
         window.location.replace("/login");
       }
 
->>>>>>> origin/qa
       isLoggingOutRef.current = false;
     }
   }, [clearLocalSession]);

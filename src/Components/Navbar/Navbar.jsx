@@ -2,10 +2,7 @@
 import React, { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import Icon from "@/Components/icons/Icon";
-<<<<<<< HEAD
-=======
 import BrandLogo from "../BrandLogo/BrandLogo";
->>>>>>> origin/qa
 import AvatarContent from "@/Components/Common/AvatarContent";
 import { useAuth } from "@/context/AuthContext";
 import {
@@ -165,13 +162,7 @@ export default function Navbar({
     ? "/client-notifications"
     : "/notifications";
 
-  const notificationsPath = isAdminFlow
-    ? "/admin/notifications"
-    : isAgencyFlow
-    ? "/agency/notifications"
-    : isClientFlow
-    ? "/client-notifications"
-    : "/notifications";
+  
 
   const getItemTarget = (item) =>
     item.path || (item.id === "dashboard" ? "/dashboard" : `/${item.id}`);
@@ -223,9 +214,6 @@ export default function Navbar({
           >
             <Icon name="Bell" size={20} />
           </button>
-<<<<<<< HEAD
-          <button type="button" className="icon-btn"><Icon name="Mail" size={20} /></button>
-=======
 
           <button
             type="button"
@@ -235,20 +223,15 @@ export default function Navbar({
             <Icon name="Mail" size={20} />
           </button>
 
->>>>>>> origin/qa
           <div
             className="header-avatar"
             style={{ cursor: "pointer" }}
             onClick={() => navigate(settingsProfilePath)}
           >
-<<<<<<< HEAD
-            <AvatarContent value={displayAvatar} fallbackName={displayName} />
-=======
             <AvatarContent
               value={displayAvatar}
               fallbackName={displayName}
             />
->>>>>>> origin/qa
           </div>
         </div>
       </div>
@@ -300,9 +283,6 @@ export default function Navbar({
                 title="View Profile & Settings"
                 onClick={() => navigate(settingsProfilePath)}
               >
-<<<<<<< HEAD
-                <div className="sidebar-avatar"><AvatarContent value={displayAvatar} fallbackName={displayName} /></div>
-=======
                 <div className="sidebar-avatar">
                   <AvatarContent
                     value={displayAvatar}
@@ -310,7 +290,6 @@ export default function Navbar({
                   />
                 </div>
 
->>>>>>> origin/qa
                 <div className="sidebar-user-info">
                   <span className="sidebar-username">{displayName}</span>
                   <span className="sidebar-role">{roleLabel}</span>
@@ -350,16 +329,12 @@ export default function Navbar({
                 </ul>
 
                 <div className="sidebar-rail-footer">
-<<<<<<< HEAD
-                  <div className="sidebar-avatar"><AvatarContent value={displayAvatar} fallbackName={displayName} /></div>
-=======
                   <div className="sidebar-avatar">
                     <AvatarContent
                       value={displayAvatar}
                       fallbackName={displayName}
                     />
                   </div>
->>>>>>> origin/qa
                 </div>
               </div>
 
@@ -427,16 +402,12 @@ export default function Navbar({
                 </ul>
 
                 <div className="sidebar-rail-footer">
-<<<<<<< HEAD
-                  <div className="sidebar-avatar"><AvatarContent value={displayAvatar} fallbackName={displayName} /></div>
-=======
                   <div className="sidebar-avatar">
                     <AvatarContent
                       value={displayAvatar}
                       fallbackName={displayName}
                     />
                   </div>
->>>>>>> origin/qa
                 </div>
               </div>
 
@@ -507,14 +478,10 @@ export default function Navbar({
                   navigate(settingsProfilePath);
                 }}
               >
-<<<<<<< HEAD
-                <AvatarContent value={displayAvatar} fallbackName={displayName} />
-=======
                 <AvatarContent
                   value={displayAvatar}
                   fallbackName={displayName}
                 />
->>>>>>> origin/qa
               </div>
             </div>
 
@@ -631,9 +598,6 @@ export default function Navbar({
             }}
           >
             <div className="d-flex align-items-center gap-2">
-<<<<<<< HEAD
-              <div className="sidebar-avatar"><AvatarContent value={displayAvatar} fallbackName={displayName} /></div>
-=======
               <div className="sidebar-avatar">
                 <AvatarContent
                   value={displayAvatar}
@@ -641,7 +605,6 @@ export default function Navbar({
                 />
               </div>
 
->>>>>>> origin/qa
               <div className="sidebar-user-info">
                 <span className="sidebar-username">{displayName}</span>
                 <span className="sidebar-role">{roleLabel}</span>
