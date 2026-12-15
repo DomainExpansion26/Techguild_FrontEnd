@@ -1,6 +1,13 @@
 /* ==================================================================
-   VerificationHub.css  (redesigned: centered + fully responsive)
-   Class names are unchanged, so you can drop this in over the old file.
+   VerificationHub.css  (centered + fully responsive)
+
+   SECTIONS
+     A. Individual flow (original, unchanged)
+          tokens -> wizard shell -> steps 0-5 -> success -> status
+          -> responsive -> design-match overrides -> overlap/scroll fix
+     B. Type selector + Business flow  (prefix "bv-")
+          Reuses: .verification-intro-*, .verification-submitted-*,
+                  .verification-status-page, .vs-*   (same look as individual)
 
    NOTE: <Cards width/height/padding/bg> props are written as inline
    styles, so every card rule below uses !important on width, height
@@ -31,6 +38,10 @@
   --vh-flow-max: 760px; /* wizard cards (steps 1-4)          */
   --vh-gutter: clamp(12px, 3vw, 28px);
 }
+
+/* ================================================================== */
+/* A. INDIVIDUAL FLOW                                                  */
+/* ================================================================== */
 
 /* ------------------------------------------------------------------ */
 /* Shared shell for every wizard page                                  */
@@ -1211,6 +1222,7 @@ button:focus-visible {
 /* Verified state */
 .vs-status-card-success {
   border-color: #bfe8cf !important;
+   background-color: #BBF0D4;
 }
 
 .vs-success-overview {
@@ -1266,14 +1278,14 @@ button:focus-visible {
   font-size: 12px;
   white-space: nowrap;
   color: var(--vh-success);
-  background: #fff;
+  background-color: #BBF0D4;
   border: 1px solid #bbf0d4;
   border-radius: 9px;
 }
 
 .vs-status-card-success .vs-status-divider {
   margin: 20px 0 16px;
-  background: #ccebd8;
+  background:#BBF0D4;
 }
 
 .vs-status-card-success .vs-status-description {
@@ -1288,8 +1300,8 @@ button:focus-visible {
   display: flex;
   flex-direction: column;
   gap: 18px;
-  background: var(--vh-primary-soft) !important;
-  border: 1.5px solid #dbe6fb !important;
+  background:#E1EBFF!important;
+  border: 1.5px solid #dbe6fb;
 }
 
 .vs-section-heading {
@@ -1993,4 +2005,956 @@ button:focus-visible {
 .verification-review-page,
 .verification-status-page {
   padding-bottom: 64px !important;
+}
+
+/* ================================================================== */
+/* B. TYPE SELECTOR + BUSINESS FLOW   (prefix "bv-")                   */
+/*                                                                     */
+/*   B1. Type selector  ("Get Verified on TechGuild")                  */
+/*   B2. Business wizard shell (steps 1-4)                             */
+/*   B3. Form fields, upload box, document tiles                       */
+/*   B4. Review step                                                   */
+/*   B5. Intro features (reuses .verification-intro-*)                 */
+/*   B6. Status page extras (reuses .vs-* and .verification-status-*)  */
+/*   B7. Responsive                                                    */
+/*                                                                     */
+/*   Colours / fonts all come from the tokens in :root above.          */
+/* ================================================================== */
+
+.bv-choose-card *,
+.bv-page * {
+  box-sizing: border-box;
+}
+
+/* Spinner-free loading note shown while statuses are fetched */
+.bv-loading {
+  padding: 48px 16px;
+  text-align: center;
+  font-family: var(--vh-font);
+  font-size: 14px;
+  color: var(--vh-muted);
+}
+
+/* ------------------------------------------------------------------ */
+/* B1. Type selector                                                   */
+/* ------------------------------------------------------------------ */
+.bv-choose-card {
+  width: 100% !important;
+  max-width: var(--vh-page-max) !important;
+  height: auto !important;
+  max-height: none !important;
+  min-height: clamp(420px, 62vh, 640px) !important;
+  margin: 0 auto !important;
+  padding: clamp(32px, 6vw, 56px) clamp(14px, 3vw, 32px) !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible !important;
+  position: relative;
+  background: var(--vh-card-bg) !important;
+  border: none !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+  font-family: var(--vh-font);
+  color: var(--vh-text);
+}
+
+.bv-choose-content {
+  width: 100%;
+  max-width: 760px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.bv-choose-title {
+  margin: 0 0 10px;
+  font-size: clamp(20px, 3vw, 26px);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: #172b4d;
+}
+
+.bv-choose-description {
+  max-width: 360px;
+  margin: 0 auto clamp(24px, 4vw, 36px);
+  font-size: clamp(13px, 1.8vw, 15px);
+  line-height: 1.55;
+  color: #7b879c;
+}
+
+.bv-choose-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 2.5vw, 20px);
+}
+
+.bv-choose-option {
+  position: relative;
+  min-width: 0;
+  min-height: 150px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  font: inherit;
+  color: #172b4d;
+  background: var(--vh-surface);
+  border: 1.5px solid #e3ebfc;
+  box-shadow: 0px 2px 12px 0px #2161EA12;
+
+  border-radius: 12px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.bv-choose-option:hover {
+  border-color: #9bb7ef;
+  box-shadow: 0 4px 14px rgba(18, 56, 165, 0.08);
+}
+
+.bv-choose-icon {
+  width: 38px;
+  height: 38px;
+  margin-bottom: 20px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--vh-primary);
+  background: #e5edff;
+  border-radius: 8px;
+}
+
+.bv-choose-option-head {
+  width: 100%;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: #6f7c92;
+}
+
+.bv-choose-option-title {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #172b4d;
+}
+
+.bv-choose-option-description {
+  max-width: 260px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #7b879c;
+}
+
+.bv-choose-features {
+  width: 100%;
+  max-width: 640px;
+  margin: clamp(24px, 4vw, 36px) 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.bv-choose-feature {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.bv-choose-feature-icon {
+  width: 34px;
+  height: 34px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--vh-primary);
+  background: #e5edff;
+  border-radius: 8px;
+}
+
+.bv-choose-feature-title {
+  margin-bottom: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #172b4d;
+}
+
+.bv-choose-feature-text {
+  max-width: 130px;
+  font-size: 10.5px;
+  line-height: 1.45;
+  color: #7b879c;
+}
+
+/* ------------------------------------------------------------------ */
+/* B2. Business wizard shell (steps 1-4)                               */
+/* ------------------------------------------------------------------ */
+.bv-page {
+  width: 100%;
+  max-width: none;
+  height: auto;
+  min-height: 0;
+  margin: 0 auto;
+  padding: clamp(16px, 3vw, 28px) var(--vh-gutter) 64px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  flex-shrink: 0;
+  overflow: visible;
+  font-family: var(--vh-font);
+  color: var(--vh-text);
+  background: var(--vh-page-bg);
+}
+
+.bv-page > * {
+  flex-shrink: 0;
+}
+
+/* Small arrow above the title (steps 2-4) */
+.bv-back {
+  width: 32px;
+  height: 32px;
+  margin: -6px 0 4px -6px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  color: var(--vh-primary);
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.bv-back:hover {
+  background: rgba(18, 56, 165, 0.08);
+}
+
+.bv-page-title {
+  width: 100%;
+  margin: 0 0 clamp(14px, 2.5vw, 22px);
+  font-size: clamp(18px, 2.4vw, 22px);
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: left;
+  color: var(--vh-text);
+}
+
+.bv-stepper {
+  width: 100%;
+  max-width: 650px;
+  height: auto;
+  min-height: 56px;
+  margin: 0 auto clamp(18px, 3vw, 28px);
+  position: relative;
+  overflow-x: auto;
+  overflow-y: visible;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* The Cards component writes size/padding/bg inline, hence !important */
+.bv-card {
+  width: 100% !important;
+  max-width: none !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  margin: 0 auto !important;
+  padding: clamp(28px, 5vw, 48px) clamp(14px, 3vw, 28px) clamp(28px, 5vw, 44px) !important;
+  position: relative;
+  overflow: visible !important;
+  background: var(--vh-card-bg) !important;
+  border: 1px solid #f0f1f5 !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+
+.bv-content {
+  width: 100%;
+  max-width: 613px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.bv-content > * {
+  flex-shrink: 0;
+}
+
+.bv-heading {
+  width: auto;
+  height: auto;
+  margin: 0 0 10px;
+  font-size: clamp(17px, 2.2vw, 20px);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--vh-text);
+}
+
+.bv-description {
+  max-width: 480px;
+  margin: 0 auto clamp(20px, 3vw, 32px);
+  font-size: clamp(13px, 1.7vw, 15px);
+  line-height: 1.55;
+  color: #171717;
+}
+
+.bv-section-title {
+  margin: clamp(20px, 3vw, 28px) 0 12px;
+  font-size: clamp(15px, 2vw, 17px);
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--vh-text);
+}
+
+/* Primary button (PrimaryButton receives this class) */
+.bv-continue {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  height: 44px;
+  font-family: var(--vh-font);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.bv-continue:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* Button row: button sits on the right half (like the designs) */
+.bv-actions {
+  width: 100%;
+  margin-top: 20px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.bv-actions .bv-continue {
+  width: 53%;
+  min-width: 160px;
+}
+
+/* Documents step: button spans the full width */
+.bv-actions-full {
+  margin-top: 24px;
+}
+
+.bv-actions-full .bv-continue {
+  width: 100%;
+}
+
+/* ------------------------------------------------------------------ */
+/* B3. Form fields, upload box, document tiles                         */
+/* ------------------------------------------------------------------ */
+.bv-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  text-align: left;
+}
+
+.bv-form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+.bv-field {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.bv-label {
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--vh-text);
+}
+
+.bv-input,
+.bv-select {
+  width: 100%;
+  height: 38px;
+  padding: 0 12px;
+  font-family: var(--vh-font);
+  font-size: 13px;
+  color: var(--vh-text);
+  background:transparent;
+  border: 1px solid #c9ccd6;
+  border-radius: 6px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.bv-input::placeholder {
+  color: #8b90a0;
+}
+
+.bv-input:focus,
+.bv-select:focus {
+  outline: none;
+  border-color: var(--vh-primary);
+  box-shadow: 0 0 0 3px rgba(18, 56, 165, 0.1);
+}
+
+.bv-input.has-error,
+.bv-select.has-error {
+  border-color: var(--vh-danger);
+}
+
+/* Select: custom chevron, placeholder colour until a value is chosen */
+.bv-select {
+  padding-right: 34px;
+  -moz-appearance: none;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236b7185' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  cursor: pointer;
+}
+
+.bv-select.is-placeholder {
+  color: #8b90a0;
+}
+
+.bv-error {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.4;
+  text-align: left;
+  color: var(--vh-danger);
+}
+
+/* Upload box */
+.bv-upload-wrap {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.bv-upload {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  background: #fafbff;
+  border: 1px solid #c9ccd6;
+  border-radius: 6px;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.bv-upload:hover {
+  border-color: #8b8f9c;
+}
+
+.bv-upload.dragging {
+  border-style: dashed;
+  border-color: var(--vh-primary);
+  background: #f1f5ff;
+}
+
+.bv-upload.has-error {
+  border-color: var(--vh-danger);
+}
+
+.bv-upload.is-disabled {
+  opacity: 0.6;
+}
+
+.bv-upload-input {
+  display: none;
+}
+
+.bv-upload-trigger {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-family: var(--vh-font);
+  text-align: left;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.bv-upload-trigger:disabled {
+  cursor: not-allowed;
+}
+
+.bv-upload.has-file .bv-upload-trigger {
+  justify-content: flex-start;
+}
+
+.bv-upload-icon {
+  flex-shrink: 0;
+  display: inline-flex;
+  color: var(--vh-primary);
+}
+
+.bv-upload-copy {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.bv-upload-title {
+  overflow: hidden;
+  font-size: 12px;
+  line-height: 1.3;
+  color: var(--vh-text);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bv-upload-hint {
+  font-size: 10.5px;
+  line-height: 1.3;
+  color: var(--vh-muted);
+}
+
+.bv-upload-remove {
+  flex-shrink: 0;
+  margin-right: 8px;
+  padding: 4px;
+  display: inline-flex;
+  color: var(--vh-muted);
+  background: none;
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.bv-upload-remove:hover {
+  color: var(--vh-danger);
+}
+
+/* Document option tiles (step 2) */
+.bv-doc-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  text-align: left;
+}
+
+.bv-doc-option {
+  position: relative;
+  min-width: 0;
+  min-height: 64px;
+  padding: 12px 44px 12px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  font: inherit;
+  text-align: left;
+  color: #171717;
+  background: var(--vh-surface);
+  border: 1.5px solid #e3ebfc;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.bv-doc-option:hover {
+  border-color: #9bb7ef;
+}
+
+.bv-doc-option.selected {
+  border-color: var(--vh-primary);
+  background: #f8faff;
+}
+
+.bv-doc-option-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.bv-doc-option-done {
+  flex-shrink: 0;
+  color: var(--vh-success);
+}
+
+.bv-doc-option-description {
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: #4a5063;
+}
+
+.bv-doc-radio {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateY(-50%);
+  background: #fff;
+  border: 1.5px solid var(--vh-primary);
+  border-radius: 50%;
+}
+
+.bv-doc-radio-dot {
+  width: 9px;
+  height: 9px;
+  background: var(--vh-primary);
+  border-radius: 50%;
+}
+
+/* ------------------------------------------------------------------ */
+/* B4. Review step                                                     */
+/* ------------------------------------------------------------------ */
+.bv-review-list {
+  width: 100%;
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bv-review-item {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background: #fff;
+  border: 1px solid var(--vh-border);
+  border-radius: 6px;
+  box-shadow: 0 1px 3px rgba(18, 56, 165, 0.08);
+}
+
+.bv-review-label {
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: left;
+  color: var(--vh-text);
+}
+
+.bv-review-edit {
+  flex-shrink: 0;
+  padding: 6px 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--vh-font);
+  font-size: 13px;
+  font-weight: 500;
+  color: #3b6fe0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.bv-review-edit:hover {
+  text-decoration: underline;
+}
+
+.bv-review-note {
+  width: 100%;
+  padding: 16px 20px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 20px;
+  text-align: left;
+  background: #dfe9fd;
+  border-radius: 6px;
+  box-shadow: 0 1px 3px rgba(18, 56, 165, 0.1);
+}
+
+.bv-review-note-col {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.bv-review-note-label {
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: #344563;
+}
+
+.bv-review-note-value {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--vh-text);
+}
+
+.bv-review-error {
+  margin-top: 12px;
+  text-align: center;
+}
+
+/* ------------------------------------------------------------------ */
+/* B5. Business intro: benefit list with icon boxes                    */
+/* (card, title, buttons come from .verification-intro-*)              */
+/* ------------------------------------------------------------------ */
+.bv-intro-features {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: left;
+}
+
+.bv-intro-feature {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--vh-text);
+}
+
+.bv-intro-feature-icon {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--vh-primary);
+  background: #e5edff;
+  border-radius: 6px;
+}
+
+/* ------------------------------------------------------------------ */
+/* B6. Business status page extras                                     */
+/* (page, header, overview cards, support bar come from .vs-*)         */
+/* ------------------------------------------------------------------ */
+
+/* Spacing between the stacked white cards */
+.bv-status-section {
+  margin-top: 16px;
+}
+
+/* "Submitted" badge stays green on the under-review page too */
+.vs-documents-badge.bv-badge-success {
+  color: #229653;
+  background: #e9f9ef;
+  border-color: #d8f2e1;
+}
+
+/* Business information: label / value pairs, two per row */
+.bv-info-grid {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 32px;
+  row-gap: 14px;
+}
+
+.bv-info-row {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(110px, 140px) minmax(0, 1fr);
+  gap: 10px;
+  align-items: baseline;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.bv-info-label {
+  margin: 0;
+  color: #7b879c;
+}
+
+.bv-info-value {
+  margin: 0;
+  font-weight: 600;
+  color: #172b4d;
+  overflow-wrap: anywhere;
+}
+
+/* Document tiles */
+.bv-doc-tiles {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.bv-doc-tile {
+  min-width: 0;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  background: #fff;
+  border: 1px solid #e1e8f2;
+  border-radius: 10px;
+}
+
+.bv-doc-tile-icon {
+  width: 32px;
+  height: 32px;
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #3567bd;
+  background: #eef3ff;
+  border-radius: 8px;
+}
+
+.bv-doc-tile-title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #253858;
+  overflow-wrap: anywhere;
+}
+
+.bv-doc-tile-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 650;
+  color: #249956;
+}
+
+.bv-doc-tile-date {
+  font-size: 10.5px;
+  color: #7b879c;
+}
+
+.bv-empty {
+  margin: 0;
+  font-size: 13px;
+  color: #7b879c;
+}
+
+/* ------------------------------------------------------------------ */
+/* B7. Responsive                                                      */
+/* ------------------------------------------------------------------ */
+
+/* Scrolling: let the area that holds a business page scroll */
+:has(> .bv-page),
+:has(> .bv-choose-card) {
+  overflow-y: auto;
+  min-height: 0;
+}
+
+/* Tablet */
+@media (max-width: 860px) {
+  .bv-doc-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .bv-info-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Large phones */
+@media (max-width: 640px) {
+  .bv-choose-grid,
+  .bv-doc-grid,
+  .bv-form-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bv-form-row {
+    gap: 14px;
+  }
+
+  .bv-card {
+    padding: 24px 14px 28px !important;
+  }
+
+  .bv-actions .bv-continue {
+    width: 100%;
+  }
+
+  .bv-review-note {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .bv-desktop-break {
+    display: none;
+  }
+
+  .bv-choose-option {
+    min-height: 0;
+  }
+}
+
+/* Phones */
+@media (max-width: 480px) {
+  .bv-choose-features {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .bv-choose-feature-text {
+    max-width: 220px;
+  }
+
+  .bv-info-row {
+    grid-template-columns: minmax(96px, 120px) minmax(0, 1fr);
+  }
+
+  .bv-review-item {
+    padding: 10px 14px;
+  }
 }

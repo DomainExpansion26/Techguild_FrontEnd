@@ -88,8 +88,8 @@ export function AuthProvider({ children }) {
   const [token, setToken] = useState(initial.token);
   const [role, setRole] = useState(initial.role);
   const [isLoading, setIsLoading] = useState(false);
-
   const isLoggingOutRef = useRef(false);
+
 
   // Sync user information with localStorage
   useEffect(() => {
@@ -130,7 +130,6 @@ export function AuthProvider({ children }) {
     localStorage.removeItem(STORAGE_KEYS.EXPIRES_AT);
     localStorage.removeItem(STORAGE_KEYS.ROLE);
     localStorage.removeItem("techguild_pending_user");
-
     try {
       sessionStorage.removeItem("techguild_2fa_challenge");
       sessionStorage.removeItem("techguild_pending_password");

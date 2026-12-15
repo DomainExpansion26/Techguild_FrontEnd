@@ -46,7 +46,11 @@
   min-height: 0;
 
   padding: clamp(16px, 1.6vw, 32px);
+<<<<<<< HEAD
+  gap: clamp(20px, 1.8vw, 32px);
+=======
 gap: clamp(16px, 1.6vw, 32px);
+>>>>>>> origin/qa
   overflow: hidden;
 
   background-color: var(--page-background);

@@ -154,7 +154,6 @@ export default function Navbar({
     : isClientFlow
     ? "/client-settings/profile"
     : "/settings/profile";
-
   const notificationsPath = isAdminFlow
     ? "/admin/notifications"
     : isAgencyFlow
@@ -162,6 +161,8 @@ export default function Navbar({
     : isClientFlow
     ? "/client-notifications"
     : "/notifications";
+
+  
 
   const getItemTarget = (item) =>
     item.path || (item.id === "dashboard" ? "/dashboard" : `/${item.id}`);
