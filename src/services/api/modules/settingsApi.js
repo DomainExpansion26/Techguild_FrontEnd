@@ -16,11 +16,17 @@ export const settingsApi = {
   getAccountSettings: () => apiClient.get(ENDPOINTS.SETTINGS.ACCOUNT),
 
   updateAccountPassword: ({ password, new_password, confirm_password }) =>
-    apiClient.patch(ENDPOINTS.SETTINGS.ACCOUNT, {
-      password,
-      new_password,
-      confirm_password,
-    }),
+    apiClient.patch(
+      ENDPOINTS.SETTINGS.ACCOUNT,
+      {
+        password,
+        new_password,
+        confirm_password,
+      },
+      {
+        validateStatus: (status) => status < 500,
+      }
+    ),
 
   deactivateAccount: ({ password, confirmation = true }) =>
     apiClient.post(ENDPOINTS.SETTINGS.ACCOUNT_DEACTIVATE, {

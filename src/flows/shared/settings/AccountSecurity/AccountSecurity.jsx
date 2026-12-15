@@ -367,6 +367,17 @@ export default function AccountSecurity() {
         confirm_password: confirmPassword,
       });
 
+      if (res?.status >= 400) {
+        const errDetail = res?.errors?.[0]?.message || res?.detail || res?.message || "";
+        if (res.status === 401 || /incorrect|invalid|wrong.*password/i.test(errDetail)) {
+          setPasswordErrors((prev) => ({ ...prev, currentPassword: "Old password is incorrect." }));
+          dispatch(showSnackbar({ message: "Old password is incorrect.", type: "error" }));
+          return;
+        }
+        dispatch(showSnackbar({ message: errDetail || "Failed to update password.", type: "error" }));
+        return;
+      }
+
       setCurrentPassword("");
       setNewPassword("");
       setConfirmPassword("");
