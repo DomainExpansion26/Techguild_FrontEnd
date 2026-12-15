@@ -274,9 +274,15 @@ export default function Privacy({ role: roleProp }) {
           setPrivacyState(previousState);
           writeStoredPrivacy(isClient, previousState);
         }
+        const status = err?.status || err?.response?.status;
+        const rawMsg = err?.response?.data?.detail || err?.response?.data?.message || err?.message || "";
+        const message =
+          isClient && (status === 404 || /profile not found/i.test(rawMsg))
+            ? "Please save your Client Profile details first before changing profile visibility."
+            : err?.response?.data?.errors?.[0]?.message || err?.response?.data?.message || "Failed to update privacy setting.";
         dispatch(
           showSnackbar({
-            message: err?.message || "Failed to update privacy setting.",
+            message,
             type: "error",
           })
         );
@@ -311,6 +317,16 @@ export default function Privacy({ role: roleProp }) {
       const res = await profileApi.exportProfile();
       if (res?.download_url) {
         window.open(res.download_url, "_blank", "noopener,noreferrer");
+      } else if (res && typeof res === "object") {
+        const blob = new Blob([JSON.stringify(res, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "profile-data.json";
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        URL.revokeObjectURL(url);
       }
       dispatch(
         showSnackbar({
@@ -319,9 +335,14 @@ export default function Privacy({ role: roleProp }) {
         })
       );
     } catch (err) {
+      const status = err?.status || err?.response?.status;
+      const message =
+        status === 404 || status === 405 || status === 501
+          ? "Data export is not integrated on the server yet."
+          : err?.response?.data?.errors?.[0]?.message || err?.response?.data?.message || "Could not export your data right now.";
       dispatch(
         showSnackbar({
-          message: err?.message || "Could not export your data right now.",
+          message,
           type: "error",
         })
       );

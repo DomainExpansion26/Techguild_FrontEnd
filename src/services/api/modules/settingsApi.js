@@ -29,14 +29,21 @@ export const settingsApi = {
     ),
 
   deactivateAccount: ({ password, confirmation = true }) =>
-    apiClient.post(ENDPOINTS.SETTINGS.ACCOUNT_DEACTIVATE, {
-      password,
-      confirmation: Boolean(confirmation),
-    }),
+    apiClient.post(
+      ENDPOINTS.SETTINGS.ACCOUNT_DEACTIVATE,
+      {
+        password,
+        confirmation: Boolean(confirmation),
+      },
+      {
+        validateStatus: (status) => status < 500,
+      }
+    ),
 
   deleteAccount: ({ password }) =>
     apiClient.delete(ENDPOINTS.SETTINGS.ACCOUNT, {
       body: { password },
+      validateStatus: (status) => status < 500,
     }),
 
   // Billing Settings (GET /v1/settings/billing)
