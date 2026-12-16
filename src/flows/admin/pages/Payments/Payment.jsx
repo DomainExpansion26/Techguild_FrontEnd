@@ -520,9 +520,8 @@ export default function Payment() {
                 disabled={busy}
               />
               <PrimaryButton
-                icon={busy ? <Loader size={18} /> : undefined}
-                iconPosition="left"
-                text={busy ? "Submitting..." : "Confirm Action"}
+                loading={busy}
+                text="Confirm Action"
                 onClick={handleConfirmAdminAction}
                 disabled={busy || !actionConfirmed || !actionReason.trim()}
               />

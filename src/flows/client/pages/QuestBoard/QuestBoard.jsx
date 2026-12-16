@@ -2183,11 +2183,15 @@ export default function QuestBoard() {
                                           type="button"
                                           className="qb-ov-outline-btn"
                                           disabled={Boolean(loadingDraftId)}
-                                          style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}
+                                          style={{ position: "relative" }}
                                           onClick={() => handleContinueEditingDraft(draftEditError.draft)}
                                         >
-                                          {loadingDraftId === draftEditError.draftId && <Loader size={16} />}
-                                          {loadingDraftId === draftEditError.draftId ? "Retrying..." : "Retry"}
+                                          <span style={{ visibility: loadingDraftId === draftEditError.draftId ? "hidden" : "visible" }}>Retry</span>
+                                          {loadingDraftId === draftEditError.draftId && (
+                                            <span style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", pointerEvents: "none" }}>
+                                              <Loader size={16} />
+                                            </span>
+                                          )}
                                         </button>
                                         <button
                                           type="button"
@@ -2747,11 +2751,15 @@ export default function QuestBoard() {
                       type="button"
                       className="qb-modal-btn danger"
                       disabled={isCancellingQuest}
-                      style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}
+                      style={{ position: "relative" }}
                       onClick={handleConfirmCancelQuest}
                     >
-                      {isCancellingQuest && <Loader size={16} />}
-                      {isCancellingQuest ? "Cancelling..." : "Confirm Cancel"}
+                      <span style={{ visibility: isCancellingQuest ? "hidden" : "visible" }}>Confirm Cancel</span>
+                      {isCancellingQuest && (
+                        <span style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", pointerEvents: "none" }}>
+                          <Loader size={16} />
+                        </span>
+                      )}
                     </button>
                   </div>
                 </div>
@@ -3869,27 +3877,36 @@ export default function QuestBoard() {
                     type="button"
                     className="qc-draft-btn"
                     disabled={isSubmitting}
-                    style={{ display: "inline-flex", alignItems: "center", gap: "8px" }}
+                    style={{ position: "relative" }}
                     onClick={handleSaveDraft}
                   >
-                    {isSubmitting && <Loader size={18} />}
-                    {createStrings.ACTIONS.SAVE_DRAFT}
+                    <span style={{ visibility: isSubmitting ? "hidden" : "visible" }}>{createStrings.ACTIONS.SAVE_DRAFT}</span>
+                    {isSubmitting && (
+                      <span style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", pointerEvents: "none" }}>
+                        <Loader size={18} />
+                      </span>
+                    )}
                   </button>
                   <button
                     type="button"
                     className="qc-next-btn"
                     disabled={isSubmitting}
+                    style={{ position: "relative" }}
                     onClick={currentStep === 3 ? handlePublish : handleNextStep}
                   >
-                    {currentStep === 3 && isSubmitting && <Loader size={18} />}
-                    <span>
-                      {currentStep === 3
-                        ? isSubmitting
-                          ? "Publishing..."
-                          : step3Strings.ACTIONS.PUBLISH
-                        : createStrings.ACTIONS.NEXT_STEP}
+                    <span style={{ display: "inline-flex", alignItems: "center", gap: "8px", visibility: currentStep === 3 && isSubmitting ? "hidden" : "visible" }}>
+                      <span>
+                        {currentStep === 3
+                          ? step3Strings.ACTIONS.PUBLISH
+                          : createStrings.ACTIONS.NEXT_STEP}
+                      </span>
+                      <Icon name="ArrowRight" size={ICON_SIZES.MD} />
                     </span>
-                    <Icon name="ArrowRight" size={ICON_SIZES.MD} />
+                    {currentStep === 3 && isSubmitting && (
+                      <span style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", pointerEvents: "none" }}>
+                        <Loader size={18} />
+                      </span>
+                    )}
                   </button>
                 </div>
               </div>

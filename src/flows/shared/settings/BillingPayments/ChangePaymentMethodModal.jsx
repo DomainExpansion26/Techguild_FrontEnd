@@ -527,9 +527,8 @@ export default function ChangePaymentMethodModal({
           disabled={busy}
         />
         <PrimaryButton
-          icon={busy ? <Loader size={18} /> : undefined}
-          iconPosition="left"
-          text={busy ? "Saving..." : "Save & Verify"}
+          loading={busy}
+          text="Save & Verify"
           className="cpm-btn-primary"
           onClick={handleSaveAndVerify}
           disabled={busy}
@@ -553,9 +552,8 @@ export default function ChangePaymentMethodModal({
           disabled={busy}
         />
         <PrimaryButton
-          icon={busy ? <Loader size={18} /> : undefined}
-          iconPosition="left"
-          text={verifyText}
+          loading={busy}
+          text={method === "upi" ? "Confirm Success" : "Verify"}
           className="cpm-btn-primary"
           onClick={handleVerify}
           disabled={verifyDisabled}
@@ -572,9 +570,8 @@ export default function ChangePaymentMethodModal({
           disabled={busy}
         />
         <PrimaryButton
-          icon={busy ? <Loader size={18} /> : undefined}
-          iconPosition="left"
-          text={busy ? "Retrying..." : "Retry Verification"}
+          loading={busy}
+          text="Retry Verification"
           className="cpm-btn-primary"
           onClick={handleRetry}
           disabled={busy}

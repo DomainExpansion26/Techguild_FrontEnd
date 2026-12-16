@@ -490,9 +490,9 @@ export default function ProfileSetting() {
                   />
                   <div className="settings-photo-actions">
                     <SecondaryButton
-                      icon={uploadingPhoto ? <Loader size={16} /> : undefined}
-                      iconPosition="left"
-                      text={uploadingPhoto ? "Uploading..." : "Upload Photo"}
+                      loading={uploadingPhoto}
+                      loaderSize={16}
+                      text="Upload Photo"
                       disabled={uploadingPhoto}
                       onClick={() => fileInputRef.current?.click()}
                     />
@@ -644,9 +644,8 @@ export default function ProfileSetting() {
                 disabled={saving}
               />
               <PrimaryButton
-                icon={saving ? <Loader size={18} /> : undefined}
-                iconPosition="left"
-                text={saving ? "Saving..." : "Save Changes"}
+                loading={saving}
+                text="Save Changes"
                 className="settings-btn-primary"
                 onClick={handleSaveChanges}
                 disabled={saving}

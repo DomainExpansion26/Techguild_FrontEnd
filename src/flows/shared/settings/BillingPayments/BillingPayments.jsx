@@ -573,6 +573,7 @@ export default function BillingPayments() {
                               <button
                                 type="button"
                                 className="payout-method-delete-btn"
+                                style={{ position: "relative" }}
                                 aria-label={`Delete ${
                                   method.displayValue ||
                                   method.title ||
@@ -584,7 +585,14 @@ export default function BillingPayments() {
                                   handleMethodDelete(method.id);
                                 }}
                               >
-                                {isDeleting ? <Loader size={14} /> : <Trash width={15} height={15} />}
+                                <span style={{ visibility: isDeleting ? "hidden" : "visible", display: "inline-flex" }}>
+                                  <Trash width={15} height={15} />
+                                </span>
+                                {isDeleting && (
+                                  <span style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", pointerEvents: "none" }}>
+                                    <Loader size={14} />
+                                  </span>
+                                )}
                               </button>
                             </div>
                           );

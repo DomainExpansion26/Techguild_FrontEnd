@@ -213,14 +213,9 @@ export default function DeactivateAccount() {
               disabled={submitting}
             />
             <PrimaryButton
-              icon={submitting ? <Loader size={18} /> : undefined}
-              iconPosition="left"
+              loading={submitting}
               text={
-                submitting
-                  ? isDelete
-                    ? "Deleting..."
-                    : "Deactivating..."
-                  : isDelete
+                isDelete
                   ? "Delete My Account"
                   : "Deactivate Account"
               }

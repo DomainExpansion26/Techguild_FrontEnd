@@ -675,9 +675,9 @@ export default function AccountSecurity() {
             </div>
             <div className="account-security-actions">
               <PrimaryButton
-                icon={passwordLoading ? <Loader size={16} /> : undefined}
-                iconPosition="left"
-                text={passwordLoading ? "Updating Password..." : "Update Password"}
+                loading={passwordLoading}
+                loaderSize={16}
+                text="Update Password"
                 className="account-security-primary-button"
                 disabled={passwordLoading}
                 onClick={handleUpdatePassword}
@@ -852,9 +852,9 @@ export default function AccountSecurity() {
                         <span className="account-security-current">Current</span>
                       ) : (
                         <SecondaryButton
-                          icon={revokingSessionId === id ? <Loader size={14} /> : undefined}
-                          iconPosition="left"
-                          text={revokingSessionId === id ? "Revoking..." : "Revoke"}
+                          loading={revokingSessionId === id}
+                          loaderSize={14}
+                          text="Revoke"
                           className="account-security-revoke"
                           disabled={revokingSessionId === id || revokingOthers}
                           onClick={() => handleRevokeSession(id)}
@@ -870,10 +870,14 @@ export default function AccountSecurity() {
               className="account-security-revoke account-security-signout-others"
               disabled={revokingOthers || !sessions.some((s) => !s.current)}
               onClick={handleSignOutOtherSessions}
-              style={{ display: "inline-flex", alignItems: "center", gap: "8px" }}
+              style={{ position: "relative" }}
             >
-              {revokingOthers && <Loader size={16} />}
-              {revokingOthers ? "Signing out..." : "Sign out of all other sessions"}
+              <span style={{ visibility: revokingOthers ? "hidden" : "visible" }}>Sign out of all other sessions</span>
+              {revokingOthers && (
+                <span style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", pointerEvents: "none" }}>
+                  <Loader size={16} />
+                </span>
+              )}
             </button>
           </Cards>
 

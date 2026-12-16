@@ -215,9 +215,13 @@ export default function PartyManagement() {
                     <button type="button" className="btn btn-secondary" onClick={() => setShowCreateModal(false)}>
                       Cancel
                     </button>
-                    <button type="submit" className="btn btn-primary" style={{ backgroundColor: "#103CA4", display: "inline-flex", alignItems: "center", gap: "8px" }} disabled={creating}>
-                      {creating && <Loader size={18} />}
-                      {creating ? "Creating..." : "Create Party"}
+                    <button type="submit" className="btn btn-primary" style={{ backgroundColor: "#103CA4", position: "relative" }} disabled={creating}>
+                      <span style={{ visibility: creating ? "hidden" : "visible" }}>Create Party</span>
+                      {creating && (
+                        <span style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", pointerEvents: "none" }}>
+                          <Loader size={18} />
+                        </span>
+                      )}
                     </button>
                   </div>
                 </form>
@@ -270,9 +274,13 @@ export default function PartyManagement() {
                     <button type="button" className="btn btn-secondary" onClick={() => setSelectedTeam(null)}>
                       Close
                     </button>
-                    <button type="submit" className="btn btn-primary" style={{ backgroundColor: "#103CA4", display: "inline-flex", alignItems: "center", gap: "8px" }} disabled={inviting}>
-                      {inviting && <Loader size={18} />}
-                      {inviting ? "Sending..." : "Send Invitation"}
+                    <button type="submit" className="btn btn-primary" style={{ backgroundColor: "#103CA4", position: "relative" }} disabled={inviting}>
+                      <span style={{ visibility: inviting ? "hidden" : "visible" }}>Send Invitation</span>
+                      {inviting && (
+                        <span style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", pointerEvents: "none" }}>
+                          <Loader size={18} />
+                        </span>
+                      )}
                     </button>
                   </div>
                 </form>

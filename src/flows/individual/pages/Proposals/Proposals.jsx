@@ -61,10 +61,14 @@ export default function Proposals() {
             className="btn btn-outline-primary btn-sm"
             onClick={fetchProposals}
             disabled={loading}
-            style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}
+            style={{ position: "relative" }}
           >
-            {loading && <Loader size={16} />}
-            {loading ? "Refreshing..." : "Refresh"}
+            <span style={{ visibility: loading ? "hidden" : "visible" }}>Refresh</span>
+            {loading && (
+              <span style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", pointerEvents: "none" }}>
+                <Loader size={16} />
+              </span>
+            )}
           </button>
         </header>
 

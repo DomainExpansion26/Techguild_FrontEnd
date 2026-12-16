@@ -735,25 +735,33 @@ export default function Applications() {
                                                 type="button"
                                                 className="qa-btn-accept"
                                                 disabled={actionLoadingId === app.id}
-                                                style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}
+                                                style={{ position: "relative" }}
                                                 onClick={(e) =>
                                                   openConfirmModal("accept", quest, app, e.currentTarget)
                                                 }
                                               >
-                                                {actionLoadingId === app.id && <Loader size={14} />}
-                                                Accept
+                                                <span style={{ visibility: actionLoadingId === app.id ? "hidden" : "visible" }}>Accept</span>
+                                                {actionLoadingId === app.id && (
+                                                  <span style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", pointerEvents: "none" }}>
+                                                    <Loader size={14} />
+                                                  </span>
+                                                )}
                                               </button>
                                               <button
                                                 type="button"
                                                 className="qa-btn-reject"
                                                 disabled={actionLoadingId === app.id}
-                                                style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}
+                                                style={{ position: "relative" }}
                                                 onClick={(e) =>
                                                   openConfirmModal("reject", quest, app, e.currentTarget)
                                                 }
                                               >
-                                                {actionLoadingId === app.id && <Loader size={14} />}
-                                                Reject
+                                                <span style={{ visibility: actionLoadingId === app.id ? "hidden" : "visible" }}>Reject</span>
+                                                {actionLoadingId === app.id && (
+                                                  <span style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", pointerEvents: "none" }}>
+                                                    <Loader size={14} />
+                                                  </span>
+                                                )}
                                               </button>
                                             </>
                                           ) : (
@@ -854,11 +862,15 @@ export default function Applications() {
                             type="button"
                             className="qa-retry-btn"
                             disabled={retryingQuestId === quest.id}
-                            style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}
+                            style={{ position: "relative" }}
                             onClick={() => handleRetryQuestApplications(quest)}
                           >
-                            {retryingQuestId === quest.id && <Loader size={16} />}
-                            {retryingQuestId === quest.id ? "Retrying..." : "Retry"}
+                            <span style={{ visibility: retryingQuestId === quest.id ? "hidden" : "visible" }}>Retry</span>
+                            {retryingQuestId === quest.id && (
+                              <span style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", pointerEvents: "none" }}>
+                                <Loader size={16} />
+                              </span>
+                            )}
                           </button>
                         </div>
                       ) : allApps.length === 0 ? (
@@ -1009,17 +1021,17 @@ export default function Applications() {
                     confirmState.type === "reject" ? "danger" : "primary"
                   }`}
                   disabled={Boolean(actionLoadingId)}
-                  style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}
+                  style={{ position: "relative" }}
                   onClick={handleConfirmAction}
                 >
-                  {Boolean(actionLoadingId) && <Loader size={16} />}
-                  {actionLoadingId
-                    ? confirmState.type === "accept"
-                      ? "Accepting..."
-                      : "Rejecting..."
-                    : confirmState.type === "accept"
-                      ? "Confirm Accept"
-                      : "Confirm Reject"}
+                  <span style={{ visibility: Boolean(actionLoadingId) ? "hidden" : "visible" }}>
+                    {confirmState.type === "accept" ? "Confirm Accept" : "Confirm Reject"}
+                  </span>
+                  {Boolean(actionLoadingId) && (
+                    <span style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", pointerEvents: "none" }}>
+                      <Loader size={16} />
+                    </span>
+                  )}
                 </button>
               </div>
             </div>
