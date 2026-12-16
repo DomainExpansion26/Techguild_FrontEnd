@@ -1014,7 +1014,7 @@ export default function WholeProfile() {
 
               <div className="ind-wp-modal-footer">
                 <SecondaryButton type="button" onClick={() => setIsEditModalOpen(false)} text="Cancel" />
-                <PrimaryButton type="submit" icon={savingProfile ? <Loader size={18} /> : undefined} iconPosition="left" disabled={savingProfile} text={savingProfile ? "Saving..." : "Save Changes"} />
+                <PrimaryButton type="submit" loading={savingProfile} disabled={savingProfile} text="Save Changes" />
               </div>
             </form>
           </div>

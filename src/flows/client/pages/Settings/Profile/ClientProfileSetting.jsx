@@ -403,10 +403,18 @@ export default function ClientProfileSetting() {
                       type="button"
                       className="profile-upload-button"
                       disabled={uploadingLogo || loading}
+                      style={{ position: "relative" }}
                       onClick={() => fileInputRef.current?.click()}
                     >
-                      {uploadingLogo ? <Loader size={16} /> : <Upload size={14} />}
-                      {uploadingLogo ? "Uploading..." : "Upload Logo"}
+                      <span style={{ display: "inline-flex", alignItems: "center", gap: "6px", visibility: uploadingLogo ? "hidden" : "visible" }}>
+                        <Upload size={14} />
+                        Upload Logo
+                      </span>
+                      {uploadingLogo && (
+                        <span style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", pointerEvents: "none" }}>
+                          <Loader size={16} />
+                        </span>
+                      )}
                     </button>
                     <button
                       type="button"
@@ -530,10 +538,14 @@ export default function ClientProfileSetting() {
               className="settings-btn-primary"
               onClick={handleSaveChanges}
               disabled={saving || loading}
-              style={{ display: "inline-flex", alignItems: "center", gap: "8px" }}
+              style={{ position: "relative" }}
             >
-              {saving && <Loader size={18} />}
-              {saving ? "Saving..." : "Save Changes"}
+              <span style={{ visibility: saving ? "hidden" : "visible" }}>Save Changes</span>
+              {saving && (
+                <span style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", pointerEvents: "none" }}>
+                  <Loader size={18} />
+                </span>
+              )}
             </button>
             <button
               type="button"

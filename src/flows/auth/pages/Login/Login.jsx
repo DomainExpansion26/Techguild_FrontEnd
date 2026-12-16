@@ -829,15 +829,10 @@ export default function Login() {
 
             <PrimaryButton
               type="submit"
-              icon={loading ? <Loader size={18} /> : undefined}
-              iconPosition="left"
+              loading={loading}
               disabled={!canSubmit}
               className="login-submit"
-              text={
-                loading
-                  ? STRINGS.SUBMIT_BTN_LOADING
-                  : STRINGS.SUBMIT_BTN
-              }
+              text={STRINGS.SUBMIT_BTN}
             />
 
             <p className="login-footer">

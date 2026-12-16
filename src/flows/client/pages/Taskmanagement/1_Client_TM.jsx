@@ -1535,7 +1535,7 @@ export function ActiveQuest_TM({
 								onClick={handleApprovedTableRefresh}
 								disabled={isRefreshing}
 							>
-								{isRefreshing ? <Loader size={14} /> : <RefreshCw size={12} />} {isRefreshing ? "Refreshing…" : "Refresh"}
+								<span style={{ position: "relative", display: "inline-flex", alignItems: "center" }}><span style={{ visibility: isRefreshing ? "hidden" : "visible", display: "inline-flex", alignItems: "center", gap: "4px" }}><RefreshCw size={12} /> Refresh</span>{isRefreshing && <span style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", pointerEvents: "none" }}><Loader size={14} /></span>}</span>
 							</button>
 						</div>
 						<div className="ctm-table-scroll ctm-approved-milestone-scroll" role="region" aria-label="Approved milestones table" tabIndex="0">
@@ -1644,7 +1644,7 @@ export function ActiveQuest_TM({
 										disabled={isRefreshing}
 										style={{ marginLeft: "auto" }}
 									>
-										{isRefreshing ? <Loader size={14} /> : <RefreshCw size={12} />} {isRefreshing ? "Refreshing…" : "Refresh"}
+										<span style={{ position: "relative", display: "inline-flex", alignItems: "center" }}><span style={{ visibility: isRefreshing ? "hidden" : "visible", display: "inline-flex", alignItems: "center", gap: "4px" }}><RefreshCw size={12} /> Refresh</span>{isRefreshing && <span style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", pointerEvents: "none" }}><Loader size={14} /></span>}</span>
 									</button>
 								</div>
 								{isReviewLoading && (

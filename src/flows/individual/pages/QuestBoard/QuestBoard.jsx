@@ -755,9 +755,10 @@ export default function QuestBoard() {
             {hasMore && (
               <div className="ind-qb-center">
                 <SecondaryButton
-                  text={loadingMore ? "Loading..." : "Load More Quests"}
-                  icon={loadingMore ? <Loader /> : <Icon name="ChevronDown" size={ICON_SIZES.MD} />}
-                  iconPosition={loadingMore ? "left" : "right"}
+                  text="Load More Quests"
+                  icon={<Icon name="ChevronDown" size={ICON_SIZES.MD} />}
+                  iconPosition="right"
+                  loading={loadingMore}
                   onClick={() => fetchQuests({ append: true, cursor: nextCursor })}
                   disabled={loadingMore}
                   className="ind-qb-load"

@@ -494,9 +494,10 @@ export default function Privacy({ role: roleProp }) {
 
             <div className="privacy-download-row">
               <SecondaryButton
-                icon={isExporting ? <Loader size={18} /> : <Download color="Black" width={14} height={14} />}
-                text={isExporting ? "Preparing Data..." : "Download My Data"}
+                icon={<Download color="Black" width={14} height={14} />}
                 iconPosition="left"
+                loading={isExporting}
+                text="Download My Data"
                 disabled={isExporting}
                 onClick={handleDownloadData}
               />

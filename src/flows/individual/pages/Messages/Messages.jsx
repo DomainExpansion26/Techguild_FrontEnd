@@ -1645,9 +1645,13 @@ export default function Messages({ role = "individual" } = {}) {
                 aria-label="Recipient user ID"
                 disabled={creatingChannel}
               />
-              <button type="submit" disabled={creatingChannel || !recipientId.trim()} style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
-                {creatingChannel && <Loader />}
-                {creatingChannel ? "Creating..." : "New DM"}
+              <button type="submit" disabled={creatingChannel || !recipientId.trim()} style={{ position: "relative" }}>
+                <span style={{ visibility: creatingChannel ? "hidden" : "visible" }}>New DM</span>
+                {creatingChannel && (
+                  <span style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", pointerEvents: "none" }}>
+                    <Loader />
+                  </span>
+                )}
               </button>
             </form>
             {createChannelError && <p className="communication-inline-error" role="alert">{createChannelError}</p>}
@@ -1869,10 +1873,14 @@ export default function Messages({ role = "individual" } = {}) {
                         type="button"
                         onClick={loadOlderMessages}
                         disabled={loadingOlderMessages}
-                        style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}
+                        style={{ position: "relative" }}
                       >
-                        {loadingOlderMessages && <Loader />}
-                        {loadingOlderMessages ? "Loading..." : "Load older"}
+                        <span style={{ visibility: loadingOlderMessages ? "hidden" : "visible" }}>Load older</span>
+                        {loadingOlderMessages && (
+                          <span style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", pointerEvents: "none" }}>
+                            <Loader />
+                          </span>
+                        )}
                       </button>
                     )}
                   </div>

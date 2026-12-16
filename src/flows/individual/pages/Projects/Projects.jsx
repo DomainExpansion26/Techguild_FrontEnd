@@ -206,10 +206,14 @@ export default function Projects() {
             className="btn btn-outline-primary btn-sm px-3 py-2 fw-semibold"
             onClick={fetchProjects}
             disabled={loading}
-            style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}
+            style={{ position: "relative" }}
           >
-            {loading && <Loader size={16} />}
-            {loading ? "Refreshing..." : "🔄 Refresh Quests"}
+            <span style={{ visibility: loading ? "hidden" : "visible" }}>🔄 Refresh Quests</span>
+            {loading && (
+              <span style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", pointerEvents: "none" }}>
+                <Loader size={16} />
+              </span>
+            )}
           </button>
         </header>
 
@@ -527,11 +531,15 @@ export default function Projects() {
                   <button
                     type="submit"
                     className="btn btn-primary px-4 fw-semibold"
-                    style={{ backgroundColor: "#103CA4", borderColor: "#103CA4", display: "inline-flex", alignItems: "center", gap: "8px" }}
+                    style={{ backgroundColor: "#103CA4", borderColor: "#103CA4", position: "relative" }}
                     disabled={submitting}
                   >
-                    {submitting && <Loader size={18} />}
-                    {submitting ? "Submitting..." : "Send Proposal"}
+                    <span style={{ visibility: submitting ? "hidden" : "visible" }}>Send Proposal</span>
+                    {submitting && (
+                      <span style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", pointerEvents: "none" }}>
+                        <Loader size={18} />
+                      </span>
+                    )}
                   </button>
                 </div>
               </form>

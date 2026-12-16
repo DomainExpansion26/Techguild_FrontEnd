@@ -2220,10 +2220,9 @@ export default function WholeProfile() {
                 />
                 <PrimaryButton
                   type="submit"
-                  icon={savingProfile ? <Loader size={18} /> : undefined}
-                  iconPosition="left"
+                  loading={savingProfile}
                   disabled={savingProfile || !editForm.company_name}
-                  text={savingProfile ? "Saving to API..." : "Save Changes"}
+                  text="Save Changes"
                 />
               </div>
             </form>
@@ -2282,11 +2281,10 @@ export default function WholeProfile() {
                   />
                   <PrimaryButton
                     type="button"
-                    icon={checkingSlug ? <Loader size={18} /> : undefined}
-                    iconPosition="left"
+                    loading={checkingSlug}
                     style={{ whiteSpace: "nowrap" }}
                     disabled={checkingSlug || !slugInput}
-                    text={checkingSlug ? "Checking..." : "Check"}
+                    text="Check"
                     onClick={handleCheckSlug}
                   />
                 </div>
