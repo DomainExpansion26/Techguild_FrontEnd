@@ -8,11 +8,11 @@ import {
   TextInput,
   PrimaryButton,
   SecondaryButton,
+  Loader,
 } from "@/Components";
 import { useAuth } from "@/context/AuthContext";
 import { profileApi, settingsApi } from "@/services/api";
 import { showSnackbar } from "@/store";
-import SettingsLoader from "@/flows/shared/settings/SettingsLoader";
 import "@/flows/shared/settings/settings.css";
 import "./ProfileSetting.css";
 
@@ -396,11 +396,15 @@ export default function ProfileSetting() {
 
   if (loading) {
     return (
-      <SettingsLoader
-        isLoading={loading}
-        withinLayout
-        containerClass="profile-settings-layout"
-      />
+      <DashboardLayout containerClass="settings-layout-collapsed-nav profile-settings-layout">
+        <div className="settings-scroll-area" style={{ display: "flex", flexDirection: "column" }}>
+          <div className="settings-container profile-settings-container" style={{ flex: 1, display: "flex", flexDirection: "column", width: "100%" }}>
+            <Cards variant="base" className="settings-section profile-settings-section" style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center" }}>
+              <Loader />
+            </Cards>
+          </div>
+        </div>
+      </DashboardLayout>
     );
   }
 
@@ -486,6 +490,8 @@ export default function ProfileSetting() {
                   />
                   <div className="settings-photo-actions">
                     <SecondaryButton
+                      icon={uploadingPhoto ? <Loader size={16} /> : undefined}
+                      iconPosition="left"
                       text={uploadingPhoto ? "Uploading..." : "Upload Photo"}
                       disabled={uploadingPhoto}
                       onClick={() => fileInputRef.current?.click()}
@@ -638,6 +644,8 @@ export default function ProfileSetting() {
                 disabled={saving}
               />
               <PrimaryButton
+                icon={saving ? <Loader size={18} /> : undefined}
+                iconPosition="left"
                 text={saving ? "Saving..." : "Save Changes"}
                 className="settings-btn-primary"
                 onClick={handleSaveChanges}

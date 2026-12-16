@@ -9,11 +9,10 @@ import {
   Info,
   ChevronDown,
 } from "lucide-react";
-import { DashboardLayout, Cards } from "@/Components";
+import { DashboardLayout, Cards, Loader } from "@/Components";
 import { useAuth } from "@/context/AuthContext";
 import { profileApi, settingsApi } from "@/services/api";
 import { showSnackbar } from "@/store";
-import SettingsLoader from "@/flows/shared/settings/SettingsLoader";
 import "@/flows/shared/settings/settings.css";
 import "./ClientProfileSetting.css";
 
@@ -352,11 +351,15 @@ export default function ClientProfileSetting() {
 
   if (loading) {
     return (
-      <SettingsLoader
-        isLoading={loading}
-        withinLayout
-        containerClass="profile-settings-layout"
-      />
+      <DashboardLayout containerClass="settings-layout-collapsed-nav profile-settings-layout">
+        <div className="settings-scroll-area" style={{ display: "flex", flexDirection: "column" }}>
+          <div className="settings-container profile-settings-container" style={{ flex: 1, display: "flex", flexDirection: "column", width: "100%" }}>
+            <Cards variant="base" className="settings-section profile-settings-section" style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center" }}>
+              <Loader />
+            </Cards>
+          </div>
+        </div>
+      </DashboardLayout>
     );
   }
 
@@ -402,7 +405,7 @@ export default function ClientProfileSetting() {
                       disabled={uploadingLogo || loading}
                       onClick={() => fileInputRef.current?.click()}
                     >
-                      <Upload size={14} />
+                      {uploadingLogo ? <Loader size={16} /> : <Upload size={14} />}
                       {uploadingLogo ? "Uploading..." : "Upload Logo"}
                     </button>
                     <button
@@ -527,7 +530,9 @@ export default function ClientProfileSetting() {
               className="settings-btn-primary"
               onClick={handleSaveChanges}
               disabled={saving || loading}
+              style={{ display: "inline-flex", alignItems: "center", gap: "8px" }}
             >
+              {saving && <Loader size={18} />}
               {saving ? "Saving..." : "Save Changes"}
             </button>
             <button

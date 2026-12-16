@@ -9,6 +9,7 @@ import {
   PrimaryButton,
   SecondaryButton,
   TextInput,
+  Loader,
 } from "@/Components";
 import Icon from "@/Components/icons/Icon";
 import { useAuth } from "@/context/AuthContext";
@@ -212,6 +213,8 @@ export default function DeactivateAccount() {
               disabled={submitting}
             />
             <PrimaryButton
+              icon={submitting ? <Loader size={18} /> : undefined}
+              iconPosition="left"
               text={
                 submitting
                   ? isDelete

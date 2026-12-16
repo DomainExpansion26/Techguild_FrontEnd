@@ -6,12 +6,12 @@ import {
   Cards,
   Toggle,
   SecondaryButton,
+  Loader,
 } from "@/Components";
 import { Download } from "@/Components/icons";
 import { useAuth } from "@/context/AuthContext";
 import { profileApi, settingsApi } from "@/services/api";
 import { showSnackbar } from "@/store";
-import SettingsLoader from "../SettingsLoader";
 import "../settings.css";
 import "./PrivacySetting.css";
 
@@ -361,11 +361,15 @@ export default function Privacy({ role: roleProp }) {
 
   if (loading) {
     return (
-      <SettingsLoader
-        isLoading={loading}
-        withinLayout
-        containerClass="privacy-layout"
-      />
+      <DashboardLayout containerClass="settings-layout-collapsed-nav privacy-layout">
+        <div className="settings-scroll-area" style={{ display: "flex", flexDirection: "column" }}>
+          <div className="settings-container privacy-settings-container" style={{ flex: 1, display: "flex", flexDirection: "column", width: "100%" }}>
+            <Cards variant="base" className="settings-section privacy-settings-section" style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center" }}>
+              <Loader />
+            </Cards>
+          </div>
+        </div>
+      </DashboardLayout>
     );
   }
 
@@ -490,7 +494,7 @@ export default function Privacy({ role: roleProp }) {
 
             <div className="privacy-download-row">
               <SecondaryButton
-                icon={<Download color="Black" width={14} height={14} />}
+                icon={isExporting ? <Loader size={18} /> : <Download color="Black" width={14} height={14} />}
                 text={isExporting ? "Preparing Data..." : "Download My Data"}
                 iconPosition="left"
                 disabled={isExporting}

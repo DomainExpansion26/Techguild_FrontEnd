@@ -5,7 +5,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { useDispatch } from "react-redux";
-import { DashboardLayout, Cards, PrimaryButton, SecondaryButton } from "@/Components";
+import { DashboardLayout, Cards, PrimaryButton, SecondaryButton, Loader } from "@/Components";
 import Icon from "@/Components/icons/Icon";
 import { ICON_SIZES } from "@/constants/sizes";
 import { profileApi, questsApi } from "@/services/api";
@@ -731,7 +731,9 @@ export default function QuestBoard() {
               </div>
             </div>
             {loadingQuests && quests.length === 0 && (
-              <p className="ind-qb-center-muted">Loading quests…</p>
+              <div role="status" style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", background: "#ffffff", borderRadius: "16px", border: "1px solid #e2e8f0", minHeight: "calc(100vh - 220px)", width: "100%" }}>
+                <Loader />
+              </div>
             )}
             {questError && (
               <>
@@ -747,13 +749,15 @@ export default function QuestBoard() {
                 {quests.map((q) => <QuestCard key={q.id} q={q} onView={openDetails} onApply={openApply} onSave={toggleSave} />)}
               </div>
             )}
-            <p className="ind-qb-center-muted">Showing {quests.length} of {totalQuests || quests.length} active quests</p>
+            {!loadingQuests && (
+              <p className="ind-qb-center-muted">Showing {quests.length} of {totalQuests || quests.length} active quests</p>
+            )}
             {hasMore && (
               <div className="ind-qb-center">
                 <SecondaryButton
                   text={loadingMore ? "Loading..." : "Load More Quests"}
-                  icon={!loadingMore ? <Icon name="ChevronDown" size={ICON_SIZES.MD} /> : undefined}
-                  iconPosition="right"
+                  icon={loadingMore ? <Loader /> : <Icon name="ChevronDown" size={ICON_SIZES.MD} />}
+                  iconPosition={loadingMore ? "left" : "right"}
                   onClick={() => fetchQuests({ append: true, cursor: nextCursor })}
                   disabled={loadingMore}
                   className="ind-qb-load"

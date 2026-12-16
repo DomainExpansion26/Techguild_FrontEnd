@@ -2,7 +2,7 @@
 // [TechGuild Update: 28-09-26] Country dial/currency metadata, phone prefix + budget currency sync, useRef enhancements
 import { useState, useEffect, useRef } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import { DashboardLayout, Cards, PrimaryButton, SecondaryButton, TextInput, Stepper } from "@/Components";
+import { DashboardLayout, Cards, PrimaryButton, SecondaryButton, TextInput, Stepper, Loader } from "@/Components";
 import Icon from "@/Components/icons/Icon";
 import { useAuth } from "@/context/AuthContext";
 import { profileApi } from "@/services/api";
@@ -428,13 +428,43 @@ export default function ClientProfile() {
       }
     };
     document.addEventListener("pointerdown", onDown);
-    return () => document.removeEventListener("pointerdown", onDown);
+    if (isLoadingProfile) {
+    return (
+      <DashboardLayout
+        containerClass="client-profile-page"
+        mainWorkspaceClass="d-flex flex-column h-100"
+      >
+        <div className="profile-page-wrapper">
+          <Cards variant="base" radius="md" className="profile-main-card" padding="0" style={{ display: "flex", alignItems: "center", justifyContent: "center" }}>
+            <Loader />
+          </Cards>
+        </div>
+      </DashboardLayout>
+    );
+  }
+
+  return () => document.removeEventListener("pointerdown", onDown);
   }, [phonePanelOpen]);
 
   const filteredCountries = COUNTRY_DIAL_LIST.filter((c) => {
     const q = countrySearch.trim().toLowerCase();
     if (!q) return true;
+    if (isLoadingProfile) {
     return (
+      <DashboardLayout
+        containerClass="client-profile-page"
+        mainWorkspaceClass="d-flex flex-column h-100"
+      >
+        <div className="profile-page-wrapper">
+          <Cards variant="base" radius="md" className="profile-main-card" padding="0" style={{ display: "flex", alignItems: "center", justifyContent: "center" }}>
+            <Loader />
+          </Cards>
+        </div>
+      </DashboardLayout>
+    );
+  }
+
+  return (
       c.country.toLowerCase().includes(q) ||
       c.dial.includes(q) ||
       (c.iso || "").toLowerCase().includes(q)
@@ -461,6 +491,7 @@ export default function ClientProfile() {
   const [budget, setBudget] = useState("");
   const [teamSize, setTeamSize] = useState("");
   const [step2Errors, setStep2Errors] = useState({});
+  const [isLoadingProfile, setIsLoadingProfile] = useState(true);
 
   useEffect(() => {
     async function loadData() {
@@ -502,6 +533,8 @@ export default function ClientProfile() {
         if (p?.logo_url) setLogoUrl(p.logo_url);
       } catch (err) {
         console.warn("Failed to pre-fill client profile:", err);
+      } finally {
+        setIsLoadingProfile(false);
       }
     }
     loadData();
@@ -576,7 +609,22 @@ export default function ClientProfile() {
 
   const renderRequiredSummary = (items) => {
     if (!items.some((i) => !i.done)) return null;
+    if (isLoadingProfile) {
     return (
+      <DashboardLayout
+        containerClass="client-profile-page"
+        mainWorkspaceClass="d-flex flex-column h-100"
+      >
+        <div className="profile-page-wrapper">
+          <Cards variant="base" radius="md" className="profile-main-card" padding="0" style={{ display: "flex", alignItems: "center", justifyContent: "center" }}>
+            <Loader />
+          </Cards>
+        </div>
+      </DashboardLayout>
+    );
+  }
+
+  return (
       <div className="required-summary" role="alert">
         <div className="required-summary-head">
           <span className="required-summary-badge error" aria-hidden="true">!</span>
@@ -1195,6 +1243,21 @@ export default function ClientProfile() {
       </div>
     </div>
   );
+
+  if (isLoadingProfile) {
+    return (
+      <DashboardLayout
+        containerClass="client-profile-page"
+        mainWorkspaceClass="d-flex flex-column h-100"
+      >
+        <div className="profile-page-wrapper">
+          <Cards variant="base" radius="md" className="profile-main-card" padding="0" style={{ display: "flex", alignItems: "center", justifyContent: "center" }}>
+            <Loader />
+          </Cards>
+        </div>
+      </DashboardLayout>
+    );
+  }
 
   return (
     <DashboardLayout

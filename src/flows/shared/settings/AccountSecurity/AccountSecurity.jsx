@@ -9,11 +9,11 @@ import {
   SecondaryButton,
   TextInput,
   Toggle,
+  Loader,
 } from "@/Components";
 import { useAuth } from "@/context/AuthContext";
 import { showSnackbar } from "@/store";
 import { settingsApi } from "@/services/api";
-import SettingsLoader from "../SettingsLoader";
 import {
   ArrowDown,
   CircleCheck,
@@ -515,11 +515,15 @@ export default function AccountSecurity() {
 
   if (initialLoading) {
     return (
-      <SettingsLoader
-        isLoading={initialLoading}
-        withinLayout
-        containerClass="account-security-layout"
-      />
+      <DashboardLayout containerClass="settings-layout-collapsed-nav account-security-layout">
+        <div className="settings-scroll-area" style={{ display: "flex", flexDirection: "column" }}>
+          <main className="settings-container account-security-container" style={{ flex: 1, display: "flex", flexDirection: "column", width: "100%" }}>
+            <Cards variant="base" className="settings-section account-security-section" style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center" }}>
+              <Loader />
+            </Cards>
+          </main>
+        </div>
+      </DashboardLayout>
     );
   }
 
@@ -671,6 +675,8 @@ export default function AccountSecurity() {
             </div>
             <div className="account-security-actions">
               <PrimaryButton
+                icon={passwordLoading ? <Loader size={16} /> : undefined}
+                iconPosition="left"
                 text={passwordLoading ? "Updating Password..." : "Update Password"}
                 className="account-security-primary-button"
                 disabled={passwordLoading}
@@ -846,6 +852,8 @@ export default function AccountSecurity() {
                         <span className="account-security-current">Current</span>
                       ) : (
                         <SecondaryButton
+                          icon={revokingSessionId === id ? <Loader size={14} /> : undefined}
+                          iconPosition="left"
                           text={revokingSessionId === id ? "Revoking..." : "Revoke"}
                           className="account-security-revoke"
                           disabled={revokingSessionId === id || revokingOthers}
@@ -862,7 +870,9 @@ export default function AccountSecurity() {
               className="account-security-revoke account-security-signout-others"
               disabled={revokingOthers || !sessions.some((s) => !s.current)}
               onClick={handleSignOutOtherSessions}
+              style={{ display: "inline-flex", alignItems: "center", gap: "8px" }}
             >
+              {revokingOthers && <Loader size={16} />}
               {revokingOthers ? "Signing out..." : "Sign out of all other sessions"}
             </button>
           </Cards>

@@ -5,6 +5,7 @@ import {
   PrimaryButton,
   SecondaryButton,
   TextInput,
+  Loader,
 } from "@/Components";
 import {
   Building2,
@@ -526,6 +527,8 @@ export default function ChangePaymentMethodModal({
           disabled={busy}
         />
         <PrimaryButton
+          icon={busy ? <Loader size={18} /> : undefined}
+          iconPosition="left"
           text={busy ? "Saving..." : "Save & Verify"}
           className="cpm-btn-primary"
           onClick={handleSaveAndVerify}
@@ -550,6 +553,8 @@ export default function ChangePaymentMethodModal({
           disabled={busy}
         />
         <PrimaryButton
+          icon={busy ? <Loader size={18} /> : undefined}
+          iconPosition="left"
           text={verifyText}
           className="cpm-btn-primary"
           onClick={handleVerify}
@@ -567,6 +572,8 @@ export default function ChangePaymentMethodModal({
           disabled={busy}
         />
         <PrimaryButton
+          icon={busy ? <Loader size={18} /> : undefined}
+          iconPosition="left"
           text={busy ? "Retrying..." : "Retry Verification"}
           className="cpm-btn-primary"
           onClick={handleRetry}

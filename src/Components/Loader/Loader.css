@@ -1,0 +1,118 @@
+.tg-loader-stage {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.tg-ambient-glow {
+  position: absolute;
+  inset: 11.4%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(37, 99, 235, 0.22) 0%,
+    rgba(16, 60, 164, 0.1) 45%,
+    transparent 72%
+  );
+  pointer-events: none;
+  animation: glowPulse 2.1s ease-in-out infinite;
+}
+
+.tg-mark {
+  width: 84%;
+  height: 84%;
+  display: block;
+  overflow: visible;
+  position: relative;
+  z-index: 1;
+}
+
+.tg-loader-compact .tg-mark {
+  width: 90%;
+  height: 90%;
+}
+
+.tg-loader-main-path,
+.tg-loader-crossbar-path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tg-loader-main-path {
+  stroke-dasharray: 22 120;
+  stroke-dashoffset: 0;
+  animation: travelFullCircleAndLogo 2.1s cubic-bezier(0.45, 0.05, 0.25, 1) infinite;
+}
+
+.tg-loader-crossbar-path {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  opacity: 0;
+  animation: drawCrossbar 2.1s ease-in-out infinite;
+}
+
+@keyframes travelFullCircleAndLogo {
+  0% {
+    stroke-dasharray: 18 120;
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  38% {
+    stroke-dasharray: 24 120;
+    stroke-dashoffset: -67.06;
+  }
+  78% {
+    stroke-dasharray: 32.94 120;
+    stroke-dashoffset: -67.06;
+    opacity: 1;
+  }
+  92% {
+    stroke-dasharray: 32.94 120;
+    stroke-dashoffset: -67.06;
+    opacity: 0;
+  }
+  100% {
+    stroke-dasharray: 18 120;
+    stroke-dashoffset: -100;
+    opacity: 0;
+  }
+}
+
+@keyframes drawCrossbar {
+  0%,
+  62% {
+    stroke-dashoffset: 100;
+    opacity: 0;
+  }
+  75% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  90% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  98%,
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
+@keyframes glowPulse {
+  0%,
+  100% {
+    transform: scale(0.92);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}

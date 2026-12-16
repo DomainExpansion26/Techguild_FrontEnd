@@ -18,6 +18,7 @@ import {
   Divider,
   TextInput,
   PrimaryButton,
+  Loader,
 } from "@/Components";
 
 import { authApi, oauthApi, profileApi } from "@/services/api";
@@ -828,6 +829,8 @@ export default function Login() {
 
             <PrimaryButton
               type="submit"
+              icon={loading ? <Loader size={18} /> : undefined}
+              iconPosition="left"
               disabled={!canSubmit}
               className="login-submit"
               text={

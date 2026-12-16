@@ -1,7 +1,7 @@
 // 25-11-2026
 import React, { useState, useEffect, useCallback } from "react";
 import { Link } from "react-router-dom";
-import { DashboardLayout } from "@/Components";
+import { DashboardLayout, Loader } from "@/Components";
 import { taskManagementApi } from "@/services/api";
 
 const getQuestList = (response) => {
@@ -82,7 +82,9 @@ export default function ActiveQuests() {
             className="btn btn-outline-primary btn-sm"
             onClick={fetchActiveQuests}
             disabled={loading}
+            style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}
           >
+            {loading && <Loader size={16} />}
             {loading ? "Refreshing..." : "Refresh"}
           </button>
         </header>
@@ -94,9 +96,8 @@ export default function ActiveQuests() {
         )}
 
         {loading ? (
-          <div className="text-center py-5" role="status">
-            <div className="spinner-border text-primary" aria-hidden="true" />
-            <p className="text-secondary mt-2">Loading active quests...</p>
+          <div role="status" style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", background: "#ffffff", borderRadius: "16px", border: "1px solid #e2e8f0", minHeight: "calc(100vh - 200px)", width: "100%" }}>
+            <Loader />
           </div>
         ) : quests.length === 0 ? (
           <div className="text-center py-5 bg-white rounded-3 border p-5">

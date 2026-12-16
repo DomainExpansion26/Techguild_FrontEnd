@@ -5,6 +5,7 @@ import {
   Popup,
   PrimaryButton,
   SecondaryButton,
+  Loader,
 } from "@/Components";
 import {
   Check,
@@ -139,6 +140,8 @@ function ScanQr({ setup, loading, error, expired, retry, disabled, remaining }) 
       </p>
       {expired && (
         <SecondaryButton
+          icon={loading ? <Loader size={18} /> : undefined}
+          iconPosition="left"
           text={loading ? "Generating…" : "Generate new QR code"}
           className="as2fa-qr-retry"
           onClick={retry}
@@ -717,6 +720,8 @@ export default function AccountSecurity2FA({ open, onClose = () => { }, enabled 
               disabled={busy}
             />
             <PrimaryButton
+              icon={busy ? <Loader size={18} /> : undefined}
+              iconPosition="left"
               text={busy ? "Disabling…" : "Disable 2FA"}
               onClick={handleDisable}
               disabled={!canSubmit}
@@ -735,6 +740,8 @@ export default function AccountSecurity2FA({ open, onClose = () => { }, enabled 
               disabled={busy}
             />
             <PrimaryButton
+              icon={busy ? <Loader size={18} /> : undefined}
+              iconPosition="left"
               text={busy ? "Regenerating…" : "Regenerate Codes"}
               onClick={handleRegenerate}
               disabled={busy || !password}
@@ -793,6 +800,8 @@ export default function AccountSecurity2FA({ open, onClose = () => { }, enabled 
             disabled={verifying}
           />
           <PrimaryButton
+            icon={verifying ? <Loader size={18} /> : undefined}
+            iconPosition="left"
             text={verifying ? "Verifying…" : "Verify & Save"}
             onClick={handleVerify}
             disabled={verifying || otp.join("").length !== OTP_LENGTH}

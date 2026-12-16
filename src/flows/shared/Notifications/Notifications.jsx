@@ -1,18 +1,3 @@
-<<<<<<< HEAD
-import React, { useEffect, useMemo, useState } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
-import { DashboardLayout, Cards, PrimaryButton, SecondaryButton } from "@/Components";
-import Icon from "@/Components/icons/Icon";
-import { useAuth } from "@/context/AuthContext";
-import {
-  notificationsApi,
-  resolveNotificationUserType,
-  getTypeFiltersForRole,
-  getNotificationSettingsPath,
-} from "@/services/api/modules/notificationsApi";
-import "./Notifications.css";
-
-=======
 
 import React, { useEffect, useMemo, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
@@ -32,7 +17,6 @@ import {
 } from "@/services/api/modules/notificationsApi";
 import "./Notifications.css";
 
->>>>>>> origin/qa
 /* ==========================================================================
    Static config
    ========================================================================== */
@@ -50,11 +34,7 @@ const TABS = [
   { id: "support", label: "Support" },
 ];
 
-<<<<<<< HEAD
-// TODO(API): hardcoded for now, calculate from created_at once API is there
-=======
 // TODO(API): calculate from created_at when API supports monthly statistics
->>>>>>> origin/qa
 const THIS_MONTH_PLACEHOLDER = 3;
 
 /* ==========================================================================
@@ -101,21 +81,6 @@ export default function Notifications() {
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const { role, user } = useAuth();
-<<<<<<< HEAD
-
-  // Check the active user type first so we fetch and display that role's notifications.
-  const userType = resolveNotificationUserType({ role, user, pathname });
-  const userKey = user?.id ?? user?._id ?? user?.email ?? "";
-  const notificationSettingsPath = getNotificationSettingsPath(userType);
-  const typeFilters = useMemo(() => getTypeFiltersForRole(userType), [userType]);
-
-  const resolveActionPath = (target) =>
-    ROLE_ACTION_PATHS[userType]?.[target] || target;
-
-  const [notifications, setNotifications] = useState(() =>
-    notificationsApi.getCachedNotifications(userType),
-  );
-=======
 
   // Resolve the active user type before fetching notifications.
   const userType = resolveNotificationUserType({ role, user, pathname });
@@ -134,21 +99,16 @@ export default function Notifications() {
     notificationsApi.getCachedNotifications(userType),
   );
 
->>>>>>> origin/qa
   const [activeTab, setActiveTab] = useState("all");
   const [selectedTypes, setSelectedTypes] = useState([]);
   const [openMenuId, setOpenMenuId] = useState(null);
 
   useEffect(() => {
     let active = true;
-<<<<<<< HEAD
-    setNotifications(notificationsApi.getCachedNotifications(userType));
-=======
 
     setNotifications(
       notificationsApi.getCachedNotifications(userType),
     );
->>>>>>> origin/qa
     setSelectedTypes([]);
     setOpenMenuId(null);
 
@@ -238,27 +198,16 @@ export default function Notifications() {
   /* ---------- Handlers ---------- */
 
   const markAllRead = () => {
-<<<<<<< HEAD
-    setNotifications((prev) => prev.map((n) => ({ ...n, read: true })));
-=======
     setNotifications((prev) =>
       prev.map((n) => ({ ...n, read: true })),
     );
 
->>>>>>> origin/qa
     notificationsApi.markAllNotificationsRead({ userType });
   };
 
   const toggleRead = (id) => {
     const target = notifications.find((n) => n.id === id);
     const nextRead = target ? !target.read : true;
-<<<<<<< HEAD
-    setNotifications((prev) =>
-      prev.map((n) => (n.id === id ? { ...n, read: nextRead } : n)),
-    );
-    setOpenMenuId(null);
-    notificationsApi.markNotificationRead({ userType, id, read: nextRead });
-=======
 
     setNotifications((prev) =>
       prev.map((n) =>
@@ -273,7 +222,6 @@ export default function Notifications() {
       id,
       read: nextRead,
     });
->>>>>>> origin/qa
   };
 
   const removeNotification = (id) => {
@@ -282,10 +230,7 @@ export default function Notifications() {
     );
 
     setOpenMenuId(null);
-<<<<<<< HEAD
-=======
 
->>>>>>> origin/qa
     notificationsApi.deleteNotification({ userType, id });
   };
 
@@ -300,10 +245,6 @@ export default function Notifications() {
         n.id === notification.id ? { ...n, read: true } : n,
       ),
     );
-<<<<<<< HEAD
-    notificationsApi.markNotificationRead({ userType, id: notification.id, read: true });
-    if (action.to) navigate(resolveActionPath(action.to));
-=======
 
     notificationsApi.markNotificationRead({
       userType,
@@ -314,7 +255,6 @@ export default function Notifications() {
     if (action.to) {
       navigate(resolveActionPath(action.to));
     }
->>>>>>> origin/qa
   };
 
   const toggleType = (typeId) => {
@@ -637,10 +577,7 @@ export default function Notifications() {
                     <span>All Notifications</span>
                   </label>
                 </li>
-<<<<<<< HEAD
-=======
 
->>>>>>> origin/qa
                 {typeFilters.map((type) => (
                   <li key={type.id}>
                     <label className="tg-notif-filter">

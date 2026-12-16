@@ -8,6 +8,7 @@ import {
   SecondaryButton,
   TextInput,
   Dropdown,
+  Loader,
 } from "@/Components";
 import { ChevronDown, Trash } from "@/Components/icons";
 import { useAuth } from "@/context/AuthContext";
@@ -15,7 +16,6 @@ import { paymentMethodApi, payoutMethodApi, settingsApi } from "@/services/api";
 import { enforceSinglePrimary } from "@/services/api/modules/billingMethodShared";
 import { showSnackbar } from "@/store";
 import ChangePaymentMethodModal from "./ChangePaymentMethodModal";
-import SettingsLoader from "../SettingsLoader";
 import "../settings.css";
 import "./BillingPayments.css";
 
@@ -432,11 +432,15 @@ export default function BillingPayments() {
 
   if (loading) {
     return (
-      <SettingsLoader
-        isLoading={loading}
-        withinLayout
-        containerClass="billing-payments-layout"
-      />
+      <DashboardLayout containerClass="settings-layout-collapsed-nav billing-payments-layout">
+        <div className="settings-scroll-area" style={{ display: "flex", flexDirection: "column" }}>
+          <div className="settings-container billing-settings-container" style={{ flex: 1, display: "flex", flexDirection: "column", width: "100%" }}>
+            <Cards variant="base" className="settings-section billing-settings-section" style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center" }}>
+              <Loader />
+            </Cards>
+          </div>
+        </div>
+      </DashboardLayout>
     );
   }
 
@@ -580,7 +584,7 @@ export default function BillingPayments() {
                                   handleMethodDelete(method.id);
                                 }}
                               >
-                                <Trash width={15} height={15} />
+                                {isDeleting ? <Loader size={14} /> : <Trash width={15} height={15} />}
                               </button>
                             </div>
                           );

@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { useAuth } from "@/context/AuthContext";
 import { oauthApi, profileApi } from "@/services/api";
-import { LoadingSpinner } from "@/Components/feedback";
+import { Loader } from "@/Components";
 import { prefetchPostLogin } from "@/app/prefetch";
 import { APP_STRINGS, APP_CONFIG } from "@/constants/string";
 import { ROLES, normalizeRole } from "@/permissions/roles";
@@ -335,5 +335,9 @@ export default function OAuthCallback() {
     );
   }
 
-  return <LoadingSpinner fullScreen text={STRINGS.LOADING_TEXT} />;
+  return (
+    <div style={{ display: "flex", alignItems: "center", justifyContent: "center", minHeight: "100vh", width: "100%" }}>
+      <Loader />
+    </div>
+  );
 }

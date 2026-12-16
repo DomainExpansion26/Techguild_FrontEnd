@@ -1,14 +1,13 @@
 import { useState, useEffect, useRef } from "react";
 import { useLocation } from "react-router-dom";
 import { useDispatch } from "react-redux";
-import { DashboardLayout, Cards, Toggle } from "@/Components";
+import { DashboardLayout, Cards, Toggle, Loader } from "@/Components";
 import { showSnackbar } from "@/store";
 import { useAuth } from "@/context/AuthContext";
 import {
   notificationsApi,
   resolveNotificationUserType,
 } from "@/services/api/modules/notificationsApi";
-import SettingsLoader from "../SettingsLoader";
 import "../settings.css";
 import "./NotificationsSetting.css";
 
@@ -222,11 +221,15 @@ export default function Notifications() {
 
   if (loading) {
     return (
-      <SettingsLoader
-        isLoading={loading}
-        withinLayout
-        containerClass="notifications-layout"
-      />
+      <DashboardLayout containerClass="settings-layout-collapsed-nav notifications-layout">
+        <div className="settings-scroll-area" style={{ display: "flex", flexDirection: "column" }}>
+          <div className="settings-container notifications-settings-container" style={{ flex: 1, display: "flex", flexDirection: "column", width: "100%" }}>
+            <Cards variant="base" className="settings-section notifications-settings-section" style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center" }}>
+              <Loader />
+            </Cards>
+          </div>
+        </div>
+      </DashboardLayout>
     );
   }
 
