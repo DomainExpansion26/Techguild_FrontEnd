@@ -20,4 +20,5 @@ export { default as Stepper } from "./Stepper/Stepper";
 export { default as Popup } from "./Popup/Popup";
 export { default as Dropdown } from "./Dropdown/Dropdown";
 export { default as Accordion, AccordionItem } from "./Accordion/Accordion";
+export { default as Loader } from "./Loader/Loader";
 export * from "./feedback";

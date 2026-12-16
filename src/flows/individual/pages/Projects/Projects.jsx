@@ -2,7 +2,7 @@
 import React, { useState, useEffect, useCallback } from "react";
 import { useDispatch } from "react-redux";
 import { useNavigate, useParams } from "react-router-dom";
-import { DashboardLayout } from "@/Components";
+import { DashboardLayout, Loader } from "@/Components";
 import { taskManagementApi } from "@/services/api";
 import { showSnackbar } from "@/store";
 import "./projects.css";
@@ -206,7 +206,9 @@ export default function Projects() {
             className="btn btn-outline-primary btn-sm px-3 py-2 fw-semibold"
             onClick={fetchProjects}
             disabled={loading}
+            style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}
           >
+            {loading && <Loader size={16} />}
             {loading ? "Refreshing..." : "🔄 Refresh Quests"}
           </button>
         </header>
@@ -260,11 +262,8 @@ export default function Projects() {
 
         {/* Project Grid */}
         {loading ? (
-          <div className="text-center py-5">
-            <div className="spinner-border text-primary" role="status">
-              <span className="visually-hidden">Loading quests...</span>
-            </div>
-            <p className="text-secondary mt-2">Loading live quests from backend...</p>
+          <div role="status" style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", background: "#ffffff", borderRadius: "16px", border: "1px solid #e2e8f0", minHeight: "calc(100vh - 260px)", width: "100%" }}>
+            <Loader />
           </div>
         ) : filteredProjects.length === 0 ? (
           <div className="text-center py-5 bg-white rounded-3 border p-5 shadow-sm">
@@ -528,9 +527,10 @@ export default function Projects() {
                   <button
                     type="submit"
                     className="btn btn-primary px-4 fw-semibold"
-                    style={{ backgroundColor: "#103CA4", borderColor: "#103CA4" }}
+                    style={{ backgroundColor: "#103CA4", borderColor: "#103CA4", display: "inline-flex", alignItems: "center", gap: "8px" }}
                     disabled={submitting}
                   >
+                    {submitting && <Loader size={18} />}
                     {submitting ? "Submitting..." : "Send Proposal"}
                   </button>
                 </div>

@@ -2,7 +2,7 @@
 import React, { useState, useEffect, useRef, useCallback } from "react";
 import { useNavigate, useParams, useLocation } from "react-router-dom";
 import { useDispatch } from "react-redux";
-import { DashboardLayout, PrimaryButton, Stepper, Cards } from "@/Components";
+import { DashboardLayout, PrimaryButton, Stepper, Cards, Loader } from "@/Components";
 import Icon from "@/Components/icons/Icon";
 import { APP_STRINGS } from "@/constants/string";
 import { ICON_SIZES } from "@/constants/sizes";
@@ -1124,12 +1124,8 @@ export default function QuestBoard() {
              ========================================== */
           <div className="vq-container">
             {isLoadingQuest ? (
-              <div className="vq-state-card">
-                <h2 className="vq-state-title">Loading quest details...</h2>
-                <p className="vq-state-desc">Fetching the latest quest information.</p>
-                {showDetailColdStart && (
-                  <p className="qc-cold-start-msg">{createStrings.ACTIONS.COLD_START_NOTICE}</p>
-                )}
+              <div style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", background: "#ffffff", borderRadius: "16px", border: "1px solid #e2e8f0", minHeight: "calc(100vh - 120px)", width: "100%" }}>
+                <Loader />
               </div>
             ) : questLoadError ? (
               <div className="vq-state-card">
@@ -1346,8 +1342,9 @@ export default function QuestBoard() {
                           {viewQuestStrings.RECENT_ACTIVITY_CARD.TITLE}
                         </h3>
                         {isLoadingActivities ? (
-                          <div className="vq-activity-state" role="status">
-                            Loading recent activity...
+                          <div className="vq-activity-state" role="status" style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+                            <Loader size={36} />
+                            <span>Loading recent activity...</span>
                           </div>
                         ) : activitiesError ? (
                           <div className="vq-activity-state" role="alert">
@@ -1532,13 +1529,9 @@ export default function QuestBoard() {
 
               if (isInitialLoading && !myQuestsError) {
                 return (
-                  <div className="vq-container">
-                    <div className="vq-state-card" role="status">
-                      <h2 className="vq-state-title">Loading your Quest Board...</h2>
-                      <p className="vq-state-desc">Fetching your quests and dashboard status.</p>
-                      {myQuestsColdStart && (
-                        <p className="qc-cold-start-msg">{createStrings.ACTIONS.COLD_START_NOTICE}</p>
-                      )}
+                  <div className="vq-container" style={{ flex: 1, display: "flex", flexDirection: "column" }}>
+                    <div role="status" style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", background: "#ffffff", borderRadius: "16px", border: "1px solid #e2e8f0", minHeight: "calc(100vh - 120px)", width: "100%" }}>
+                      <Loader />
                     </div>
                   </div>
                 );
@@ -2190,8 +2183,10 @@ export default function QuestBoard() {
                                           type="button"
                                           className="qb-ov-outline-btn"
                                           disabled={Boolean(loadingDraftId)}
+                                          style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}
                                           onClick={() => handleContinueEditingDraft(draftEditError.draft)}
                                         >
+                                          {loadingDraftId === draftEditError.draftId && <Loader size={16} />}
                                           {loadingDraftId === draftEditError.draftId ? "Retrying..." : "Retry"}
                                         </button>
                                         <button
@@ -2752,8 +2747,10 @@ export default function QuestBoard() {
                       type="button"
                       className="qb-modal-btn danger"
                       disabled={isCancellingQuest}
+                      style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}
                       onClick={handleConfirmCancelQuest}
                     >
+                      {isCancellingQuest && <Loader size={16} />}
                       {isCancellingQuest ? "Cancelling..." : "Confirm Cancel"}
                     </button>
                   </div>
@@ -3872,8 +3869,10 @@ export default function QuestBoard() {
                     type="button"
                     className="qc-draft-btn"
                     disabled={isSubmitting}
+                    style={{ display: "inline-flex", alignItems: "center", gap: "8px" }}
                     onClick={handleSaveDraft}
                   >
+                    {isSubmitting && <Loader size={18} />}
                     {createStrings.ACTIONS.SAVE_DRAFT}
                   </button>
                   <button
@@ -3882,6 +3881,7 @@ export default function QuestBoard() {
                     disabled={isSubmitting}
                     onClick={currentStep === 3 ? handlePublish : handleNextStep}
                   >
+                    {currentStep === 3 && isSubmitting && <Loader size={18} />}
                     <span>
                       {currentStep === 3
                         ? isSubmitting

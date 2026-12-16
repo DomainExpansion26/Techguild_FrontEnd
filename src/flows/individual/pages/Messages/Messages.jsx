@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Centrifuge } from "centrifuge";
-import { DashboardLayout, Cards, PrimaryButton, Popup } from "@/Components";
+import { DashboardLayout, Cards, PrimaryButton, Popup, Loader } from "@/Components";
 import Icon from "@/Components/icons/Icon";
 import { useAuth } from "@/context/AuthContext";
 import { communicationApi, taskManagementApi } from "@/services/api";
@@ -1554,7 +1554,9 @@ export default function Messages({ role = "individual" } = {}) {
             </div>
 
             {loading && quests.length === 0 && (
-              <div className="communication-list-state" role="status">Loading quests...</div>
+              <div className="communication-list-state" role="status" style={{ display: "flex", justifyContent: "center", padding: "16px 0" }}>
+                <Loader />
+              </div>
             )}
             {error && quests.length === 0 && (
               <div className="communication-list-error" role="alert">
@@ -1601,7 +1603,11 @@ export default function Messages({ role = "individual" } = {}) {
 
           <div className="communication-channel-section communication-empty-section">
             <div className="communication-section-heading"><span>Party Channels</span><span className="communication-count">{channels.party.length}</span></div>
-            {channelsLoading && <div className="communication-list-state" role="status">Loading party channels...</div>}
+            {channelsLoading && (
+              <div className="communication-list-state" role="status" style={{ display: "flex", justifyContent: "center", padding: "12px 0" }}>
+                <Loader />
+              </div>
+            )}
             {!channelsLoading && channelsError && <p className="communication-inline-error" role="alert">{channelsError}</p>}
             {!channelsLoading && !channelsError && channels.party.length === 0 && (
               <Cards className="communication-placeholder-card" padding="md" shadow="none">
@@ -1639,12 +1645,17 @@ export default function Messages({ role = "individual" } = {}) {
                 aria-label="Recipient user ID"
                 disabled={creatingChannel}
               />
-              <button type="submit" disabled={creatingChannel || !recipientId.trim()}>
+              <button type="submit" disabled={creatingChannel || !recipientId.trim()} style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+                {creatingChannel && <Loader />}
                 {creatingChannel ? "Creating..." : "New DM"}
               </button>
             </form>
             {createChannelError && <p className="communication-inline-error" role="alert">{createChannelError}</p>}
-            {channelsLoading && <div className="communication-list-state" role="status">Loading direct messages...</div>}
+            {channelsLoading && (
+              <div className="communication-list-state" role="status" style={{ display: "flex", justifyContent: "center", padding: "12px 0" }}>
+                <Loader />
+              </div>
+            )}
             {!channelsLoading && channelsError && <p className="communication-inline-error" role="alert">{channelsError}</p>}
             {!channelsLoading && !channelsError && channels.dm.length === 0 && (
               <Cards className="communication-placeholder-card" padding="md" shadow="none">
@@ -1858,13 +1869,17 @@ export default function Messages({ role = "individual" } = {}) {
                         type="button"
                         onClick={loadOlderMessages}
                         disabled={loadingOlderMessages}
+                        style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}
                       >
+                        {loadingOlderMessages && <Loader />}
                         {loadingOlderMessages ? "Loading..." : "Load older"}
                       </button>
                     )}
                   </div>
                   {channelMessagesLoading && (
-                    <p className="communication-detail-status" role="status">Loading messages...</p>
+                    <div className="communication-detail-status" role="status" style={{ display: "flex", justifyContent: "center", padding: "16px 0" }}>
+                      <Loader />
+                    </div>
                   )}
                   {channelMessagesError && (
                     <p className="communication-detail-error" role="alert">{channelMessagesError}</p>
@@ -2127,10 +2142,14 @@ export default function Messages({ role = "individual" } = {}) {
                 <p className="communication-send-error" role="alert">{sendMessageError}</p>
               )}
             </>
+          ) : loading ? (
+            <div className="communication-no-selection" role="status" style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", minHeight: "420px" }}>
+              <Loader />
+            </div>
           ) : (
             <div className="communication-no-selection">
               <span><Icon name="MessageSquareMore" size={30} color="#4777c3" /></span>
-              <h2>{loading ? "Loading quests..." : error ? "Couldn't load quests" : "No quest channels yet"}</h2>
+              <h2>{error ? "Couldn't load quests" : "No quest channels yet"}</h2>
               <p>{error || "When quests are returned by the API, select one to see its details here."}</p>
               {error && <PrimaryButton className="communication-retry-button" onClick={() => fetchQuests()}>Retry</PrimaryButton>}
             </div>

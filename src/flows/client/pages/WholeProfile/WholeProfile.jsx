@@ -4,7 +4,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
-import { DashboardLayout, Cards, PrimaryButton, SecondaryButton } from "@/Components";
+import { DashboardLayout, Cards, PrimaryButton, SecondaryButton, Loader } from "@/Components";
 import Icon from "@/Components/icons/Icon";
 import { GuildCard } from "@/Components/Cards/variants";
 import { useAuth } from "@/context/AuthContext";
@@ -1041,9 +1041,8 @@ export default function WholeProfile() {
         )}
 
         {loading ? (
-          <div className="text-center py-5">
-            <div className="spinner-border text-primary" role="status"></div>
-            <p className="text-secondary mt-2">Connecting to TechGuild Profile API...</p>
+          <div style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", background: "#ffffff", borderRadius: "16px", border: "1px solid #e2e8f0", minHeight: "calc(100vh - 120px)", width: "100%" }}>
+            <Loader />
           </div>
         ) : (
           <div className="wp-scroll-area">
@@ -1086,7 +1085,7 @@ export default function WholeProfile() {
                   <div className="wp-logo-wrap" ref={logoWrapRef}>
                     <div className="wp-logo-inner">
                       {uploadingLogo ? (
-                        <div className="spinner-border spinner-border-sm text-light" role="status"></div>
+                        <Loader size={16} />
                       ) : hasValidLogo ? (
                         <img
                           src={rawLogoUrl}
@@ -2221,6 +2220,8 @@ export default function WholeProfile() {
                 />
                 <PrimaryButton
                   type="submit"
+                  icon={savingProfile ? <Loader size={18} /> : undefined}
+                  iconPosition="left"
                   disabled={savingProfile || !editForm.company_name}
                   text={savingProfile ? "Saving to API..." : "Save Changes"}
                 />
@@ -2281,6 +2282,8 @@ export default function WholeProfile() {
                   />
                   <PrimaryButton
                     type="button"
+                    icon={checkingSlug ? <Loader size={18} /> : undefined}
+                    iconPosition="left"
                     style={{ whiteSpace: "nowrap" }}
                     disabled={checkingSlug || !slugInput}
                     text={checkingSlug ? "Checking..." : "Check"}

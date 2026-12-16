@@ -1,7 +1,7 @@
 // 9-11-2026
 import React, { useState, useEffect, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
-import { Cards, DashboardLayout, Dropdown, Popup, PrimaryButton, SecondaryButton } from "@/Components";
+import { Cards, DashboardLayout, Dropdown, Popup, PrimaryButton, SecondaryButton, Loader } from "@/Components";
 import Icon from "@/Components/icons/Icon";
 import { taskManagementApi, submissionsApi } from "@/services/api";
 import "./activeQuests.css";
@@ -1350,11 +1350,8 @@ export default function ActiveQuests() {
             </div>}
           </>
         ) : loading ? (
-          <div className="task-status-card text-center" role="status">
-            <div className="spinner-border text-primary" role="status">
-              <span className="visually-hidden">Loading contracts...</span>
-            </div>
-            <p className="text-secondary mt-2 mb-0">Loading your active quests...</p>
+          <div role="status" style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", background: "#ffffff", borderRadius: "16px", border: "1px solid #e2e8f0", minHeight: "calc(100vh - 120px)", width: "100%" }}>
+            <Loader />
           </div>
         ) : (
           <>

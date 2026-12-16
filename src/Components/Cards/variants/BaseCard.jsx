@@ -1,4 +1,5 @@
 import React from 'react';
+import Loader from '../../Loader/Loader';
 import '../cards.css';
 
 /**
@@ -158,7 +159,7 @@ export default function BaseCard({
       {/* Loading Overlay */}
       {loading && (
         <div className="tg-card-loading-overlay" aria-live="polite" aria-busy="true">
-          <div className="tg-card-spinner" />
+          <Loader size={28} />
         </div>
       )}
 

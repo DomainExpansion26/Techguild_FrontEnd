@@ -6,6 +6,7 @@ import {
   Popup,
   PrimaryButton,
   SecondaryButton,
+  Loader,
 } from "@/Components";
 import {
   KYC_STATUSES,
@@ -519,6 +520,8 @@ export default function Payment() {
                 disabled={busy}
               />
               <PrimaryButton
+                icon={busy ? <Loader size={18} /> : undefined}
+                iconPosition="left"
                 text={busy ? "Submitting..." : "Confirm Action"}
                 onClick={handleConfirmAdminAction}
                 disabled={busy || !actionConfirmed || !actionReason.trim()}

@@ -11,7 +11,7 @@ import {
 	FileCheck2,
 	FileText,
 } from "lucide-react";
-import { DashboardLayout, Header, Navbar } from "@/Components";
+import { DashboardLayout, Header, Navbar, Loader } from "@/Components";
 import { CLIENT_MENU_ITEMS } from "@/constants/navigation";
 import { useEffect, useRef, useState } from "react";
 import {
@@ -435,7 +435,9 @@ function Client_TM() {
 	return (
 		<TaskManagementLayout>
 			{!hasLoadedTaskData ? (
-				<div className="ctm-content-container"><p role="status">Loading your quests…</p></div>
+				<div className="ctm-content-container" style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", background: "#ffffff", borderRadius: "16px", border: "1px solid #e2e8f0", minHeight: "calc(100vh - 120px)", width: "100%" }} role="status">
+					<Loader />
+				</div>
 			) : previewScreen ? (
 				<div className="ctm-content-container">
 					<div className="ctm-preview-toolbar" aria-label="Temporary design previews">
@@ -1533,7 +1535,7 @@ export function ActiveQuest_TM({
 								onClick={handleApprovedTableRefresh}
 								disabled={isRefreshing}
 							>
-								<RefreshCw size={12} /> {isRefreshing ? "Refreshing…" : "Refresh"}
+								{isRefreshing ? <Loader size={14} /> : <RefreshCw size={12} />} {isRefreshing ? "Refreshing…" : "Refresh"}
 							</button>
 						</div>
 						<div className="ctm-table-scroll ctm-approved-milestone-scroll" role="region" aria-label="Approved milestones table" tabIndex="0">
@@ -1642,10 +1644,15 @@ export function ActiveQuest_TM({
 										disabled={isRefreshing}
 										style={{ marginLeft: "auto" }}
 									>
-										<RefreshCw size={12} /> {isRefreshing ? "Refreshing…" : "Refresh"}
+										{isRefreshing ? <Loader size={14} /> : <RefreshCw size={12} />} {isRefreshing ? "Refreshing…" : "Refresh"}
 									</button>
 								</div>
-								{isReviewLoading && <p className="ctm-milestone-state" role="status">Loading milestones for {selectedQuest?.title || "this quest"}…</p>}
+								{isReviewLoading && (
+									<div style={{ display: "flex", alignItems: "center", gap: "10px", padding: "12px 0" }} role="status">
+										<Loader size={36} />
+										<p className="ctm-milestone-state" style={{ margin: 0 }}>Loading milestones for {selectedQuest?.title || "this quest"}…</p>
+									</div>
+								)}
 								{reviewError && <p className="ctm-milestone-state" role="alert">{reviewError}</p>}
 								{milestoneActionError && <p className="ctm-milestone-state" role="alert">{milestoneActionError}</p>}
 								{!isReviewLoading && !reviewError && currentMilestones.length === 0 && <p className="ctm-milestone-state">No milestones have been returned for this quest yet.</p>}
@@ -1774,7 +1781,10 @@ export function ActiveQuest_TM({
 						<section className="vtm-card" role="dialog" aria-modal="true" aria-label="All Quest Activities" style={{ padding: "24px", maxHeight: "70vh", overflowY: "auto" }}>
 							<h2 style={{ margin: "0 0 14px", fontSize: "18px", fontWeight: 700, color: "#111827" }}>All Quest Activity</h2>
 							{isLoadingAllActivities ? (
-								<p role="status">Loading activities…</p>
+								<div style={{ display: "flex", alignItems: "center", gap: "10px", padding: "16px 0" }} role="status">
+									<Loader size={36} />
+									<p style={{ margin: 0 }}>Loading activities…</p>
+								</div>
 							) : allActivitiesError ? (
 								<p role="alert">{allActivitiesError}</p>
 							) : allActivities.length === 0 ? (
@@ -1949,7 +1959,12 @@ export function ViewTasksModal({ isOpen, onClose, milestone }) {
 						<tbody>
 							{isLoadingTasks ? (
 								<tr>
-									<td colSpan={5} className="vtm-td-name">Loading tasks…</td>
+									<td colSpan={5} className="vtm-td-name">
+										<div style={{ display: "flex", alignItems: "center", gap: "10px", padding: "8px 0" }}>
+											<Loader size={36} />
+											<span>Loading tasks…</span>
+										</div>
+									</td>
 								</tr>
 							) : tasksError ? (
 								<tr>

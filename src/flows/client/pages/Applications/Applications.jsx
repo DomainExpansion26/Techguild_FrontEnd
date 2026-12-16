@@ -2,7 +2,7 @@
 import React, { useState, useEffect, useCallback, useMemo, useRef } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useDispatch } from "react-redux";
-import { DashboardLayout, Cards } from "@/Components";
+import { DashboardLayout, Cards, Loader } from "@/Components";
 import Icon from "@/Components/icons/Icon";
 import { ICON_SIZES } from "@/constants/sizes";
 import { questsApi } from "@/services/api";
@@ -448,14 +448,8 @@ export default function Applications() {
 
           {/* Main Content Body */}
           {loading ? (
-            <Cards shadow="none" className="qa-state-card" role="status">
-              <div className="qa-spinner" aria-hidden="true" />
-              <h2 className="qa-state-title">Loading quest applications...</h2>
-              <p className="qa-state-sub">
-                {coldStart
-                  ? "Server is waking up — this can take a few seconds on first load."
-                  : "Fetching your posted quests and received proposals."}
-              </p>
+            <Cards shadow="none" role="status" style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", minHeight: "calc(100vh - 220px)", width: "100%", background: "#ffffff", borderRadius: "16px", border: "1px solid #e2e8f0" }}>
+              <Loader />
             </Cards>
           ) : error ? (
             <Cards shadow="none" className="qa-state-card" role="alert">
@@ -741,20 +735,24 @@ export default function Applications() {
                                                 type="button"
                                                 className="qa-btn-accept"
                                                 disabled={actionLoadingId === app.id}
+                                                style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}
                                                 onClick={(e) =>
                                                   openConfirmModal("accept", quest, app, e.currentTarget)
                                                 }
                                               >
+                                                {actionLoadingId === app.id && <Loader size={14} />}
                                                 Accept
                                               </button>
                                               <button
                                                 type="button"
                                                 className="qa-btn-reject"
                                                 disabled={actionLoadingId === app.id}
+                                                style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}
                                                 onClick={(e) =>
                                                   openConfirmModal("reject", quest, app, e.currentTarget)
                                                 }
                                               >
+                                                {actionLoadingId === app.id && <Loader size={14} />}
                                                 Reject
                                               </button>
                                             </>
@@ -856,8 +854,10 @@ export default function Applications() {
                             type="button"
                             className="qa-retry-btn"
                             disabled={retryingQuestId === quest.id}
+                            style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}
                             onClick={() => handleRetryQuestApplications(quest)}
                           >
+                            {retryingQuestId === quest.id && <Loader size={16} />}
                             {retryingQuestId === quest.id ? "Retrying..." : "Retry"}
                           </button>
                         </div>
@@ -1009,8 +1009,10 @@ export default function Applications() {
                     confirmState.type === "reject" ? "danger" : "primary"
                   }`}
                   disabled={Boolean(actionLoadingId)}
+                  style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}
                   onClick={handleConfirmAction}
                 >
+                  {Boolean(actionLoadingId) && <Loader size={16} />}
                   {actionLoadingId
                     ? confirmState.type === "accept"
                       ? "Accepting..."
