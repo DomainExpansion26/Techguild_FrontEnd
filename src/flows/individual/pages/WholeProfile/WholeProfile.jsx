@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
-import { DashboardLayout, Cards, PrimaryButton, SecondaryButton } from "@/Components";
+import { DashboardLayout, Cards, PrimaryButton, SecondaryButton, Loader } from "@/Components";
 import Icon from "@/Components/icons/Icon";
 import { GuildCard } from "@/Components/Cards/variants";
 import { useAuth } from "@/context/AuthContext";
@@ -374,9 +374,8 @@ export default function WholeProfile() {
     <DashboardLayout containerClass="ind-wp-root" mainWorkspaceClass="ind-wp-workspace">
       <div className="ind-wp-scroll">
         {loading ? (
-          <div className="text-center py-5">
-            <div className="spinner-border text-primary" role="status"></div>
-            <p className="mt-2 text-muted small">Loading live profile from API...</p>
+          <div style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", background: "#ffffff", borderRadius: "16px", border: "1px solid #e2e8f0", minHeight: "calc(100vh - 120px)", width: "100%" }}>
+            <Loader />
           </div>
         ) : (
           <>
@@ -413,7 +412,7 @@ export default function WholeProfile() {
                     title="Upload profile photo"
                   >
                     {uploadingAvatar ? (
-                      <div className="spinner-border spinner-border-sm text-primary" role="status"></div>
+                      <Loader size={16} />
                     ) : hasValidAvatar ? (
                       <img
                         src={avatarUrl}
@@ -1015,7 +1014,7 @@ export default function WholeProfile() {
 
               <div className="ind-wp-modal-footer">
                 <SecondaryButton type="button" onClick={() => setIsEditModalOpen(false)} text="Cancel" />
-                <PrimaryButton type="submit" disabled={savingProfile} text={savingProfile ? "Saving..." : "Save Changes"} />
+                <PrimaryButton type="submit" loading={savingProfile} disabled={savingProfile} text="Save Changes" />
               </div>
             </form>
           </div>

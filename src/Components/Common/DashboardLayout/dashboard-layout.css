@@ -46,9 +46,7 @@
   min-height: 0;
 
   padding: clamp(16px, 1.6vw, 32px);
-  padding: clamp(16px, 1.6vw, 32px);
   gap: clamp(16px, 1.6vw, 32px);
-  overflow: hidden;
   overflow: hidden;
 
   background-color: var(--page-background);

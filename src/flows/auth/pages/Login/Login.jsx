@@ -3,8 +3,9 @@
 // 6-11-2026
 // [TechGuild Update: 30-09-2026] Prefetch post-login chunks + shell bg while user types / on success (no visual change).
 // [TechGuild Bug Fix: 12-12-2026] BUG-095 - Correct incorrect password error message.
+// [TechGuild Bug Fix: 15-12-2026] Fixed Login component ReferenceError.
 
-import { useCallback, useEffect, useMemo, useReducer, useRef } from "react";
+import { useCallback, useEffect, useReducer, useRef } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Google, GitHub, Mail, Lock, Eye, EyeOff } from "@/Components/icons";
 import "./login.css";
@@ -17,6 +18,7 @@ import {
   Divider,
   TextInput,
   PrimaryButton,
+  Loader,
 } from "@/Components";
 
 import { authApi, oauthApi, profileApi } from "@/services/api";
@@ -31,7 +33,7 @@ import {
   FORM_ERRORS,
 } from "@/constants/string";
 
-import { ROLES } from "@/permissions/roles";
+import { ROLES, normalizeRole } from "@/permissions/roles";
 
 import {
   resolvePostLoginPath,
@@ -149,13 +151,28 @@ function deriveDisplayName(cleanEmail) {
   );
 }
 
+// Decode JWT payload safely so account_type/role claims can be inspected offline.
+function decodeJwtPayload(token) {
+  try {
+    if (!token || typeof token !== "string") return null;
+    const parts = token.split(".");
+    if (parts.length !== 3) return null;
+    const base64 = parts[1].replace(/-/g, "+").replace(/_/g, "/");
+    const json = decodeURIComponent(
+      atob(base64)
+        .split("")
+        .map((c) => "%" + ("00" + c.charCodeAt(0).toString(16)).slice(-2))
+        .join("")
+    );
+    return JSON.parse(json);
+  } catch {
+    return null;
+  }
+}
+
 // Normalize account type from backend.
 function normalizeAccountType(value) {
-  if (typeof value !== "string") return null;
-
-  const normalized = value.trim().toLowerCase();
-
-  return normalized || null;
+  return normalizeRole(value);
 }
 
 // Extract role from different possible backend response structures.
@@ -331,8 +348,18 @@ export default function Login() {
 
         const resolvedName = deriveDisplayName(cleanEmail);
 
-        // 6. Detect role from login response.
+        // 6. Detect role from login response or JWT claims.
         let role = extractRole(response);
+
+        if (!role) {
+          const jwtPayload = decodeJwtPayload(token);
+          role = normalizeAccountType(
+            jwtPayload?.account_type ||
+              jwtPayload?.role ||
+              jwtPayload?.user?.account_type ||
+              jwtPayload?.user?.role
+          );
+        }
 
         console.log("ROLE FROM LOGIN RESPONSE:", role);
 
@@ -380,7 +407,9 @@ export default function Login() {
             role =
               normalizeAccountType(
                 profileData?.account_type ||
-                  profileData?.role
+                  profileData?.role ||
+                  profileData?.user?.account_type ||
+                  profileData?.user?.role
               ) ||
               (profileData?.client
                 ? ROLES.CLIENT
@@ -580,17 +609,17 @@ export default function Login() {
     oauthApi.redirectToGithub();
   }, [redirectFrom]);
 
-  const canSubmit = useMemo(
-    () =>
-      email.trim().length > 0 &&
-      password.length > 0 &&
-      !loading,
-    [email, password, loading]
-  );
+  // Check whether the login button should be enabled.
+  const canSubmit =
+    email.trim().length > 0 &&
+    password.length > 0 &&
+    !loading;
 
   return (
     <div className="login-page">
-      <AuthHomeScreen />
+      <div className="login-background">
+        <AuthHomeScreen />
+      </div>
 
       <div className="auth-card-wrapper">
         <SignupCard>
@@ -800,17 +829,15 @@ export default function Login() {
 
             <PrimaryButton
               type="submit"
+              loading={loading}
               disabled={!canSubmit}
               className="login-submit"
-              text={
-                loading
-                  ? STRINGS.SUBMIT_BTN_LOADING
-                  : STRINGS.SUBMIT_BTN
-              }
+              text={STRINGS.SUBMIT_BTN}
             />
 
             <p className="login-footer">
               {STRINGS.FOOTER_PROMPT}{" "}
+
               <Link to="/signup">
                 {STRINGS.FOOTER_LINK}
               </Link>

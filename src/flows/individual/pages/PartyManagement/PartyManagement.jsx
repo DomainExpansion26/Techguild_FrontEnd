@@ -1,7 +1,7 @@
 // 9-11-2026
 import React, { useState, useEffect, useCallback } from "react";
 import { useDispatch } from "react-redux";
-import { DashboardLayout } from "@/Components";
+import { DashboardLayout, Loader } from "@/Components";
 import { teamsApi } from "@/services/api";
 import { showSnackbar } from "@/store";
 
@@ -111,9 +111,8 @@ export default function PartyManagement() {
         {error && <div className="alert alert-danger mb-4">{error}</div>}
 
         {loading ? (
-          <div className="text-center py-5">
-            <div className="spinner-border text-primary" role="status"></div>
-            <p className="text-secondary mt-2">Loading your party rosters from backend...</p>
+          <div role="status" style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", background: "#ffffff", borderRadius: "16px", border: "1px solid #e2e8f0", minHeight: "calc(100vh - 200px)", width: "100%" }}>
+            <Loader />
           </div>
         ) : teams.length === 0 ? (
           <div className="text-center py-5 bg-white rounded-3 border p-5">
@@ -216,8 +215,13 @@ export default function PartyManagement() {
                     <button type="button" className="btn btn-secondary" onClick={() => setShowCreateModal(false)}>
                       Cancel
                     </button>
-                    <button type="submit" className="btn btn-primary" style={{ backgroundColor: "#103CA4" }} disabled={creating}>
-                      {creating ? "Creating..." : "Create Party"}
+                    <button type="submit" className="btn btn-primary" style={{ backgroundColor: "#103CA4", position: "relative" }} disabled={creating}>
+                      <span style={{ visibility: creating ? "hidden" : "visible" }}>Create Party</span>
+                      {creating && (
+                        <span style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", pointerEvents: "none" }}>
+                          <Loader size={18} />
+                        </span>
+                      )}
                     </button>
                   </div>
                 </form>
@@ -270,8 +274,13 @@ export default function PartyManagement() {
                     <button type="button" className="btn btn-secondary" onClick={() => setSelectedTeam(null)}>
                       Close
                     </button>
-                    <button type="submit" className="btn btn-primary" style={{ backgroundColor: "#103CA4" }} disabled={inviting}>
-                      {inviting ? "Sending..." : "Send Invitation"}
+                    <button type="submit" className="btn btn-primary" style={{ backgroundColor: "#103CA4", position: "relative" }} disabled={inviting}>
+                      <span style={{ visibility: inviting ? "hidden" : "visible" }}>Send Invitation</span>
+                      {inviting && (
+                        <span style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", pointerEvents: "none" }}>
+                          <Loader size={18} />
+                        </span>
+                      )}
                     </button>
                   </div>
                 </form>

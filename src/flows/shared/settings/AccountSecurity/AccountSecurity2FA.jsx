@@ -5,6 +5,7 @@ import {
   Popup,
   PrimaryButton,
   SecondaryButton,
+  Loader,
 } from "@/Components";
 import {
   Check,
@@ -139,7 +140,8 @@ function ScanQr({ setup, loading, error, expired, retry, disabled, remaining }) 
       </p>
       {expired && (
         <SecondaryButton
-          text={loading ? "Generating…" : "Generate new QR code"}
+          loading={loading}
+          text="Generate new QR code"
           className="as2fa-qr-retry"
           onClick={retry}
           disabled={disabled}
@@ -717,7 +719,8 @@ export default function AccountSecurity2FA({ open, onClose = () => { }, enabled 
               disabled={busy}
             />
             <PrimaryButton
-              text={busy ? "Disabling…" : "Disable 2FA"}
+              loading={busy}
+              text="Disable 2FA"
               onClick={handleDisable}
               disabled={!canSubmit}
               className="as2fa-footer-primary as2fa-danger-btn"
@@ -735,7 +738,8 @@ export default function AccountSecurity2FA({ open, onClose = () => { }, enabled 
               disabled={busy}
             />
             <PrimaryButton
-              text={busy ? "Regenerating…" : "Regenerate Codes"}
+              loading={busy}
+              text="Regenerate Codes"
               onClick={handleRegenerate}
               disabled={busy || !password}
               className="as2fa-footer-primary"
@@ -793,7 +797,8 @@ export default function AccountSecurity2FA({ open, onClose = () => { }, enabled 
             disabled={verifying}
           />
           <PrimaryButton
-            text={verifying ? "Verifying…" : "Verify & Save"}
+            loading={verifying}
+            text="Verify & Save"
             onClick={handleVerify}
             disabled={verifying || otp.join("").length !== OTP_LENGTH}
             className="as2fa-footer-primary"

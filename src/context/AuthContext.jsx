@@ -9,7 +9,7 @@ import React, {
   useState,
 } from "react";
 
-import { ROLES } from "@/permissions/roles";
+import { isKnownRole, normalizeRole } from "@/permissions/roles";
 import { authApi } from "@/services/api";
 
 const AuthContext = createContext(null);
@@ -59,11 +59,17 @@ function loadInitialSession() {
   }
 
   const savedRole = localStorage.getItem(STORAGE_KEYS.ROLE);
+  const normalizedSavedRole = normalizeRole(savedRole);
+  const normalizedUserRole = normalizeRole(user?.role || user?.account_type);
 
-  if (savedRole && Object.values(ROLES).includes(savedRole)) {
-    role = savedRole;
-  } else if (user?.role && Object.values(ROLES).includes(user.role)) {
-    role = user.role;
+  if (isKnownRole(normalizedSavedRole)) {
+    role = normalizedSavedRole;
+  } else if (isKnownRole(normalizedUserRole)) {
+    role = normalizedUserRole;
+  }
+
+  if (user && role && user.role !== role) {
+    user = { ...user, role };
   }
 
   // No token means no active session
@@ -84,6 +90,7 @@ export function AuthProvider({ children }) {
   const [isLoading, setIsLoading] = useState(false);
 
   const isLoggingOutRef = useRef(false);
+
 
   // Sync user information with localStorage
   useEffect(() => {
@@ -137,10 +144,10 @@ export function AuthProvider({ children }) {
   // Listen for automatic token refresh failures from apiClient
   useEffect(() => {
     const handleAuthExpired = () => {
-      // Avoid redirecting during manual logout
-      if (isLoggingOutRef.current) return;
-
       clearLocalSession();
+
+      // Avoid automatic redirect while manual logout is running
+      if (isLoggingOutRef.current) return;
 
       const currentPath = window.location.pathname;
 
@@ -163,7 +170,6 @@ export function AuthProvider({ children }) {
         currentPath.startsWith("/errors");
 
       if (!isExempt) {
-        // Redirect to the actual login page
         window.location.replace("/login");
       }
     };
@@ -181,8 +187,14 @@ export function AuthProvider({ children }) {
   // Login user and save authentication information
   const login = useCallback(
     (userData, userToken, userRole, refreshToken, expiresIn) => {
-      const activeRole =
-        userRole !== undefined ? userRole : userData?.role || null;
+      const rawRole =
+        userRole !== undefined
+          ? userRole
+          : userData?.role || userData?.account_type || null;
+      const activeRole = normalizeRole(rawRole);
+      const normalizedUser = userData
+        ? { ...userData, role: activeRole || userData.role || null }
+        : userData;
 
       setIsLoading(true);
 
@@ -204,10 +216,10 @@ export function AuthProvider({ children }) {
           );
         }
 
-        if (userData) {
+        if (normalizedUser) {
           localStorage.setItem(
             STORAGE_KEYS.USER,
-            JSON.stringify(userData)
+            JSON.stringify(normalizedUser)
           );
         }
 
@@ -217,7 +229,7 @@ export function AuthProvider({ children }) {
           localStorage.removeItem(STORAGE_KEYS.ROLE);
         }
 
-        setUser(userData);
+        setUser(normalizedUser);
         setToken(userToken || null);
         setRole(activeRole);
 
@@ -247,6 +259,12 @@ export function AuthProvider({ children }) {
       await authApi.logout(refreshToken).catch(() => {});
     } finally {
       clearLocalSession();
+
+      // Redirect to login after logout
+      if (window.location.pathname !== "/login") {
+        window.location.replace("/login");
+      }
+
       isLoggingOutRef.current = false;
 
       // Redirect to login after logout
@@ -258,11 +276,12 @@ export function AuthProvider({ children }) {
 
   // Switch account role
   const switchRole = useCallback((newRole) => {
-    if (Object.values(ROLES).includes(newRole)) {
-      setRole(newRole);
+    const normalized = normalizeRole(newRole);
+    if (isKnownRole(normalized)) {
+      setRole(normalized);
 
       setUser((prev) =>
-        prev ? { ...prev, role: newRole } : prev
+        prev ? { ...prev, role: normalized } : prev
       );
     }
   }, []);

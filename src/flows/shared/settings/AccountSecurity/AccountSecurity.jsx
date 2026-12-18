@@ -9,11 +9,11 @@ import {
   SecondaryButton,
   TextInput,
   Toggle,
+  Loader,
 } from "@/Components";
 import { useAuth } from "@/context/AuthContext";
 import { showSnackbar } from "@/store";
 import { settingsApi } from "@/services/api";
-import SettingsLoader from "../SettingsLoader";
 import {
   ArrowDown,
   CircleCheck,
@@ -367,6 +367,17 @@ export default function AccountSecurity() {
         confirm_password: confirmPassword,
       });
 
+      if (res?.status >= 400) {
+        const errDetail = res?.errors?.[0]?.message || res?.detail || res?.message || "";
+        if (res.status === 401 || /incorrect|invalid|wrong.*password/i.test(errDetail)) {
+          setPasswordErrors((prev) => ({ ...prev, currentPassword: "Old password is incorrect." }));
+          dispatch(showSnackbar({ message: "Old password is incorrect.", type: "error" }));
+          return;
+        }
+        dispatch(showSnackbar({ message: errDetail || "Failed to update password.", type: "error" }));
+        return;
+      }
+
       setCurrentPassword("");
       setNewPassword("");
       setConfirmPassword("");
@@ -504,11 +515,15 @@ export default function AccountSecurity() {
 
   if (initialLoading) {
     return (
-      <SettingsLoader
-        isLoading={initialLoading}
-        withinLayout
-        containerClass="account-security-layout"
-      />
+      <DashboardLayout containerClass="settings-layout-collapsed-nav account-security-layout">
+        <div className="settings-scroll-area" style={{ display: "flex", flexDirection: "column" }}>
+          <main className="settings-container account-security-container" style={{ flex: 1, display: "flex", flexDirection: "column", width: "100%" }}>
+            <Cards variant="base" className="settings-section account-security-section" style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center" }}>
+              <Loader />
+            </Cards>
+          </main>
+        </div>
+      </DashboardLayout>
     );
   }
 
@@ -660,7 +675,9 @@ export default function AccountSecurity() {
             </div>
             <div className="account-security-actions">
               <PrimaryButton
-                text={passwordLoading ? "Updating Password..." : "Update Password"}
+                loading={passwordLoading}
+                loaderSize={16}
+                text="Update Password"
                 className="account-security-primary-button"
                 disabled={passwordLoading}
                 onClick={handleUpdatePassword}
@@ -835,7 +852,9 @@ export default function AccountSecurity() {
                         <span className="account-security-current">Current</span>
                       ) : (
                         <SecondaryButton
-                          text={revokingSessionId === id ? "Revoking..." : "Revoke"}
+                          loading={revokingSessionId === id}
+                          loaderSize={14}
+                          text="Revoke"
                           className="account-security-revoke"
                           disabled={revokingSessionId === id || revokingOthers}
                           onClick={() => handleRevokeSession(id)}
@@ -851,8 +870,14 @@ export default function AccountSecurity() {
               className="account-security-revoke account-security-signout-others"
               disabled={revokingOthers || !sessions.some((s) => !s.current)}
               onClick={handleSignOutOtherSessions}
+              style={{ position: "relative" }}
             >
-              {revokingOthers ? "Signing out..." : "Sign out of all other sessions"}
+              <span style={{ visibility: revokingOthers ? "hidden" : "visible" }}>Sign out of all other sessions</span>
+              {revokingOthers && (
+                <span style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", pointerEvents: "none" }}>
+                  <Loader size={16} />
+                </span>
+              )}
             </button>
           </Cards>
 

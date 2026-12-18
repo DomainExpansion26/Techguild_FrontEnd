@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback } from "react";
-import { DashboardLayout } from "@/Components";
+import { DashboardLayout, Loader } from "@/Components";
 import { applicationsApi } from "@/services/api";
 import "./proposals.css";
 
@@ -61,8 +61,14 @@ export default function Proposals() {
             className="btn btn-outline-primary btn-sm"
             onClick={fetchProposals}
             disabled={loading}
+            style={{ position: "relative" }}
           >
-            {loading ? "Refreshing..." : "Refresh"}
+            <span style={{ visibility: loading ? "hidden" : "visible" }}>Refresh</span>
+            {loading && (
+              <span style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", pointerEvents: "none" }}>
+                <Loader size={16} />
+              </span>
+            )}
           </button>
         </header>
 
@@ -101,11 +107,8 @@ export default function Proposals() {
         )}
 
         {loading ? (
-          <div className="text-center py-5">
-            <div className="spinner-border text-primary" role="status">
-              <span className="visually-hidden">Loading proposals...</span>
-            </div>
-            <p className="text-secondary mt-2">Loading your live proposals from backend...</p>
+          <div role="status" style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", background: "#ffffff", borderRadius: "16px", border: "1px solid #e2e8f0", minHeight: "calc(100vh - 260px)", width: "100%" }}>
+            <Loader />
           </div>
         ) : filteredProposals.length === 0 ? (
           <div className="text-center py-5 bg-white rounded-3 border p-5">

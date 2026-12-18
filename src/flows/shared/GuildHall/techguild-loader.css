@@ -1,51 +1,39 @@
-/* Scoped styles for the TechGuild Brand Loader animation */
-
-.tg-brand-loader-screen {
-  width: 100%;
-  min-height: 100vh;
+.tg-loader-wrap {
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: #eef2ff;
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-}
-
-.tg-brand-loader-workspace {
-  flex: 1;
-  min-width: 0;
-  min-height: 0;
   width: 100%;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background-color: rgba(255, 255, 255, 0.6);
-  border: 1.5px solid #e5e7eb;
-  border-radius: 10px;
-  box-shadow: 2px 2px 4px 0px rgba(0, 0, 0, 0.15);
-  box-sizing: border-box;
+  padding: 28px 0;
 }
 
-@media (max-width: 767px) {
-  .tg-brand-loader-workspace {
-    min-height: 320px;
-  }
+.tg-loader-wrap--compact {
+  padding: 12px 0;
 }
 
-.tg-brand-loader-stage {
+.tg-loader-wrap--fullscreen {
+  min-height: calc(100vh - 140px);
+  padding: 0;
+}
+
+.tg-loader-wrap--overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  padding: 0;
+  background: rgba(244, 247, 255, 0.55);
+  backdrop-filter: blur(2px);
+}
+
+.tg-loader-stage {
   position: relative;
-  width: 140px;
-  height: 140px;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-.tg-brand-loader-glow {
+.tg-loader-glow {
   position: absolute;
-  inset: 16px;
+  inset: 11%;
   border-radius: 50%;
   background: radial-gradient(
     circle,
@@ -53,37 +41,37 @@
     rgba(191, 219, 254, 0.06) 55%,
     rgba(191, 219, 254, 0) 75%
   );
-  animation: tgBrandGlowPulse 3.8s ease-in-out infinite;
+  animation: tgLoaderGlowPulse 3.8s ease-in-out infinite;
   pointer-events: none;
 }
 
-.tg-brand-loader-mark {
+.tg-loader-mark {
   position: relative;
-  width: 108px;
-  height: 108px;
+  width: 77%;
+  height: 77%;
 }
 
-.tg-brand-loader-main {
+.tg-loader-main-line {
   fill: none;
   stroke-width: 7.5;
   stroke-linecap: round;
   stroke-linejoin: miter;
   stroke-dasharray: 22 100;
   stroke-dashoffset: 0;
-  animation: tgBrandTravelLogo 3.8s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  animation: tgLoaderCircleAndLogo 3.8s cubic-bezier(0.45, 0, 0.55, 1) infinite;
 }
 
-.tg-brand-loader-crossbar {
+.tg-loader-crossbar-line {
   fill: none;
   stroke-width: 7.5;
   stroke-linecap: round;
   stroke-linejoin: miter;
   stroke-dasharray: 100 100;
   stroke-dashoffset: 100;
-  animation: tgBrandDrawCrossbar 3.8s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  animation: tgLoaderCrossbar 3.8s cubic-bezier(0.45, 0, 0.55, 1) infinite;
 }
 
-@keyframes tgBrandTravelLogo {
+@keyframes tgLoaderCircleAndLogo {
   0% {
     stroke-dasharray: 22 100;
     stroke-dashoffset: 0;
@@ -102,7 +90,7 @@
   }
 }
 
-@keyframes tgBrandDrawCrossbar {
+@keyframes tgLoaderCrossbar {
   0%,
   33% {
     stroke-dashoffset: 100;
@@ -120,7 +108,7 @@
   }
 }
 
-@keyframes tgBrandGlowPulse {
+@keyframes tgLoaderGlowPulse {
   0%,
   100% {
     transform: scale(0.92);

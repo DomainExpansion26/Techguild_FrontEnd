@@ -1,5 +1,5 @@
 // [TechGuild Update: 13-10-2026] Create Party wizard — Step 4 "Review & Submit" (Figma "Party 4", node 193:4051)
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Cards, SecondaryButton } from "@/Components";
 import Icon from "@/Components/icons/Icon";
 import { MemberAvatar, Token } from "@/flows/shared/party/PartyUi";
@@ -11,7 +11,26 @@ const { REVIEW, LIMITS } = APP_STRINGS.CREATE_PARTY;
 
 const AVATAR_COLORS = ["#103ca4", "#9810fa", "#0ea5e9", "#00a63e", "#db2777", "#f54900"];
 
+function useLogoUrl(logo) {
+  const [url, setUrl] = useState(null);
+  useEffect(() => {
+    if (!logo) {
+      setUrl(null);
+      return;
+    }
+    if (typeof logo === "string") {
+      setUrl(logo);
+      return;
+    }
+    const objectUrl = URL.createObjectURL(logo);
+    setUrl(objectUrl);
+    return () => URL.revokeObjectURL(objectUrl);
+  }, [logo]);
+  return url;
+}
+
 export default function ReviewStep({ draft, goToStep }) {
+  const logoUrl = useLogoUrl(draft.logo);
   const categories = APP_STRINGS.CREATE_PARTY.CATEGORIES.filter((c) =>
     draft.categories.includes(c.id),
   );
@@ -53,8 +72,16 @@ export default function ReviewStep({ draft, goToStep }) {
           <Field
             label={REVIEW.LABEL_LOGO}
             valueNode={
-              <span className="cp-review__logo">
-                <Icon name="Shield" size={ICON_SIZES.LG} color="#ffffff" stroke="#ffffff" />
+              <span className="cp-review__logo" style={{ overflow: "hidden" }}>
+                {logoUrl ? (
+                  <img
+                    src={logoUrl}
+                    alt="Party logo"
+                    style={{ width: "100%", height: "100%", objectFit: "cover", borderRadius: "inherit" }}
+                  />
+                ) : (
+                  <Icon name="Shield" size={ICON_SIZES.LG} color="#ffffff" stroke="#ffffff" />
+                )}
               </span>
             }
           />

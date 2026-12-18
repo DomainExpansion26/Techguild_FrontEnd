@@ -163,6 +163,8 @@ export default function Navbar({
     ? "/client-notifications"
     : "/notifications";
 
+  
+
   const getItemTarget = (item) =>
     item.path || (item.id === "dashboard" ? "/dashboard" : `/${item.id}`);
 
@@ -177,14 +179,12 @@ export default function Navbar({
 
     if (aliases.includes(currentPath)) return true;
 
-    return aliases.some((alias) =>
-      currentPath.startsWith(`${alias}/`)
-    );
+    return aliases.some((alias) => currentPath.startsWith(`${alias}/`));
   };
 
-  const handleMainItemClick = (item, e) => {
+  const handleMainItemClick = (item, event) => {
     if (item.id === "settings") {
-      e.preventDefault();
+      event.preventDefault();
       navigate(settingsProfilePath);
     }
   };
@@ -264,10 +264,10 @@ export default function Navbar({
                       <li key={item.id}>
                         <Link
                           to={targetPath}
-                          className={`sidebar-item ${
-                            isActive ? "active" : ""
-                          }`}
-                          onClick={(e) => handleMainItemClick(item, e)}
+                          className={`sidebar-item ${isActive ? "active" : ""}`}
+                          onClick={(event) =>
+                            handleMainItemClick(item, event)
+                          }
                         >
                           <Icon name={item.icon} size={20} />
                           <span>{item.label}</span>
@@ -318,7 +318,9 @@ export default function Navbar({
                             isActive ? "active" : ""
                           }`}
                           title={item.label}
-                          onClick={(e) => handleMainItemClick(item, e)}
+                          onClick={(event) =>
+                            handleMainItemClick(item, event)
+                          }
                         >
                           <Icon name={item.icon} size={18} />
                         </Link>
@@ -389,7 +391,9 @@ export default function Navbar({
                             isActive ? "active" : ""
                           }`}
                           title={item.label}
-                          onClick={(e) => handleMainItemClick(item, e)}
+                          onClick={(event) =>
+                            handleMainItemClick(item, event)
+                          }
                         >
                           <Icon name={item.icon} size={18} />
                         </Link>
@@ -497,9 +501,9 @@ export default function Navbar({
                           className={`mobile-drawer-item ${
                             isActive ? "active" : ""
                           }`}
-                          onClick={(e) => {
+                          onClick={(event) => {
                             if (item.id === "settings") {
-                              handleMainItemClick(item, e);
+                              handleMainItemClick(item, event);
                               setIsMobileOpen(false);
                             } else {
                               setIsMobileOpen(false);

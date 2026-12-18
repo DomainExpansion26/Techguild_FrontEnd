@@ -6,4 +6,3 @@ export { default as BillingPayments } from "./BillingPayments/BillingPayments";
 export { default as DeactivateAccount } from "./DeactivateAccount/DeactivateAccount";
 export { default as SignOutSetting } from "./SignOut/SignOutSetting";
 export { default as Subscription } from "./Subscription/Subscription";
-export { default as SettingsLoader } from "./SettingsLoader";

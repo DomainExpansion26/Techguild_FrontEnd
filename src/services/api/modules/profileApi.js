@@ -35,11 +35,12 @@ const toStringArray = (value) => {
 
 const first = (...values) => values.find((v) => v !== undefined && v !== null && v !== "");
 
-/** Pick only spec-allowed keys; missing keys become null (schemas are nullable). */
-const pickStrict = (data, fields) => {
+/** Pick only spec-allowed keys; missing keys become null unless omitUndefined is true. */
+const pickStrict = (data, fields, omitUndefined = false) => {
   const out = {};
   fields.forEach((key) => {
     const value = data?.[key];
+    if (omitUndefined && value === undefined) return;
     out[key] = value === undefined ? null : value;
   });
   return out;
@@ -76,6 +77,7 @@ const CLIENT_UPDATE_FIELDS = [
   "country",
   "city",
   "timezone",
+  "show_trust_points",
 ];
 
 /** CreateIndividualProfileRequest: all 20 keys required. */
@@ -151,55 +153,68 @@ export const buildAgencyUpdatePayload = (form = {}) =>
   pickStrict(normalizeAgencyForm(form), AGENCY_UPDATE_FIELDS);
 
 /** Normalize free-form client form state into canonical spec keys. */
-const normalizeClientForm = (form = {}) => ({
-  phone: first(form.phone, form.contact_phone, null),
-  company_name: first(form.company_name, form.companyName, form.clientName, ""),
-  logo_url: first(form.logo_url, form.logoUrl, null),
-  industry: first(form.industry, null),
-  website_url: first(form.website_url, form.websiteUrl, form.website, null),
-  project_types: toStringArray(first(form.project_types, form.projectTypes, [])),
-  budget_range: first(form.budget_range, form.budgetRange, form.budget, null),
-  team_size: first(form.team_size, form.teamSize, null),
-  country: first(form.country, null),
-  city: first(form.city, null),
-  timezone: first(form.timezone, form.time_zone, form.timeZone, null),
-});
+const normalizeClientForm = (form = {}, isPatch = false) => {
+  const fallback = isPatch ? undefined : null;
+  const arrayFallback = isPatch ? undefined : [];
+  const rawProjectTypes = first(form.project_types, form.projectTypes, arrayFallback);
+  return {
+    phone: first(form.phone, form.contact_phone, fallback),
+    company_name: first(form.company_name, form.companyName, form.clientName, isPatch ? undefined : ""),
+    logo_url: first(form.logo_url, form.logoUrl, fallback),
+    industry: first(form.industry, fallback),
+    website_url: first(form.website_url, form.websiteUrl, form.website, fallback),
+    project_types: rawProjectTypes === undefined ? undefined : toStringArray(rawProjectTypes),
+    budget_range: first(form.budget_range, form.budgetRange, form.budget, fallback),
+    team_size: first(form.team_size, form.teamSize, fallback),
+    country: first(form.country, fallback),
+    city: first(form.city, fallback),
+    timezone: first(form.timezone, form.time_zone, form.timeZone, fallback),
+    show_trust_points: form.show_trust_points !== undefined ? Boolean(form.show_trust_points) : undefined,
+  };
+};
 
 export const buildClientCreatePayload = (form = {}) =>
-  pickStrict(normalizeClientForm(form), CLIENT_CREATE_FIELDS);
+  pickStrict(normalizeClientForm(form, false), CLIENT_CREATE_FIELDS);
 
-export const buildClientUpdatePayload = (form = {}) =>
-  pickStrict(normalizeClientForm(form), CLIENT_UPDATE_FIELDS);
+export const buildClientUpdatePayload = (form = {}, isPatch = false) =>
+  pickStrict(normalizeClientForm(form, isPatch), CLIENT_UPDATE_FIELDS, isPatch);
 
 /** Normalize free-form individual form state into canonical spec keys. */
-const normalizeIndividualForm = (form = {}) => ({
-  phone: first(form.phone, null),
-  date_of_birth: first(form.date_of_birth, form.dateOfBirth, form.dob, null),
-  gender: first(form.gender, null),
-  avatar_url: first(form.avatar_url, form.avatarUrl, null),
-  bio: first(form.bio, form.about, null),
-  country: first(form.country, null),
-  city: first(form.city, null),
-  headline: first(form.headline, null),
-  preferred_language: first(form.preferred_language, form.preferredLanguage, form.language, null),
-  timezone: first(form.timezone, form.time_zone, form.timeZone, null),
-  experience_level: first(form.experience_level, form.experienceLevel, form.experience, null),
-  availability: first(form.availability, null),
-  skills: toStringArray(first(form.skills, [])),
-  tools_technologies: toStringArray(first(form.tools_technologies, form.toolsTechnologies, form.tools, [])),
-  service_categories: toStringArray(first(form.service_categories, form.serviceCategories, form.categories, [])),
-  portfolio_url: first(form.portfolio_url, form.portfolioUrl, null),
-  github_url: first(form.github_url, form.githubUrl, null),
-  linkedin_url: first(form.linkedin_url, form.linkedinUrl, null),
-  resume_url: first(form.resume_url, form.resumeUrl, null),
-  terms_confirmed: first(form.terms_confirmed, form.termsConfirmed, null),
-});
+const normalizeIndividualForm = (form = {}, isPatch = false) => {
+  const fallback = isPatch ? undefined : null;
+  const arrayFallback = isPatch ? undefined : [];
+  const rawSkills = first(form.skills, arrayFallback);
+  const rawTools = first(form.tools_technologies, form.toolsTechnologies, form.tools, arrayFallback);
+  const rawCategories = first(form.service_categories, form.serviceCategories, form.categories, arrayFallback);
+  return {
+    phone: first(form.phone, fallback),
+    date_of_birth: first(form.date_of_birth, form.dateOfBirth, form.dob, fallback),
+    gender: first(form.gender, fallback),
+    avatar_url: first(form.avatar_url, form.avatarUrl, fallback),
+    bio: first(form.bio, form.about, fallback),
+    country: first(form.country, fallback),
+    city: first(form.city, fallback),
+    headline: first(form.headline, fallback),
+    preferred_language: first(form.preferred_language, form.preferredLanguage, form.language, fallback),
+    timezone: first(form.timezone, form.time_zone, form.timeZone, fallback),
+    experience_level: first(form.experience_level, form.experienceLevel, form.experience, fallback),
+    availability: first(form.availability, fallback),
+    skills: rawSkills === undefined ? undefined : toStringArray(rawSkills),
+    tools_technologies: rawTools === undefined ? undefined : toStringArray(rawTools),
+    service_categories: rawCategories === undefined ? undefined : toStringArray(rawCategories),
+    portfolio_url: first(form.portfolio_url, form.portfolioUrl, fallback),
+    github_url: first(form.github_url, form.githubUrl, fallback),
+    linkedin_url: first(form.linkedin_url, form.linkedinUrl, fallback),
+    resume_url: first(form.resume_url, form.resumeUrl, fallback),
+    terms_confirmed: first(form.terms_confirmed, form.termsConfirmed, fallback),
+  };
+};
 
 export const buildIndividualCreatePayload = (form = {}) =>
-  pickStrict(normalizeIndividualForm(form), INDIVIDUAL_CREATE_FIELDS);
+  pickStrict(normalizeIndividualForm(form, false), INDIVIDUAL_CREATE_FIELDS);
 
-export const buildIndividualUpdatePayload = (form = {}) =>
-  pickStrict(normalizeIndividualForm(form), INDIVIDUAL_UPDATE_FIELDS);
+export const buildIndividualUpdatePayload = (form = {}, isPatch = false) =>
+  pickStrict(normalizeIndividualForm(form, isPatch), INDIVIDUAL_UPDATE_FIELDS, isPatch);
 
 // ---------------------------------------------------------------------------
 // Response normalizer for get-my-profile
@@ -252,7 +267,7 @@ export const profileApi = {
 
   // Create or update individual profile (strict spec bodies)
   saveIndividualProfile: async (data, isPatch = false) => {
-    const payload = isPatch ? buildIndividualUpdatePayload(data) : buildIndividualCreatePayload(data);
+    const payload = isPatch ? buildIndividualUpdatePayload(data, true) : buildIndividualCreatePayload(data);
     return isPatch
       ? apiClient.patch(ENDPOINTS.PROFILE.INDIVIDUAL, payload)
       : apiClient.post(ENDPOINTS.PROFILE.INDIVIDUAL, payload);
@@ -268,7 +283,7 @@ export const profileApi = {
 
   // Create (wizard step-save) or update client profile (strict spec bodies)
   saveClientProfile: async (data, isPatch = false) => {
-    const payload = isPatch ? buildClientUpdatePayload(data) : buildClientCreatePayload(data);
+    const payload = isPatch ? buildClientUpdatePayload(data, true) : buildClientCreatePayload(data);
     return isPatch
       ? apiClient.patch(ENDPOINTS.PROFILE.CLIENT, payload)
       : apiClient.post(ENDPOINTS.PROFILE.CLIENT, payload);

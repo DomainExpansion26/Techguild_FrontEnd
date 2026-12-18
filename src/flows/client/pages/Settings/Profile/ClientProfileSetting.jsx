@@ -9,11 +9,10 @@ import {
   Info,
   ChevronDown,
 } from "lucide-react";
-import { DashboardLayout, Cards } from "@/Components";
+import { DashboardLayout, Cards, Loader } from "@/Components";
 import { useAuth } from "@/context/AuthContext";
 import { profileApi, settingsApi } from "@/services/api";
 import { showSnackbar } from "@/store";
-import SettingsLoader from "@/flows/shared/settings/SettingsLoader";
 import "@/flows/shared/settings/settings.css";
 import "./ClientProfileSetting.css";
 
@@ -165,25 +164,79 @@ export default function ClientProfileSetting() {
     };
   }, [fetchClientProfile]);
 
+  const mapSaveErrorMessage = (err, fallback = "Unable to save right now. Please try again later.") => {
+    const status = err?.status || err?.response?.status;
+    const rawMsg = err?.response?.data?.errors?.[0]?.message || err?.response?.data?.message || err?.message || "";
+    if (status === 405 || status === 501 || (status === 422 && /unexpected property/i.test(rawMsg))) {
+      return "This feature is not integrated on the server yet.";
+    }
+    if (status === 400 || status === 422) {
+      return err?.response?.data?.errors?.[0]?.message || err?.response?.data?.message || "Please check your details and try again.";
+    }
+    if (status === 404) {
+      return err?.response?.data?.detail || err?.response?.data?.message || fallback;
+    }
+    return fallback;
+  };
+
+  const validateImageFile = (file) =>
+    new Promise((resolve) => {
+      const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
+      if (!allowedTypes.includes(file.type)) {
+        resolve("Only JPEG, PNG, and WebP images are allowed.");
+        return;
+      }
+      if (file.size > 5 * 1024 * 1024) {
+        resolve("Image size must be 5 MB or less.");
+        return;
+      }
+      const objectUrl = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
+        URL.revokeObjectURL(objectUrl);
+        if (img.width < 150 || img.height < 150 || img.width > 4096 || img.height > 4096) {
+          resolve("Image dimensions must be between 150×150 and 4096×4096 pixels.");
+          return;
+        }
+        resolve(null);
+      };
+      img.onerror = () => {
+        URL.revokeObjectURL(objectUrl);
+        resolve("Unable to read image file. Please choose a valid image.");
+      };
+      img.src = objectUrl;
+    });
+
   const handleLogoUpload = async (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
 
+    const validationError = await validateImageFile(file);
+    if (validationError) {
+      dispatch(showSnackbar({ message: validationError, type: "error" }));
+      e.target.value = "";
+      return;
+    }
+
     setUploadingLogo(true);
     try {
       const res = await profileApi.uploadLogo(file);
-      const url = res?.logo_url || res?.url || URL.createObjectURL(file);
+      const url = res?.logo_url || res?.url;
+      if (!url) {
+        throw new Error("No logo URL returned");
+      }
       setLogoUrl(url);
       if (cachedClientProfile) cachedClientProfile.logoUrl = url;
       updateUser({ avatar: url });
       dispatch(showSnackbar({ message: "Company logo uploaded successfully!", type: "success" }));
     } catch (err) {
       console.error("Logo upload error:", err);
-      const localUrl = URL.createObjectURL(file);
-      setLogoUrl(localUrl);
-      if (cachedClientProfile) cachedClientProfile.logoUrl = localUrl;
-      updateUser({ avatar: localUrl });
-      dispatch(showSnackbar({ message: "Logo preview updated.", type: "info" }));
+      const status = err?.status || err?.response?.status;
+      const msg =
+        status === 404 || status === 405 || status === 501
+          ? "Logo upload is not integrated on the server yet."
+          : mapSaveErrorMessage(err, "Unable to upload logo. Please try again.");
+      dispatch(showSnackbar({ message: msg, type: "error" }));
     } finally {
       setUploadingLogo(false);
       if (fileInputRef.current) fileInputRef.current.value = "";
@@ -216,14 +269,24 @@ export default function ClientProfileSetting() {
 
     setSaving(true);
     try {
-      await profileApi.saveClientProfile({
+      const patchData = {
         company_name: trimmedName,
         industry,
-        logo_url: logoUrl || "",
-        show_trust_points: showTrustPoints,
-        phone: user?.phone || "+919999999999",
-        project_types: ["fixed", "milestone"],
-      }, true);
+      };
+      if (logoUrl && logoUrl !== cachedClientProfile?.logoUrl) {
+        patchData.logo_url = logoUrl;
+      }
+
+      try {
+        await profileApi.saveClientProfile(patchData, true);
+      } catch (patchErr) {
+        const patchStatus = patchErr?.status || patchErr?.response?.status;
+        if (patchStatus === 404) {
+          await profileApi.saveClientProfile(patchData, false);
+        } else {
+          throw patchErr;
+        }
+      }
 
       cachedClientProfile = {
         companyName: trimmedName,
@@ -245,14 +308,41 @@ export default function ClientProfileSetting() {
       }));
     } catch (err) {
       console.error("Failed to save client profile:", err);
-      setCompanyName(trimmedName);
-      updateUser({ name: trimmedName });
       dispatch(showSnackbar({
-        message: err?.message || "Company profile saved locally.",
-        type: "info",
+        message: mapSaveErrorMessage(err),
+        type: "error",
       }));
     } finally {
       setSaving(false);
+    }
+  };
+
+  const handleToggleTrustPoints = async () => {
+    const prevValue = showTrustPoints;
+    const nextValue = !prevValue;
+    setShowTrustPoints(nextValue);
+    try {
+      await profileApi.saveClientProfile({ show_trust_points: nextValue }, true);
+      if (cachedClientProfile) cachedClientProfile.showTrustPoints = nextValue;
+      dispatch(showSnackbar({
+        message: "Trust points visibility updated.",
+        type: "success",
+      }));
+    } catch (err) {
+      setShowTrustPoints(prevValue);
+      const status = err?.status || err?.response?.status;
+      const rawMsg = err?.response?.data?.errors?.[0]?.message || err?.response?.data?.message || err?.message || "";
+      if (status === 404 || status === 405 || status === 501 || (status === 422 && /unexpected property/i.test(rawMsg))) {
+        dispatch(showSnackbar({
+          message: "This setting is not integrated on the server yet.",
+          type: "error",
+        }));
+      } else {
+        dispatch(showSnackbar({
+          message: mapSaveErrorMessage(err),
+          type: "error",
+        }));
+      }
     }
   };
 
@@ -261,11 +351,15 @@ export default function ClientProfileSetting() {
 
   if (loading) {
     return (
-      <SettingsLoader
-        isLoading={loading}
-        withinLayout
-        containerClass="profile-settings-layout"
-      />
+      <DashboardLayout containerClass="settings-layout-collapsed-nav profile-settings-layout">
+        <div className="settings-scroll-area" style={{ display: "flex", flexDirection: "column" }}>
+          <div className="settings-container profile-settings-container" style={{ flex: 1, display: "flex", flexDirection: "column", width: "100%" }}>
+            <Cards variant="base" className="settings-section profile-settings-section" style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center" }}>
+              <Loader />
+            </Cards>
+          </div>
+        </div>
+      </DashboardLayout>
     );
   }
 
@@ -309,10 +403,18 @@ export default function ClientProfileSetting() {
                       type="button"
                       className="profile-upload-button"
                       disabled={uploadingLogo || loading}
+                      style={{ position: "relative" }}
                       onClick={() => fileInputRef.current?.click()}
                     >
-                      <Upload size={14} />
-                      {uploadingLogo ? "Uploading..." : "Upload Logo"}
+                      <span style={{ display: "inline-flex", alignItems: "center", gap: "6px", visibility: uploadingLogo ? "hidden" : "visible" }}>
+                        <Upload size={14} />
+                        Upload Logo
+                      </span>
+                      {uploadingLogo && (
+                        <span style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", pointerEvents: "none" }}>
+                          <Loader size={16} />
+                        </span>
+                      )}
                     </button>
                     <button
                       type="button"
@@ -414,7 +516,7 @@ export default function ClientProfileSetting() {
                   aria-checked={showTrustPoints}
                   aria-label="Show Trust Points and Rank to Freelancers"
                   className={`profile-trust-toggle${showTrustPoints ? " is-on" : ""}`}
-                  onClick={() => setShowTrustPoints((v) => !v)}
+                  onClick={handleToggleTrustPoints}
                 >
                   <span className="profile-trust-knob" />
                 </button>
@@ -436,8 +538,14 @@ export default function ClientProfileSetting() {
               className="settings-btn-primary"
               onClick={handleSaveChanges}
               disabled={saving || loading}
+              style={{ position: "relative" }}
             >
-              {saving ? "Saving..." : "Save Changes"}
+              <span style={{ visibility: saving ? "hidden" : "visible" }}>Save Changes</span>
+              {saving && (
+                <span style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", pointerEvents: "none" }}>
+                  <Loader size={18} />
+                </span>
+              )}
             </button>
             <button
               type="button"

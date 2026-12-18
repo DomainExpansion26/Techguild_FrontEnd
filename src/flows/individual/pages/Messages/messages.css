@@ -7,6 +7,14 @@
   min-height: 0;
 }
 
+.communication-quest-details,
+.communication-pinned-messages,
+.communication-channel-actions,
+.communication-channel-members,
+.communication-skills {
+  display: none;
+}
+
 .communication-browser,
 .communication-conversation {
   min-width: 0;
@@ -84,6 +92,48 @@
 
 .communication-search input::placeholder {
   color: #9aa4b4;
+}
+
+.communication-search-results {
+  max-height: 240px;
+  margin-top: 12px;
+  overflow-y: auto;
+  border-bottom: 1px solid #e8edf5;
+}
+
+.communication-search-result {
+  padding: 7px 8px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.communication-search-result + .communication-search-result {
+  margin-top: 4px;
+}
+
+.communication-search-result strong {
+  display: block;
+  overflow: hidden;
+  color: #33425a;
+  font-size: 9px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.communication-search-result p {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 3px 0;
+  color: #536075;
+  font-size: 9px;
+  line-height: 1.4;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.communication-search-result small {
+  color: #8793a5;
+  font-size: 8px;
 }
 
 .communication-channel-section {
@@ -244,6 +294,42 @@
   margin: 5px 4px;
   color: #a34444;
   font-size: 10px;
+}
+
+.communication-create-channel {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 8px;
+}
+
+.communication-create-channel input {
+  width: 0;
+  min-width: 0;
+  flex: 1;
+  padding: 6px 7px;
+  border: 1px solid #e8edf5;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.8);
+  color: #243047;
+  font: inherit;
+  font-size: 9px;
+}
+
+.communication-create-channel button {
+  padding: 0 8px;
+  border: 0;
+  border-radius: 7px;
+  background: #103ca4;
+  color: #fff;
+  font: inherit;
+  font-size: 9px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.communication-create-channel button:disabled {
+  opacity: 0.6;
+  cursor: wait;
 }
 
 .communication-placeholder-card {
@@ -462,6 +548,36 @@
   font-weight: 600;
 }
 
+.communication-channel-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.communication-channel-actions button {
+  padding: 5px 9px;
+  border: 1px solid #dfe7f3;
+  border-radius: 7px;
+  background: #f7faff;
+  color: #164ba9;
+  font: inherit;
+  font-size: 9px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.communication-channel-actions button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.communication-channel-actions p {
+  margin: 0;
+  color: #a34444;
+  font-size: 9px;
+}
+
 .communication-skills {
   display: flex;
   flex-direction: column;
@@ -475,12 +591,477 @@
   gap: 5px;
 }
 
+.communication-channel-members {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.communication-channel-members > span {
+  color: #8793a5;
+  font-size: 9px;
+}
+
+.communication-channel-members > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.communication-channel-members > div > span {
+  padding: 4px 8px;
+  border-radius: 12px;
+  background: #edf3fd;
+  color: #526a91;
+  font-size: 9px;
+}
+
 .communication-skills > div span {
   padding: 4px 8px;
   border-radius: 12px;
   background: #eef4fd;
   color: #4a6388;
   font-size: 9px;
+}
+
+.communication-message-history {
+  max-width: 700px;
+  margin: 18px auto 0;
+}
+
+.communication-pinned-messages {
+  margin-bottom: 16px;
+  padding: 10px 11px;
+  border: 1px solid #e4eaf3;
+  border-radius: 9px;
+  background: rgba(245, 248, 253, 0.8);
+}
+
+.communication-pinned-messages h3 {
+  margin: 0 0 7px;
+  color: #33425a;
+  font-size: 10px;
+}
+
+.communication-pinned-message + .communication-pinned-message {
+  margin-top: 7px;
+}
+
+.communication-pinned-message strong {
+  color: #526078;
+  font-size: 9px;
+}
+
+.communication-pinned-message p {
+  margin: 3px 0 0;
+  color: #6c7a8f;
+  font-size: 9px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.communication-message-history-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  color: #33425a;
+  font-size: 11px;
+}
+
+.communication-message-history-heading button {
+  border: 0;
+  background: transparent;
+  color: #164ba9;
+  font: inherit;
+  font-size: 9px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.communication-message-history-heading button:disabled {
+  color: #8c98ab;
+  cursor: wait;
+}
+
+.communication-message-empty {
+  margin: 0;
+  color: #8793a5;
+  font-size: 10px;
+}
+
+.communication-message-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.communication-message {
+  padding: 9px 11px;
+  border: 1px solid #e8edf5;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.78);
+}
+
+.communication-message-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.communication-message-meta strong {
+  overflow: hidden;
+  color: #35435a;
+  font-size: 9px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.communication-message-meta time {
+  flex: 0 0 auto;
+  color: #8793a5;
+  font-size: 8px;
+}
+
+.communication-message-action {
+  flex: 0 0 auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #164ba9;
+  font: inherit;
+  font-size: 8px;
+  cursor: pointer;
+}
+
+.communication-message-action.is-danger {
+  color: #a34444;
+}
+
+.communication-message-action:disabled {
+  color: #8c98ab;
+  cursor: wait;
+}
+
+.communication-message-pinned {
+  flex: 0 0 auto;
+  color: #526a91;
+  font-size: 8px;
+  font-weight: 600;
+}
+
+.communication-message-edit {
+  display: flex;
+  gap: 5px;
+  margin-top: 6px;
+}
+
+.communication-message-edit input {
+  min-width: 0;
+  flex: 1;
+  padding: 5px 7px;
+  border: 1px solid #dfe6f0;
+  border-radius: 6px;
+  color: #35435a;
+  font: inherit;
+  font-size: 10px;
+}
+
+.communication-message-edit button {
+  padding: 0 7px;
+  border: 0;
+  border-radius: 6px;
+  background: #edf3fd;
+  color: #164ba9;
+  font: inherit;
+  font-size: 8px;
+  cursor: pointer;
+}
+
+.communication-message-edit button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.communication-message > p {
+  margin: 5px 0 0;
+  color: #536075;
+  font-size: 10px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.communication-message-reactions,
+.communication-message-quick-reactions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 7px;
+}
+
+.communication-reaction,
+.communication-message-quick-reactions button {
+  padding: 3px 6px;
+  border: 1px solid #e3eaf4;
+  border-radius: 12px;
+  background: #fff;
+  color: #526078;
+  font: inherit;
+  font-size: 9px;
+  cursor: pointer;
+}
+
+.communication-reaction.is-active {
+  border-color: #9ab6e7;
+  background: #edf3fd;
+  color: #164ba9;
+}
+
+.communication-reaction:disabled,
+.communication-message-quick-reactions button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.communication-chat-unavailable {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  max-width: 570px;
+  margin: 6px 0 0 36px;
+  padding: 10px 12px;
+  border: 1px solid #e4eaf3;
+  border-radius: 9px;
+  background: rgba(245, 248, 253, 0.8);
+}
+
+.communication-pinned-messages h3 {
+  margin: 0 0 7px;
+  color: #33425a;
+  font-size: 10px;
+}
+
+.communication-pinned-message + .communication-pinned-message {
+  margin-top: 7px;
+}
+
+.communication-pinned-message strong {
+  color: #526078;
+  font-size: 9px;
+}
+
+.communication-pinned-message p {
+  margin: 3px 0 0;
+  color: #6c7a8f;
+  font-size: 9px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.communication-uploaded-file {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  max-width: 570px;
+  margin: 10px 0 0 36px;
+  padding: 9px 11px;
+  border: 1px solid #e4eaf3;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #33425a;
+  font-size: 10px;
+}
+
+.communication-uploaded-file a {
+  color: #164ba9;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.communication-uploaded-file small {
+  overflow: hidden;
+  color: #8793a5;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.communication-composer {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  color: #33425a;
+  font-size: 11px;
+}
+
+.communication-message-history-heading button {
+  border: 0;
+  background: transparent;
+  color: #164ba9;
+  font: inherit;
+  font-size: 9px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.communication-message-history-heading button:disabled {
+  color: #8c98ab;
+  cursor: wait;
+}
+
+.communication-composer .communication-file-input {
+  display: none;
+}
+
+.communication-composer button {
+  width: 29px;
+  height: 29px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 50%;
+  background: #1747a8;
+  cursor: pointer;
+}
+
+.communication-message {
+  padding: 9px 11px;
+  border: 1px solid #e8edf5;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.78);
+}
+
+.communication-send-error {
+  margin: -7px 20px 8px;
+  color: #a34444;
+  font-size: 10px;
+  text-align: right;
+}
+
+.communication-no-selection {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.communication-message-meta strong {
+  overflow: hidden;
+  color: #35435a;
+  font-size: 9px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.communication-message-meta time {
+  flex: 0 0 auto;
+  color: #8793a5;
+  font-size: 8px;
+}
+
+.communication-message-action {
+  flex: 0 0 auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #164ba9;
+  font: inherit;
+  font-size: 8px;
+  cursor: pointer;
+}
+
+.communication-message-action.is-danger {
+  color: #a34444;
+}
+
+.communication-message-action:disabled {
+  color: #8c98ab;
+  cursor: wait;
+}
+
+.communication-message-pinned {
+  flex: 0 0 auto;
+  color: #526a91;
+  font-size: 8px;
+  font-weight: 600;
+}
+
+.communication-message-edit {
+  display: flex;
+  gap: 5px;
+  margin-top: 6px;
+}
+
+.communication-message-edit input {
+  min-width: 0;
+  flex: 1;
+  padding: 5px 7px;
+  border: 1px solid #dfe6f0;
+  border-radius: 6px;
+  color: #35435a;
+  font: inherit;
+  font-size: 10px;
+}
+
+.communication-message-edit button {
+  padding: 0 7px;
+  border: 0;
+  border-radius: 6px;
+  background: #edf3fd;
+  color: #164ba9;
+  font: inherit;
+  font-size: 8px;
+  cursor: pointer;
+}
+
+.communication-message-edit button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.communication-message > p {
+  margin: 5px 0 0;
+  color: #536075;
+  font-size: 10px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.communication-message-reactions,
+.communication-message-quick-reactions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 7px;
+}
+
+.communication-reaction,
+.communication-message-quick-reactions button {
+  padding: 3px 6px;
+  border: 1px solid #e3eaf4;
+  border-radius: 12px;
+  background: #fff;
+  color: #526078;
+  font: inherit;
+  font-size: 9px;
+  cursor: pointer;
+}
+
+.communication-reaction.is-active {
+  border-color: #9ab6e7;
+  background: #edf3fd;
+  color: #164ba9;
+}
+
+.communication-reaction:disabled,
+.communication-message-quick-reactions button:disabled {
+  opacity: 0.65;
+  cursor: wait;
 }
 
 .communication-chat-unavailable {
@@ -504,6 +1085,33 @@
   color: #6c7a8f;
   font-size: 9px;
   line-height: 1.5;
+}
+
+.communication-uploaded-file {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  max-width: 570px;
+  margin: 10px 0 0 36px;
+  padding: 9px 11px;
+  border: 1px solid #e4eaf3;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #33425a;
+  font-size: 10px;
+}
+
+.communication-uploaded-file a {
+  color: #164ba9;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.communication-uploaded-file small {
+  overflow: hidden;
+  color: #8793a5;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .communication-composer {
@@ -533,6 +1141,10 @@
   color: #9aa5b5;
 }
 
+.communication-composer .communication-file-input {
+  display: none;
+}
+
 .communication-composer button {
   width: 29px;
   height: 29px;
@@ -542,11 +1154,19 @@
   border: 0;
   border-radius: 50%;
   background: #1747a8;
+  cursor: pointer;
 }
 
 .communication-composer button:disabled {
   opacity: 0.6;
   cursor: not-allowed;
+}
+
+.communication-send-error {
+  margin: -7px 20px 8px;
+  color: #a34444;
+  font-size: 10px;
+  text-align: right;
 }
 
 .communication-no-selection {
@@ -666,5 +1286,1187 @@
 @media (prefers-reduced-motion: reduce) {
   .communication-quest-row {
     transition: none;
+  }
+}
+
+/* Shared compact communication layout for individual and client views. */
+.communication-app {
+  width: 100%;
+  height: 100%;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  grid-template-columns: minmax(220px, 26%) minmax(0, 1fr);
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+}
+
+.communication-app--individual,
+.communication-app--client {
+  gap: 14px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
+}
+
+.communication-app--individual .communication-browser,
+.communication-app--client .communication-browser,
+.communication-app--individual .communication-conversation,
+.communication-app--client .communication-conversation {
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 6px 20px rgba(35, 64, 124, 0.07);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.communication-app--individual .communication-browser,
+.communication-app--client .communication-browser {
+  padding: 14px 10px 12px;
+}
+
+.communication-app--individual .communication-conversation,
+.communication-app--client .communication-conversation {
+  background: #ffffff;
+}
+
+.communication-browser-heading {
+  padding: 0 2px 10px;
+}
+
+.communication-browser-heading h1 {
+  color: #0f172a;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.communication-heading-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: #103ca4;
+  box-shadow: 0 3px 8px rgba(16, 60, 164, 0.2);
+}
+
+.communication-heading-icon svg {
+  width: 15px;
+  height: 15px;
+}
+
+.communication-search {
+  height: 34px;
+  padding: 0 10px;
+  gap: 7px;
+  border: 1px solid #e6ebf3;
+  border-radius: 8px;
+  background: #f8fafd;
+  color: #94a3b8;
+}
+
+.communication-search input {
+  color: #1e293b;
+  font-size: 11.5px;
+}
+
+.communication-search input::placeholder {
+  color: #94a3b8;
+}
+
+.communication-channel-section {
+  margin-top: 12px;
+}
+
+.communication-section-heading {
+  margin: 0 3px 6px;
+  color: #8b98ad;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.communication-count {
+  min-width: 18px;
+  padding: 1px 5px;
+  border-radius: 999px;
+  background: #edf3fd;
+  color: #103ca4;
+  font-size: 9.5px;
+  font-weight: 600;
+}
+
+.communication-quest-list {
+  gap: 3px;
+}
+
+.communication-quest-row {
+  min-height: 44px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  gap: 8px;
+}
+
+.communication-quest-row:hover {
+  background: #f3f7ff;
+}
+
+.communication-quest-row.is-active {
+  background: #edf3ff;
+}
+
+.communication-quest-row.is-active::before {
+  inset: 7px auto 7px 0;
+  width: 3px;
+  background: #103ca4;
+}
+
+.communication-quest-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: #16a34a;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.communication-quest-copy {
+  gap: 2px;
+}
+
+.communication-quest-copy strong {
+  color: #0f172a;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.communication-quest-copy small {
+  color: #64748b;
+  font-size: 10px;
+}
+
+.communication-quest-status {
+  max-width: 68px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: #e8effd;
+  color: #103ca4;
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.communication-list-state,
+.communication-list-error {
+  padding: 8px 6px;
+  font-size: 10.5px;
+}
+
+.communication-create-channel {
+  gap: 4px;
+  margin-bottom: 6px;
+}
+
+.communication-create-channel input {
+  padding: 5px 8px;
+  border-radius: 7px;
+  font-size: 10.5px;
+}
+
+.communication-create-channel button {
+  padding: 0 8px;
+  border-radius: 7px;
+  background: #103ca4;
+  font-size: 10px;
+}
+
+.communication-placeholder-card {
+  min-height: 60px;
+  justify-content: center;
+  padding: 10px 10px !important;
+  border: 1px solid #edf1f7 !important;
+  border-radius: 8px !important;
+  background: #fafcff !important;
+}
+
+.communication-placeholder-card strong {
+  color: #475569;
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+.communication-placeholder-card p {
+  margin-top: 3px;
+  color: #94a3b8;
+  font-size: 9.5px;
+  line-height: 1.4;
+}
+
+/* Conversation Header */
+.communication-app--individual .communication-conversation-header,
+.communication-app--client .communication-conversation-header {
+  min-height: 54px;
+  gap: 10px;
+  padding: 10px 16px;
+  border-bottom: 1px solid #edf1f7;
+  background: #ffffff;
+}
+
+.communication-quest-avatar-large {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: #16a34a;
+  font-size: 13px;
+}
+
+.communication-app--individual .communication-title-line h2,
+.communication-app--client .communication-title-line h2 {
+  color: #0f172a;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.communication-channel-badge {
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #e8f0fe;
+  color: #1d4ed8;
+  font-size: 9.5px;
+  font-weight: 600;
+}
+
+.communication-app--individual .communication-conversation-title p,
+.communication-app--client .communication-conversation-title p {
+  margin-top: 1px;
+  color: #64748b;
+  font-size: 10.5px;
+}
+
+.communication-app--individual .communication-detail-icon,
+.communication-app--client .communication-detail-icon {
+  width: 30px;
+  height: 30px;
+  border: 1px solid #edf1f7;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #475569;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+}
+
+.communication-app--individual .communication-detail-icon svg,
+.communication-app--client .communication-detail-icon svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* Date Divider */
+.communication-app--individual .communication-date-divider,
+.communication-app--client .communication-date-divider {
+  margin: 10px 18px 4px;
+  gap: 10px;
+  color: #94a3b8;
+  font-size: 10px;
+}
+
+.communication-app--individual .communication-date-divider span,
+.communication-app--client .communication-date-divider span {
+  padding: 2px 10px;
+  border: 1px solid #edf2f7;
+  border-radius: 999px;
+  background: #f8fafc;
+}
+
+.communication-app--individual .communication-date-divider::before,
+.communication-app--individual .communication-date-divider::after,
+.communication-app--client .communication-date-divider::before,
+.communication-app--client .communication-date-divider::after {
+  background: #edf1f7;
+}
+
+/* Conversation Body */
+.communication-app--individual .communication-conversation-content,
+.communication-app--client .communication-conversation-content {
+  background: #ffffff;
+  padding: 8px 20px 14px;
+}
+
+/* System Events & Compact Quest Summary Card */
+.communication-app--individual .communication-system-event,
+.communication-app--client .communication-system-event {
+  display: flex;
+  max-width: 680px;
+  margin: 4px auto 8px;
+  gap: 8px;
+}
+
+.communication-system-icon {
+  width: 24px;
+  height: 24px;
+  background: #edf4ff;
+}
+
+.communication-system-icon svg {
+  width: 13px;
+  height: 13px;
+}
+
+.communication-app--individual .communication-system-event strong,
+.communication-app--client .communication-system-event strong {
+  margin: 0 0 2px;
+  color: #103ca4;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.communication-app--individual .communication-system-event p,
+.communication-app--client .communication-system-event p {
+  color: #475569;
+  font-size: 10.5px;
+  line-height: 1.4;
+}
+
+.communication-app--individual .communication-quest-details,
+.communication-app--client .communication-quest-details {
+  display: block;
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto 8px;
+  padding: 9px 12px !important;
+  border: 1px solid #e6ecf5 !important;
+  border-radius: 10px !important;
+  background: #fafcff !important;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.03) !important;
+}
+
+.communication-quest-details h3 {
+  margin: 0 0 5px;
+  color: #0f172a;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.communication-quest-description,
+.communication-detail-grid div:nth-child(n + 5),
+.communication-skills,
+.communication-channel-members {
+  display: none;
+}
+
+.communication-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px 10px;
+}
+
+.communication-detail-grid span {
+  color: #64748b;
+  font-size: 9px;
+}
+
+.communication-detail-grid strong {
+  overflow: hidden;
+  color: #0f172a;
+  font-size: 10.5px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.communication-channel-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.communication-channel-actions button {
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 9px;
+}
+
+.communication-pinned-messages {
+  margin-bottom: 10px;
+  padding: 7px 10px;
+}
+
+.communication-pinned-messages:has(.communication-message-empty) {
+  display: none;
+}
+
+/* Message History */
+.communication-app--individual .communication-message-history,
+.communication-app--client .communication-message-history {
+  max-width: 680px;
+  margin: 10px auto 0;
+}
+
+.communication-message-history-heading:not(:has(button)) {
+  display: none;
+}
+
+.communication-message-history-heading {
+  margin-bottom: 6px;
+  font-size: 10.5px;
+  color: #475569;
+}
+
+.communication-message-history-heading button {
+  font-size: 10px;
+}
+
+.communication-message-empty {
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.communication-app--individual .communication-message-list,
+.communication-app--client .communication-message-list {
+  gap: 10px;
+}
+
+.communication-app--individual .communication-message,
+.communication-app--client .communication-message {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  column-gap: 8px;
+  align-items: start;
+  width: fit-content;
+  max-width: 82%;
+  margin-left: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.communication-app--individual .communication-message.is-own,
+.communication-app--client .communication-message.is-own {
+  margin-left: auto;
+  margin-right: 0;
+  grid-template-columns: minmax(0, 1fr) 28px;
+  text-align: right;
+}
+
+.communication-app--individual .communication-message-avatar,
+.communication-app--client .communication-message-avatar {
+  grid-row: 1;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #0f172a;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.communication-app--individual .communication-message.is-own .communication-message-avatar,
+.communication-app--client .communication-message.is-own .communication-message-avatar {
+  grid-column: 2;
+  background: #103ca4;
+}
+
+.communication-message-meta,
+.communication-message > p,
+.communication-message-edit,
+.communication-message-reactions,
+.communication-message-quick-reactions {
+  grid-column: 2;
+  max-width: 460px;
+}
+
+.communication-message.is-own .communication-message-meta,
+.communication-message.is-own > p,
+.communication-message.is-own .communication-message-edit,
+.communication-message.is-own .communication-message-reactions,
+.communication-message.is-own .communication-message-quick-reactions {
+  grid-column: 1;
+  margin-left: auto;
+}
+
+.communication-message-meta {
+  justify-content: flex-start;
+  gap: 6px;
+}
+
+.communication-message.is-own .communication-message-meta {
+  justify-content: flex-end;
+}
+
+.communication-app--individual .communication-message-meta strong,
+.communication-app--client .communication-message-meta strong {
+  color: #0f172a;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.communication-app--individual .communication-message-meta time,
+.communication-app--client .communication-message-meta time {
+  color: #94a3b8;
+  font-size: 9.5px;
+}
+
+.communication-message-action,
+.communication-message-pinned {
+  font-size: 9.5px;
+}
+
+.communication-message-menu {
+  position: relative;
+  margin-left: auto;
+  display: inline-flex;
+}
+
+.communication-message.is-own .communication-message-meta {
+  position: relative;
+}
+
+.communication-message.is-own .communication-message-menu {
+  margin-left: 0;
+  margin-right: auto;
+  order: -1;
+}
+
+.communication-message-more {
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #94a3b8;
+  opacity: 0;
+  cursor: pointer;
+  transition: opacity 120ms ease, background 120ms ease;
+}
+
+.communication-message:hover .communication-message-more,
+.communication-message-more[aria-expanded="true"] {
+  opacity: 1;
+}
+
+.communication-message-more:hover {
+  background: #eef3fa;
+  color: #475569;
+}
+
+.communication-message-menu-popover {
+  position: absolute;
+  right: 0;
+  top: 28px;
+  z-index: 20;
+  min-width: 150px;
+  padding: 6px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.16);
+}
+
+.communication-message.is-own .communication-message-menu-popover {
+  right: auto;
+  left: 0;
+}
+
+.communication-message-menu-popover button {
+  width: 100%;
+  min-height: 34px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 9px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #334155;
+  font: inherit;
+  font-size: 10.5px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.communication-message-menu-popover button:hover {
+  background: #f4f7fb;
+}
+
+.communication-message-menu-popover button.is-danger {
+  color: #dc2626;
+}
+
+.communication-message-menu-popover button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.communication-app--individual .communication-message.is-deleted > p,
+.communication-app--client .communication-message.is-deleted > p {
+  border-style: dashed;
+  background: #f8fafc;
+  color: #94a3b8;
+  font-style: italic;
+  box-shadow: none;
+}
+
+.communication-app--individual .communication-message.is-own.is-deleted > p,
+.communication-app--client .communication-message.is-own.is-deleted > p {
+  background: #eff4fb;
+  color: #94a3b8;
+}
+
+.communication-message-pinned-badge {
+  grid-column: 2;
+  width: fit-content;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
+  color: #64748b;
+  font-size: 8.5px;
+  line-height: 1;
+}
+
+.communication-message.is-own .communication-message-pinned-badge {
+  grid-column: 1;
+  margin-left: auto;
+}
+
+.communication-delete-popup-overlay {
+  background: rgba(0, 0, 0, 0.58);
+  padding: 24px;
+}
+
+.communication-delete-popup-overlay .popup-wrap {
+  max-width: 392px;
+  padding-top: 26px;
+}
+
+.communication-delete-popup {
+  --popup-width: 392px;
+  min-height: 182px;
+  gap: 14px;
+  padding: 20px 38px 30px;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  border-radius: 10px;
+  align-items: center;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.16);
+  text-align: center;
+}
+
+.communication-delete-popup-close {
+  top: -10px;
+  left: 50%;
+  width: 40px;
+  height: 40px;
+  border: 1px solid #dfe6f0;
+  box-shadow: 0 3px 8px rgba(15, 23, 42, 0.12);
+  color: #64748b;
+  transform: translate(-50%, -50%);
+}
+
+.communication-delete-popup-close:hover {
+  transform: translate(-50%, -50%);
+}
+
+.communication-delete-popup-icon {
+  width: 82px;
+  height: 82px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #103ca4;
+  box-shadow: 0 5px 14px rgba(16, 60, 164, 0.16);
+}
+
+.communication-delete-popup-icon svg {
+  width: 34px;
+  height: 34px;
+}
+
+.communication-delete-popup-icon svg path {
+  stroke: #fff;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.communication-delete-popup-copy {
+  margin: 0;
+  color: #475569;
+  font-size: 10.5px;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.communication-delete-popup-overlay .popup-body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+}
+
+.communication-delete-popup-overlay .popup-footer {
+  width: 100%;
+  margin-top: 0;
+  gap: 0;
+}
+
+.communication-delete-popup-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  width: 100%;
+  margin: 2px 0 0;
+}
+
+.communication-delete-popup-actions button {
+  min-height: 34px;
+  border: 0;
+  border-radius: 7px;
+  font: inherit;
+  font-size: 9.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.communication-delete-popup-cancel {
+  background: #edf3ff;
+  color: #103ca4;
+}
+
+.communication-delete-popup-confirm {
+  background: #103ca4;
+  color: #fff;
+}
+
+.communication-delete-popup-confirm:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.communication-app--individual .communication-message > p,
+.communication-app--client .communication-message > p {
+  width: fit-content;
+  max-width: 460px;
+  margin-top: 3px;
+  padding: 6px 10px;
+  border: 1px solid #edf2f7;
+  border-radius: 4px 10px 10px 10px;
+  background: #f8fafc;
+  color: #334155;
+  font-size: 11.5px;
+  line-height: 1.45;
+  text-align: left;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.025);
+}
+
+.communication-app--individual .communication-message.is-own > p,
+.communication-app--client .communication-message.is-own > p {
+  border: 0;
+  border-radius: 10px 4px 10px 10px;
+  background: #103ca4;
+  color: #ffffff;
+  text-align: left;
+  box-shadow: 0 3px 10px rgba(16, 60, 164, 0.14);
+}
+
+.communication-message-reactions {
+  justify-content: flex-start;
+  margin-top: 4px;
+}
+
+.communication-message.is-own .communication-message-reactions {
+  justify-content: flex-end;
+}
+
+/* Keep quick reactions tucked away until hover/focus to reduce clutter. */
+.communication-app--individual .communication-message-quick-reactions,
+.communication-app--client .communication-message-quick-reactions {
+  display: none;
+  justify-content: flex-start;
+  margin-top: 3px;
+}
+
+.communication-app--individual .communication-message:hover .communication-message-quick-reactions,
+.communication-app--individual .communication-message:focus-within .communication-message-quick-reactions,
+.communication-app--client .communication-message:hover .communication-message-quick-reactions,
+.communication-app--client .communication-message:focus-within .communication-message-quick-reactions {
+  display: flex;
+}
+
+.communication-app--individual .communication-message.is-own .communication-message-quick-reactions,
+.communication-app--client .communication-message.is-own .communication-message-quick-reactions {
+  justify-content: flex-end;
+}
+
+.communication-reaction,
+.communication-message-quick-reactions button {
+  padding: 2px 6px;
+  font-size: 10px;
+}
+
+/* Attachment Card */
+.communication-app--individual .communication-message-attachment,
+.communication-app--client .communication-message-attachment {
+  grid-column: 2;
+  max-width: 300px;
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr) 24px;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  padding: 7px 10px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.035);
+}
+
+.communication-app--individual .communication-message.is-own .communication-message-attachment,
+.communication-app--client .communication-message.is-own .communication-message-attachment {
+  grid-column: 1;
+  margin-left: auto;
+}
+
+.communication-message-attachment-icon {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 7px;
+  background: #fef2f2;
+  color: #ef4444;
+}
+
+.communication-message-attachment div {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  text-align: left;
+}
+
+.communication-message-attachment a,
+.communication-message-attachment strong {
+  overflow: hidden;
+  color: #0f172a;
+  font-size: 11px;
+  font-weight: 600;
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.communication-message-attachment small {
+  color: #64748b;
+  font-size: 9.5px;
+}
+
+.communication-message-attachment-download {
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  color: #64748b;
+}
+
+.communication-message-attachment-download:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+/* Composer */
+.communication-app--individual .communication-composer,
+.communication-app--client .communication-composer {
+  min-height: 44px;
+  margin: 0 14px 12px;
+  padding: 4px 8px 4px 12px;
+  gap: 8px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.035);
+}
+
+.communication-app--individual .communication-composer input,
+.communication-app--client .communication-composer input {
+  color: #1e293b;
+  font-size: 11.5px;
+}
+
+.communication-app--individual .communication-composer input::placeholder,
+.communication-app--client .communication-composer input::placeholder {
+  color: #94a3b8;
+}
+
+.communication-app--individual .communication-composer button[type="button"],
+.communication-app--client .communication-composer button[type="button"] {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.communication-app--individual .communication-composer button[type="button"] svg,
+.communication-app--client .communication-composer button[type="button"] svg {
+  width: 14px;
+  height: 14px;
+  color: #475569 !important;
+  stroke: #475569 !important;
+}
+
+.communication-app--individual .communication-composer button[type="submit"],
+.communication-app--client .communication-composer button[type="submit"] {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #103ca4;
+}
+
+.communication-app--individual .communication-composer button[type="submit"] svg,
+.communication-app--client .communication-composer button[type="submit"] svg {
+  width: 14px;
+  height: 14px;
+}
+
+.communication-app--individual .communication-no-selection > span,
+.communication-app--client .communication-no-selection > span {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: #edf4ff;
+}
+
+.communication-no-selection h2 {
+  font-size: 15px;
+  color: #0f172a;
+}
+
+.communication-no-selection p {
+  font-size: 11.5px;
+  color: #64748b;
+}
+
+@media (min-width: 1200px) {
+  .communication-app {
+    grid-template-columns: minmax(230px, 265px) minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 1024px) {
+  .communication-detail-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .communication-app--individual,
+  .communication-app--client {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(200px, 36vh) minmax(380px, 1fr);
+    gap: 10px;
+  }
+
+  .communication-app--individual .communication-browser,
+  .communication-app--client .communication-browser,
+  .communication-app--individual .communication-conversation,
+  .communication-app--client .communication-conversation {
+    border-radius: 12px;
+  }
+
+  .communication-app--individual .communication-composer,
+  .communication-app--client .communication-composer {
+    margin: 0 10px 10px;
+  }
+}
+
+/* WhatsApp-style direct and party conversations */
+.communication-conversation--dm .communication-channel-badge,
+.communication-conversation--party .communication-channel-badge,
+.communication-conversation--dm .communication-detail-icon,
+.communication-conversation--party .communication-detail-icon,
+.communication-conversation--dm .communication-pinned-messages,
+.communication-conversation--party .communication-pinned-messages,
+.communication-conversation--dm .communication-message-history-heading,
+.communication-conversation--party .communication-message-history-heading,
+.communication-conversation--dm .communication-date-divider,
+.communication-conversation--party .communication-date-divider {
+  display: none;
+}
+
+.communication-conversation--dm .communication-conversation-header,
+.communication-conversation--party .communication-conversation-header {
+  min-height: 62px;
+  padding: 9px 16px;
+  border-bottom: 1px solid #e8edf3;
+  background: #f7f9fc;
+}
+
+.communication-conversation--dm .communication-quest-avatar-large,
+.communication-conversation--party .communication-quest-avatar-large {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #22c55e;
+  font-size: 16px;
+}
+
+.communication-conversation--dm .communication-title-line h2,
+.communication-conversation--party .communication-title-line h2 {
+  font-size: 14px;
+}
+
+.communication-conversation--dm .communication-conversation-title p,
+.communication-conversation--party .communication-conversation-title p {
+  color: #8693a4;
+  font-size: 11px;
+}
+
+.communication-conversation--dm .communication-conversation-content,
+.communication-conversation--party .communication-conversation-content,
+.communication-conversation--quest .communication-conversation-content {
+  background-color: #efeae2;
+  background-image:
+    radial-gradient(circle at 25% 25%, rgba(255, 255, 255, 0.38) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 75% 75%, rgba(255, 255, 255, 0.28) 0 1px, transparent 1.5px);
+  background-size: 24px 24px;
+  padding: 18px 24px;
+}
+
+.communication-conversation--dm .communication-message-history,
+.communication-conversation--party .communication-message-history,
+.communication-conversation--quest .communication-message-history {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.communication-conversation--dm .communication-message-list,
+.communication-conversation--party .communication-message-list,
+.communication-conversation--quest .communication-message-list {
+  gap: 7px;
+  min-height: 100%;
+  justify-content: flex-end;
+}
+
+.communication-conversation--dm .communication-message,
+.communication-conversation--party .communication-message,
+.communication-conversation--quest .communication-message {
+  grid-template-columns: 28px minmax(0, 1fr);
+  max-width: min(72%, 520px);
+  column-gap: 7px;
+}
+
+.communication-conversation--dm .communication-message.is-own,
+.communication-conversation--party .communication-message.is-own,
+.communication-conversation--quest .communication-message.is-own {
+  grid-template-columns: minmax(0, 1fr) 28px;
+  max-width: min(72%, 520px);
+}
+
+.communication-conversation--dm .communication-message-avatar,
+.communication-conversation--party .communication-message-avatar,
+.communication-conversation--quest .communication-message-avatar {
+  width: 28px;
+  height: 28px;
+  background: #dfe7f1;
+  color: #526174;
+}
+
+.communication-conversation--dm .communication-message.is-own .communication-message-avatar,
+.communication-conversation--party .communication-message.is-own .communication-message-avatar,
+.communication-conversation--quest .communication-message.is-own .communication-message-avatar {
+  background: #21c063;
+}
+
+.communication-conversation--dm .communication-message-meta strong,
+.communication-conversation--party .communication-message-meta strong,
+.communication-conversation--quest .communication-message-meta strong {
+  color: #526174;
+  font-size: 10.5px;
+}
+
+.communication-conversation--dm .communication-message.is-own .communication-message-meta strong,
+.communication-conversation--party .communication-message.is-own .communication-message-meta strong,
+.communication-conversation--quest .communication-message.is-own .communication-message-meta strong {
+  display: none;
+}
+
+.communication-conversation--dm .communication-message-meta,
+.communication-conversation--party .communication-message-meta,
+.communication-conversation--quest .communication-message-meta {
+  margin-bottom: 2px;
+}
+
+.communication-conversation--dm .communication-message > p,
+.communication-conversation--party .communication-message > p,
+.communication-conversation--quest .communication-message > p {
+  max-width: 100%;
+  padding: 7px 10px 6px;
+  border: 0;
+  border-radius: 0 8px 8px 8px;
+  background: #ffffff;
+  color: #20272f;
+  box-shadow: 0 1px 2px rgba(11, 20, 26, 0.12);
+}
+
+.communication-conversation--dm .communication-message.is-own > p,
+.communication-conversation--party .communication-message.is-own > p,
+.communication-conversation--quest .communication-message.is-own > p {
+  border-radius: 8px 0 8px 8px;
+  background: #d9fdd3;
+  color: #20272f;
+  box-shadow: 0 1px 2px rgba(11, 20, 26, 0.12);
+}
+
+.communication-conversation--dm .communication-message.is-deleted > p,
+.communication-conversation--party .communication-message.is-deleted > p,
+.communication-conversation--quest .communication-message.is-deleted > p {
+  color: #82909e;
+  font-style: italic;
+}
+
+.communication-conversation--dm .communication-composer,
+.communication-conversation--party .communication-composer,
+.communication-conversation--quest .communication-composer {
+  min-height: 52px;
+  margin: 0 12px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: #f0f2f5;
+  box-shadow: none;
+}
+
+.communication-conversation--dm .communication-composer input,
+.communication-conversation--party .communication-composer input,
+.communication-conversation--quest .communication-composer input {
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 9px 12px;
+  font-size: 12px;
+}
+
+.communication-conversation--dm .communication-composer button[type="submit"],
+.communication-conversation--party .communication-composer button[type="submit"],
+.communication-conversation--quest .communication-composer button[type="submit"] {
+  background: #21c063;
+}
+
+@media (max-width: 767px) {
+  .communication-conversation--dm .communication-conversation-content,
+  .communication-conversation--party .communication-conversation-content {
+    padding: 12px;
+  }
+
+  .communication-conversation--dm .communication-message,
+  .communication-conversation--party .communication-message,
+  .communication-conversation--dm .communication-message.is-own,
+  .communication-conversation--party .communication-message.is-own {
+    max-width: 88%;
   }
 }

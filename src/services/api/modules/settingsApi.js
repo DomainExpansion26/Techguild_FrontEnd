@@ -16,21 +16,34 @@ export const settingsApi = {
   getAccountSettings: () => apiClient.get(ENDPOINTS.SETTINGS.ACCOUNT),
 
   updateAccountPassword: ({ password, new_password, confirm_password }) =>
-    apiClient.patch(ENDPOINTS.SETTINGS.ACCOUNT, {
-      password,
-      new_password,
-      confirm_password,
-    }),
+    apiClient.patch(
+      ENDPOINTS.SETTINGS.ACCOUNT,
+      {
+        password,
+        new_password,
+        confirm_password,
+      },
+      {
+        validateStatus: (status) => status < 500,
+      }
+    ),
 
   deactivateAccount: ({ password, confirmation = true }) =>
-    apiClient.post(ENDPOINTS.SETTINGS.ACCOUNT_DEACTIVATE, {
-      password,
-      confirmation: Boolean(confirmation),
-    }),
+    apiClient.post(
+      ENDPOINTS.SETTINGS.ACCOUNT_DEACTIVATE,
+      {
+        password,
+        confirmation: Boolean(confirmation),
+      },
+      {
+        validateStatus: (status) => status < 500,
+      }
+    ),
 
   deleteAccount: ({ password }) =>
     apiClient.delete(ENDPOINTS.SETTINGS.ACCOUNT, {
       body: { password },
+      validateStatus: (status) => status < 500,
     }),
 
   // Billing Settings (GET /v1/settings/billing)

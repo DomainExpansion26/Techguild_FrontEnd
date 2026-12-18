@@ -1,12 +1,13 @@
 import { useState, useEffect, useRef } from "react";
 import { useLocation } from "react-router-dom";
-import { DashboardLayout, Cards, Toggle } from "@/Components";
+import { useDispatch } from "react-redux";
+import { DashboardLayout, Cards, Toggle, Loader } from "@/Components";
+import { showSnackbar } from "@/store";
 import { useAuth } from "@/context/AuthContext";
 import {
   notificationsApi,
   resolveNotificationUserType,
 } from "@/services/api/modules/notificationsApi";
-import SettingsLoader from "../SettingsLoader";
 import "../settings.css";
 import "./NotificationsSetting.css";
 
@@ -142,6 +143,7 @@ const SECTIONS_BY_ROLE = {
 export default function Notifications() {
   const { pathname } = useLocation();
   const { role, user } = useAuth();
+  const dispatch = useDispatch();
   const userType = resolveNotificationUserType({ role, user, pathname });
   const userKey = user?.id ?? user?._id ?? user?.email ?? "";
   const defaultSections = SECTIONS_BY_ROLE[userType] || INDIVIDUAL_SECTIONS;
@@ -188,8 +190,9 @@ export default function Notifications() {
     };
   }, [userType, userKey]);
 
-  const handleToggle = (sectionIdx, itemIdx, type) => {
-    const next = sectionsRef.current.map((section, sIdx) =>
+  const handleToggle = async (sectionIdx, itemIdx, type) => {
+    const prev = sectionsRef.current;
+    const next = prev.map((section, sIdx) =>
       sIdx !== sectionIdx
         ? section
         : {
@@ -201,16 +204,32 @@ export default function Notifications() {
     );
     sectionsRef.current = next;
     setSections(next);
-    notificationsApi.updateNotificationSettings({ userType, sections: next });
+    try {
+      await notificationsApi.updateNotificationSettings({ userType, sections: next });
+    } catch (err) {
+      sectionsRef.current = prev;
+      setSections(prev);
+      const status = err?.status || err?.response?.status;
+      const rawMsg = err?.response?.data?.errors?.[0]?.message || err?.response?.data?.message || err?.message || "";
+      const message =
+        status === 404 || status === 405 || status === 501 || (status === 422 && /unexpected property/i.test(rawMsg))
+          ? "This setting is not integrated on the server yet."
+          : err?.response?.data?.errors?.[0]?.message || err?.response?.data?.message || "Unable to update notification settings. Please try again.";
+      dispatch(showSnackbar({ message, type: "error" }));
+    }
   };
 
   if (loading) {
     return (
-      <SettingsLoader
-        isLoading={loading}
-        withinLayout
-        containerClass="notifications-layout"
-      />
+      <DashboardLayout containerClass="settings-layout-collapsed-nav notifications-layout">
+        <div className="settings-scroll-area" style={{ display: "flex", flexDirection: "column" }}>
+          <div className="settings-container notifications-settings-container" style={{ flex: 1, display: "flex", flexDirection: "column", width: "100%" }}>
+            <Cards variant="base" className="settings-section notifications-settings-section" style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center" }}>
+              <Loader />
+            </Cards>
+          </div>
+        </div>
+      </DashboardLayout>
     );
   }
 

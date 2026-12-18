@@ -1,6 +1,7 @@
 import React from "react";
 import { Outlet } from "react-router-dom";
 import { useAuth } from "@/context/AuthContext";
+import { normalizeRole } from "@/permissions/roles";
 import AccessDenied from "@/Components/feedback/AccessDenied";
 import LoadingSpinner from "@/Components/feedback/LoadingSpinner";
 
@@ -11,7 +12,15 @@ export default function RoleGuard({ allowedRoles = [], children }) {
     return <LoadingSpinner fullScreen text="Checking access..." />;
   }
 
-  if (allowedRoles.length > 0 && !allowedRoles.includes(role)) {
+  const normalizedRole = normalizeRole(role);
+  const normalizedAllowed = allowedRoles
+    .map((allowed) => normalizeRole(allowed))
+    .filter(Boolean);
+
+  if (
+    normalizedAllowed.length > 0 &&
+    (!normalizedRole || !normalizedAllowed.includes(normalizedRole))
+  ) {
     return <AccessDenied message={`Access restricted. Required role: ${allowedRoles.join(" or ")}`} />;
   }
 

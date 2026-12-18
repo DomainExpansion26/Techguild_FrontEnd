@@ -1,3 +1,4 @@
+
 import React from "react";
 import { useNavigate } from "react-router-dom";
 import { Camera, Zap, Briefcase, ShieldCheck } from "lucide-react";
@@ -28,14 +29,18 @@ export default function WelcomeBanner({
   const firstName = user?.name
     ? user.name.split(" ")[0]
     : (user?.first_name || (user?.email ? user.email.split("@")[0] : ""));
+
   const resolvedTitle =
-    title || (firstName ? `${BANNER_STRINGS.GREETING_PREFIX}, ${firstName}!` : `${BANNER_STRINGS.GREETING_PREFIX}!`);
+    title ||
+    (firstName
+      ? `${BANNER_STRINGS.GREETING_PREFIX}, ${firstName}!`
+      : `${BANNER_STRINGS.GREETING_PREFIX}!`);
 
   const handleActionClick = () => {
     if (onActionClick) {
       onActionClick();
     } else {
-      navigate("/profile/basic-info");
+      navigate("/profile");
     }
   };
 
@@ -57,6 +62,7 @@ export default function WelcomeBanner({
             <h3 className="welcome-banner-subtitle">{subtitle}</h3>
             <p className="welcome-banner-desc">{desc}</p>
           </div>
+
           <button
             type="button"
             className="btn btn-light btn-complete-profile"
@@ -70,6 +76,7 @@ export default function WelcomeBanner({
           <div className="progress-bar-container">
             <div className="progress-bar-line"></div>
           </div>
+
           <div className="progress-text">
             {progressText}
           </div>

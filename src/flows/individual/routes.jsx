@@ -37,7 +37,10 @@ export const individualRoutes = (
     <Route path="/whole-profile" element={<WholeProfile />} />
     <Route path="/wholeprofile" element={<WholeProfile />} />
     <Route path="/verification" element={<Verification />} />
-    <Route path="/quest-board" element={<QuestBoard />} />
+    {/* /quest-board is resolved by QuestBoardEntry in AppRoutes.jsx so authenticated
+        Individual users always reach QuestBoard while logged-out visitors keep the preview */}
+    <Route path="/quest-board/explore" element={<QuestBoard />} />
+    <Route path="/quest-board/overview" element={<QuestBoard />} />
     <Route path="/quest-board/:questId" element={<QuestBoard />} />
     <Route path="/my-applications" element={<Proposals />} />
     <Route path="/communication" element={<Messages />} />
@@ -88,7 +91,13 @@ export const individualRoutes = (
     <Route path="/individual/profile/:step" element={<Profile />} />
     <Route path="/individual/whole-profile" element={<WholeProfile />} />
     <Route path="/individual/quest-board" element={<QuestBoard />} />
+    <Route path="/individual/quest-board/explore" element={<QuestBoard />} />
+    <Route path="/individual/quest-board/overview" element={<QuestBoard />} />
+    <Route path="/individual/quest-board/:questId" element={<QuestBoard />} />
     <Route path="/individual/projects" element={<QuestBoard />} />
+    <Route path="/individual/projects/explore" element={<QuestBoard />} />
+    <Route path="/individual/projects/overview" element={<QuestBoard />} />
+    <Route path="/individual/projects/:questId" element={<QuestBoard />} />
     <Route path="/individual/proposals" element={<Proposals />} />
     <Route path="/individual/active-quests" element={<ActiveQuests />} />
     <Route path="/individual/party" element={<PartyManagement />} />

@@ -8,6 +8,7 @@ import {
   SecondaryButton,
   TextInput,
   Dropdown,
+  Loader,
 } from "@/Components";
 import { ChevronDown, Trash } from "@/Components/icons";
 import { useAuth } from "@/context/AuthContext";
@@ -15,7 +16,6 @@ import { paymentMethodApi, payoutMethodApi, settingsApi } from "@/services/api";
 import { enforceSinglePrimary } from "@/services/api/modules/billingMethodShared";
 import { showSnackbar } from "@/store";
 import ChangePaymentMethodModal from "./ChangePaymentMethodModal";
-import SettingsLoader from "../SettingsLoader";
 import "../settings.css";
 import "./BillingPayments.css";
 
@@ -194,7 +194,7 @@ export default function BillingPayments() {
     };
   }, [methodApi, isClient, dispatch]);
 
-  const handleScheduleChange = (e) => {
+  const handleScheduleChange = async (e) => {
     const value = e.target.value;
     const isValid = PAYOUT_SCHEDULE_OPTIONS.some((opt) => opt.value === value);
 
@@ -203,9 +203,21 @@ export default function BillingPayments() {
       return;
     }
 
+    const prevSchedule = payoutSchedule;
     setScheduleError("");
     setPayoutSchedule(value);
-    methodApi.updateSettings({ payoutSchedule: value });
+    try {
+      await methodApi.updateSettings({ payoutSchedule: value });
+      dispatch(showSnackbar({ message: "Payout schedule updated.", type: "success" }));
+    } catch (err) {
+      setPayoutSchedule(prevSchedule);
+      const status = err?.status || err?.response?.status;
+      const message =
+        status === 404 || status === 405 || status === 501
+          ? "Payout schedule is not integrated on the server yet."
+          : err?.response?.data?.errors?.[0]?.message || err?.response?.data?.message || "Unable to update payout schedule. Please try again.";
+      dispatch(showSnackbar({ message, type: "error" }));
+    }
   };
 
   const handleTaxIdChange = (e) => {
@@ -420,11 +432,15 @@ export default function BillingPayments() {
 
   if (loading) {
     return (
-      <SettingsLoader
-        isLoading={loading}
-        withinLayout
-        containerClass="billing-payments-layout"
-      />
+      <DashboardLayout containerClass="settings-layout-collapsed-nav billing-payments-layout">
+        <div className="settings-scroll-area" style={{ display: "flex", flexDirection: "column" }}>
+          <div className="settings-container billing-settings-container" style={{ flex: 1, display: "flex", flexDirection: "column", width: "100%" }}>
+            <Cards variant="base" className="settings-section billing-settings-section" style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center" }}>
+              <Loader />
+            </Cards>
+          </div>
+        </div>
+      </DashboardLayout>
     );
   }
 
@@ -557,6 +573,7 @@ export default function BillingPayments() {
                               <button
                                 type="button"
                                 className="payout-method-delete-btn"
+                                style={{ position: "relative" }}
                                 aria-label={`Delete ${
                                   method.displayValue ||
                                   method.title ||
@@ -568,7 +585,14 @@ export default function BillingPayments() {
                                   handleMethodDelete(method.id);
                                 }}
                               >
-                                <Trash width={15} height={15} />
+                                <span style={{ visibility: isDeleting ? "hidden" : "visible", display: "inline-flex" }}>
+                                  <Trash width={15} height={15} />
+                                </span>
+                                {isDeleting && (
+                                  <span style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", pointerEvents: "none" }}>
+                                    <Loader size={14} />
+                                  </span>
+                                )}
                               </button>
                             </div>
                           );

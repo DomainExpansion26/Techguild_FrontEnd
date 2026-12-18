@@ -1,10 +1,12 @@
 // [TechGuild Update: 13-10-2026] Create Party wizard — right-rail "Party Summary" card
-import React from "react";
+import React, { useEffect, useState } from "react";
+import { useDispatch } from "react-redux";
 import { Cards } from "@/Components";
 import Icon from "@/Components/icons/Icon";
 import { MemberAvatar } from "@/flows/shared/party/PartyUi";
 import { APP_STRINGS } from "@/constants/string";
 import { ICON_SIZES } from "@/constants/sizes";
+import { showSnackbar } from "@/store";
 import "./partysummary.css";
 
 const { REVIEW, LIMITS } = APP_STRINGS.CREATE_PARTY;
@@ -16,10 +18,42 @@ const AVATAR_COLORS = ["#103ca4", "#e7000b", "#9810fa", "#f54900", "#00a63e", "#
  * the Figma frames, where each step shows a different level of detail
  * (step 1 shows empty placeholders, later steps show real values + a checklist).
  */
+function useLogoUrl(logo) {
+  const [url, setUrl] = useState(null);
+  useEffect(() => {
+    if (!logo) {
+      setUrl(null);
+      return;
+    }
+    if (typeof logo === "string") {
+      setUrl(logo);
+      return;
+    }
+    const objectUrl = URL.createObjectURL(logo);
+    setUrl(objectUrl);
+    return () => URL.revokeObjectURL(objectUrl);
+  }, [logo]);
+  return url;
+}
+
 export default function PartySummary({ step, draft, leadName = "You (Arjun Mehta)", submissionId }) {
+  const dispatch = useDispatch();
+  const logoUrl = useLogoUrl(draft.logo);
   const total = LIMITS.MEMBERS_MIN;
   const memberCount = 1 + draft.invited.length;
   const metMinimum = memberCount >= total;
+
+  const formattedTag = draft.tag?.trim() ? `@${draft.tag.trim().replace(/^@/, "")}` : "";
+
+  const handleCopyTag = async () => {
+    if (!formattedTag) return;
+    try {
+      await navigator.clipboard.writeText(formattedTag);
+      dispatch(showSnackbar({ message: "Party tag copied to clipboard.", type: "success" }));
+    } catch {
+      dispatch(showSnackbar({ message: "Failed to copy party tag.", type: "error" }));
+    }
+  };
 
   const categoryLabels = APP_STRINGS.CREATE_PARTY.CATEGORIES.filter((c) =>
     draft.categories.includes(c.id),
@@ -41,16 +75,37 @@ export default function PartySummary({ step, draft, leadName = "You (Arjun Mehta
         <p className="cp-summary__sub">Your party overview (will update as you progress).</p>
 
         <div className="cp-summary__identity">
-          <span className="cp-summary__avatar">
-            <Icon name="Users" size={ICON_SIZES.LG} color="#9ca3af" stroke="#9ca3af" />
+          <span className="cp-summary__avatar" style={{ overflow: "hidden" }}>
+            {logoUrl ? (
+              <img
+                src={logoUrl}
+                alt="Party logo"
+                style={{ width: "100%", height: "100%", objectFit: "cover", borderRadius: "inherit" }}
+              />
+            ) : (
+              <Icon name="Users" size={ICON_SIZES.LG} color="#9ca3af" stroke="#9ca3af" />
+            )}
           </span>
           <div>
-            <div className="cp-summary__name">Party Name</div>
-            <div className="cp-summary__value">{REVIEW.NOT_SET}</div>
+            <div className="cp-summary__name">{draft.name?.trim() || "Party Name"}</div>
             <div className="cp-summary__muted">
-              {draft.tag ? draft.tag : "@username"}
-              {draft.tag && (
-                <Icon name="Files" size={ICON_SIZES["2XS"]} color="#9ca3af" stroke="#9ca3af" />
+              {formattedTag || "@username"}
+              {formattedTag && (
+                <button
+                  type="button"
+                  onClick={handleCopyTag}
+                  aria-label="Copy party tag"
+                  style={{
+                    background: "none",
+                    border: 0,
+                    padding: 0,
+                    cursor: "pointer",
+                    display: "inline-flex",
+                    alignItems: "center",
+                  }}
+                >
+                  <Icon name="Files" size={ICON_SIZES["2XS"]} color="#9ca3af" stroke="#9ca3af" />
+                </button>
               )}
             </div>
           </div>
@@ -75,7 +130,7 @@ export default function PartySummary({ step, draft, leadName = "You (Arjun Mehta
             label={REVIEW.LABEL_LEAD}
             value={
               <span className="cp-summary__lead">
-                <MemberAvatar name={leadName} size={22} color="#103ca4" />
+                <MemberAvatar name="You" size={22} color="#103ca4" />
                 You
               </span>
             }
@@ -108,8 +163,16 @@ export default function PartySummary({ step, draft, leadName = "You (Arjun Mehta
           <h3 className="cp-summary__title">Party Summary</h3>
 
           <div className="cp-summary__identity cp-summary__identity--compact">
-            <span className="cp-summary__logo">
-              <Icon name="Shield" size={ICON_SIZES.LG} color="#ffffff" stroke="#ffffff" />
+            <span className="cp-summary__logo" style={{ overflow: "hidden" }}>
+              {logoUrl ? (
+                <img
+                  src={logoUrl}
+                  alt="Party logo"
+                  style={{ width: "100%", height: "100%", objectFit: "cover", borderRadius: "inherit" }}
+                />
+              ) : (
+                <Icon name="Shield" size={ICON_SIZES.LG} color="#ffffff" stroke="#ffffff" />
+              )}
             </span>
             <div>
               <div className="cp-summary__name">{draft.name || "Pixel Masters"}</div>
@@ -153,7 +216,15 @@ export default function PartySummary({ step, draft, leadName = "You (Arjun Mehta
 
   /* ---------------- Steps 2-4: live values + progress checklist ---------------- */
   const checklist = [
-    { label: "Party details added", done: Boolean(draft.name && draft.category) },
+    {
+      label: "Party details added",
+      done: Boolean(
+        draft.name?.trim() &&
+          draft.tag?.trim() &&
+          draft.description?.trim() &&
+          draft.categories?.length > 0,
+      ),
+    },
     {
       label: `${LIMITS.MEMBERS_MIN} members added`,
       done: metMinimum,
@@ -184,8 +255,16 @@ export default function PartySummary({ step, draft, leadName = "You (Arjun Mehta
       <p className="cp-summary__sub">This will update as you progress.</p>
 
       <div className="cp-summary__identity cp-summary__identity--compact">
-        <span className="cp-summary__logo">
-          <Icon name="Shield" size={ICON_SIZES.LG} color="#ffffff" stroke="#ffffff" />
+        <span className="cp-summary__logo" style={{ overflow: "hidden" }}>
+          {logoUrl ? (
+            <img
+              src={logoUrl}
+              alt="Party logo"
+              style={{ width: "100%", height: "100%", objectFit: "cover", borderRadius: "inherit" }}
+            />
+          ) : (
+            <Icon name="Shield" size={ICON_SIZES.LG} color="#ffffff" stroke="#ffffff" />
+          )}
         </span>
         <div>
           <div className="cp-summary__name">{draft.name || "Pixel Masters"}</div>

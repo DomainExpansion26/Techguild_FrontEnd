@@ -125,7 +125,17 @@ export const APP_STRINGS = {
         TITLE_LABEL: "Quest Title",
         TITLE_PLACEHOLDER: "Enterprise-Grade Multi-Tenant Dashboard",
         TITLE_VALID_MSG: "Great title! It's specific and professional.",
-        TITLE_MAX_LEN: 80,
+        TITLE_MAX_LEN: 100,
+        VALIDATION: {
+          TITLE_REQUIRED: "Quest title is required.",
+          TITLE_MIN: "Quest title must be at least 5 characters.",
+          TITLE_MAX: "Quest title cannot exceed 100 characters.",
+          DESC_REQUIRED: "Quest description is required.",
+          DESC_MIN: "Quest description must be at least 20 characters.",
+          DESC_MAX: "Quest description cannot exceed 2000 characters.",
+          CATEGORY_REQUIRED: "Please select a category.",
+          COMPLEXITY_REQUIRED: "Please select a project complexity.",
+        },
         DESC_LABEL: "Quest Description",
         DESC_PLACEHOLDER: "Explain the technical challenges, goals, and specific outcomes you expect from this quest...",
         DESC_HINT: "Provide context on architecture, legacy systems, and integration points.",
@@ -196,6 +206,7 @@ export const APP_STRINGS = {
         PREVIOUS: "Previous",
         SAVE_DRAFT: "Save Draft",
         NEXT_STEP: "Next Step",
+        COLD_START_NOTICE: "This may take up to a minute on the first request",
       },
       STEP_2: {
         HEADER: {
@@ -220,6 +231,15 @@ export const APP_STRINGS = {
           DAY_OPTIONS: ["7 Days", "14 Days", "20 Days", "30 Days", "60 Days", "90 Days"],
           COMPLETION_LABEL: "Estimated Completion Date:",
           DEFAULT_DATE: "Nov 28, 2024",
+        },
+        VALIDATION: {
+          BUDGET_REQUIRED: "Please enter a valid budget amount.",
+          BUDGET_MIN: "Minimum budget is Rs 1,000",
+          BUDGET_MAX: "Budget cannot exceed ₹1,00,00,000.",
+          TIMELINE_REQUIRED: "Please enter the number of days.",
+          TIMELINE_MIN: "Timeline must be at least 1 day.",
+          TIMELINE_MAX: "Timeline cannot exceed 365 days.",
+          QUEST_TYPE_REQUIRED: "Please select a quest type.",
         },
         QUEST_TYPE_SECTION: {
           TITLE: "Quest Type",
@@ -442,10 +462,10 @@ export const APP_STRINGS = {
         ACTIONS_CARD: {
           TITLE: "ACTIONS",
           ITEMS: [
-            { icon: "Eye", label: "View My Quest" },
-            { icon: "UserRoundCog", label: "Manage Applications" },
-            { icon: "Share2", label: "Share Quest" },
-            { icon: "Copy", label: "Duplicate Quest" },
+            { id: "view-quest", icon: "Eye", label: "View My Quest" },
+            { id: "manage-applications", icon: "UserRoundCog", label: "Manage Applications", route: "/client-applications" },
+            { id: "share-quest", icon: "Share2", label: "Share Quest" },
+            { id: "duplicate-quest", icon: "Copy", label: "Duplicate Quest" },
           ],
         },
         PRO_TIP_CARD: {
