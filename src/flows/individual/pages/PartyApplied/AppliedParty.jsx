@@ -245,7 +245,12 @@ export default function AppliedParty() {
 
             <div className="pa-explore">
               {explore.map((p) => (
-                <PartyCard key={p.id} party={p} onView={noop} onRequest={noop} />
+                <PartyCard
+                  key={p.id}
+                  party={p}
+                  onView={() => navigate(`/party-formation/join/${p.id}`)}
+                  onRequest={() => navigate(`/party-formation/join/${p.id}/request`)}
+                />
               ))}
             </div>
 

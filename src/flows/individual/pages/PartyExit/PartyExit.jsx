@@ -8,6 +8,7 @@ import { DashboardLayout, Cards, PrimaryButton, SecondaryButton } from "@/Compon
 import Icon from "@/Components/icons/Icon";
 import { ScrollArea } from "@/flows/shared/party/PartyUi";
 import { showSnackbar } from "@/store";
+import { partyApi, getPartyApiError } from "@/services/api/modules/partyApi";
 import { APP_STRINGS } from "@/constants/string";
 import { ICON_SIZES } from "@/constants/sizes";
 import {
@@ -164,16 +165,37 @@ export default function PartyExit({ onDone }) {
   const [feedback, setFeedback] = useState("");
   const [successor, setSuccessor] = useState(null);
 
+  const [submitting, setSubmitting] = useState(false);
+
   // The lead cannot leave until a successor is chosen — that is the whole point
   // of the extra section, and it gates the footer note + button.
   const blocked = isLead && !successor;
 
-  const submit = () => {
-    const picked = TRANSFER_CANDIDATES.find((c) => c.id === successor);
-    const msg = isLead
-      ? X.MESSAGES.TRANSFERRED.replace("{party}", LEAVE_PARTY.name).replace("{name}", picked?.name ?? "")
-      : X.MESSAGES.LEFT.replace("{party}", LEAVE_PARTY.name);
-    dispatch(showSnackbar({ message: msg, type: "success" }));
+  const submit = async () => {
+    if (isLead) {
+      // TODO: wire when backend API is ready (Lead Transfer Leadership & Leave)
+      const picked = TRANSFER_CANDIDATES.find((c) => c.id === successor);
+      const msg = X.MESSAGES.TRANSFERRED.replace("{party}", LEAVE_PARTY.name).replace("{name}", picked?.name ?? "");
+      dispatch(showSnackbar({ message: msg, type: "success" }));
+      if (onDone) onDone();
+      return;
+    }
+
+    const partyId = LEAVE_PARTY.id;
+    const reasonText = [reason, feedback].filter(Boolean).join(" — ") || "Leaving party";
+    if (partyId && /^[0-9a-f-]{36}$/i.test(partyId)) {
+      setSubmitting(true);
+      try {
+        await partyApi.leaveParty(partyId, reasonText);
+      } catch (err) {
+        dispatch(showSnackbar({ message: getPartyApiError(err), type: "error" }));
+        setSubmitting(false);
+        return;
+      }
+      setSubmitting(false);
+    }
+
+    dispatch(showSnackbar({ message: X.MESSAGES.LEFT.replace("{party}", LEAVE_PARTY.name), type: "success" }));
     if (onDone) onDone();
   };
 
@@ -278,7 +300,7 @@ export default function PartyExit({ onDone }) {
             noteTone={blocked ? "muted" : "muted"}
             cancelText={X.CANCEL}
             actionText={cfg.ACTION}
-            disabled={blocked}
+            disabled={blocked || submitting}
             onCancel={() => window.history.back()}
             onAction={submit}
           />

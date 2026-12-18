@@ -1,26 +1,64 @@
 // [TechGuild Update: 14-10-2026] Party Lead dashboard — the "party created" landing page
 // (Figma "Party mngnt create", node 205:704). Lead-only view: the owner accepts /
 // declines join requests, invites members and tracks submission readiness.
-import React, { useMemo, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import React, { useEffect, useMemo, useState } from "react";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { useDispatch } from "react-redux";
-import { DashboardLayout, Cards, PrimaryButton, SecondaryButton } from "@/Components";
+import { DashboardLayout, Cards, PrimaryButton, SecondaryButton, Loader } from "@/Components";
 import Icon from "@/Components/icons/Icon";
 import { ScrollArea } from "@/flows/shared/party/PartyUi";
 import { showSnackbar } from "@/store";
 import { APP_STRINGS } from "@/constants/string";
 import { ICON_SIZES } from "@/constants/sizes";
-import {
-  PARTY,
-  MEMBERS,
-  PENDING_INVITES,
-  JOIN_REQUESTS,
-  ACTIVITY,
-  CHECKLIST,
-  QUICK_ACTIONS,
-  LEAD_TIPS,
-} from "./partyLeadData";
+import { partyApi, getPartyApiError } from "@/services/api/modules/partyApi";
 import "./partylead.css";
+
+const EMPTY_PARTY = {
+  id: "",
+  name: "",
+  initials: "",
+  tag: "",
+  category: "",
+  location: "",
+  rank: "",
+  status: "",
+  memberLimit: 5,
+  visibility: "",
+  communication: "",
+  availability: "",
+  guildId: "",
+  avatarColor: "#103ca4",
+};
+const PARTY = EMPTY_PARTY;
+const SESSION_CACHE_PREFIX = "techguild_party_lead_cache:";
+
+function readPartyLeadCache(key) {
+  try {
+    const raw = window.sessionStorage.getItem(`${SESSION_CACHE_PREFIX}${key}`);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (!parsed || (!parsed.party?.name && !parsed.members?.length)) return null;
+    return parsed;
+  } catch {
+    return null;
+  }
+}
+
+function writePartyLeadCache(key, data) {
+  if (!data || (!data.party?.name && !data.members?.length && !data.invites?.length)) return;
+  try {
+    window.sessionStorage.setItem(`${SESSION_CACHE_PREFIX}${key}`, JSON.stringify(data));
+  } catch {
+    /* storage unavailable */
+  }
+}
+
+const CHECKLIST = [];
+const QUICK_ACTIONS = [
+  { key: "leave", label: "Leave Party", icon: "LogOut", tone: "danger" },
+  { key: "delete", label: "Delete Party", icon: "Trash2", tone: "danger" },
+];
+const LEAD_TIPS = [];
 
 const { HEADER, HERO, TABS, MEMBERS: M, INVITES, REQUESTS, ACTIVITY: A, CHECKLIST: C, BREAKDOWN, INFO, QUICK_ACTIONS: QA, TIPS } =
   APP_STRINGS.PARTY_LEAD;
@@ -190,7 +228,9 @@ function RequestCard({ request, onAccept, onDecline }) {
         ))}
       </div>
 
-      <blockquote className="pl-req__quote">&ldquo;{request.message}&rdquo;</blockquote>
+      <blockquote className="pl-req__quote">
+        {String(request.message || "").replace(/^["“]+|["”]+$/g, "")}
+      </blockquote>
     </article>
   );
 }
@@ -198,23 +238,94 @@ function RequestCard({ request, onAccept, onDecline }) {
 export default function PartyLead() {
   const dispatch = useDispatch();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const partyId = searchParams.get("partyId") || "";
 
-  const [members, setMembers] = useState(MEMBERS);
-  const [invites, setInvites] = useState(PENDING_INVITES);
-  const [requests, setRequests] = useState(JOIN_REQUESTS);
+  const cacheKey = partyId || "__default__";
+  const cached = readPartyLeadCache(cacheKey);
+
+  const [party] = useState(EMPTY_PARTY);
+  const [members, setMembers] = useState(() => cached?.members ?? []);
+  const [invites, setInvites] = useState(() => cached?.invites ?? []);
+  const [requests, setRequests] = useState([]);
+  const [activity] = useState([]);
+  const [loading, setLoading] = useState(() => !cached);
   const [tab, setTab] = useState("members");
 
-  // You are the Party Lead, so leaving means the hand-over variant. The other
-  // quick actions have no screens yet and stay inert.
+  useEffect(() => {
+    if (readPartyLeadCache(cacheKey)) return;
+    let active = true;
+    setLoading(true);
+    const calls = [partyApi.getActiveQuests()];
+    const hasUuid = /^[0-9a-f-]{36}$/i.test(partyId);
+    if (hasUuid) {
+      calls.push(partyApi.getPartyMembers(partyId), partyApi.getPartyInvitations(partyId));
+    }
+
+    Promise.allSettled(calls)
+      .then((results) => {
+        if (!active) return;
+        const rejected = results.find((r) => r.status === "rejected");
+        if (rejected) {
+          dispatch(showSnackbar({ message: getPartyApiError(rejected.reason), type: "error" }));
+        }
+        let nextMembers = [];
+        let nextInvites = [];
+        if (hasUuid) {
+          const membersRes = results[1]?.status === "fulfilled" ? results[1].value : null;
+          const mList =
+            membersRes?.data?.data?.members ??
+            membersRes?.data?.members ??
+            membersRes?.members;
+          if (Array.isArray(mList)) {
+            nextMembers = mList.map((m) => ({
+              id: m.id,
+              name: m.name ?? m.full_name ?? "",
+              handle: m.handle ?? m.username ?? "",
+              role: m.role ?? "",
+              lead: m.role === "lead" || m.role === "team_lead",
+              color: "#103ca4",
+            }));
+            setMembers(nextMembers);
+          }
+
+          const invitesRes = results[2]?.status === "fulfilled" ? results[2].value : null;
+          const iList =
+            invitesRes?.data?.data?.invitations ??
+            invitesRes?.data?.invitations ??
+            invitesRes?.invitations;
+          if (Array.isArray(iList)) {
+            nextInvites = iList.map((inv) => ({
+              id: inv.id,
+              name: inv.invited_user_name ?? inv.invited_user_id ?? "",
+              role: inv.status ?? "pending",
+              message: inv.message ?? "",
+              color: "#103ca4",
+            }));
+            setInvites(nextInvites);
+          }
+        }
+        writePartyLeadCache(cacheKey, { members: nextMembers, invites: nextInvites });
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [partyId, cacheKey, dispatch]);
+
+  // You are the Party Lead, so leaving means the hand-over variant.
   const handleQuickAction = {
     leave: () => navigate("/party-formation/leave-lead"),
     delete: () => navigate("/party-formation/delete"),
   };
 
   const confirmedCount = members.length;
-  const openSlots = Math.max(0, PARTY.memberLimit - confirmedCount);
-  const needed = Math.max(0, PARTY.memberLimit - confirmedCount);
-  const filled = Math.round((confirmedCount / PARTY.memberLimit) * 100);
+  const openSlots = Math.max(0, party.memberLimit - confirmedCount);
+  const needed = Math.max(0, party.memberLimit - confirmedCount);
+  const filled = Math.round((confirmedCount / party.memberLimit) * 100);
 
   const warnText = useMemo(
     () =>
@@ -225,41 +336,166 @@ export default function PartyLead() {
     [needed, requests.length],
   );
 
-  const say = (message) => dispatch(showSnackbar({ message, type: "success" }));
+  const warnNotIntegrated = () =>
+    dispatch(showSnackbar({ message: "This action API is not integrated yet.", type: "warning" }));
 
-  /* ---------------- lead actions (local until teamsApi exposes the queue) ---------------- */
-  const removeMember = (member) => {
-    setMembers((list) => list.filter((m) => m.id !== member.id));
-    say(APP_STRINGS.PARTY_LEAD.MESSAGES.MEMBER_REMOVED.replace("{name}", member.name));
+  const isUuid = (val) => /^[0-9a-f-]{36}$/i.test(String(val || ""));
+
+  const removeMember = () => warnNotIntegrated();
+  const resendInvite = () => warnNotIntegrated();
+  const cancelInvite = () => warnNotIntegrated();
+
+  const acceptRequest = async (request) => {
+    const id = request?.id;
+    if (!isUuid(id)) {
+      dispatch(
+        showSnackbar({
+          message: "Using demo invite — real invitation_id not available from backend yet.",
+          type: "warning",
+        }),
+      );
+      return;
+    }
+    try {
+      await partyApi.acceptInvitation(id);
+      setRequests((list) => list.filter((r) => r.id !== id));
+      dispatch(showSnackbar({ message: "Invitation accepted.", type: "success" }));
+    } catch (err) {
+      dispatch(
+        showSnackbar({
+          message: getPartyApiError(
+            err,
+            "Accept Invitation API returned no active record — backend invitation flow not ready yet.",
+          ),
+          type: "warning",
+        }),
+      );
+    }
   };
 
-  const resendInvite = (invite) =>
-    say(APP_STRINGS.PARTY_LEAD.MESSAGES.INVITE_RESENT.replace("{name}", invite.name));
-
-  const cancelInvite = (invite) => {
-    setInvites((list) => list.filter((i) => i.id !== invite.id));
-    say(APP_STRINGS.PARTY_LEAD.MESSAGES.INVITE_CANCELLED.replace("{name}", invite.name));
+  const declineRequest = async (request, reason = "") => {
+    const id = request?.id;
+    if (!isUuid(id)) {
+      dispatch(
+        showSnackbar({
+          message: "Using demo invite — real invitation_id not available from backend yet.",
+          type: "warning",
+        }),
+      );
+      return;
+    }
+    try {
+      await partyApi.rejectInvitation(id, reason);
+      setRequests((list) => list.filter((r) => r.id !== id));
+      dispatch(showSnackbar({ message: "Invitation declined.", type: "success" }));
+    } catch (err) {
+      dispatch(
+        showSnackbar({
+          message: getPartyApiError(
+            err,
+            "Reject Invitation API returned no active record — backend invitation flow not ready yet.",
+          ),
+          type: "warning",
+        }),
+      );
+    }
   };
 
-  const acceptRequest = (request) => {
-    setMembers((list) =>
-      list.length < PARTY.memberLimit
-        ? [...list, { ...request, meta: "Just now" }]
-        : list,
+  const fetchMilestoneAssignments = async (milestoneId) => {
+    if (!isUuid(milestoneId)) {
+      dispatch(
+        showSnackbar({
+          message: "Using fallback data — real milestone_id not available from backend yet.",
+          type: "warning",
+        }),
+      );
+      return [];
+    }
+    try {
+      const res = await partyApi.getMilestoneAssignments(milestoneId);
+      const list = res?.data?.assignments ?? res?.assignments ?? [];
+      if (!Array.isArray(list) || list.length === 0) {
+        dispatch(
+          showSnackbar({
+            message: "No milestone assignments returned from backend — showing fallback state.",
+            type: "warning",
+          }),
+        );
+        return [];
+      }
+      return list;
+    } catch (err) {
+      dispatch(
+        showSnackbar({
+          message: getPartyApiError(err, "Failed to load milestone assignments."),
+          type: "warning",
+        }),
+      );
+      return [];
+    }
+  };
+
+  const handleAssignMilestone = async (milestoneId, { member_ids, start_date, end_date, note = "" }) => {
+    const validMembers = Array.isArray(member_ids) ? member_ids.filter(isUuid) : [];
+    if (!isUuid(milestoneId) || validMembers.length === 0) {
+      dispatch(
+        showSnackbar({
+          message: "Assign Milestone API failed — real milestone_id or member UUIDs not available yet.",
+          type: "warning",
+        }),
+      );
+      return null;
+    }
+    try {
+      const res = await partyApi.assignMilestone(milestoneId, {
+        member_ids: validMembers,
+        start_date,
+        end_date,
+        note,
+      });
+      dispatch(showSnackbar({ message: "Milestone members assigned.", type: "success" }));
+      return res?.data?.assignments ?? res?.assignments ?? [];
+    } catch (err) {
+      dispatch(
+        showSnackbar({
+          message: getPartyApiError(err, "Assign Milestone API failed."),
+          type: "warning",
+        }),
+      );
+      return null;
+    }
+  };
+
+  if (loading) {
+    return (
+      <DashboardLayout searchPlaceholder={HEADER.SEARCH_PLACEHOLDER}>
+        <ScrollArea>
+          <div className="pl-page">
+            <div
+              style={{
+                width: "100%",
+                minHeight: "calc(100vh - 140px)",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                backgroundColor: "#FFFFFF",
+                borderRadius: "16px",
+                border: "1px solid #E5E7EB",
+                boxSizing: "border-box",
+              }}
+            >
+              <Loader size={68} />
+            </div>
+          </div>
+        </ScrollArea>
+      </DashboardLayout>
     );
-    setRequests((list) => list.filter((r) => r.id !== request.id));
-    say(APP_STRINGS.PARTY_LEAD.MESSAGES.REQUEST_ACCEPTED.replace("{name}", request.name));
-  };
-
-  const declineRequest = (request) => {
-    setRequests((list) => list.filter((r) => r.id !== request.id));
-    say(APP_STRINGS.PARTY_LEAD.MESSAGES.REQUEST_DECLINED.replace("{name}", request.name));
-  };
+  }
 
   const copyGuildId = async () => {
     try {
       await navigator.clipboard.writeText(PARTY.guildId);
-      say(INFO.COPIED);
+      dispatch(showSnackbar({ message: INFO.COPIED, type: "success" }));
     } catch {
       // Clipboard is unavailable over plain http — the id is still visible on screen.
     }
@@ -465,7 +701,7 @@ export default function PartyLead() {
                     <h3 className="pl-card__title">{A.TITLE}</h3>
                   </header>
                   <ul className="pl-timeline">
-                    {ACTIVITY.map((a) => (
+                    {activity.map((a) => (
                       <li key={a.id} className="pl-tl">
                         <span className="pl-tl__dot" style={{ backgroundColor: TONE[a.tone] }}>
                           <Icon name={a.icon} size={ICON_SIZES["2XS"]} color="#ffffff" stroke="#ffffff" />

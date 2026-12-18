@@ -4,15 +4,16 @@
 // /party-formation/applied). Member-only view — the lead's own dashboard is
 // PARTY_LEAD / /party-formation/lead. Actions raise local snackbars until a
 // teams API exists; Leave Party routes to the member leave screen.
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
-import { DashboardLayout, Cards } from "@/Components";
+import { DashboardLayout, Cards, Loader } from "@/Components";
 import Icon from "@/Components/icons/Icon";
 import { ScrollArea } from "@/flows/shared/party/PartyUi";
 import { APP_STRINGS } from "@/constants/string";
 import { ICON_SIZES } from "@/constants/sizes";
 import { showSnackbar } from "@/store";
+import { partyApi, getPartyApiError } from "@/services/api/modules/partyApi";
 import {
   PARTY,
   ME,
@@ -50,6 +51,41 @@ const QA = [
 export default function MemberParty() {
   const navigate = useNavigate();
   const dispatch = useDispatch();
+  const [loading, setLoading] = useState(false);
+  const [apiQuests, setApiQuests] = useState(null);
+
+  useEffect(() => {
+    let active = true;
+    setLoading(true);
+    partyApi
+      .getActiveQuests()
+      .then(async (res) => {
+        if (!active) return;
+        const qList = res?.data?.quests ?? res?.quests;
+        if (Array.isArray(qList) && qList.length > 0) {
+          setApiQuests(qList);
+          const firstId = qList[0]?.quest_id;
+          if (firstId && /^[0-9a-f-]{36}$/i.test(firstId)) {
+            await Promise.allSettled([
+              partyApi.getQuestDashboard(firstId),
+              partyApi.getQuestMembers(firstId),
+            ]);
+          }
+        }
+      })
+      .catch((err) => {
+        if (!active) return;
+        dispatch(showSnackbar({ message: getPartyApiError(err), type: "error" }));
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [dispatch]);
+
+  const activeQuests = apiQuests || QUESTS;
   const [tab, setTab] = useState("overview");
 
   const questCount = QUESTS.length;
@@ -85,7 +121,7 @@ export default function MemberParty() {
           </div>
 
           <ul className="pmb-quests">
-            {QUESTS.map((q) => (
+            {loading ? <Loader /> : activeQuests.map((q) => (
               <li key={q.id} className="pmb-quest">
                 <div className="pmb-quest__head">
                   <span className="pmb-quest__tile">

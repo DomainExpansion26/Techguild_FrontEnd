@@ -9,6 +9,7 @@ export { contractsApi, default as contracts } from "./contractsApi";
 export { milestonesApi, default as milestones } from "./milestonesApi";
 export { submissionsApi, default as submissions } from "./submissionsApi";
 export { teamsApi, default as teams } from "./teamsApi";
+export { partyApi, default as party } from "./partyApi";
 export { verificationApi, default as verification } from "./verificationApi";
 export { taskManagementApi, default as taskManagement } from "./taskManagementApi";
 export { notificationsApi, default as notifications } from "./notificationsApi";

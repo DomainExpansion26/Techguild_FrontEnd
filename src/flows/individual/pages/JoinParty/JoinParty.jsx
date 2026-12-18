@@ -99,11 +99,12 @@ export default function JoinParty() {
       dispatch(showSnackbar({ message: "Please fix the highlighted fields.", type: "error" }));
       return;
     }
-    // The request is pending → Party Management shows the applicant state
-    // until a party accepts (then the demo flag flips it to the joined view).
-    setPartyStatus(PARTY_STATUS.APPLIED);
-    setSubmissionId(makeSubmissionId(party.tag));
-    navigate(`/party-formation/join/${party.id}/success`);
+    dispatch(
+      showSnackbar({
+        message: "Join Request API is not integrated yet.",
+        type: "warning",
+      }),
+    );
   };
 
   // Backend-computed skills-match score; mocked per party in partyData.js.
