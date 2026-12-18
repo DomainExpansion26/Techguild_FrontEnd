@@ -161,7 +161,7 @@
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 16px;
-  width: min(1122px, 100%);
+  width: 100%;
   height: 142px;
   flex: 0 0 142px;
   margin-left: -3px;
@@ -3240,7 +3240,7 @@
 
 .task-metrics {
   gap: 16px;
-  width: min(1122px, 100%);
+  width: 100%;
   height: 142px;
   flex: 0 0 142px;
 }
