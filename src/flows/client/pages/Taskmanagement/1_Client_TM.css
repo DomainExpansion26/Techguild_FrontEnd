@@ -7211,3 +7211,137 @@
   opacity: 0.7;
   cursor: wait;
 }
+
+/* Mobile responsive fixes for Task Management (desktop/laptop > 767px untouched) */
+@media (max-width: 767px) {
+  .ctm-task-management-shell {
+    overflow-x: hidden;
+  }
+
+  .ctm-full-width-task-shell .ctm-multi-quest-workspace,
+  .ctm-full-width-task-shell .ctm-multi-quest-content {
+    gap: 14px;
+  }
+
+  .ctm-summary-grid,
+  .ctm-full-width-task-shell .ctm-summary-grid,
+  .ctm-full-width-task-shell.ctm-milestones-approved .ctm-summary-grid,
+  .ctm-multi-quest-content.ctm-full-width-task-content .ctm-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    flex: 0 0 auto;
+  }
+
+  .ctm-summary-card,
+  .ctm-full-width-task-shell.ctm-milestones-approved .ctm-summary-card {
+    height: auto;
+    min-height: 82px;
+  }
+
+  .ctm-overview-grid,
+  .ctm-overview-grid.ctm-active-overview,
+  .ctm-full-width-task-shell .ctm-overview-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    width: 100%;
+  }
+
+  .ctm-milestone-overview,
+  .ctm-full-width-task-shell .ctm-milestone-overview {
+    grid-column: auto;
+  }
+
+  .ctm-quest-card,
+  .ctm-activity-panel,
+  .ctm-milestone-overview {
+    padding: 14px;
+    min-width: 0;
+  }
+
+  .ctm-quest-card-badges {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .ctm-quest-details-button {
+    height: auto;
+    min-height: 38px;
+    padding: 8px 12px;
+  }
+
+  .ctm-panel-heading {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .ctm-overview-content {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+  }
+
+  .ctm-quick-access,
+  .ctm-milestones-approved.ctm-full-width-task-content .ctm-quick-access {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .ctm-milestones-approved .ctm-milestone-table-panel {
+    height: auto;
+    min-height: 0;
+    flex: 0 0 auto;
+    padding: 16px 12px;
+  }
+
+  .ctm-milestones-approved .ctm-table-heading {
+    flex-wrap: wrap;
+    margin: 0 0 12px;
+  }
+
+  .ctm-milestones-approved .ctm-refresh-button {
+    position: static;
+    margin-bottom: 10px;
+    align-self: flex-end;
+  }
+
+  .ctm-milestones-approved .ctm-milestone-table {
+    min-width: 820px;
+  }
+
+  .ctm-quest-table-scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .ctm-quest-table {
+    min-width: 680px;
+  }
+
+  .ctm-full-width-task-content > .ctm-no-milestones-panel.has-pending-milestones {
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    padding: 14px;
+  }
+
+  .ctm-inline-submitted-milestones .vs-actions {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .ctm-inline-submitted-milestones .vs-btn-revision,
+  .ctm-inline-submitted-milestones .vs-btn-approve {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 520px) {
+  .ctm-full-width-task-shell .ctm-summary-grid .ctm-summary-card:last-child,
+  .ctm-full-width-task-shell.ctm-milestones-approved .ctm-summary-grid .ctm-summary-card:last-child {
+    grid-column: 1 / -1;
+  }
+}
