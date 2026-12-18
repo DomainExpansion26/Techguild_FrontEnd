@@ -20,6 +20,7 @@ import {
 	Plus, RefreshCw, Send, Trash2, TrendingUp, Upload,
 } from "lucide-react";
 import { apiClient, milestonesApi, questsApi } from "@/services/api";
+import TechGuildLoader from "@/flows/shared/GuildHall/TechGuildLoader";
 import "./1_Client_TM.css";
 
 const TASK_MANAGEMENT_MENU_ITEMS = CLIENT_MENU_ITEMS.filter(
@@ -435,9 +436,7 @@ function Client_TM() {
 	return (
 		<TaskManagementLayout>
 			{!hasLoadedTaskData ? (
-				<div className="ctm-content-container" style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", background: "#ffffff", borderRadius: "16px", border: "1px solid #e2e8f0", minHeight: "calc(100vh - 120px)", width: "100%" }} role="status">
-					<Loader />
-				</div>
+				<div className="ctm-content-container"><TechGuildLoader size={150} className="tg-loader-wrap--fullscreen" /></div>
 			) : previewScreen ? (
 				<div className="ctm-content-container">
 					<div className="ctm-preview-toolbar" aria-label="Temporary design previews">
@@ -1226,7 +1225,15 @@ export function ActiveQuest_TM({
 				milestones={currentMilestones}
 				activeQuestCountOverride={activeQuestCount}
 				standalone={standalone}
-				onBackToMilestones={() => setShowApprovedMilestonesPage(false)}
+				onBackToMilestones={() => {
+					setShowApprovedMilestonesPage(false);
+					if (featuredQuest?.id) {
+						handleBannerReviewClick(featuredQuest);
+					}
+					refreshMetrics();
+					refreshQuestDashboard();
+					refreshQuestActivities();
+				}}
 			/>
 		);
 	}
@@ -1553,7 +1560,9 @@ export function ActiveQuest_TM({
 									</tr>
 								</thead>
 								<tbody>
-										{currentMilestones.map((milestone, index) => (
+										{currentMilestones
+											.filter((milestone) => approvedMilestoneIds.includes(milestone.id) || localApprovedIds.includes(milestone.id) || isMilestoneApprovedStatus(milestone.status) || Boolean(milestone.agreed_at))
+											.map((milestone, index) => (
 										<tr key={milestone.id}>
 												<td>{String(index + 1).padStart(2, "0")}</td>
 											<td className="ctm-milestone-name">{milestone.title}</td>
@@ -1647,12 +1656,7 @@ export function ActiveQuest_TM({
 										<span style={{ position: "relative", display: "inline-flex", alignItems: "center" }}><span style={{ visibility: isRefreshing ? "hidden" : "visible", display: "inline-flex", alignItems: "center", gap: "4px" }}><RefreshCw size={12} /> Refresh</span>{isRefreshing && <span style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", pointerEvents: "none" }}><Loader size={14} /></span>}</span>
 									</button>
 								</div>
-								{isReviewLoading && (
-									<div style={{ display: "flex", alignItems: "center", gap: "10px", padding: "12px 0" }} role="status">
-										<Loader size={36} />
-										<p className="ctm-milestone-state" style={{ margin: 0 }}>Loading milestones for {selectedQuest?.title || "this quest"}…</p>
-									</div>
-								)}
+								{isReviewLoading && <TechGuildLoader size={140} className="tg-loader-wrap--overlay" />}
 								{reviewError && <p className="ctm-milestone-state" role="alert">{reviewError}</p>}
 								{milestoneActionError && <p className="ctm-milestone-state" role="alert">{milestoneActionError}</p>}
 								{!isReviewLoading && !reviewError && currentMilestones.length === 0 && <p className="ctm-milestone-state">No milestones have been returned for this quest yet.</p>}
@@ -1781,10 +1785,7 @@ export function ActiveQuest_TM({
 						<section className="vtm-card" role="dialog" aria-modal="true" aria-label="All Quest Activities" style={{ padding: "24px", maxHeight: "70vh", overflowY: "auto" }}>
 							<h2 style={{ margin: "0 0 14px", fontSize: "18px", fontWeight: 700, color: "#111827" }}>All Quest Activity</h2>
 							{isLoadingAllActivities ? (
-								<div style={{ display: "flex", alignItems: "center", gap: "10px", padding: "16px 0" }} role="status">
-									<Loader size={36} />
-									<p style={{ margin: 0 }}>Loading activities…</p>
-								</div>
+								<TechGuildLoader size={140} className="tg-loader-wrap--overlay" />
 							) : allActivitiesError ? (
 								<p role="alert">{allActivitiesError}</p>
 							) : allActivities.length === 0 ? (
@@ -1960,10 +1961,7 @@ export function ViewTasksModal({ isOpen, onClose, milestone }) {
 							{isLoadingTasks ? (
 								<tr>
 									<td colSpan={5} className="vtm-td-name">
-										<div style={{ display: "flex", alignItems: "center", gap: "10px", padding: "8px 0" }}>
-											<Loader size={36} />
-											<span>Loading tasks…</span>
-										</div>
+										<TechGuildLoader size={140} className="tg-loader-wrap--overlay" />
 									</td>
 								</tr>
 							) : tasksError ? (
@@ -2061,7 +2059,7 @@ export function ViewSubmittedMilestonesModal({
 
 					{/* Milestones List */}
 					<div className="vs-list">
-						{isLoading ? <p role="status">Loading this quest’s milestones…</p>
+						{isLoading ? <TechGuildLoader size={140} className="tg-loader-wrap--overlay" />
 							: error ? <p role="alert">{error}</p>
 								: milestones.length === 0 ? <p>No submitted milestones found for this quest.</p>
 									: milestones.map((milestone, idx) => {

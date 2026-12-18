@@ -3,6 +3,17 @@
    "Feed - Client" (node 168:93, 1440x2252)
    ========================================================================== */
 
+.dashboard-layout.gh-dashboard-shell {
+  background-color: rgba(244, 247, 255, 0.95) !important;
+  background-image: none !important;
+}
+
+.dashboard-layout.gh-dashboard-shell .sidebar {
+  background: #ffffff !important;
+  border: 1.5px solid #E5E7EB !important;
+  box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.15) !important;
+}
+
 .gh-page {
   flex: 1;
   min-height: 0;
@@ -22,13 +33,15 @@
    -------------------------------------------------------------------------- */
 
 .gh-page,
-.gh-tabs {
+.gh-tabs,
+.gh-rail {
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
 
 .gh-page::-webkit-scrollbar,
-.gh-tabs::-webkit-scrollbar {
+.gh-tabs::-webkit-scrollbar,
+.gh-rail::-webkit-scrollbar {
   display: none;
   width: 0;
   height: 0;
@@ -395,12 +408,20 @@ body:has(.gh-page) .dashboard-layout::-webkit-scrollbar {
 }
 
 .gh-rail {
+  position: sticky;
+  top: 12px;
+  max-height: calc(100vh - 110px);
+  overflow-y: auto;
   flex: 0 0 341px;
   width: 341px;
   min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 12px;
+}
+
+.gh-rail > * {
+  flex-shrink: 0;
 }
 
 /* --------------------------------------------------------------------------
@@ -464,14 +485,72 @@ body:has(.gh-page) .dashboard-layout::-webkit-scrollbar {
   flex-shrink: 0;
 }
 
+.gh-dots-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
 .gh-dots {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
+  width: 28px;
+  height: 24px;
   padding: 0;
   border: none;
-  background: none;
+  border-radius: 8px;
+  background: transparent;
   cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.gh-dots:hover,
+.gh-dots.is-open {
+  background-color: #eaf1ff;
+}
+
+.gh-post-edit-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.gh-post-edit-input,
+.gh-post-edit-textarea {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1.5px solid #dde5f4;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 13px;
+  color: #10244a;
+  background: #ffffff;
+  outline: none;
+}
+
+.gh-post-edit-input:focus,
+.gh-post-edit-textarea:focus {
+  border-color: #103ca4;
+}
+
+.gh-post-edit-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.gh-dots-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 20;
+  padding: 6px;
+  border: 1.5px solid #E5E7EB;
+  border-radius: 10px;
+  background: #ffffff;
+  box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.15);
 }
 
 .gh-post-title {
@@ -735,7 +814,7 @@ body:has(.gh-page) .dashboard-layout::-webkit-scrollbar {
 
 .gh-poll-result.is-mine {
   background-color: #f0f5ff;
-  border-color: #2161ea;
+  border-color: #103ca4;
 }
 
 .gh-poll-result-top {
@@ -785,7 +864,7 @@ body:has(.gh-page) .dashboard-layout::-webkit-scrollbar {
   font-weight: 700;
   line-height: 23px;
   letter-spacing: -0.234px;
-  color: #2161ea;
+  color: #103ca4;
 }
 
 .gh-poll-bar {
@@ -799,7 +878,7 @@ body:has(.gh-page) .dashboard-layout::-webkit-scrollbar {
   display: block;
   height: 100%;
   border-radius: 3px;
-  background-color: #2161ea;
+  background-color: #103ca4;
 }
 
 .gh-poll-meta-block {
@@ -1020,6 +1099,225 @@ body:has(.gh-page) .dashboard-layout::-webkit-scrollbar {
 
 .gh-action.is-active {
   color: #103ca4;
+}
+
+@keyframes ghHeartPop {
+  0% { transform: scale(0.75); }
+  45% { transform: scale(1.32) rotate(-7deg); }
+  75% { transform: scale(0.94) rotate(4deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+@keyframes ghLikeShimmer {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+@keyframes ghLikeBurst {
+  0% {
+    opacity: 1;
+    box-shadow:
+      0 -2px 0 0 #103ca4,
+      2px -2px 0 0 #e84a5f,
+      2px 2px 0 0 #ffffff,
+      0 2px 0 0 #3b82f6,
+      -2px 2px 0 0 #e84a5f,
+      -2px -2px 0 0 #ffffff;
+  }
+  60% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    box-shadow:
+      0 -16px 0 -1px #103ca4,
+      14px -10px 0 -1px #e84a5f,
+      14px 10px 0 -1px #ffffff,
+      0 16px 0 -1px #3b82f6,
+      -14px 10px 0 -1px #e84a5f,
+      -14px -10px 0 -1px #ffffff;
+  }
+}
+
+.gh-action--like {
+  position: relative;
+  overflow: visible;
+  padding: 4px 10px;
+  margin: -4px -10px;
+  border-radius: 8px;
+  border: none;
+  transition: background-color 0.18s ease, color 0.18s ease, transform 0.12s ease;
+}
+
+.gh-action--like:active {
+  transform: scale(0.93);
+}
+
+.gh-action--like.is-active {
+  background-color: transparent;
+  color: #103ca4;
+  font-weight: 600;
+}
+
+.gh-action--like.is-active::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.85) 35%,
+    rgba(232, 74, 95, 0.22) 60%,
+    rgba(16, 60, 164, 0.2) 80%,
+    transparent 100%
+  );
+  pointer-events: none;
+  clip-path: inset(0 round 8px);
+  animation: ghLikeShimmer 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.gh-action--like.is-active::after {
+  content: "";
+  position: absolute;
+  left: 17px;
+  top: 50%;
+  width: 4px;
+  height: 4px;
+  margin-top: -2px;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: ghLikeBurst 0.52s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.gh-action--like.is-active svg {
+  animation: ghHeartPop 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.gh-heart-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+}
+
+.gh-heart-tear {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.gh-heart-half {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes ghTearLeft {
+  0% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+    opacity: 1;
+  }
+  25% {
+    transform: translate(-1.5px, -0.5px) rotate(-6deg) scale(1.02);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-5px, 6px) rotate(-24deg) scale(0.75);
+    opacity: 0;
+  }
+}
+
+@keyframes ghTearRight {
+  0% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+    opacity: 1;
+  }
+  25% {
+    transform: translate(1.5px, -0.5px) rotate(6deg) scale(1.02);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(5px, 6px) rotate(24deg) scale(0.75);
+    opacity: 0;
+  }
+}
+
+@keyframes ghShardDropOne {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-3px, 9px) rotate(-35deg) scale(0.4);
+    opacity: 0;
+  }
+}
+
+@keyframes ghShardDropTwo {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(3px, 10px) rotate(35deg) scale(0.4);
+    opacity: 0;
+  }
+}
+
+@keyframes ghUnlikedReveal {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  45% {
+    opacity: 0.35;
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.gh-heart-half--left {
+  animation: ghTearLeft 0.58s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.gh-heart-half--right {
+  animation: ghTearRight 0.58s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.gh-heart-shard--1 {
+  animation: ghShardDropOne 0.54s ease-out forwards;
+}
+
+.gh-heart-shard--2 {
+  animation: ghShardDropTwo 0.58s ease-out forwards;
+}
+
+.gh-action--like.is-unliking .gh-heart-base {
+  animation: ghUnlikedReveal 0.58s ease-out forwards;
+}
+
+.gh-action--like.is-active:hover {
+  background-color: transparent;
+  color: #103ca4;
+}
+
+.gh-action--like.is-active:hover svg {
+  stroke: #d93b52;
+  fill: #d93b52;
 }
 
 .gh-btn-join-conv {
@@ -1734,6 +2032,9 @@ body:has(.gh-page) .dashboard-layout::-webkit-scrollbar {
 
   .gh-feed,
   .gh-rail {
+    position: static;
+    max-height: none;
+    overflow-y: visible;
     flex: 1 1 auto;
     width: 100%;
   }
@@ -1750,6 +2051,11 @@ body:has(.gh-page) .dashboard-layout::-webkit-scrollbar {
 @media (max-width: 767px) {
   .gh-page {
     gap: 16px;
+  }
+
+  .gh-post--poll .gh-post-title {
+    height: auto;
+    min-height: 18px;
   }
 
   .gh-top {

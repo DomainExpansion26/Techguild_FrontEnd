@@ -1,0 +1,121 @@
+.tg-loader-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 28px 0;
+}
+
+.tg-loader-wrap--compact {
+  padding: 12px 0;
+}
+
+.tg-loader-wrap--fullscreen {
+  min-height: calc(100vh - 140px);
+  padding: 0;
+}
+
+.tg-loader-wrap--overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  padding: 0;
+  background: rgba(244, 247, 255, 0.55);
+  backdrop-filter: blur(2px);
+}
+
+.tg-loader-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tg-loader-glow {
+  position: absolute;
+  inset: 11%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(147, 197, 253, 0.22) 0%,
+    rgba(191, 219, 254, 0.06) 55%,
+    rgba(191, 219, 254, 0) 75%
+  );
+  animation: tgLoaderGlowPulse 3.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.tg-loader-mark {
+  position: relative;
+  width: 77%;
+  height: 77%;
+}
+
+.tg-loader-main-line {
+  fill: none;
+  stroke-width: 7.5;
+  stroke-linecap: round;
+  stroke-linejoin: miter;
+  stroke-dasharray: 22 100;
+  stroke-dashoffset: 0;
+  animation: tgLoaderCircleAndLogo 3.8s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+.tg-loader-crossbar-line {
+  fill: none;
+  stroke-width: 7.5;
+  stroke-linecap: round;
+  stroke-linejoin: miter;
+  stroke-dasharray: 100 100;
+  stroke-dashoffset: 100;
+  animation: tgLoaderCrossbar 3.8s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+@keyframes tgLoaderCircleAndLogo {
+  0% {
+    stroke-dasharray: 22 100;
+    stroke-dashoffset: 0;
+  }
+  44% {
+    stroke-dasharray: 32.94 100;
+    stroke-dashoffset: -67.06;
+  }
+  58% {
+    stroke-dasharray: 32.94 100;
+    stroke-dashoffset: -67.06;
+  }
+  100% {
+    stroke-dasharray: 22 100;
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes tgLoaderCrossbar {
+  0%,
+  33% {
+    stroke-dashoffset: 100;
+    opacity: 0;
+  }
+  44%,
+  58% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  69%,
+  100% {
+    stroke-dashoffset: 100;
+    opacity: 0;
+  }
+}
+
+@keyframes tgLoaderGlowPulse {
+  0%,
+  100% {
+    transform: scale(0.92);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 0.9;
+  }
+}
