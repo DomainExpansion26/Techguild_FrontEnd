@@ -1,18 +1,84 @@
 // [TechGuild Update: 13-10-2026] Join Party — Step 2 party detail (Figma "2", node 197:6224)
-import React from "react";
-import { Cards, PrimaryButton } from "@/Components";
+import React, { useEffect, useState } from "react";
+import { useDispatch } from "react-redux";
+import { Cards, PrimaryButton, Loader } from "@/Components";
 import Icon from "@/Components/icons/Icon";
 import { MemberAvatar, Stars } from "@/flows/shared/party/PartyUi";
 import { RANK_TONES, shortLocation } from "../partyData";
+import { partyApi, getPartyApiError, getMissingFieldsMessage } from "@/services/api/modules/partyApi";
+import { showSnackbar } from "@/store";
 import { APP_STRINGS } from "@/constants/string";
 import { ICON_SIZES } from "@/constants/sizes";
 import "./partydetail.css";
 
 const { DETAIL } = APP_STRINGS.JOIN_PARTY;
 
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
 export default function PartyDetail({ party, onRequest }) {
-  const tone = RANK_TONES[party.rank] || RANK_TONES.F;
+  const dispatch = useDispatch();
+  const [loading, setLoading] = useState(false);
+  const [apiMembers, setApiMembers] = useState(null);
+  const [apiSkills, setApiSkills] = useState(null);
+
+  useEffect(() => {
+    if (!party?.id || !UUID_RE.test(party.id)) return;
+    let active = true;
+    setLoading(true);
+    Promise.all([
+      partyApi.getPartyMembers(party.id),
+      partyApi.getPartyPortfolio(party.id),
+      partyApi.getPartySkills(party.id),
+    ])
+      .then(([membersRes, _portfolioRes, skillsRes]) => {
+        if (!active) return;
+        const mList = membersRes?.data?.members ?? membersRes?.members;
+        if (Array.isArray(mList) && mList.length > 0) {
+          const missingMsg = getMissingFieldsMessage(
+            mList,
+            ["name", "handle"],
+            "GET /v1/parties/{party_id}/members",
+          );
+          if (missingMsg) {
+            dispatch(showSnackbar({ message: missingMsg, type: "warning" }));
+          }
+          setApiMembers(
+            mList.map((m) => ({
+              id: m.id,
+              name: m.name ?? "",
+              handle: m.handle ?? "",
+              role: m.role ?? "",
+              lead: m.role === "lead" || m.role === "team_lead",
+              color: "#103ca4",
+            })),
+          );
+        }
+        const sList = skillsRes?.data?.skills ?? skillsRes?.skills;
+        if (Array.isArray(sList) && sList.length > 0) {
+          setApiSkills(sList.map((s) => s.skill_name).filter(Boolean));
+        }
+      })
+      .catch((err) => {
+        if (!active) return;
+        dispatch(showSnackbar({ message: getPartyApiError(err), type: "error" }));
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [party?.id, dispatch]);
+
+  const effectiveParty = {
+    ...party,
+    roster: apiMembers || party.roster,
+    skills: apiSkills || party.skills,
+  };
+  const tone = RANK_TONES[effectiveParty.rank] || RANK_TONES.F;
   const openCount = DETAIL.POSITIONS.filter((p) => p.open).length;
+
+  if (loading) return <Loader />;
 
   return (
     <>
@@ -137,7 +203,7 @@ export default function PartyDetail({ party, onRequest }) {
           </span>
         </div>
         <div className="jd__members">
-          {party.roster.map((m) => (
+          {effectiveParty.roster.map((m) => (
             <div key={m.id} className="jd__member">
               <MemberAvatar name={m.name} size={40} color={m.color} />
               <div className="jd__member-who">
@@ -161,7 +227,7 @@ export default function PartyDetail({ party, onRequest }) {
       <Cards variant="base" className="jd" radius="md" bg="rgba(255,255,255,0.6)" border="1px solid #e7edf8" padding="26px">
         <h2 className="jd__title">{DETAIL.SKILLS_TITLE}</h2>
         <div className="jd__skills">
-          {party.skills.map((s) => (
+          {effectiveParty.skills.map((s) => (
             <span key={s} className="jd__skill">
               {s}
             </span>

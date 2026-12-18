@@ -1,9 +1,11 @@
 // [TechGuild Update: 13-10-2026] Join Party — Step 1 browse/discover (Figma "1", node 197:5639)
-import React, { useMemo, useState } from "react";
-import { Cards, TextInput, SecondaryButton } from "@/Components";
+import React, { useEffect, useMemo, useState } from "react";
+import { useDispatch } from "react-redux";
+import { Cards, TextInput, SecondaryButton, Loader } from "@/Components";
 import Icon from "@/Components/icons/Icon";
 import PartyCard from "../PartyCard";
-import { PARTIES } from "../partyData";
+import { partyApi, getPartyApiError, getMissingFieldsMessage } from "@/services/api/modules/partyApi";
+import { showSnackbar } from "@/store";
 import { APP_STRINGS } from "@/constants/string";
 import { ICON_SIZES } from "@/constants/sizes";
 import "./browse.css";
@@ -11,15 +13,82 @@ import "./browse.css";
 const { BROWSE, MOCK } = APP_STRINGS.JOIN_PARTY;
 
 export default function BrowseParties({ onView, onRequest }) {
+  const dispatch = useDispatch();
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState(BROWSE.CATEGORIES[0]);
   const [sort, setSort] = useState(BROWSE.SORTS[0]);
   const [page, setPage] = useState(1);
   const [listView, setListView] = useState(false);
+  const [apiParties, setApiParties] = useState([]);
+  const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    const timer = setTimeout(() => {
+      setLoading(true);
+      partyApi
+        .getAvailableParties({ search: query.trim(), page, limit: MOCK.PAGE_SIZE })
+        .then((res) => {
+          if (!active) return;
+          const list = res?.data?.parties ?? res?.parties;
+          if (Array.isArray(list) && list.length > 0) {
+            const missingMsg = getMissingFieldsMessage(
+              list,
+              ["name", "tag", "category", "rating", "skills"],
+              "GET /v1/parties/available",
+            );
+            if (missingMsg) {
+              dispatch(showSnackbar({ message: missingMsg, type: "warning" }));
+            }
+            setApiParties(
+              list.map((p) => ({
+                id: p.id,
+                name: p.name ?? "",
+                tag: p.tag ?? "",
+                category: p.category ?? "",
+                location: p.location ?? "",
+                rank: p.rank ?? "",
+                verified: Boolean(p.verified),
+                active: Boolean(p.active),
+                rating: p.rating ?? null,
+                reviewCount: p.review_count ?? 0,
+                members: p.members_count ?? 0,
+                memberLimit: p.member_limit ?? 0,
+                projects: p.projects_count ?? 0,
+                success: p.success_rate ?? 0,
+                activeQuests: p.active_quests ?? 0,
+                lookingFor: p.looking_for || [],
+                skills: p.skills || [],
+                about: p.description ?? "",
+                avatarColor: "#103ca4",
+                bannerUrl: p.banner_url ?? "",
+              })),
+            );
+          } else {
+            setApiParties([]);
+          }
+        })
+        .catch((err) => {
+          if (!active) return;
+          setApiParties([]);
+          dispatch(showSnackbar({ message: getPartyApiError(err), type: "error" }));
+        })
+        .finally(() => {
+          if (active) setLoading(false);
+        });
+    }, 300);
+
+    return () => {
+      active = false;
+      clearTimeout(timer);
+    };
+  }, [query, page, dispatch]);
+
+  const sourceParties = apiParties;
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
-    let list = PARTIES.filter((p) => {
+    let list = sourceParties.filter((p) => {
       if (category !== BROWSE.CATEGORIES[0] && p.category !== category) return false;
       if (!q) return true;
       return (
@@ -39,7 +108,7 @@ export default function BrowseParties({ onView, onRequest }) {
     });
 
     return list;
-  }, [query, category, sort]);
+  }, [query, category, sort, sourceParties]);
 
   const pages = Math.max(1, Math.ceil(results.length / MOCK.PAGE_SIZE));
   const visible = results.slice((page - 1) * MOCK.PAGE_SIZE, page * MOCK.PAGE_SIZE);
@@ -140,9 +209,38 @@ export default function BrowseParties({ onView, onRequest }) {
         <p className="jb-empty">{BROWSE.NO_RESULTS}</p>
       ) : (
         <div className={`jb-grid ${listView ? "is-list" : ""}`}>
-          {visible.map((p) => (
+          {loading ? (
+            <div
+              style={{
+                gridColumn: "1 / -1",
+                width: "100%",
+                minHeight: "320px",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                backgroundColor: "#FFFFFF",
+                borderRadius: "16px",
+                border: "1px solid #E5E7EB",
+              }}
+            >
+              <Loader size={68} />
+            </div>
+          ) : visible.length === 0 ? (
+            <div
+              style={{
+                gridColumn: "1 / -1",
+                padding: "48px 24px",
+                textAlign: "center",
+                color: "#667085",
+              }}
+            >
+              No open parties available right now.
+            </div>
+          ) : (
+            visible.map((p) => (
             <PartyCard key={p.id} party={p} onView={onView} onRequest={onRequest} />
-          ))}
+            ))
+          )}
         </div>
       )}
 

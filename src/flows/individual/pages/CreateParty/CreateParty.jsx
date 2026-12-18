@@ -53,6 +53,8 @@ function makeSubmissionId(tag) {
   return `${slug}-${y}-${m}-${d}-${rand}`;
 }
 
+const DRAFT_STORAGE_KEY = "techguild_party_draft";
+
 const EMPTY_DRAFT = {
   name: "",
   tag: "",
@@ -63,12 +65,23 @@ const EMPTY_DRAFT = {
   positions: [],
 };
 
+function loadSavedDraft() {
+  try {
+    const raw = window.localStorage.getItem(DRAFT_STORAGE_KEY);
+    if (!raw) return EMPTY_DRAFT;
+    const parsed = JSON.parse(raw);
+    return { ...EMPTY_DRAFT, ...parsed, logo: null };
+  } catch {
+    return EMPTY_DRAFT;
+  }
+}
+
 export default function CreateParty() {
   const navigate = useNavigate();
   const { step: stepParam } = useParams();
   const dispatch = useDispatch();
 
-  const [draft, setDraft] = useState(EMPTY_DRAFT);
+  const [draft, setDraft] = useState(loadSavedDraft);
   const [errors, setErrors] = useState({});
   const [submissionId, setSubmissionId] = useState(null);
 
@@ -110,51 +123,80 @@ export default function CreateParty() {
     setErrors((e) => (e[key] ? { ...e, [key]: undefined } : e));
   };
 
-  const validate = (id) => {
+  const validateStep = (id) => {
     const next = {};
+    let firstError = null;
     if (id === "details") {
-      if (!draft.name.trim()) next.name = VALIDATION.NAME_REQUIRED;
-      if (!draft.tag.trim()) next.tag = VALIDATION.TAG_REQUIRED;
-      if (!draft.description.trim()) next.description = VALIDATION.DESCRIPTION_REQUIRED;
-      if (!draft.categories.length) next.category = VALIDATION.CATEGORY_REQUIRED;
+      if (!draft.name.trim()) {
+        next.name = VALIDATION.NAME_REQUIRED;
+        firstError = firstError || "Enter a valid Party Name.";
+      }
+      if (!draft.tag.trim()) {
+        next.tag = VALIDATION.TAG_REQUIRED;
+        firstError = firstError || "Enter a valid Party Tag.";
+      }
+      if (!draft.description.trim()) {
+        next.description = VALIDATION.DESCRIPTION_REQUIRED;
+        firstError = firstError || "Enter a valid Short Description.";
+      }
+      if (!draft.categories.length) {
+        next.category = VALIDATION.CATEGORY_REQUIRED;
+        firstError = firstError || "Select at least one category.";
+      }
     }
-    if (id === "members" && 1 + draft.invited.length < LIMITS.MEMBERS_MIN) {
-      next.members = VALIDATION.MEMBERS_REQUIRED.replace("{n}", LIMITS.MEMBERS_MIN);
+    if (id === "members") {
+      const remaining = Math.max(0, LIMITS.MEMBERS_MIN - (1 + draft.invited.length));
+      if (remaining > 0) {
+        const msg = `Invite at least ${remaining} more member${remaining === 1 ? "" : "s"} to continue.`;
+        next.members = msg;
+        firstError = msg;
+      }
     }
     if (id === "skills" && draft.positions.length === 0) {
       next.skills = VALIDATION.POSITIONS_REQUIRED;
+      firstError = VALIDATION.POSITIONS_REQUIRED || "Add at least one position to continue.";
     }
     setErrors(next);
-    return Object.keys(next).length === 0;
+    return firstError;
   };
 
   const handleNext = () => {
-    if (!validate(current.id)) {
-      dispatch(
-        showSnackbar({ message: "Please fix the highlighted fields.", type: "error" }),
-      );
+    const errorMsg = validateStep(current.id);
+    if (errorMsg) {
+      dispatch(showSnackbar({ message: errorMsg, type: "error" }));
       return;
     }
     if (currentIndex < STEPS.length - 2) goToStep(STEPS[currentIndex + 1].id);
   };
 
   const handleSubmit = () => {
-    if (!validate("skills")) return;
-    if (1 + draft.invited.length < LIMITS.MEMBERS_MIN) {
-      dispatch(
-        showSnackbar({
-          message: VALIDATION.MEMBERS_REQUIRED.replace("{n}", LIMITS.MEMBERS_MIN),
-          type: "error",
-        }),
-      );
+    const skillsError = validateStep("skills");
+    if (skillsError) {
+      dispatch(showSnackbar({ message: skillsError, type: "error" }));
+      return;
+    }
+    const membersError = validateStep("members");
+    if (membersError) {
+      dispatch(showSnackbar({ message: membersError, type: "error" }));
       return;
     }
     setSubmissionId(makeSubmissionId(draft.tag));
+    try {
+      window.localStorage.removeItem(DRAFT_STORAGE_KEY);
+    } catch {
+      /* storage unavailable */
+    }
     goToStep("success");
   };
 
   const handleSaveDraft = () => {
-    // No persistence endpoint yet — this is where a draft PATCH would go.
+    // TODO: wire when backend API is ready (draft PATCH endpoint)
+    try {
+      const { logo: _logo, ...serializable } = draft;
+      window.localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(serializable));
+    } catch {
+      /* storage unavailable */
+    }
     dispatch(showSnackbar({ message: "Draft saved.", type: "success" }));
   };
 

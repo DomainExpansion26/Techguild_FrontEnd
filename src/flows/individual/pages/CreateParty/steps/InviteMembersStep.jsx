@@ -60,7 +60,8 @@ export default function InviteMembersStep({ draft, update }) {
   };
 
   const copyInviteLink = async () => {
-    const link = `${window.location.origin}/join/${draft.tag || "party"}`;
+    const slug = String(draft.tag || "party").replace(/^@/, "") || "party";
+    const link = `${window.location.origin}/party-formation/join/${slug}`;
     try {
       await navigator.clipboard.writeText(link);
       dispatch(showSnackbar({ message: MEMBERS.LINK_COPIED, type: "success" }));
@@ -168,7 +169,7 @@ export default function InviteMembersStep({ draft, update }) {
               <h4 className="cp-invited__title">
                 {MEMBERS.INVITED_TITLE}{" "}
                 <span className="cp-invited__count">
-                  (2 / {LIMITS.MEMBERS_MIN} minimum required)
+                  ({1 + draft.invited.length} / {LIMITS.MEMBERS_MIN} minimum required)
                 </span>
               </h4>
               {draft.invited.length > 0 && (

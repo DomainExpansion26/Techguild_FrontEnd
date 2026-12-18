@@ -286,6 +286,27 @@ export const ENDPOINTS = {
       `/v1/communication/channels/${encodeURIComponent(channelId)}/files`,
     CENTRIFUGO_SUBSCRIBE_PROXY: "/v1/communication/centrifugo/subscribe-proxy",
   },
+
+  // 18. Party Formation & Task Management
+  PARTIES: {
+    AVAILABLE: "/v1/parties/available",
+    INVITATIONS: (partyId) => `/v1/parties/${partyId}/invitations`,
+    ACCEPT_INVITATION: (invitationId) => `/v1/parties/invitation/${invitationId}/accept`,
+    REJECT_INVITATION: (invitationId) => `/v1/parties/invitation/${invitationId}/reject`,
+    MEMBERS: (partyId) => `/v1/parties/${partyId}/members`,
+    PORTFOLIO: (partyId) => `/v1/parties/${partyId}/portfolio`,
+    SKILLS: (partyId) => `/v1/parties/${partyId}/skills`,
+    LEAVE: (partyId) => `/v1/parties/${partyId}/leave`,
+    TASK_MANAGEMENT: {
+      ACTIVE_QUESTS: "/v1/party/task-management/quests/active",
+      DASHBOARD: "/v1/party/task-management/dashboard",
+      MEMBERS: "/v1/party/task-management/members",
+      ASSIGN_MILESTONE: (milestoneId) =>
+        `/v1/party/task-management/milestones/${milestoneId}/assign`,
+      MILESTONE_ASSIGNMENTS: (milestoneId) =>
+        `/v1/party/task-management/milestones/${milestoneId}/assignments`,
+    },
+  },
 };
 
 export default ENDPOINTS;

@@ -1,29 +1,73 @@
 // [TechGuild Update: 13-10-2026] Create Party wizard — Step 1 "Party Details" (Figma "Party 1", node 193:5035)
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
+import { useDispatch } from "react-redux";
 import { Cards, TextInput } from "@/Components";
 import Icon from "@/Components/icons/Icon";
 import { PartyTextarea, charCounter, FieldHint } from "@/flows/shared/party/PartyUi";
 import { APP_STRINGS } from "@/constants/string";
 import { ICON_SIZES } from "@/constants/sizes";
+import { showSnackbar } from "@/store";
 import "./partydetails.css";
 
 const { DETAILS, CATEGORIES, LIMITS } = APP_STRINGS.CREATE_PARTY;
-const TAG_TAKEN = ["admin", "techguild", "support", "root", "verified"];
 
-/** Local mock of the availability check — no backend call yet. */
-function tagAvailability(tag) {
-  const clean = String(tag || "").replace(/^@/, "").trim().toLowerCase();
-  if (!clean) return "idle";
-  return TAG_TAKEN.includes(clean) ? "error" : "success";
+const PARTY_TAG_RE = /^[a-zA-Z0-9_]+$/;
+const PARTY_NAME_RE = /^[a-zA-Z0-9\s&'\-.]+$/;
+const PARTY_DESC_ALLOWED_RE = /^[a-zA-Z0-9\s.,!?'"\-&():;/+#]+$/;
+
+function validateName(val) {
+  const trimmed = String(val || "").trim();
+  if (!trimmed) return "";
+  return PARTY_NAME_RE.test(trimmed)
+    ? ""
+    : "Only letters, numbers, spaces, and & ' - . allowed.";
+}
+
+function validateTag(val) {
+  const raw = String(val || "");
+  if (!raw) return "";
+  return PARTY_TAG_RE.test(raw)
+    ? ""
+    : "Use only letters, numbers, and underscores.";
+}
+
+function validateDescription(val) {
+  const trimmed = String(val || "").trim();
+  if (!trimmed) return "";
+  if (!/[a-zA-Z0-9]/.test(trimmed)) {
+    return "Description must include letters or numbers, not only symbols.";
+  }
+  return PARTY_DESC_ALLOWED_RE.test(trimmed)
+    ? ""
+    : "Unsupported symbols used.";
 }
 
 export default function PartyDetailsStep({ draft, update, errors }) {
+  const dispatch = useDispatch();
   const logoInputRef = useRef(null);
+  const tagNoticeShownRef = useRef(false);
   const [logoPreview, setLogoPreview] = useState(null);
   const [logoName, setLogoName] = useState(null);
   const [logoError, setLogoError] = useState("");
 
-  const tagState = tagAvailability(draft.tag);
+  const nameError = errors.name || validateName(draft.name);
+  const tagError = errors.tag || validateTag(draft.tag);
+  const descError = errors.description || validateDescription(draft.description);
+
+  useEffect(() => {
+    const raw = String(draft.tag || "");
+    if (!raw || !PARTY_TAG_RE.test(raw) || tagNoticeShownRef.current) return;
+    const timer = setTimeout(() => {
+      tagNoticeShownRef.current = true;
+      dispatch(
+        showSnackbar({
+          message: "Username availability check API is not integrated yet.",
+          type: "warning",
+        }),
+      );
+    }, 400);
+    return () => clearTimeout(timer);
+  }, [draft.tag, dispatch]);
 
   const handleLogo = (e) => {
     const file = e.target.files?.[0];
@@ -51,10 +95,11 @@ export default function PartyDetailsStep({ draft, update, errors }) {
             value={draft.name}
             onChange={(e) => update("name", e.target.value)}
             maxLength={LIMITS.NAME_MAX}
-            error={errors.name}
+            error={nameError}
+            style={{ paddingRight: "48px" }}
             rightIcon={charCounter(draft.name, LIMITS.NAME_MAX)}
           />
-          <FieldHint>{errors.name || DETAILS.NAME_HINT}</FieldHint>
+          <FieldHint>{DETAILS.NAME_HINT}</FieldHint>
         </div>
 
         <div className="cp-has-counter">
@@ -66,18 +111,10 @@ export default function PartyDetailsStep({ draft, update, errors }) {
             value={draft.tag}
             onChange={(e) => update("tag", e.target.value)}
             maxLength={LIMITS.TAG_MAX}
-            error={errors.tag || (tagState === "error" ? DETAILS.TAG_TAKEN : "")}
+            error={tagError}
             rightIcon={charCounter(draft.tag, LIMITS.TAG_MAX)}
           />
-          <FieldHint
-            status={tagState === "error" ? "error" : tagState === "success" ? "success" : undefined}
-          >
-            {tagState === "error"
-              ? DETAILS.TAG_TAKEN
-              : tagState === "success"
-                ? DETAILS.TAG_AVAILABLE
-                : DETAILS.TAG_HINT}
-          </FieldHint>
+          <FieldHint>{DETAILS.TAG_HINT}</FieldHint>
         </div>
       </div>
 
@@ -91,7 +128,7 @@ export default function PartyDetailsStep({ draft, update, errors }) {
         value={draft.description}
         onChange={(e) => update("description", e.target.value)}
         hint={DETAILS.DESCRIPTION_HINT}
-        error={errors.description}
+        error={descError}
       />
 
       <div className="cp-fieldset">
