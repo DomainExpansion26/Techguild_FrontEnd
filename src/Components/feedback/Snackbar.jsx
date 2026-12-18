@@ -12,7 +12,7 @@ const ICONS = {
 
 export default function Snackbar() {
   const dispatch = useDispatch();
-  const { open, message, type = "info", duration = 4000 } = useSelector((state) => state.snackbar || {});
+  const { open, message, title, type = "info", duration = 4000 } = useSelector((state) => state.snackbar || {});
   const [isClosing, setIsClosing] = useState(false);
 
   const handleClose = useCallback(() => {
@@ -42,7 +42,7 @@ export default function Snackbar() {
           {ICONS[type] || "ℹ"}
         </div>
         <div className="tg-snackbar-content">
-          <div className="tg-snackbar-title">{type === "error" ? "Action Failed" : (type === "success" ? "Success" : type)}</div>
+          <div className="tg-snackbar-title">{title || (type === "error" ? "Action Failed" : (type === "success" ? "Success" : type))}</div>
           <div className="tg-snackbar-message">{message}</div>
         </div>
         <button
