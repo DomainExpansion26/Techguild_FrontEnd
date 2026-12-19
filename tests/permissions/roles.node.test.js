@@ -1,8 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { ROLES, isKnownRole, normalizeRole } from "./roles.js";
-import { hasAllPermissions, hasAnyPermission, hasPermission } from "./accessControl.js";
-import { PERMISSIONS } from "./permissions.js";
+import { ROLES, isKnownRole, normalizeRole } from "../../src/permissions/roles.js";
+import { hasAllPermissions, hasAnyPermission, hasPermission } from "../../src/permissions/accessControl.js";
+import { PERMISSIONS } from "../../src/permissions/permissions.js";
 
 test("normalizeRole maps freelancer and case variants to canonical individual role", () => {
   assert.equal(normalizeRole("individual"), ROLES.INDIVIDUAL);

@@ -1,8 +1,8 @@
 import React, { useState, useEffect, useRef } from "react";
 import {
-  ArrowRight, Award, BarChart3, Building2, Check, CheckCircle2, ChevronRight,
+  ArrowRight, Check, CheckCircle2,
   Clock3, Contact, CreditCard, ExternalLink, FileText, FileUp, IdCard, Info,
-  Lock, MessageSquareText, ShieldCheck, Upload, UserRound, Users, X
+  Lock, MessageSquareText, ShieldCheck, UserRound, X
 } from "lucide-react";
 import { Cards } from "@/Components";
 import Stepper from "@/Components/Stepper/Stepper";
@@ -152,16 +152,6 @@ export default function IndividualVerificationFlow({ status = null }) {
   // go to verification status after submitting
   const handleGoToVerificationStatus = () => {
     setCurrentStep(6);
-  };
-
-  // verified status
-  const handleVerificationResult = (response) => {
-    console.log("[Verification] Handling result:", response);
-
-    // TODO: Read the actual status from the API response.
-    // TODO: If verified, show the verified page.
-    // TODO: If pending, show the pending page.
-    // TODO: If rejected, show the rejection/resubmission page.
   };
 
   const renderContent = () => {

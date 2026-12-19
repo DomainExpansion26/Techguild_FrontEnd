@@ -8,7 +8,6 @@ import { prefetchPostLogin } from "@/app/prefetch";
 import { APP_STRINGS, APP_CONFIG } from "@/constants/string";
 import { ROLES, normalizeRole } from "@/permissions/roles";
 import { resolvePostLoginPath, readPendingRedirect, clearPendingRedirect } from "@/utils/postLoginRoute";
-import { COLORS } from "@/constants";
 
 function decodeJwtPayload(token) {
   try {
@@ -157,7 +156,7 @@ export default function OAuthCallback() {
               userData?.email ||
               result?.email ||
               result?.data?.email ||
-              "oauth.user@example.com",
+              "",
             role: selectedAccountType || null,
             avatar: (userData?.name || userData?.first_name || "U").charAt(0).toUpperCase(),
             two_factor_enabled: Boolean(userData?.two_factor_enabled ?? result?.two_factor_enabled),
@@ -256,37 +255,42 @@ export default function OAuthCallback() {
     if (code) {
       processOAuth();
     } else if (directToken) {
-      // Direct token redirect fallback: always take the generated token
+      // Direct token redirect fallback: always wrap async auth work safely
       async function handleDirectToken() {
-        const refreshToken = searchParams.get("refresh_token") || searchParams.get("refreshToken");
-        const directRole = searchParams.get("role") || searchParams.get("account_type");
-        const selectedAccountType = await resolveUserAccountType(directToken, directRole);
-        const jwtPayload = decodeJwtPayload(directToken);
-        const resolvedEmail =
-          searchParams.get("email") ||
-          jwtPayload?.email ||
-          "oauth.user@example.com";
-        const resolvedName =
-          searchParams.get("name") ||
-          jwtPayload?.name ||
-          "User";
+        try {
+          const refreshToken = searchParams.get("refresh_token") || searchParams.get("refreshToken");
+          const directRole = searchParams.get("role") || searchParams.get("account_type");
+          const selectedAccountType = await resolveUserAccountType(directToken, directRole);
+          const jwtPayload = decodeJwtPayload(directToken);
+          const resolvedEmail =
+            searchParams.get("email") ||
+            jwtPayload?.email ||
+            "";
+          const resolvedName =
+            searchParams.get("name") ||
+            jwtPayload?.name ||
+            "User";
 
-        const resolvedUser = {
-          name: resolvedName,
-          email: resolvedEmail,
-          role: selectedAccountType || null,
-          avatar: resolvedName.charAt(0).toUpperCase(),
-        };
+          const resolvedUser = {
+            name: resolvedName,
+            email: resolvedEmail,
+            role: selectedAccountType || null,
+            avatar: resolvedName.charAt(0).toUpperCase(),
+          };
 
-        if (selectedAccountType) {
-          await login(resolvedUser, directToken, selectedAccountType, refreshToken);
-          prefetchPostLogin(selectedAccountType);
-          navigate(resolvePostLoginPath(selectedAccountType, readPendingRedirect()), { replace: true });
-          clearPendingRedirect();
-        } else {
-          await login(resolvedUser, directToken, null, refreshToken);
-          clearPendingRedirect();
-          navigate("/account-type", { replace: true, state: { email: resolvedEmail } });
+          if (selectedAccountType) {
+            await login(resolvedUser, directToken, selectedAccountType, refreshToken);
+            prefetchPostLogin(selectedAccountType);
+            navigate(resolvePostLoginPath(selectedAccountType, readPendingRedirect()), { replace: true });
+            clearPendingRedirect();
+          } else {
+            await login(resolvedUser, directToken, null, refreshToken);
+            clearPendingRedirect();
+            navigate("/account-type", { replace: true, state: { email: resolvedEmail } });
+          }
+        } catch (err) {
+          console.error("OAuth direct token error:", err?.message || "Authentication failed");
+          setError(err?.message || STRINGS.DEFAULT_ERROR);
         }
       }
       handleDirectToken();

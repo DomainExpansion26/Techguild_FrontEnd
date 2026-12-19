@@ -4,7 +4,6 @@ import { useNavigate } from "react-router-dom";
 import { DashboardLayout, Cards } from "@/Components";
 import Icon from "@/Components/icons/Icon";
 import "./reviews.css";
-import { COLORS } from "@/constants";
 
 export default function Reviews() {
   const navigate = useNavigate();

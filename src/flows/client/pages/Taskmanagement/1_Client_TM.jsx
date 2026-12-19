@@ -847,6 +847,7 @@ export function ActiveQuest_TM({
 	const [revisionError, setRevisionError] = useState("");
 	const [isRefreshing, setIsRefreshing] = useState(false);
 	const [dashboardRefreshTrigger, setDashboardRefreshTrigger] = useState(0);
+	const [nowTimestamp] = useState(() => Date.now());
 	const milestoneRequestId = useRef(0);
 	const featuredQuest = selectedQuest || (activeQuests.length === 1 ? activeQuests[0] : null);
 	const currentMilestones = selectedQuest ? loadedMilestones : (milestonesList || loadedMilestones);
@@ -897,13 +898,6 @@ export function ActiveQuest_TM({
 		if (!metrics) refreshMetrics();
 	}, [metrics]);
 
-	useEffect(() => {
-		if (!refreshTrigger) return;
-		refreshMetrics();
-		refreshQuestDashboard();
-		refreshQuestActivities();
-	}, [refreshTrigger]);
-
 	const refreshQuestDashboard = (questId = featuredQuest?.id) => {
 		if (!questId) return Promise.resolve();
 		return fetchQuestDashboard(questId)
@@ -919,6 +913,13 @@ export function ActiveQuest_TM({
 			.then((items) => setQuestActivities(items))
 			.catch(() => {});
 	};
+
+	useEffect(() => {
+		if (!refreshTrigger) return;
+		refreshMetrics();
+		refreshQuestDashboard();
+		refreshQuestActivities();
+	}, [refreshTrigger]);
 
 	useEffect(() => {
 		if (!featuredQuest?.id) {
@@ -1067,12 +1068,16 @@ export function ActiveQuest_TM({
 		const statusOf = (quest) => String(quest.status || "").toLowerCase().replace(/[ -]+/g, "_");
 		if (questStatusFilter === "priority") {
 			const priorityOrder = { high: 0, medium: 1, low: 2 };
-			return [...activeQuests].sort((a, b) => (priorityOrder[a.priority.toLowerCase()] ?? 3) - (priorityOrder[b.priority.toLowerCase()] ?? 3));
+			return [...activeQuests].sort(
+				(a, b) =>
+					(priorityOrder[(a.priority || "").toLowerCase()] ?? 3) -
+					(priorityOrder[(b.priority || "").toLowerCase()] ?? 3)
+			);
 		}
 		if (questStatusFilter === "due_soon") {
 			return activeQuests.filter((quest) => {
 				const date = new Date(quest.end_date || quest.estimated_end_date || quest.deadline);
-				const days = (date.getTime() - Date.now()) / 86400000;
+				const days = (date.getTime() - nowTimestamp) / 86400000;
 				return Number.isFinite(days) && days >= 0 && days <= 7;
 			});
 		}
@@ -1108,7 +1113,7 @@ export function ActiveQuest_TM({
 	const featuredAssigneeVerified = Boolean(questDashboard?.assignee_verified ?? featuredQuest?.assignee_verified);
 	const daysUntilEnd = questDashboard?.days_left !== undefined && questDashboard?.days_left !== null
 		? Number(questDashboard.days_left)
-		: (endDateValue ? Math.ceil((new Date(endDateValue).getTime() - Date.now()) / 86400000) : null);
+		: (endDateValue ? Math.ceil((new Date(endDateValue).getTime() - nowTimestamp) / 86400000) : null);
 	const recentActivities = questActivities.length
 		? questActivities
 		: Array.isArray(questDashboard?.recent_activity)

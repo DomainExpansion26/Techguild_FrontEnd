@@ -9,7 +9,6 @@ import {
   PrimaryButton,
   SecondaryButton,
   TextInput,
-  Loader,
 } from "@/Components";
 import Icon from "@/Components/icons/Icon";
 import { useAuth } from "@/context/AuthContext";

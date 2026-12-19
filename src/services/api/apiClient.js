@@ -1,5 +1,6 @@
 import axios from "axios";
 import { ENDPOINTS } from "./endpoints";
+import { extractTextFromHtml, isHtmlResponse } from "@/utils/formatApiError";
 
 /**
  * Centralized API Client with token injection, standard headers, credentials,
@@ -193,7 +194,13 @@ export function extractErrorMessage(data, status) {
       return data.detail;
     }
   } else if (typeof data === "string" && data.trim()) {
-    return data;
+    const trimmed = data.trim();
+    if (isHtmlResponse(trimmed)) {
+      const extracted = extractTextFromHtml(trimmed);
+      if (extracted) return extracted;
+    } else {
+      return trimmed;
+    }
   }
 
   // Fallbacks for standard HTTP status codes
@@ -240,9 +247,10 @@ async function request(endpoint, options = {}) {
     delete config.body;
   }
 
-  // Handle FormData: remove Content-Type so browser sets correct boundary
+  // Handle FormData: set Content-Type to false/undefined so Axios does not
+  // re-apply defaults.headers.post["Content-Type"] = application/x-www-form-urlencoded.
   if (config.data instanceof FormData) {
-    delete config.headers["Content-Type"];
+    config.headers["Content-Type"] = false;
   }
 
   // Handle query parameters if provided

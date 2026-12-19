@@ -24,14 +24,6 @@ function resolveOnboardingPath(accountType) {
   return "/profile";
 }
 
-function readSessionPassword() {
-  try {
-    return sessionStorage.getItem("techguild_pending_password") || "";
-  } catch {
-    return "";
-  }
-}
-
 function loadPendingCredentials(routeState) {
   let pending;
   try {
@@ -39,16 +31,14 @@ function loadPendingCredentials(routeState) {
   } catch {
     pending = {};
   }
-  const sessionPw = readSessionPassword();
   const email = routeState?.email || pending?.email || "";
-  const password = routeState?.password || sessionPw || pending?.password || "";
   const firstName = routeState?.firstName || pending?.firstName || "";
   const lastName = routeState?.lastName || pending?.lastName || "";
   const fullName =
     firstName && lastName
       ? `${firstName} ${lastName}`.trim()
       : pending?.name || (email ? email.split("@")[0] : "User");
-  return { email, password, firstName, lastName, fullName };
+  return { email, firstName, lastName, fullName };
 }
 
 // Scrub the plaintext password Signup cached, keeping identity for display.
@@ -86,7 +76,7 @@ export default function AccountType() {
   const navigate = useNavigate();
   const location = useLocation();
   const dispatch = useDispatch();
-  const { login, updateUser, switchRole, isAuthenticated, token } = useAuth();
+  const { updateUser, switchRole, isAuthenticated, token } = useAuth();
   const [state, selectionDispatch] = useReducer(selectionReducer, initialSelectionState);
   const { selected, loading, error } = state;
   const redirectTimer = useRef(null);
@@ -100,7 +90,7 @@ export default function AccountType() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
     []
   );
-  const { email, password, firstName, lastName, fullName } = credentials;
+  const { email } = credentials;
 
   useEffect(
     () => () => {
@@ -172,76 +162,16 @@ export default function AccountType() {
       }
     }
 
-    // Account-type registration needs the signup credentials. Without them
-    // redirect to login with a helpful message instead of forcing full signup restart.
-    if (!email || !password) {
-      const msg = "Please log in to finalize your account type selection.";
-      fail(msg);
-      redirectTimer.current = setTimeout(() => {
-        navigate("/login", {
-          state: { email, message: "Please log in to choose your account type." },
-        });
-      }, 1500);
-      return;
-    }
-
-    selectionDispatch({ type: "SUBMIT_START" });
-
-    try {
-      // 1. Log in first to obtain a real JWT (backend supports setting the
-      // account type only for authenticated users).
-      const loginRes = await authApi.login({ email, password });
-      const realToken = loginRes?.access_token;
-      if (!realToken) {
-        throw new Error(loginRes?.message || FORM_ERRORS.AUTH.ACCOUNT_TYPE_FAILED);
-      }
-
-      // 2. Set the account type with the authenticated endpoint.
-      await authApi.setAccountTypeAuthenticated({ account_type: selected, token: realToken });
-
-      await login(
-        {
-          email,
-          name: fullName,
-          role: selected,
-          avatar: fullName.charAt(0).toUpperCase(),
-        },
-        realToken,
-        selected,
-        loginRes?.refresh_token,
-        loginRes?.expires_in
-      );
-      scrubPendingPassword();
-
-      dispatch(
-        showSnackbar({
-          message: TOAST_MESSAGES.AUTH.WELCOME_ROLE(selected),
-          type: "success",
-        })
-      );
-
-      navigate(resolveOnboardingPath(selected));
-    } catch (err) {
-      const isUnverified =
-        (err?.status === 400 || err?.status === 401) ||
-        err?.message?.toLowerCase().includes("verify");
-      const msg = isUnverified
-        ? TOAST_MESSAGES.AUTH.VERIFY_EMAIL_REQUIRED
-        : err?.message || FORM_ERRORS.AUTH.ACCOUNT_TYPE_FAILED;
-      fail(msg);
-
-      if (isUnverified) {
-        redirectTimer.current = setTimeout(() => {
-          navigate("/verify-email", {
-            state: { email, firstName, lastName },
-          });
-        }, 1800);
-      }
-    } finally {
-      selectionDispatch({ type: "SUBMIT_END" });
-    }
-  // [Solved 15-10-2026] Added missing deps (isAuthenticated, token, switchRole, updateUser) to fix exhaustive-deps warning.
-  }, [selected, loading, email, password, firstName, lastName, fullName, login, navigate, dispatch, fail, isAuthenticated, token, switchRole, updateUser]);
+    // Account-type selection requires an authenticated session (never store plaintext passwords).
+    scrubPendingPassword();
+    const msg = "Please log in to finalize your account type selection.";
+    fail(msg);
+    redirectTimer.current = setTimeout(() => {
+      navigate("/login", {
+        state: { email, message: "Please log in to choose your account type." },
+      });
+    }, 1500);
+  }, [selected, loading, email, navigate, dispatch, fail, isAuthenticated, token, switchRole, updateUser]);
 
   const selectedTitle = accountTypes.find((t) => t.id === selected)?.title ?? "";
 

@@ -1,4 +1,5 @@
-import { apiClient } from "@/services/api/apiClient";
+import { apiClient, extractErrorMessage } from "@/services/api/apiClient";
+import { extractTextFromHtml, isHtmlResponse } from "@/utils/formatApiError";
 
 const STORAGE_PREFIX = "techguild_billing_settings";
 
@@ -40,10 +41,16 @@ export function extractBackendErrorMessage(err, fallback = "") {
     if (typeof data.error === "string" && data.error.trim()) return data.error.trim();
     if (typeof data.detail === "string" && data.detail.trim()) return data.detail.trim();
   } else if (typeof data === "string" && data.trim()) {
+    if (isHtmlResponse(data)) {
+      return extractTextFromHtml(data) || extractErrorMessage(null, err?.status ?? err?.response?.status);
+    }
     return data.trim();
   }
 
   if (typeof err?.message === "string" && err.message.trim()) {
+    if (isHtmlResponse(err.message)) {
+      return extractTextFromHtml(err.message) || extractErrorMessage(null, err?.status ?? err?.response?.status);
+    }
     return err.message.trim();
   }
   return fallback;
@@ -193,26 +200,28 @@ export function normalizeServerMethod(item) {
 
 export function buildLocalMethodRecord({ method, card, upi, bank }, overrides = {}) {
   if (method === "card") {
-    const last4 = (card?.last4 || card?.cardNumber?.replace(/\D/g, "") || "").slice(-4);
-    const brandLabel = card?.brand ? card.brand.toUpperCase() : "Card";
+    const last4 = String(card?.last4 || card?.cardNumber || "").replace(/\D/g, "").slice(-4);
+    const brandLabel = card?.brand ? String(card.brand).toUpperCase() : "Card";
+    const cardName = String(card?.cardName || "").trim();
+    const expiry = String(card?.expiry || "").trim();
     return {
       id: `card-${last4}-${Date.now()}`,
       category: "card",
       badge: "Card",
       title: `${brandLabel} •••• ${last4}`,
       displayValue: `${brandLabel} — ••••${last4}`,
-      subtitle: `${card.cardName.trim()} · Exp ${card.expiry}`,
+      subtitle: [cardName, expiry ? `Exp ${expiry}` : ""].filter(Boolean).join(" · "),
       primary: true,
       is_primary: true,
       isPrimary: true,
       verified: true,
-      rememberCard: Boolean(card.rememberCard),
+      rememberCard: Boolean(card?.rememberCard),
       ...overrides,
     };
   }
 
   if (method === "upi") {
-    const cleanUpi = upi.upiId.trim();
+    const cleanUpi = String(upi?.upiId || "").trim();
     return {
       id: `upi-${cleanUpi}-${Date.now()}`,
       category: "upi",
@@ -228,25 +237,34 @@ export function buildLocalMethodRecord({ method, card, upi, bank }, overrides = 
     };
   }
 
-  const accDigits = bank.accountNumber.replace(/\D/g, "");
+  const accDigits = String(bank?.accountNumber || "").replace(/\D/g, "");
   const last4 = accDigits.slice(-4);
-  const cleanIfsc = bank.ifscCode.trim().toUpperCase();
+  const cleanIfsc = String(bank?.ifscCode || "").trim().toUpperCase();
   const bankPrefix = cleanIfsc.slice(0, 4);
-  const rawBankName = String(bank.bankName || "").trim();
+  const rawBankName = String(bank?.bankName || "").trim();
   const resolvedBankName =
     rawBankName && rawBankName.toLowerCase() !== "bank"
       ? rawBankName
-      : `${bankPrefix} Bank`;
+      : bankPrefix
+        ? `${bankPrefix} Bank`
+        : "Bank";
   const maskedAccount = `••••••${last4}`;
+  const holderName = String(bank?.accountHolder || "").trim();
 
   return {
-    id: `${bankPrefix.toLowerCase()}-${last4}-${Date.now()}`,
+    id: `${(bankPrefix || "bank").toLowerCase()}-${last4}-${Date.now()}`,
     category: "bank",
     badge: "Bank",
     bankName: resolvedBankName,
     title: resolvedBankName,
     displayValue: `${resolvedBankName} — ${maskedAccount}`,
-    subtitle: `A/C ••${last4} · IFSC ${cleanIfsc} · ${bank.accountHolder.trim()}`,
+    subtitle: [
+      last4 ? `A/C ••${last4}` : "",
+      cleanIfsc ? `IFSC ${cleanIfsc}` : "",
+      holderName,
+    ]
+      .filter(Boolean)
+      .join(" · "),
     primary: true,
     is_primary: true,
     isPrimary: true,
@@ -339,12 +357,12 @@ export function removeMethodFromStorage(scope, id) {
   return updated;
 }
 
-export function runQaSimulationChecks({ method, upi, bank, otpCode, upiSecondsLeft }) {
+export function runQaSimulationChecks({ method, upi, bank, otpCode, upiSecondsLeft } = {}) {
   if (method === "card" && otpCode === "000000") {
     return { verified: false, live: false };
   }
   if (method === "upi") {
-    const cleanUpi = upi.upiId.trim();
+    const cleanUpi = String(upi?.upiId || "").trim();
     if (upiSecondsLeft <= 0) {
       return { verified: false, live: false, reason: "timeout" };
     }
@@ -353,7 +371,7 @@ export function runQaSimulationChecks({ method, upi, bank, otpCode, upiSecondsLe
     }
   }
   if (method === "bank") {
-    const accDigits = bank.accountNumber.replace(/\D/g, "");
+    const accDigits = String(bank?.accountNumber || "").replace(/\D/g, "");
     if (accDigits.endsWith("0000")) {
       return { verified: false, live: false, returnToForm: true };
     }

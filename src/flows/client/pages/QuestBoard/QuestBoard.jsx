@@ -138,7 +138,7 @@ export default function QuestBoard() {
   const [viewedQuest, setViewedQuest] = useState(null);
   const [isLoadingQuest, setIsLoadingQuest] = useState(false);
   const [questLoadError, setQuestLoadError] = useState(null);
-  const [showDetailColdStart, setShowDetailColdStart] = useState(false);
+  const [, setShowDetailColdStart] = useState(false);
   const [questRetryCount, setQuestRetryCount] = useState(0);
   const [questActivities, setQuestActivities] = useState([]);
   const [isLoadingActivities, setIsLoadingActivities] = useState(false);

@@ -15,7 +15,7 @@ import {
   buildQuestApplicationGroups,
   filterAndSortApplications,
   paginateApplications,
-} from "./applicationsData.js";
+} from "../../../../../src/flows/client/pages/Applications/applicationsData.js";
 
 test("USE_MOCK_APPLICATIONS_DATA safely evaluates to false outside Vite", () => {
   assert.equal(USE_MOCK_APPLICATIONS_DATA, false);

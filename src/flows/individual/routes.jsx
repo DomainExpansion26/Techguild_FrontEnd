@@ -5,7 +5,6 @@ const DashBoard = lazy(() => import("./pages/DashBoard/DashBoard"));
 const Profile = lazy(() => import("./pages/Profile/Profile"));
 const WholeProfile = lazy(() => import("./pages/WholeProfile/WholeProfile"));
 const Verification = lazy(() => import("./pages/Verification/Verification"));
-const Projects = lazy(() => import("./pages/Projects/Projects"));
 const QuestBoard = lazy(() => import("./pages/QuestBoard/QuestBoard"));
 const Proposals = lazy(() => import("./pages/Proposals/Proposals"));
 const Messages = lazy(() => import("./pages/Messages/Messages"));

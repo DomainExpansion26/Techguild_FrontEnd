@@ -429,43 +429,13 @@ export default function ClientProfile() {
       }
     };
     document.addEventListener("pointerdown", onDown);
-    if (isLoadingProfile) {
-    return (
-      <DashboardLayout
-        containerClass="client-profile-page"
-        mainWorkspaceClass="d-flex flex-column h-100"
-      >
-        <div className="profile-page-wrapper">
-          <Cards variant="base" radius="md" className="profile-main-card tg-s-t7hcis" padding="0">
-            <Loader />
-          </Cards>
-        </div>
-      </DashboardLayout>
-    );
-  }
-
-  return () => document.removeEventListener("pointerdown", onDown);
+    return () => document.removeEventListener("pointerdown", onDown);
   }, [phonePanelOpen]);
 
   const filteredCountries = COUNTRY_DIAL_LIST.filter((c) => {
     const q = countrySearch.trim().toLowerCase();
     if (!q) return true;
-    if (isLoadingProfile) {
     return (
-      <DashboardLayout
-        containerClass="client-profile-page"
-        mainWorkspaceClass="d-flex flex-column h-100"
-      >
-        <div className="profile-page-wrapper">
-          <Cards variant="base" radius="md" className="profile-main-card tg-s-t7hcis" padding="0">
-            <Loader />
-          </Cards>
-        </div>
-      </DashboardLayout>
-    );
-  }
-
-  return (
       c.country.toLowerCase().includes(q) ||
       c.dial.includes(q) ||
       (c.iso || "").toLowerCase().includes(q)
@@ -570,17 +540,6 @@ export default function ClientProfile() {
     return /^(https?:\/\/)?([\w-]+\.)+[a-zA-Z]{2,}(\/\S*)?$/.test(trimmed);
   };
 
-  const isStep1Complete =
-    clientName.trim() !== "" &&
-    /^\+\d{1,4}$/.test(countryCode.trim()) &&
-    isPhoneValid(phone) &&
-    industry !== "" &&
-    isWebsiteValid(website) &&
-    country.trim() !== "" &&
-    city.trim() !== "" &&
-    timezone !== "";
-  const isStep2Complete = projectTypes !== "" && budget !== "" && teamSize !== "";
-
   const handleCancelEdit = () => {
     setIsEditMode(false);
     goToStep(3);
@@ -610,22 +569,7 @@ export default function ClientProfile() {
 
   const renderRequiredSummary = (items) => {
     if (!items.some((i) => !i.done)) return null;
-    if (isLoadingProfile) {
     return (
-      <DashboardLayout
-        containerClass="client-profile-page"
-        mainWorkspaceClass="d-flex flex-column h-100"
-      >
-        <div className="profile-page-wrapper">
-          <Cards variant="base" radius="md" className="profile-main-card tg-s-t7hcis" padding="0">
-            <Loader />
-          </Cards>
-        </div>
-      </DashboardLayout>
-    );
-  }
-
-  return (
       <div className="required-summary" role="alert">
         <div className="required-summary-head">
           <span className="required-summary-badge error" aria-hidden="true">!</span>

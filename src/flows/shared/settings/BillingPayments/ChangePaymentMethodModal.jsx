@@ -5,7 +5,6 @@ import {
   PrimaryButton,
   SecondaryButton,
   TextInput,
-  Loader,
 } from "@/Components";
 import {
   Building2,
@@ -537,10 +536,6 @@ export default function ChangePaymentMethodModal({
       </div>
     );
   } else if (step === "verify") {
-    const verifyText =
-      method === "upi"
-        ? busy ? "Confirming..." : "Confirm Success"
-        : busy ? "Verifying..." : "Verify";
     const verifyDisabled =
       busy || (method === "card" && otp.join("").length < OTP_LENGTH);
 

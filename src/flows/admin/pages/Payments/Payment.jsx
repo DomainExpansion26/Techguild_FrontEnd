@@ -6,7 +6,6 @@ import {
   Popup,
   PrimaryButton,
   SecondaryButton,
-  Loader,
 } from "@/Components";
 import {
   KYC_STATUSES,

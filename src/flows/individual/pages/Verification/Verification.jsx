@@ -175,16 +175,6 @@ export default function VerificationHub() {
   };
 
 
-  // verified status 
-  const handleVerificationResult = (response) => {
-  console.log("[Verification] Handling result:", response);
-
-  // TODO: Read the actual status from the API response.
-  // TODO: If verified, show the verified page.
-  // TODO: If pending, show the pending page.
-  // TODO: If rejected, show the rejection/resubmission page.
-};
-
  const renderContent = () => {
   const verificationStatus = String(
     status?.status ?? status?.data?.status ?? ""

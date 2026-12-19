@@ -13,11 +13,13 @@ export const snackbarSlice = createSlice({
   initialState,
   reducers: {
     showSnackbar: (state, action) => {
+      const payload = action.payload;
+      const isObj = payload !== null && typeof payload === "object";
       state.open = true;
-      state.message = typeof action.payload === "string" ? action.payload : (action.payload.message || "");
-      state.title = (typeof action.payload === "object" && action.payload.title) || null;
-      state.type = (typeof action.payload === "object" && action.payload.type) || "info";
-      state.duration = (typeof action.payload === "object" && action.payload.duration) || 4000;
+      state.message = typeof payload === "string" ? payload : (isObj && payload.message) || "";
+      state.title = (isObj && payload.title) || null;
+      state.type = (isObj && payload.type) || "info";
+      state.duration = (isObj && payload.duration) || 4000;
     },
     hideSnackbar: (state) => {
       state.open = false;

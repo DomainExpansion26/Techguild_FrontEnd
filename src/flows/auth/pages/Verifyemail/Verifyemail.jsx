@@ -10,7 +10,6 @@ import mailCommentIcon from "@/assets/mail-comment.png";
 import "./Verifyemail.css";
 import { authApi } from "@/services/api";
 import { APP_STRINGS, FORM_ERRORS } from "@/constants/string";
-import { COLORS } from "@/constants";
 
 function readPendingEmail(stateEmail) {
   if (stateEmail) return stateEmail;
@@ -57,13 +56,6 @@ export default function VerifyEmail() {
   const token = queryToken.trim();
   const email = readPendingEmail(location?.state?.email);
 
-  let pendingPassword = "";
-  try {
-    pendingPassword = location?.state?.password || sessionStorage.getItem("techguild_pending_password") || "";
-  } catch {
-    pendingPassword = "";
-  }
-
   const [checking, setChecking] = useState(false);
 
   // If a token is in the URL, forward directly to email verification
@@ -73,71 +65,34 @@ export default function VerifyEmail() {
     }
   }, [token, navigate]);
 
-  // Cross-tab detection: when another tab completes email verification
+  // Cross-tab detection: when another tab completes email verification, send user to sign in.
   useEffect(() => {
     const handleStorage = (e) => {
       if (e.key === "techguild_email_verified") {
-        navigate("/account-type", {
-          state: { email, password: pendingPassword },
+        navigate("/login", {
+          state: { email },
           replace: true,
         });
       }
     };
     window.addEventListener("storage", handleStorage);
     return () => window.removeEventListener("storage", handleStorage);
-  }, [navigate, email, pendingPassword]);
+  }, [navigate, email]);
 
   const [state, dispatch] = useReducer(reducer, initialState);
   const { resending, statusKind, statusMessage } = state;
 
-  // Auto-check if verified (polls every 5s if credentials are in session)
-  const checkVerifiedStatus = useCallback(async (isManual = false) => {
-    if (!email || checking) return;
-    if (isManual) setChecking(true);
-    try {
-      if (pendingPassword) {
-        const res = await authApi.login({ email, password: pendingPassword });
-        if (res?.access_token) {
-          try {
-            localStorage.setItem("techguild_email_verified", Date.now().toString());
-          } catch {
-            // ignore
-          }
-          dispatch({ type: "RESEND_SUCCESS", message: "Email verified! Automatically taking you to account setup..." });
-          setTimeout(() => {
-            navigate("/account-type", {
-              state: { email, password: pendingPassword },
-              replace: true,
-            });
-          }, 1000);
-          return;
-        }
-      }
-      if (isManual) {
-        dispatch({
-          type: "RESEND_ERROR",
-          message: "Account not verified yet. Please click the link in your email or paste the token below.",
-        });
-      }
-    } catch {
-      if (isManual) {
-        dispatch({
-          type: "RESEND_ERROR",
-          message: "Account not verified yet. Please check your email inbox and spam folder.",
-        });
-      }
-    } finally {
-      if (isManual) setChecking(false);
-    }
-  }, [email, pendingPassword, checking, navigate]);
-
-  useEffect(() => {
-    if (!email || !pendingPassword) return;
-    const interval = setInterval(() => {
-      checkVerifiedStatus(false);
-    }, 4500);
-    return () => clearInterval(interval);
-  }, [email, pendingPassword, checkVerifiedStatus]);
+  // Send user to login once they confirm clicking the verification link (no plaintext password stored).
+  const checkVerifiedStatus = useCallback(() => {
+    if (checking) return;
+    setChecking(true);
+    navigate("/login", {
+      state: {
+        email,
+        message: "Please sign in after verifying your email to continue.",
+      },
+    });
+  }, [checking, navigate, email]);
 
   const [cooldown, setCooldown] = useState(0);
 
@@ -252,9 +207,9 @@ export default function VerifyEmail() {
               className="btn btn-sm btn-link text-decoration-none tg-s-1gzdjm"
 
               disabled={checking}
-              onClick={() => checkVerifiedStatus(true)}
+              onClick={checkVerifiedStatus}
             >
-              {checking ? "Checking verification status..." : "I've already clicked the email link"}
+              {checking ? "Redirecting to sign in..." : "I've already clicked the email link"}
             </button>
           </div>
 

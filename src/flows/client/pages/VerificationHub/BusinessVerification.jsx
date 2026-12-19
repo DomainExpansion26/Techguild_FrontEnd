@@ -20,8 +20,6 @@ const cardProps = {
 };
 const ACCEPTED_TYPES = ["image/png", "image/jpeg", "application/pdf"];
 const ACCEPT_ATTRIBUTE = ".png,.jpg,.jpeg,.pdf";
-const MAX_FILE_SIZE_MB = 10;
-const MAX_FILE_SIZE_BYTES = MAX_FILE_SIZE_MB * 1024 * 1024;
 /* Business flow */
 const BUSINESS_STEPS = [
   "Business Information",

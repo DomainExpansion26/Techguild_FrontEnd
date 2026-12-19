@@ -2,7 +2,6 @@ import React from "react";
 import { DashboardLayout, Cards } from "@/Components";
 import Icon from "@/Components/icons/Icon";
 import "./helpsupport.css";
-import { COLORS } from "@/constants";
 
 export default function HelpSupport() {
   const faqs = [

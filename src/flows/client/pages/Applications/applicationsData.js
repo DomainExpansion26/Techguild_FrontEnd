@@ -15,9 +15,11 @@ const AVATAR_PALETTES = [
 
 export function extractQuestsList(res) {
   if (Array.isArray(res?.quests)) return res.quests;
+  if (Array.isArray(res?.active_quests)) return res.active_quests;
   if (Array.isArray(res?.items)) return res.items;
   if (Array.isArray(res?.results)) return res.results;
   if (Array.isArray(res?.data?.quests)) return res.data.quests;
+  if (Array.isArray(res?.data?.active_quests)) return res.data.active_quests;
   if (Array.isArray(res?.data?.items)) return res.data.items;
   if (Array.isArray(res?.data)) return res.data;
   if (Array.isArray(res)) return res;

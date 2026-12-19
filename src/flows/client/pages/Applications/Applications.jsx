@@ -37,7 +37,7 @@ export default function Applications() {
 
   const [questGroups, setQuestGroups] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [coldStart, setColdStart] = useState(false);
+  const [, setColdStart] = useState(false);
   const [error, setError] = useState(null);
   const [usingMockData, setUsingMockData] = useState(false);
 
@@ -1025,7 +1025,7 @@ export default function Applications() {
 
                   onClick={handleConfirmAction}
                 >
-                  <span style={{ visibility: Boolean(actionLoadingId) ? "hidden" : "visible" }}>
+                  <span style={{ visibility: actionLoadingId ? "hidden" : "visible" }}>
                     {confirmState.type === "accept" ? "Confirm Accept" : "Confirm Reject"}
                   </span>
                   {Boolean(actionLoadingId) && (

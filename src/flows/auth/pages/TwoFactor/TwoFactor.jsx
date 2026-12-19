@@ -428,12 +428,28 @@ export default function TwoFactor() {
       clearPendingRedirect();
     } catch (err) {
       const message = err?.message || FORM_ERRORS.AUTH.TWO_FA_FAILED;
-      sessionStorage.removeItem(CHALLENGE_KEY);
-      dispatch(showSnackbar({ message, type: "error" }));
-      navigate(
-        AUTH_ROUTES.LOGIN,
-        redirectFrom ? { replace: true, state: { from: redirectFrom } } : { replace: true }
-      );
+      const lower = String(message).toLowerCase();
+      const status = err?.status || err?.response?.status;
+      const isChallengeExpired =
+        status === 403 ||
+        status === 404 ||
+        status === 410 ||
+        lower.includes("temporary") ||
+        lower.includes("challenge") ||
+        lower.includes("session expired") ||
+        lower.includes("expired token");
+
+      if (isChallengeExpired) {
+        sessionStorage.removeItem(CHALLENGE_KEY);
+        dispatch(showSnackbar({ message, type: "error" }));
+        navigate(
+          AUTH_ROUTES.LOGIN,
+          redirectFrom ? { replace: true, state: { from: redirectFrom } } : { replace: true }
+        );
+      } else {
+        // Keep the 2FA challenge intact so users can retry after an invalid OTP or recovery code.
+        fail(message);
+      }
     } finally {
       stateDispatch({ type: "SUBMIT_END" });
     }

@@ -512,8 +512,8 @@ export function resolveNotificationUserType({ role, user, pathname } = {}) {
     .trim();
 
   if (rawRole === "admin") return "admin";
-  if (rawRole === "agency") return "agency";
-  if (rawRole === "client") return "client";
+  if (rawRole === "agency" || rawRole === "agency_admin") return "agency";
+  if (rawRole === "client" || rawRole === "client_admin" || rawRole === "client_member") return "client";
   if (rawRole === "individual" || rawRole === "freelancer") return "individual";
 
   if (pathname?.startsWith("/admin")) return "admin";

@@ -4,7 +4,7 @@ import {
   resolveDashboardPath,
   resolvePostLoginPath,
   resolveQuestBoardPath,
-} from "./postLoginRoute.js";
+} from "../../src/utils/postLoginRoute.js";
 
 test("resolveDashboardPath and resolveQuestBoardPath handle individual and freelancer uniformly", () => {
   assert.equal(resolveDashboardPath("individual"), "/dashboard");

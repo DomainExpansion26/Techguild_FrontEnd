@@ -570,11 +570,6 @@ const handleFinalSubmit = async (e) => {
     // New profile = POST
     const isUpdate = Boolean(existingIndividual);
 
-    console.log(
-      "Individual profile operation:",
-      isUpdate ? "UPDATE (PATCH)" : "CREATE (POST)"
-    );
-
     // =========================================================
     // 2. Upload avatar only when a new file is selected.
     // =========================================================

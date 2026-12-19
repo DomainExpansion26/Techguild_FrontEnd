@@ -49,6 +49,38 @@ function isAgencyRole(normalized) {
   return normalized === ROLES.AGENCY || normalized === "agency_admin";
 }
 
+const INDIVIDUAL_ONLY_PREFIXES = [
+  "/individual",
+  "/dashboard",
+  "/profile",
+  "/whole-profile",
+  "/wholeprofile",
+  "/verification",
+  "/quest-board",
+  "/my-applications",
+  "/communication",
+  "/active-quests",
+  "/party-management",
+  "/party-formation",
+  "/reputation-rank",
+  "/analytics",
+  "/rank-progression",
+  "/subscription",
+  "/earnings-payouts",
+  "/finance",
+  "/reviews-feedback",
+  "/guild-hall",
+  "/notifications",
+  "/help-support",
+  "/settings",
+];
+
+function isIndividualOnlyTarget(target) {
+  return INDIVIDUAL_ONLY_PREFIXES.some(
+    (prefix) => target === prefix || target.startsWith(`${prefix}/`)
+  );
+}
+
 function isTargetAllowedForRole(normalized, target) {
   if (AUTH_EXEMPT_PREFIXES.some((prefix) => target.startsWith(prefix))) {
     return false;
@@ -64,20 +96,17 @@ function isTargetAllowedForRole(normalized, target) {
 
   if (isClientRole(normalized)) {
     return !(
-      target.startsWith("/individual") ||
       target.startsWith("/agency") ||
       target.startsWith("/admin") ||
-      target === "/dashboard" ||
-      target === "/quest-board" ||
-      target.startsWith("/quest-board/")
+      isIndividualOnlyTarget(target)
     );
   }
 
   if (isAgencyRole(normalized)) {
     return !(
       target.startsWith("/client") ||
-      target.startsWith("/individual") ||
-      target.startsWith("/admin")
+      target.startsWith("/admin") ||
+      isIndividualOnlyTarget(target)
     );
   }
 

@@ -10,7 +10,6 @@ import mailImage from "@/assets/mail.png";
 import "./Emailverify.css";
 import { authApi } from "@/services/api";
 import { APP_STRINGS, FORM_ERRORS } from "@/constants/string";
-import { COLORS } from "@/constants";
 
 const initialState = {
   status: "verifying", // verifying | success | error

@@ -18,10 +18,11 @@ import {
   Divider,
   TextInput,
   PrimaryButton,
-  Loader,
 } from "@/Components";
 
 import { authApi, oauthApi, profileApi } from "@/services/api";
+import { extractErrorMessage } from "@/services/api/apiClient";
+import { extractTextFromHtml, isHtmlResponse } from "@/utils/formatApiError";
 import { useAuth } from "@/context/AuthContext";
 import { useDispatch } from "react-redux";
 import { showSnackbar } from "@/store";
@@ -56,6 +57,7 @@ const initialFormState = {
   showPassword: false,
   loading: false,
   errorMessage: "",
+  isServerError: false,
   fieldErrors: {
     email: "",
     password: "",
@@ -69,6 +71,7 @@ function formReducer(state, action) {
         ...state,
         [action.field]: action.value,
         errorMessage: "",
+        isServerError: false,
         fieldErrors: {
           ...state.fieldErrors,
           [action.field]: "",
@@ -99,6 +102,7 @@ function formReducer(state, action) {
         ...state,
         loading: true,
         errorMessage: "",
+        isServerError: false,
       };
 
     case "SUBMIT_ERROR":
@@ -106,6 +110,7 @@ function formReducer(state, action) {
         ...state,
         loading: false,
         errorMessage: action.message,
+        isServerError: Boolean(action.isServerError),
         fieldErrors: action.fieldErrors ?? state.fieldErrors,
       };
 
@@ -205,6 +210,7 @@ export default function Login() {
     showPassword,
     loading,
     errorMessage,
+    isServerError,
     fieldErrors,
   } = state;
 
@@ -248,11 +254,12 @@ export default function Login() {
   );
 
   const fail = useCallback(
-    (message, fieldErrors) => {
+    (message, fieldErrors, { serverError = false } = {}) => {
       formDispatch({
         type: "SUBMIT_ERROR",
         message,
         fieldErrors,
+        isServerError: serverError,
       });
 
       dispatch(
@@ -305,13 +312,6 @@ export default function Login() {
           password,
         });
 
-        // DEBUG: Inspect backend login response.
-        console.log("========== LOGIN DEBUG ==========");
-        console.log("LOGIN RESPONSE:", response);
-        console.log("LOGIN USER:", response?.user);
-        console.log("LOGIN ACCOUNT TYPE:", response?.user?.account_type);
-        console.log("LOGIN ROLE:", response?.user?.role);
-
         // 4. Handle successful 2FA challenge.
         if (
           response?.requires_2fa ||
@@ -361,16 +361,12 @@ export default function Login() {
           );
         }
 
-        console.log("ROLE FROM LOGIN RESPONSE:", role);
-
         // 7. If role is missing, check points API.
         if (!role) {
           try {
             const pointsRes = await profileApi.getPoints({
               token,
             });
-
-            console.log("POINTS API RESPONSE:", pointsRes);
 
             role = normalizeAccountType(
               pointsRes?.account_type ||
@@ -380,8 +376,6 @@ export default function Login() {
                 pointsRes?.role ||
                 pointsRes?.data?.role
             );
-
-            console.log("ROLE FROM POINTS API:", role);
           } catch (pointsError) {
             console.warn(
               "Could not detect role from points API:",
@@ -396,8 +390,6 @@ export default function Login() {
             const profileRes = await profileApi.getProfile({
               token,
             });
-
-            console.log("PROFILE API RESPONSE:", profileRes);
 
             const profileData =
               profileRes?.data?.data ||
@@ -420,8 +412,6 @@ export default function Login() {
               (profileData?.individual
                 ? ROLES.INDIVIDUAL
                 : null);
-
-            console.log("ROLE FROM PROFILE API:", role);
           } catch (profileError) {
             console.warn(
               "Could not detect role from profile API:",
@@ -432,8 +422,6 @@ export default function Login() {
 
         // 9. Final role check.
         role = normalizeAccountType(role);
-
-        console.log("FINAL DETECTED ROLE:", role);
 
         // 10. Create authenticated session.
         await login(
@@ -485,9 +473,6 @@ export default function Login() {
             redirectFrom
           );
 
-          console.log("FINAL DETECTED ROLE:", role);
-          console.log("POST LOGIN DESTINATION:", destination);
-
           prefetchPostLogin(role);
 
           navigate(destination, {
@@ -496,10 +481,10 @@ export default function Login() {
 
           clearPendingRedirect();
         }
-
-        console.log("========== LOGIN DEBUG END ==========");
       } catch (err) {
-        console.error("LOGIN ERROR:", err);
+        if (import.meta.env?.DEV) {
+          console.error("LOGIN ERROR:", err);
+        }
 
         const errData = err?.data || err?.response?.data;
 
@@ -554,16 +539,30 @@ export default function Login() {
             errorMessage.includes("email verification")
           );
 
-        // 17. Show correct message for incorrect credentials.
+        // 17. Always show the backend error message (strip HTML tags if the response is an HTML page).
+        const rawErrMsg = typeof err?.message === "string" ? err.message.trim() : "";
+        const isHtmlErr = isHtmlResponse(rawErrMsg) || isHtmlResponse(errData);
+        const isUnavailable =
+          isHtmlErr ||
+          status === 0 ||
+          status === 408 ||
+          status >= 500;
+
+        const backendMsg = isHtmlResponse(rawErrMsg)
+          ? extractTextFromHtml(rawErrMsg) || extractErrorMessage(null, status)
+          : isHtmlResponse(errData)
+            ? extractTextFromHtml(errData) || extractErrorMessage(null, status)
+            : rawErrMsg || (errData ? extractErrorMessage(errData, status) : "");
+
         const msg = isUnverified
-          ? TOAST_MESSAGES.AUTH.VERIFY_EMAIL_REQUIRED
-          : status === 401
-            ? FORM_ERRORS.AUTH.INVALID_CREDENTIALS
-            : err?.message ||
-              FORM_ERRORS.AUTH.INVALID_CREDENTIALS;
+          ? rawErrMsg || TOAST_MESSAGES.AUTH.VERIFY_EMAIL_REQUIRED
+          : backendMsg ||
+            (status === 401
+              ? FORM_ERRORS.AUTH.INVALID_CREDENTIALS
+              : extractErrorMessage(errData, status));
 
         // Show error only once.
-        fail(msg);
+        fail(msg, undefined, { serverError: isUnavailable });
 
         // 18. Redirect only when email verification is required.
         if (isUnverified) {
@@ -646,29 +645,31 @@ export default function Login() {
               >
                 <div>{errorMessage}</div>
 
-                <div
-                  className="tg-s-rti7k5"
-                >
-                  Signed up with Google or need to set a password?{" "}
-
-                  <Link
-                    to="/forgot-password"
-                    state={{ email }}
-                    className="tg-s-ngi823"
+                {!isServerError && (
+                  <div
+                    className="tg-s-rti7k5"
                   >
-                    Set or reset password
-                  </Link>
+                    Signed up with Google or need to set a password?{" "}
 
-                  {" · "}
+                    <Link
+                      to="/forgot-password"
+                      state={{ email }}
+                      className="tg-s-ngi823"
+                    >
+                      Set or reset password
+                    </Link>
 
-                  <Link
-                    to="/verify-email"
-                    state={{ email }}
-                    className="tg-s-ngi823"
-                  >
-                    Resend verification email
-                  </Link>
-                </div>
+                    {" · "}
+
+                    <Link
+                      to="/verify-email"
+                      state={{ email }}
+                      className="tg-s-ngi823"
+                    >
+                      Resend verification email
+                    </Link>
+                  </div>
+                )}
               </div>
             )}
 

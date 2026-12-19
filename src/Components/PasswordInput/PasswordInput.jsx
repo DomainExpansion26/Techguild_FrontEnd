@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import { Eye, EyeOff } from "../icons";
 import "./PasswordInput.css";
 
@@ -8,16 +8,24 @@ const PasswordInput = ({
   value,
   onChange,
   icon,
+  id,
 }) => {
   const [showPassword, setShowPassword] = useState(false);
+  const generatedId = useId();
+  const inputId = id || generatedId;
 
   return (
     <div className="password-input-container">
-      {label && <label className="input-label">{label}</label>}
+      {label && (
+        <label htmlFor={inputId} className="input-label">
+          {label}
+        </label>
+      )}
       <div className="input-box">
         {icon && <span className="input-icon">{icon}</span>}
 
         <input
+          id={inputId}
           type={showPassword ? "text" : "password"}
           className="password-input"
           placeholder={placeholder}

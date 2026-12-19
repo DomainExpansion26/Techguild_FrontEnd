@@ -434,7 +434,7 @@ export default function AccountSecurity() {
           prev ? { ...prev, sessions: mapped } : prev
         );
       }
-    } catch (err) {
+    } catch {
       // Keep current filtered state if refetch temporarily fails
     }
   };

@@ -7,7 +7,7 @@ import {
   normalizeQuestActivities,
   extractQuestDetail,
   normalizeDraftSkills,
-} from "./questBoardData.js";
+} from "../../../../../src/flows/client/pages/QuestBoard/questBoardData.js";
 
 test("USE_MOCK_QUEST_BOARD_DATA is disabled so production never uses mock data", () => {
   assert.equal(USE_MOCK_QUEST_BOARD_DATA, false);

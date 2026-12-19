@@ -4,7 +4,6 @@ import { useDispatch } from "react-redux";
 import { DashboardLayout, Loader } from "@/Components";
 import { teamsApi } from "@/services/api";
 import { showSnackbar } from "@/store";
-import { COLORS } from "@/constants";
 
 export default function PartyManagement() {
   const dispatch = useDispatch();

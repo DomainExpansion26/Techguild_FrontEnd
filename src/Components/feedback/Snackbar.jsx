@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useCallback } from "react";
+import React, { useEffect, useState, useCallback, useRef } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { hideSnackbar } from "@/store/slices/snackbarSlice";
 import "./Snackbar.css";
@@ -14,14 +14,26 @@ export default function Snackbar() {
   const dispatch = useDispatch();
   const { open, message, title, type = "info", duration = 4000 } = useSelector((state) => state.snackbar || {});
   const [isClosing, setIsClosing] = useState(false);
+  const closeTimerRef = useRef(null);
 
   const handleClose = useCallback(() => {
+    if (closeTimerRef.current) return;
     setIsClosing(true);
-    setTimeout(() => {
+    closeTimerRef.current = setTimeout(() => {
+      closeTimerRef.current = null;
       dispatch(hideSnackbar());
       setIsClosing(false);
     }, 280);
   }, [dispatch]);
+
+  useEffect(() => {
+    return () => {
+      if (closeTimerRef.current) {
+        clearTimeout(closeTimerRef.current);
+        closeTimerRef.current = null;
+      }
+    };
+  }, []);
 
   useEffect(() => {
     if (!open) return;

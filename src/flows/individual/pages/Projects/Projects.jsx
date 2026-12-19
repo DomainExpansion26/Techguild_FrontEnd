@@ -6,7 +6,6 @@ import { DashboardLayout, Loader } from "@/Components";
 import { taskManagementApi } from "@/services/api";
 import { showSnackbar } from "@/store";
 import "./projects.css";
-import { COLORS } from "@/constants";
 
 function formatQuestBudget(quest) {
   if (quest.budget_inr != null) {

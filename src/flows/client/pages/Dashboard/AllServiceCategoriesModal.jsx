@@ -14,7 +14,7 @@ const categories = [
   { name: "Content Writing", icon: "FileText" },
   { name: "SEO Optimization", icon: "Search" },
   { name: "Data & Analytics", icon: "ChartNoAxesCombined" },
-  { name: "Customer Support", icon: "Headset" },
+  { name: "Customer Support", icon: "Headphones" },
   { name: "Finance & Accounting", icon: "IndianRupee" },
   { name: "Branding", icon: "Tag" },
 ];

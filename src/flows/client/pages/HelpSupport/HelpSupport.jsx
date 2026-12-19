@@ -3,30 +3,21 @@ import { DashboardLayout, Cards } from "@/Components";
 import Icon from "@/Components/icons/Icon";
 import PrimaryButton from "@/Components/Button/Primarybutton";
 import "./HelpSupport.css";
-import { Car } from "lucide-react";
-import EmptyState from "@/Components/feedback/EmptyState";
 import { COLORS } from "@/constants";
 
 
 export default function HelpSupport() {
   const [openFaq, setOpenFaq] = useState(null);
   const fileInputRef = useRef(null);
-  const [loading, setLoading] = useState(false);
   const [ticketData, setTicketData] = useState({});
   const [rating, setRating] = useState(3);
-const [feedback, setFeedback] = useState("");
-
+  const [feedback, setFeedback] = useState("");
 
   const handleSendTicket = (e) => {
     e.preventDefault();
-
-    console.log(" SUPPORT TICKET");
-    console.log("Subject:", ticketData.subject);
-    console.log("Description:", ticketData.description);
-
-    console.log("File attached:", !!ticketData.attachment);
-    console.log("File details:", ticketData.attachment || "No file attached");
-    console.log("Complete ticket data:", ticketData);
+    if (import.meta.env?.DEV) {
+      console.info("Support ticket submitted:", { subject: ticketData.subject });
+    }
   };
 
   const handleFileChange = (e) => {
@@ -52,31 +43,23 @@ const [feedback, setFeedback] = useState("");
   };
 
   const handleFeedbackSubmit = (e) => {
-  e.preventDefault();
-
-  console.log("Feedback:", {
-    rating,
-    feedback,
-  });
-};
-
-
-  const faqs = [
-    { q: "How do I post a new Quest or contract?", a: "Navigate to Quest Board from the navigation menu and click '+ Post a New Quest'. Specify the budget, required tech stack, and deliverable deadlines." },
-    { q: "How does the milestone escrow system work?", a: "When you accept a freelancer or agency proposal, the milestone funds are safely locked in platform escrow. Funds are released only after you review and approve the submitted deliverables." },
-    { q: "How do I verify my company credentials?", a: "Visit the Verification Hub and upload your business registration documents, Certificate of Incorporation, or GST/Tax identification." },
-    { q: "What should I do if a deliverable needs revisions?", a: "On the Active Quests workroom, click 'Request Revision' on the milestone submission to send feedback directly to the freelancer." },
-  ];
+    e.preventDefault();
+    if (import.meta.env?.DEV) {
+      console.info("Feedback submitted:", { rating, hasFeedback: Boolean(feedback) });
+    }
+  };
 
   const supportTickets = [
-  { id: 1, ticketNo: "12345", subject: "Payment Issue", status: "Resolved" },
-  { id: 2, ticketNo: "12345", subject: "Account Verification", status: "Pending" },
-  { id: 3, ticketNo: "12345", subject: "Project Delay", status: "Closed" },
-];
+    { id: 1, ticketNo: "TG-1001", subject: "Payment Issue", status: "Resolved" },
+    { id: 2, ticketNo: "TG-1002", subject: "Account Verification", status: "Pending" },
+    { id: 3, ticketNo: "TG-1003", subject: "Project Delay", status: "Closed" },
+  ];
 
-const handleViewTicket = (ticket) => {
-  console.log("Viewing support ticket:", ticket);
-};
+  const handleViewTicket = (ticket) => {
+    if (import.meta.env?.DEV) {
+      console.info("Viewing support ticket:", ticket?.ticketNo);
+    }
+  };
 
   return (
     <DashboardLayout>

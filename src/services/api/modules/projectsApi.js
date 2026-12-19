@@ -33,6 +33,7 @@ export const projectsApi = {
     }
 
     const payload = {
+      ...projectData,
       title: (projectData.title || "").trim(),
       description: (projectData.description || "").trim(),
       category: projectData.category || "Full Stack",
@@ -50,7 +51,6 @@ export const projectsApi = {
       max_applications: Number(projectData.max_applications) || 25,
       is_featured: Boolean(projectData.is_featured),
       is_urgent: Boolean(projectData.is_urgent),
-      ...projectData,
       required_skills: skills,
     };
 
