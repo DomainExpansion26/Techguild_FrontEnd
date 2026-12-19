@@ -5,7 +5,8 @@
   background: #F5F7FA;
   border-radius: 50rem;
   padding: clamp(6px, 0.6vh, 11px) clamp(14px, 1.2vw, 22px);
-  width: clamp(280px, 28vw, 520px);
+  width: clamp(220px, 28vw, 520px);
+  min-width: 0;
   max-width: 60%;
 }
 
@@ -27,7 +28,7 @@
   color: #9ca3af;
 }
 
-@media (max-width: 767px) {
+@media (max-width: 991px) {
   .header-search-bar {
     width: 100% !important;
     flex: 1;

@@ -172,3 +172,59 @@
   transform: none !important;
   box-shadow: none !important;
 }
+
+@media (max-width: 768px) {
+  .signout-card {
+    padding: 16px 20px 28px !important;
+  }
+
+  .signout-actions {
+    margin-top: 28px;
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .signout-actions .cancel-btn,
+  .signout-actions .btn-custom-confirm {
+    width: 100% !important;
+    height: 48px !important;
+    padding: 10px 20px !important;
+    font-size: 15px !important;
+  }
+}
+
+@media (max-width: 400px) {
+  .signout-illustration {
+    width: 132px;
+    height: 132px;
+  }
+
+  .signout-illustration-dash {
+    left: 14px;
+    top: 14px;
+    width: 104px;
+    height: 104px;
+  }
+
+  .signout-avatar {
+    left: 42px;
+    top: 42px;
+    width: 48px;
+    height: 48px;
+  }
+
+  .signout-avatar-head {
+    left: 16px;
+    top: 9px;
+    width: 16px;
+    height: 16px;
+  }
+
+  .signout-avatar-body {
+    left: 7px;
+    top: 26px;
+    width: 34px;
+    height: 22px;
+  }
+}

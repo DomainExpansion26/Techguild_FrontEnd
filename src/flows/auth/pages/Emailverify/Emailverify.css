@@ -19,8 +19,9 @@
   --email-error-bg: #fee2e2;
   --email-error-text: #b91c1c;
 
-  width: 100vw;
+  width: 100%;
   height: 100vh;
+  height: 100dvh;
   position: fixed;
   inset: 0;
   background-size: 100% 100%;
@@ -309,6 +310,9 @@
   .verified-page {
     height: 100vh;
     height: 100dvh;
+    padding: 64px 12px 16px;
+    align-items: flex-start;
+    overflow-y: auto;
   }
 
   .verified-header {
@@ -323,11 +327,11 @@
 
   .verified-page .signup-card {
     width: 100%;
+    max-width: 100%;
     min-height: auto;
-    max-height: calc(100vh - 32px);
-    max-height: calc(100dvh - 32px);
+    max-height: none;
     padding: 24px 16px;
-    overflow-y: auto;
+    overflow-y: visible;
   }
 
   .verified-title {
@@ -370,5 +374,26 @@
     height: 48px;
     font-size: 15px;
     width: 100%;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 460px) {
+  .verify-progress {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 10px;
+  }
+
+  .line {
+    display: none;
+  }
+
+  .step h5 {
+    font-size: 13px;
+  }
+
+  .step span {
+    font-size: 12px;
   }
 }

@@ -1,5 +1,5 @@
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import Icon from "@/Components/icons/Icon";
 import BrandLogo from "../BrandLogo/BrandLogo";
@@ -21,6 +21,8 @@ export default function Navbar({
   userRole,
   activeSettingsTab,
   onSelectSettingsTab,
+  onBellClick,
+  onMailClick,
 }) {
   const location = useLocation();
   const navigate = useNavigate();
@@ -117,6 +119,24 @@ export default function Navbar({
 
   const [isMobileOpen, setIsMobileOpen] = useState(false);
 
+  useEffect(() => {
+    setIsMobileOpen(false);
+  }, [currentPath]);
+
+  useEffect(() => {
+    if (!isMobileOpen) return undefined;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") setIsMobileOpen(false);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isMobileOpen]);
+
   const handleFinanceSubClick = (subItem) => {
     navigate(`${currentPath}?tab=${subItem.id}`);
     setIsMobileOpen(false);
@@ -190,14 +210,15 @@ export default function Navbar({
 
   return (
     <>
-      {/* Mobile Top Header Bar (< 768px) */}
-      <div className="mobile-header-bar d-flex d-md-none align-items-center justify-content-between w-100">
-        <div className="d-flex align-items-center gap-2">
+      {/* Mobile & Tablet Top Header Bar (< 992px) */}
+      <div className="mobile-header-bar d-flex d-lg-none align-items-center justify-content-between w-100">
+        <div className="d-flex align-items-center gap-2 min-w-0">
           <button
             type="button"
             className="mobile-hamburger-btn border-0 bg-transparent p-0 d-flex align-items-center justify-content-center"
             onClick={() => setIsMobileOpen(true)}
             aria-label="Open Menu"
+            aria-expanded={isMobileOpen}
           >
             <Icon name="Menu" size={24} color="#111827" />
           </button>
@@ -205,12 +226,18 @@ export default function Navbar({
           <BrandLogo />
         </div>
 
-        <div className="mobile-header-actions d-flex align-items-center gap-2">
+        <div className="mobile-header-actions d-flex align-items-center gap-1 flex-shrink-0">
           <button
             type="button"
             className="icon-btn"
             aria-label="Notifications"
-            onClick={() => navigate(notificationsPath)}
+            onClick={(e) => {
+              if (onBellClick) {
+                onBellClick(e);
+              } else {
+                navigate(notificationsPath);
+              }
+            }}
           >
             <Icon name="Bell" size={20} />
           </button>
@@ -219,6 +246,7 @@ export default function Navbar({
             type="button"
             className="icon-btn"
             aria-label="Messages"
+            onClick={onMailClick}
           >
             <Icon name="Mail" size={20} />
           </button>
@@ -236,9 +264,9 @@ export default function Navbar({
         </div>
       </div>
 
-      {/* Desktop Sidebar (>= 768px) */}
+      {/* Desktop Sidebar (>= 992px) */}
       <aside
-        className={`card shadow-sm border border-light-subtle rounded-3 p-0 sidebar shrink-0 d-none d-md-flex ${
+        className={`card shadow-sm border border-light-subtle rounded-3 p-0 sidebar shrink-0 d-none d-lg-flex ${
           isSettingsMode ? "settings-mode" : ""
         } ${isFinanceMode ? "finance-mode" : ""}`}
       >
@@ -442,11 +470,12 @@ export default function Navbar({
         </div>
       </aside>
 
-      {/* Mobile Drawer Off-Canvas Navigation */}
+      {/* Mobile & Tablet Drawer Off-Canvas Navigation */}
       <div
-        className={`mobile-drawer-wrapper d-md-none ${
+        className={`mobile-drawer-wrapper d-lg-none ${
           isMobileOpen ? "is-open" : ""
         }`}
+        aria-hidden={!isMobileOpen}
       >
         <div
           className="mobile-drawer-backdrop"

@@ -1,6 +1,7 @@
 /* 9-11-2026 */
 .comingsoon-page {
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -86,4 +87,29 @@
 .comingsoon-btn-primary:hover {
   background: #1a44bd;
   color: #fff;
+}
+
+@media (max-width: 576px) {
+  .comingsoon-page {
+    padding: 24px 16px;
+  }
+
+  .comingsoon-card {
+    padding: 32px 22px;
+    border-radius: 18px;
+  }
+
+  .comingsoon-card h1 {
+    font-size: 24px;
+  }
+
+  .comingsoon-card p {
+    font-size: 14px;
+    margin-bottom: 22px;
+  }
+
+  .comingsoon-btn-primary {
+    width: 100%;
+    padding: 12px 24px;
+  }
 }

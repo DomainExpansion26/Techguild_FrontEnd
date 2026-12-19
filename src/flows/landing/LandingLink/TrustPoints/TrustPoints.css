@@ -144,6 +144,7 @@
   top: 66px;
   right: 0;
   width: 292px;
+  max-width: 100%;
   height: 216px;
   padding: 42px 28px;
   background: #ffffff;

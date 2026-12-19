@@ -193,26 +193,48 @@
 /* Authenticator + recovery boxes must still fit a 360px viewport:
    9×30 + 8×4 = 302px fits the 338 − 24 = 314px content width. */
 @media (max-width: 480px) {
+  .twofa-brand {
+    padding: 18px 16px;
+  }
+
+  .twofa-card-wrap {
+    padding: 76px 12px 28px;
+  }
+
   .twofa-card {
-    padding: 32px 12px;
+    width: 100%;
+    padding: 28px 14px;
+    border-radius: 18px;
+  }
+
+  .twofa-code-block {
+    display: block;
+    width: 100%;
   }
 
   .twofa-otp .otp-group,
   .twofa-otp--rec .otp-group {
     gap: 4px;
+    width: 100%;
+    justify-content: center;
   }
 
-  .twofa-otp .otp-input {
-    width: 30px;
+  .twofa-otp .otp-input,
+  .twofa-otp--rec .otp-input {
+    flex: 1 1 0;
+    min-width: 0;
+    width: auto;
+    max-width: 38px;
     height: 42px;
-    padding: 8px 4px;
-    font-size: 13px;
+    padding: 6px 2px;
+    font-size: 14px;
   }
 
   .twofa-otp .otp-sep {
     width: 10px;
+    flex-shrink: 0;
     height: 42px;
-    font-size: 18px;
+    font-size: 16px;
   }
 
   .twofa-otp--rec .otp-group > input:nth-child(4) {

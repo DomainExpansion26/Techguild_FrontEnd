@@ -89,7 +89,7 @@
    SHORT-HEIGHT DESKTOP SCREENS
 ========================================= */
 
-@media (min-width: 768px) and (max-height: 800px) {
+@media (min-width: 992px) and (max-height: 800px) {
   .dashboard-layout {
     padding: 14px 18px;
     row-gap: 12px;
@@ -106,7 +106,7 @@
    DESKTOP LAYOUT FIX
 ========================================= */
 
-@media (min-width: 768px) {
+@media (min-width: 992px) {
 
   .dashboard-layout.individual-profile-page {
     display: flex;
@@ -195,7 +195,7 @@
    MOBILE RESPONSIVE LAYOUT
 ========================================= */
 
-@media (max-width: 767px) {
+@media (max-width: 991px) {
 
   .dashboard-layout {
     display: flex;
@@ -204,10 +204,9 @@
     width: 100%;
     max-width: 100%;
 
-    height: 100vh;
-    height: 100dvh;
-
-    min-height: 0;
+    height: auto;
+    min-height: 100vh;
+    min-height: 100dvh;
 
     overflow-x: hidden;
     overflow-y: auto;
@@ -238,10 +237,9 @@
   .dashboard-layout.individual-profile-page {
     flex-direction: column;
 
-    height: 100vh;
-    height: 100dvh;
-
-    min-height: 0;
+    height: auto;
+    min-height: 100vh;
+    min-height: 100dvh;
 
     overflow-x: hidden;
     overflow-y: auto;
@@ -330,7 +328,7 @@
    PROFILE HERO CARD - MATCH SIDEBAR HEIGHT
 ========================================= */
 
-@media (min-width: 768px) {
+@media (min-width: 992px) {
   .dashboard-layout.individual-profile-page .profile-welcome-wrapper {
     display: flex;
     flex-direction: column;
@@ -358,7 +356,7 @@
    PROFILE HERO CARD - FULL WORKSPACE HEIGHT
 ========================================= */
 
-@media (min-width: 768px) {
+@media (min-width: 992px) {
   .dashboard-layout.individual-profile-page > .main-workspace {
     display: flex !important;
     flex-direction: column !important;

@@ -673,6 +673,8 @@
 @media (max-width: 767px) {
   .db-my-quest-table-wrap {
     overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    max-width: 100%;
   }
 }
 
@@ -844,6 +846,8 @@
 
   .db-my-quest-table-wrap {
     overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    max-width: 100%;
   }
 }
 

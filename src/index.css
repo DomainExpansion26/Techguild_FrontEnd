@@ -82,20 +82,58 @@ body,
   box-sizing: border-box;
 }
 
-/* Mobile Responsive */
-@media (max-width: 767px) {
+/* Mobile & Tablet Responsive */
+@media (max-width: 991px) {
   html,
   body {
     height: auto;
     min-height: 100%;
     overflow-x: hidden;
     overflow-y: auto;
+    -webkit-text-size-adjust: 100%;
   }
 
   #root {
     height: auto;
     min-height: 100%;
-    overflow: visible;
+    overflow-x: hidden;
+    overflow-y: visible;
+  }
+}
+
+/* Global media & responsive helpers */
+img {
+  max-width: 100%;
+}
+
+.tg-table-responsive {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.tg-scroll-x {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Prevent horizontal overflow from Bootstrap tables wrapped loosely */
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Keep form controls usable on small screens without iOS zoom issues */
+@media (max-width: 767px) {
+  button,
+  a,
+  select,
+  input,
+  textarea {
+    -webkit-tap-highlight-color: transparent;
   }
 }
 

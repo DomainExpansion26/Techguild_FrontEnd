@@ -207,3 +207,29 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+@media (max-width: 640px) {
+  .admin-pay-page {
+    padding: 16px 12px;
+    gap: 14px;
+  }
+
+  .admin-pay-title {
+    font-size: 20px;
+  }
+
+  .admin-pay-search-input {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .admin-pay-table-wrap {
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+@media (max-width: 480px) {
+  .admin-pay-stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

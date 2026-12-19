@@ -18,9 +18,19 @@
   transition: all 0.2s ease;
   text-decoration: none;
   width: 100%;
+  min-width: 0;
   height: 46px;
   padding: 0 24px;
   box-sizing: border-box;
+}
+
+@media (max-width: 480px) {
+  .secondary-btn {
+    padding: 0 16px;
+    font-size: 14px;
+    white-space: normal;
+    line-height: 1.25;
+  }
 }
 
 .secondary-btn:hover:not(:disabled) {

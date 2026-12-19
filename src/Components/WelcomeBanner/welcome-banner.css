@@ -272,3 +272,18 @@
     white-space: normal;
   }
 }
+
+@media (max-width: 400px) {
+  .welcome-banner-info-section {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+
+  .btn-complete-profile {
+    align-self: flex-start !important;
+  }
+
+  .welcome-banner-steps {
+    grid-template-columns: 1fr;
+  }
+}

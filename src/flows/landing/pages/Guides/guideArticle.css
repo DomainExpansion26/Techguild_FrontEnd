@@ -593,6 +593,9 @@
 /* ---------- mocks ---------- */
 
 .fg-mock {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   padding: 11px 13px 13px;
   border: 1px solid #e7eef8;
   border-radius: 9px;

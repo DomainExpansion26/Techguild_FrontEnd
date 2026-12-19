@@ -3068,6 +3068,17 @@
   animation: vqSlideOutToRight 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
+@media (max-width: 576px) {
+  .vq-snackbar {
+    top: 12px;
+    left: 12px;
+    right: 12px;
+    min-width: 0;
+    width: auto;
+    max-width: none;
+  }
+}
+
 @keyframes vqSlideInFromRight {
   0% {
     transform: translateX(120%);

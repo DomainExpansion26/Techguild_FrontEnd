@@ -207,6 +207,9 @@
 
 .task-my-quests-table-wrap {
   width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   overflow-x: auto;
   border: 1px solid #e2e8f2;
   border-radius: 9px;
@@ -1205,6 +1208,9 @@
 
 .task-milestone-table-wrap {
   width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   overflow-x: auto;
   border: 1px solid #e2e8f2;
   border-radius: 12px;
@@ -1928,6 +1934,9 @@
 
 .task-list-popup-table-wrap {
   width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   overflow-x: auto;
   border: 1px solid #edf0f5;
   border-radius: 8px;
@@ -2951,6 +2960,24 @@
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 12px;
+}
+
+@media (max-width: 900px) {
+  .task-guide-steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 576px) {
+  .task-guide-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 380px) {
+  .task-guide-steps {
+    grid-template-columns: 1fr;
+  }
 }
 
 .task-guide-step {

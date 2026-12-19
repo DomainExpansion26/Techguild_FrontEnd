@@ -51,7 +51,7 @@
   overflow: hidden;
 }
 
-@media (max-width: 767px) {
+@media (max-width: 991px) {
   .header-card {
     background: transparent !important;
     border: none !important;
@@ -73,6 +73,7 @@
   top: calc(100% + 8px);
   right: 0;
   width: 220px;
+  max-width: calc(100vw - 24px);
   background: #ffffff;
   border-radius: 10px;
   border: 1px solid #e5e7eb;

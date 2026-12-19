@@ -1562,6 +1562,7 @@
   width: 480px;
   max-width: 100%;
   max-height: calc(100vh - 40px);
+  max-height: calc(100dvh - 40px);
   overflow-y: auto;
   background: #fff;
   border-radius: 16px;
@@ -1572,8 +1573,20 @@
 
 .pm-modal::-webkit-scrollbar { display: none; }
 
-.pm-modal--wide { width: 560px; }
-.pm-modal--sm { width: 400px; }
+.pm-modal--wide { width: 560px; max-width: 100%; }
+.pm-modal--sm { width: 400px; max-width: 100%; }
+
+@media (max-width: 520px) {
+  .pm-modal-backdrop {
+    padding: 12px;
+  }
+
+  .pm-modal {
+    padding: 18px 16px;
+    border-radius: 14px;
+    max-height: calc(100dvh - 24px);
+  }
+}
 
 .pm-modal-title {
   font-size: 16px;

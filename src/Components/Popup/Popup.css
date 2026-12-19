@@ -17,6 +17,7 @@
   width: 100%;
   max-width: var(--popup-width, 596px);
   max-height: calc(100vh - 48px);
+  max-height: calc(100dvh - 48px);
   overflow-y: auto;
   display: flex;
   flex-direction: column;
@@ -166,15 +167,32 @@
 }
 
 @media (max-width: 576px) {
+  .popup-overlay {
+    padding: 56px 12px 16px;
+    overflow-y: auto;
+  }
+
   .popup-card {
-    max-width: calc(100% - 32px);
-    padding: 24px 20px;
+    max-width: 100%;
+    max-height: calc(100dvh - 76px);
+    padding: 22px 18px;
     border-radius: 20px;
   }
 
+  .popup-title {
+    font-size: 20px;
+    line-height: 26px;
+  }
+
+  .popup-subtitle {
+    font-size: 14px;
+    line-height: 20px;
+  }
+
   .popup-close {
-    width: 44px;
-    height: 44px;
+    top: -28px;
+    width: 42px;
+    height: 42px;
   }
 }
 

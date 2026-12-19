@@ -476,9 +476,8 @@
   .review-summary-card {
     border: 1.2px solid #e5e7eb;
     border-radius: 10px !important;
-    height: 50px !important;
     min-height: 50px !important;
-    width: 650px !important;
+    width: 100% !important;
     max-width: 650px !important;
     margin-left: auto;
     margin-right: auto;
@@ -901,7 +900,7 @@
     font-size: 15px !important;
     font-weight: 600 !important;
     width: 290px !important;
-    max-width: 290px !important;
+    max-width: 100% !important;
     height: 50px !important;
     padding: 0 16px !important;
     border-radius: 8px !important;
@@ -2628,7 +2627,9 @@
 /* Earned Trust Points */
 .reward-banner-subtitle {
   width: 270px;
-  height: 27px;
+  max-width: 100%;
+  height: auto;
+  min-height: 27px;
   margin: 0;
 
   font-family: "SF Pro", sans-serif;

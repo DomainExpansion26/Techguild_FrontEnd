@@ -129,6 +129,8 @@
 .sidebar-user-info {
   display: flex;
   flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
 }
 
 .sidebar-username {
@@ -136,6 +138,9 @@
   font-weight: 600;
   color: #111827;
   line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .sidebar-role {
@@ -143,6 +148,9 @@
   font-weight: 400;
   color: #6b7280;
   line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* Settings Split-Rail Sidebar Mode (ss2) */
@@ -363,10 +371,14 @@
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
   flex-shrink: 0;
+  gap: 8px;
 }
 
 .mobile-hamburger-btn {
   cursor: pointer;
+  min-width: 38px;
+  min-height: 38px;
+  flex-shrink: 0;
 }
 
 .mobile-drawer-wrapper {
@@ -375,6 +387,7 @@
   left: 0;
   width: 100vw;
   height: 100vh;
+  height: 100dvh;
   z-index: 99999;
   visibility: hidden;
   opacity: 0;
@@ -401,7 +414,7 @@
   position: absolute;
   top: 0;
   left: 0;
-  width: 82vw;
+  width: 84vw;
   max-width: 320px;
   height: 100%;
   background: #ffffff;
@@ -410,6 +423,7 @@
   transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   padding: 16px;
   box-sizing: border-box;
+  overflow: hidden;
 }
 
 .mobile-drawer-wrapper.is-open .mobile-drawer-content {
@@ -444,9 +458,10 @@
   align-items: center;
   gap: 12px;
   padding: 10px 14px;
+  min-height: 42px;
   border-radius: 8px;
   color: #4b5563;
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 500;
   text-decoration: none;
   transition: all 0.2s ease;
@@ -470,7 +485,7 @@
   background-color: #ffffff;
 }
 
-@media (max-width: 767px) {
+@media (max-width: 991px) {
   .sidebar {
     display: none !important;
   }
@@ -773,7 +788,7 @@
 }
 
 /* Mobile responsiveness remains unchanged */
-@media (max-width: 767px) {
+@media (max-width: 991px) {
   .sidebar {
     display: none !important;
   }
@@ -853,7 +868,7 @@
 }
 
 /* Preserve mobile sidebar behavior */
-@media (max-width: 767px) {
+@media (max-width: 991px) {
   .sidebar {
     display: none !important;
   }

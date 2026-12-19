@@ -8,7 +8,7 @@
  * Collapse the sidebar only on Settings page.
  * Scoped via DashboardLayout containerClass so other pages are unaffected.
  */
-@media (min-width: 768px) {
+@media (min-width: 992px) {
   .settings-layout-collapsed-nav .sidebar {
     width: 78px;
   }

@@ -190,3 +190,30 @@
   border-color: #c7d7fe;
   color: #0c3188;
 }
+
+@media (max-width: 480px) {
+  .jc__head {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .jc__meta {
+    flex-wrap: wrap;
+  }
+
+  .jc__stats {
+    flex-wrap: wrap;
+    gap: 6px 12px;
+  }
+
+  .jc__actions {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .jc__view.secondary-btn,
+  .jc__join.primary-btn {
+    width: 100%;
+    flex: none;
+  }
+}

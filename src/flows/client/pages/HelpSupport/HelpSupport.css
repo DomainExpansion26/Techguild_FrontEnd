@@ -373,6 +373,7 @@ vertical-align: bottom;
 .support-ticket-table-wrapper {
   width: 100%;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .support-ticket-table {

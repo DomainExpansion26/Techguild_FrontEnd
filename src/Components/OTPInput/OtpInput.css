@@ -49,14 +49,23 @@
 
 @media (max-width: 576px) {
   .otp-group {
-    gap: 8px;
+    gap: 6px;
+    width: 100%;
+    justify-content: center;
   }
   .otp-input {
-    width: 40px;
-    height: 48px;
+    flex: 1 1 0;
+    min-width: 0;
+    width: auto;
+    max-width: 44px;
+    height: 46px;
+    padding: 8px 4px;
+    font-size: 16px;
   }
   .otp-sep {
-    width: 16px;
-    height: 48px;
+    width: 12px;
+    flex-shrink: 0;
+    height: 46px;
+    font-size: 18px;
   }
 }

@@ -4557,9 +4557,12 @@
   .vtm-card {
     height: auto;
     min-height: auto;
-    max-height: none;
+    max-height: 82vh;
+    max-height: 82dvh;
     padding: 20px 16px;
     overflow-x: auto;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
   }
   .vtm-close-btn {
     width: 44px;

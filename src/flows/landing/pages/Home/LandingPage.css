@@ -2695,3 +2695,44 @@ footer.tg-footer .tg-foot-grid .tg-logo>span {
   margin-top: 0;
   padding-top: 25px;
 }
+
+@media (max-width: 420px) {
+  .tg-nav-float {
+    margin-left: 12px;
+    margin-right: 12px;
+    padding-left: 12px;
+    padding-right: 8px;
+  }
+
+  .tg-wrap {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .tg-dash-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tg-party-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .tg-rank-card {
+    flex-basis: calc((100% - 12px) / 2);
+    max-width: calc((100% - 12px) / 2);
+  }
+
+  .tg-steps {
+    grid-template-columns: 1fr;
+  }
+
+  .tg-eco-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tg-hero-actions .tg-btn-white,
+  .tg-hero-actions .tg-btn-primary.lg {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+}

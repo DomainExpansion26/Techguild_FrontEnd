@@ -58,6 +58,8 @@ export default function DashboardLayout({
           userRole={resolvedUserRole}
           activeSettingsTab={activeSettingsTab}
           onSelectSettingsTab={onSelectSettingsTab}
+          onMailClick={onMailClick}
+          onBellClick={onBellClick}
         />
       )}
 

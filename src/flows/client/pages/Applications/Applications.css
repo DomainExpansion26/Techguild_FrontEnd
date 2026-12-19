@@ -418,6 +418,7 @@
 .qa-table-scroll {
   width: 100%;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .qa-table {
