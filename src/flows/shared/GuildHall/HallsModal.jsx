@@ -3,6 +3,7 @@ import { Popup, PrimaryButton, SecondaryButton } from "@/Components";
 import Icon from "@/Components/icons/Icon";
 import { APP_STRINGS } from "@/constants/string";
 import "./hallsmodal.css";
+import { COLORS } from "@/constants";
 
 const G = APP_STRINGS.GUILD_HALL;
 const H = G.HALLS;
@@ -179,7 +180,7 @@ function ListView({ joinedHalls, onJoin, onExplore }) {
           <div className="hm-banner-btns">
             <SecondaryButton
               text={joinedHalls.has(FEATURED.id) ? H.JOINED : H.JOIN}
-              icon={joinedHalls.has(FEATURED.id) ? <Icon name="Check" size={14} color="#103ca4" strokeWidth={2.4} /> : null}
+              icon={joinedHalls.has(FEATURED.id) ? <Icon name="Check" size={14} color={COLORS.brandBlue} strokeWidth={2.4} /> : null}
               className={`hm-btn hm-btn--join${joinedHalls.has(FEATURED.id) ? " is-joined" : ""}`}
               aria-pressed={joinedHalls.has(FEATURED.id)}
               onClick={() => onJoin(FEATURED.id)}
@@ -252,7 +253,7 @@ function ListView({ joinedHalls, onJoin, onExplore }) {
               <span className="hm-card-btns">
                 <SecondaryButton
                   text={joinedHalls.has(hall.id) ? H.JOINED : H.JOIN}
-                  icon={joinedHalls.has(hall.id) ? <Icon name="Check" size={13} color="#103ca4" strokeWidth={2.4} /> : null}
+                  icon={joinedHalls.has(hall.id) ? <Icon name="Check" size={13} color={COLORS.brandBlue} strokeWidth={2.4} /> : null}
                   className={`hm-btn hm-btn--sm-join${joinedHalls.has(hall.id) ? " is-joined" : ""}`}
                   aria-pressed={joinedHalls.has(hall.id)}
                   onClick={() => onJoin(hall.id)}
@@ -275,7 +276,7 @@ function DetailView({ hall, joined, onJoin, onBack }) {
   return (
     <>
       <button type="button" className="hm-back" onClick={onBack}>
-        <Icon name="ChevronLeft" size={14} color="#103ca4" strokeWidth={1.7} />
+        <Icon name="ChevronLeft" size={14} color={COLORS.brandBlue} strokeWidth={1.7} />
         {H.BACK}
       </button>
 
@@ -339,7 +340,7 @@ function DetailView({ hall, joined, onJoin, onBack }) {
           <ul className="hm-list">
             {HAPPENS.map((item) => (
               <li className="hm-list-item" key={item}>
-                <Icon name="Check" size={16} color="#103ca4" strokeWidth={2} />
+                <Icon name="Check" size={16} color={COLORS.brandBlue} strokeWidth={2} />
                 {item}
               </li>
             ))}
@@ -370,7 +371,7 @@ function DetailView({ hall, joined, onJoin, onBack }) {
         </span>
         <PrimaryButton
           text={joined ? H.JOINED : H.JOIN_CTA}
-          icon={joined ? <Icon name="Check" size={15} color="#103ca4" strokeWidth={2.4} /> : null}
+          icon={joined ? <Icon name="Check" size={15} color={COLORS.brandBlue} strokeWidth={2.4} /> : null}
           iconPosition="left"
           className={`hm-btn hm-btn--ctajoin${joined ? " is-joined" : ""}`}
           aria-pressed={joined}

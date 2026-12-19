@@ -11,6 +11,7 @@ import { profileApi } from "@/services/api";
 import { showSnackbar } from "@/store";
 import { ICON_SIZES } from "@/constants/sizes";
 import "./WholeProfile.css";
+import { COLORS } from "@/constants";
 
 const TRUST_RANKS = ["F", "E", "D", "C", "B", "A", "S", "SS", "SSS"];
 const TRUST_RANK_MIN = { F: 0, E: 100, D: 250, C: 500, B: 1000, A: 2000, S: 5000, SS: 10000, SSS: 20000 };
@@ -523,7 +524,7 @@ export default function WholeProfile() {
                   {!hasAbout ? (
                     <div className="ind-wp-empty">
                       <span className="ind-wp-empty-icon">
-                        <Icon name="User" size={ICON_SIZES['2XL']} color="#94a3b8" />
+                        <Icon name="User" size={ICON_SIZES['2XL']} color={COLORS.slate400} />
                       </span>
                       <h4>Tell clients about yourself</h4>
                       <p>A strong introduction helps clients connect with you and increases your chances of getting hired.</p>
@@ -606,7 +607,7 @@ export default function WholeProfile() {
                     </div>
                     <div className="ind-wp-empty">
                       <span className="ind-wp-empty-icon star">
-                        <Icon name="Star" size={ICON_SIZES['3XL']} color="#cbd5e1" />
+                        <Icon name="Star" size={ICON_SIZES['3XL']} color={COLORS.slate300} />
                       </span>
                       <h4>No reviews yet.</h4>
                       <p>Complete your first project to start receiving client reviews.</p>
@@ -625,7 +626,7 @@ export default function WholeProfile() {
                   </div>
                   <div className="ind-wp-empty tall">
                     <span className="ind-wp-empty-icon">
-                      <Icon name="Briefcase" size={ICON_SIZES['3XL']} color="#cbd5e1" />
+                      <Icon name="Briefcase" size={ICON_SIZES['3XL']} color={COLORS.slate300} />
                     </span>
                     <h4>You haven&apos;t added any projects yet.</h4>
                     <p>Showcase your best work to attract clients. Projects with screenshots get more views.</p>
@@ -651,13 +652,13 @@ export default function WholeProfile() {
                   </div>
                   <div className="ind-wp-links">
                     <div className="ind-wp-link-row">
-                      <span className="ind-wp-link-ico"><Icon name="Globe" size={ICON_SIZES.DEFAULT} color="#1d4ed8" /></span>
+                      <span className="ind-wp-link-ico"><Icon name="Globe" size={ICON_SIZES.DEFAULT} color={COLORS.blueDark} /></span>
                       <span className="ind-wp-link-meta">
                         <span className="ind-wp-link-top">Portfolio Website</span>
                         <button type="button" className="ind-wp-link-url" onClick={() => openUrl(portfolioUrl)}>{portfolioUrl.replace(/^https?:\/\//, "")}</button>
                       </span>
                       <button type="button" className="ind-wp-ext" aria-label="Open website" onClick={() => openUrl(portfolioUrl)}>
-                        <Icon name="ExternalLink" size={ICON_SIZES.SM} color="#94a3b8" />
+                        <Icon name="ExternalLink" size={ICON_SIZES.SM} color={COLORS.slate400} />
                       </button>
                     </div>
                     <div className="ind-wp-link-row">
@@ -667,7 +668,7 @@ export default function WholeProfile() {
                         <button type="button" className="ind-wp-link-url" onClick={() => openUrl(githubUrl)}>{githubUrl.replace(/^https?:\/\//, "")}</button>
                       </span>
                       <button type="button" className="ind-wp-ext" aria-label="Open github" onClick={() => openUrl(githubUrl)}>
-                        <Icon name="ExternalLink" size={ICON_SIZES.SM} color="#94a3b8" />
+                        <Icon name="ExternalLink" size={ICON_SIZES.SM} color={COLORS.slate400} />
                       </button>
                     </div>
                     <div className="ind-wp-link-row">
@@ -677,11 +678,11 @@ export default function WholeProfile() {
                         <button type="button" className="ind-wp-link-url" onClick={() => openUrl(linkedinUrl)}>{linkedinUrl.replace(/^https?:\/\//, "")}</button>
                       </span>
                       <button type="button" className="ind-wp-ext" aria-label="Open linkedin" onClick={() => openUrl(linkedinUrl)}>
-                        <Icon name="ExternalLink" size={ICON_SIZES.SM} color="#94a3b8" />
+                        <Icon name="ExternalLink" size={ICON_SIZES.SM} color={COLORS.slate400} />
                       </button>
                     </div>
                     <div className="ind-wp-link-row">
-                      <span className="ind-wp-link-ico green"><Icon name="Download" size={ICON_SIZES.DEFAULT} color="#16a34a" /></span>
+                      <span className="ind-wp-link-ico green"><Icon name="Download" size={ICON_SIZES.DEFAULT} color={COLORS.green} /></span>
                       <span className="ind-wp-link-meta">
                         <span className="ind-wp-link-top">Resume</span>
                         <span className="ind-wp-link-file">{resumeName}</span>
@@ -709,9 +710,9 @@ export default function WholeProfile() {
                     {checklist.map((c) => (
                       <div key={c.label} className="ind-wp-check-row">
                         {c.done ? (
-                          <Icon name="CheckCircle2" size={ICON_SIZES.DEFAULT} color="#16a34a" />
+                          <Icon name="CheckCircle2" size={ICON_SIZES.DEFAULT} color={COLORS.green} />
                         ) : (
-                          <Icon name="Circle" size={ICON_SIZES.DEFAULT} color="#16a34a" />
+                          <Icon name="Circle" size={ICON_SIZES.DEFAULT} color={COLORS.green} />
                         )}
                         <span className={c.done ? "done" : "pending"}>{c.label}</span>
                       </div>
@@ -787,11 +788,11 @@ export default function WholeProfile() {
                       <button key={a.id} type="button" className="ind-wp-qa-btn" onClick={() => handleQuickAction(a.id)}>
                         <span className="ind-wp-qa-left">
                           <span className="ind-wp-qa-ico">
-                            <Icon name={a.icon} size={ICON_SIZES.MD} color="#2563eb" />
+                            <Icon name={a.icon} size={ICON_SIZES.MD} color={COLORS.blue} />
                           </span>
                           <span>{a.label}</span>
                         </span>
-                        <Icon name="ChevronRight" size={ICON_SIZES.MD} color="#cbd5e1" />
+                        <Icon name="ChevronRight" size={ICON_SIZES.MD} color={COLORS.slate300} />
                       </button>
                     ))}
                   </div>

@@ -10,6 +10,7 @@ import { APP_STRINGS } from "@/constants/string";
 import { ICON_SIZES } from "@/constants/sizes";
 import { showSnackbar } from "@/store";
 import "./positions.css";
+import { COLORS } from "@/constants";
 
 const P = APP_STRINGS.CREATE_PARTY.POSITIONS;
 
@@ -110,7 +111,7 @@ export default function PositionsStep({ draft, update }) {
             >
               <div className="cp-position__main">
                 <span className="cp-position__icon">
-                  <Icon name="Briefcase" size={ICON_SIZES.MD} color="#103ca4" stroke="#103ca4" />
+                  <Icon name="Briefcase" size={ICON_SIZES.MD} color={COLORS.brandBlue} stroke={COLORS.brandBlue} />
                 </span>
 
                 <div className="cp-position__body">
@@ -140,7 +141,7 @@ export default function PositionsStep({ draft, update }) {
                       className="cp-skillchip cp-skillchip--add"
                       onClick={() => openModal({ mode: "edit", id: p.id })}
                     >
-                      <Icon name="Plus" size={12} color="#103ca4" stroke="#103ca4" strokeWidth={2.2} />
+                      <Icon name="Plus" size={12} color={COLORS.brandBlue} stroke={COLORS.brandBlue} strokeWidth={2.2} />
                       {P.ADD_SKILL}
                     </button>
                   </div>
@@ -152,7 +153,7 @@ export default function PositionsStep({ draft, update }) {
                   aria-label={P.REMOVE_POSITION}
                   onClick={() => removePosition(p.id)}
                 >
-                  <Icon name="Trash" size={ICON_SIZES.SM} color="#9ca3af" stroke="#9ca3af" />
+                  <Icon name="Trash" size={ICON_SIZES.SM} color={COLORS.gray400} stroke={COLORS.gray400} />
                 </button>
               </div>
             </Cards>
@@ -162,7 +163,7 @@ export default function PositionsStep({ draft, update }) {
 
       <button type="button" className="cp-addpos-dashed" onClick={() => openModal({ mode: "add" })}>
         <span className="cp-addpos-dashed__circle">
-          <Icon name="Plus" size={ICON_SIZES.SM} color="#103ca4" stroke="#103ca4" strokeWidth={2.4} />
+          <Icon name="Plus" size={ICON_SIZES.SM} color={COLORS.brandBlue} stroke={COLORS.brandBlue} strokeWidth={2.4} />
         </span>
         {P.ADD_ANOTHER}
       </button>
@@ -236,7 +237,7 @@ export default function PositionsStep({ draft, update }) {
         )}
 
         <button type="button" className="cp-addpos-modal__addskill" onClick={addSkillInForm}>
-          <Icon name="Plus" size={ICON_SIZES.SM} color="#103ca4" stroke="#103ca4" strokeWidth={2.2} />
+          <Icon name="Plus" size={ICON_SIZES.SM} color={COLORS.brandBlue} stroke={COLORS.brandBlue} strokeWidth={2.2} />
           {P.ADD_SKILL}
         </button>
       </Popup>

@@ -7,15 +7,15 @@
 /* Design tokens shared by the login and signup pages */
 .login-page,
 .signup-page {
-  --auth-ink: #111827;
+  --auth-ink: var(--color-black-soft);
   --auth-muted: #59595d;
-  --auth-placeholder: #6b7280;
-  --auth-border: #d1d5db;
+  --auth-placeholder: var(--color-gray-500);
+  --auth-border: var(--color-gray-300);
   --auth-icon: #6a717d;
-  --auth-primary: #103CA4;
-  --auth-primary-hover: #0c3188;
-  --auth-error-bg: #fee2e2;
-  --auth-error-ink: #b91c1c;
+  --auth-primary: var(--color-brand-blue);
+  --auth-primary-hover: var(--color-brand-blue-dark);
+  --auth-error-bg: var(--color-red-light);
+  --auth-error-ink: var(--color-red-dark);
   --auth-radius: 8px;
   --auth-card-bg: rgba(255, 255, 255, 0.72);
 }
@@ -122,7 +122,7 @@
   min-height: 40px;
   margin-bottom: 12px;
   flex-shrink: 0;
-  background: #ffffff;
+  background: var(--color-white);
   border: 1px solid var(--auth-border);
   border-radius: var(--auth-radius);
   box-shadow: none;
@@ -131,7 +131,7 @@
 /* Focus ring */
 .login-page .login-textinput .text-input-wrapper:focus-within {
   border-color: var(--auth-primary);
-  box-shadow: 0 0 0 3px rgba(16, 60, 164, 0.12);
+  box-shadow: var(--shadow-focus-soft);
 }
 
 .login-page .login-textinput .text-input-wrapper.has-error {
@@ -203,7 +203,7 @@
 }
 
 .login-page .primary-btn.login-submit:active:not(:disabled) {
-  background: #092363;
+  background: var(--color-deep-navy);
 }
 
 .login-page .primary-btn.login-submit:disabled {
@@ -299,8 +299,8 @@
 .signup-card input:-webkit-autofill,
 .signup-card input:-webkit-autofill:hover,
 .signup-card input:-webkit-autofill:focus {
-  -webkit-box-shadow: 0 0 0 1000px #ffffff inset !important;
-  box-shadow: 0 0 0 1000px #ffffff inset !important;
+  -webkit-box-shadow: 0 0 0 1000px var(--color-white) inset !important;
+  box-shadow: 0 0 0 1000px var(--color-white) inset !important;
   -webkit-text-fill-color: #212529 !important;
 }
 
@@ -482,7 +482,7 @@
     min-height: 34px;
     padding: 0 10px;
     margin: 0;
-    background: #fff;
+    background: var(--color-white);
     border-radius: 6px;
     font-size: 11px;
   }
@@ -500,7 +500,7 @@
   .login-page .login-divider-wrap .divider::before,
   .login-page .login-divider-wrap .divider::after {
     width: calc(50% - 24px);
-    background-color: #d1d5db;
+    background-color: var(--color-gray-300);
   }
 
   /* Hide labels visually but keep them accessible */

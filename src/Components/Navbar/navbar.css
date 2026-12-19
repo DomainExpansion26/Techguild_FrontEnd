@@ -70,7 +70,7 @@
   gap: 12px;
   padding: 6px 14px;
   border-radius: 8px;
-  color: #4b5563;
+  color: var(--color-gray-600);
   font-size: 16px;
   font-weight: 400;
   text-decoration: none;
@@ -87,24 +87,24 @@
 }
 
 .sidebar-item:hover {
-  background-color: #f3f4f6;
-  color: #111827;
+  background-color: var(--color-gray-100);
+  color: var(--color-black-soft);
 }
 
 .sidebar-item.active {
-  background-color: #e9f0fe;
-  color: #103CA4;
+  background-color: var(--color-soft-blue);
+  color: var(--color-brand-blue);
   font-weight: 600;
 }
 
 .sidebar-footer {
-  border-top: 1.26px solid #e5e7eb;
+  border-top: 1.26px solid var(--color-gray-200);
   padding: 8px 16px;
   display: flex;
   align-items: center;
   gap: 10px;
   height: 48px;
-  background-color: #ffffff;
+  background-color: var(--color-white);
   box-sizing: border-box;
   width: 100%;
   border-bottom-left-radius: 16px;
@@ -115,8 +115,8 @@
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  background-color: #103CA4;
-  color: #ffffff;
+  background-color: var(--color-brand-blue);
+  color: var(--color-white);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -136,7 +136,7 @@
 .sidebar-username {
   font-size: 13px;
   font-weight: 600;
-  color: #111827;
+  color: var(--color-black-soft);
   line-height: 1.2;
   white-space: nowrap;
   overflow: hidden;
@@ -146,7 +146,7 @@
 .sidebar-role {
   font-size: 10.5px;
   font-weight: 400;
-  color: #6b7280;
+  color: var(--color-gray-500);
   line-height: 1.2;
   white-space: nowrap;
   overflow: hidden;
@@ -172,7 +172,7 @@
 .sidebar-rail-logo {
   font-size: 20px;
   font-weight: 800;
-  color: #111827;
+  color: var(--color-black-soft);
   line-height: 1;
   padding: 6px 0 10px 0;
   flex-shrink: 0;
@@ -184,7 +184,7 @@
   align-items: center;
   padding: 8px 12px;
   border-radius: 8px;
-  color: #4b5563;
+  color: var(--color-gray-600);
   font-size: 13.5px;
   font-weight: 500;
   cursor: pointer;
@@ -197,13 +197,13 @@
 }
 
 .sidebar-finance-item:hover {
-  background-color: #f3f4f6;
-  color: #111827;
+  background-color: var(--color-gray-100);
+  color: var(--color-black-soft);
 }
 
 .sidebar-finance-item.active {
-  background-color: #e9f0fe;
-  color: #103ca4;
+  background-color: var(--color-soft-blue);
+  color: var(--color-brand-blue);
   font-weight: 600;
 }
 
@@ -256,7 +256,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #4b5563;
+  color: var(--color-gray-600);
   text-decoration: none;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -264,13 +264,13 @@
 }
 
 .sidebar-rail-item:hover {
-  background-color: #f3f4f6;
-  color: #111827;
+  background-color: var(--color-gray-100);
+  color: var(--color-black-soft);
 }
 
 .sidebar-rail-item.active {
-  background-color: #e9f0fe;
-  color: #103CA4;
+  background-color: var(--color-soft-blue);
+  color: var(--color-brand-blue);
 }
 
 .sidebar-rail-item svg {
@@ -299,7 +299,7 @@
   font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.06em;
-  color: #9ca3af;
+  color: var(--color-gray-400);
   margin-bottom: 12px;
   text-transform: uppercase;
   padding-left: 6px;
@@ -320,7 +320,7 @@
   gap: 12px;
   padding: 8px 12px;
   border-radius: 8px;
-  color: #374151;
+  color: var(--color-gray-700);
   font-size: 16px;
   font-weight: 400;
   cursor: pointer;
@@ -333,33 +333,33 @@
 }
 
 .sidebar-sub-item:hover {
-  background-color: #f3f4f6;
-  color: #111827;
+  background-color: var(--color-gray-100);
+  color: var(--color-black-soft);
 }
 
 .sidebar-sub-item.active {
-  background-color: #e9f0fe;
-  color: #103CA4;
+  background-color: var(--color-soft-blue);
+  color: var(--color-brand-blue);
   font-weight: 600;
 }
 
 .sidebar-sub-item.active svg {
-  color: #103CA4;
-  stroke: #103CA4;
+  color: var(--color-brand-blue);
+  stroke: var(--color-brand-blue);
 }
 
 .sidebar-sub-item.danger {
-  color: #dc2626;
+  color: var(--color-red);
 }
 
 .sidebar-sub-item.danger svg {
-  color: #dc2626;
-  stroke: #dc2626;
+  color: var(--color-red);
+  stroke: var(--color-red);
 }
 
 .sidebar-sub-item.danger:hover {
-  background-color: #fef2f2;
-  color: #b91c1c;
+  background-color: var(--color-red-pale);
+  color: var(--color-red-dark);
 }
 
 /* Mobile Header Bar & Drawer Navigation */
@@ -417,7 +417,7 @@
   width: 84vw;
   max-width: 320px;
   height: 100%;
-  background: #ffffff;
+  background: var(--color-white);
   box-shadow: 6px 0px 24px rgba(0, 0, 0, 0.18);
   transform: translateX(-100%);
   transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -433,7 +433,7 @@
 .mobile-drawer-header {
   padding-bottom: 14px;
   margin-bottom: 8px;
-  border-bottom: 1px solid #f3f4f6;
+  border-bottom: 1px solid var(--color-gray-100);
 }
 
 .mobile-drawer-close {
@@ -460,7 +460,7 @@
   padding: 10px 14px;
   min-height: 42px;
   border-radius: 8px;
-  color: #4b5563;
+  color: var(--color-gray-600);
   font-size: 14px;
   font-weight: 500;
   text-decoration: none;
@@ -468,21 +468,21 @@
 }
 
 .mobile-drawer-item:hover {
-  background-color: #f3f4f6;
-  color: #111827;
+  background-color: var(--color-gray-100);
+  color: var(--color-black-soft);
 }
 
 .mobile-drawer-item.active {
-  background-color: #e9f0fe;
-  color: #103CA4;
+  background-color: var(--color-soft-blue);
+  color: var(--color-brand-blue);
   font-weight: 600;
 }
 
 .mobile-drawer-footer {
-  border-top: 1.2px solid #e5e7eb;
+  border-top: 1.2px solid var(--color-gray-200);
   padding-top: 14px;
   margin-top: 8px;
-  background-color: #ffffff;
+  background-color: var(--color-white);
 }
 
 @media (max-width: 991px) {
@@ -698,8 +698,8 @@
 
 /* Desktop Sidebar */
 .sidebar {
-  background: #FFFFFF !important;
-  background-color: #FFFFFF !important;
+  background: var(--color-white) !important;
+  background-color: var(--color-white) !important;
 
   /* Remove old glass effect */
   backdrop-filter: none !important;
@@ -709,50 +709,50 @@
   border: none !important;
   box-shadow:
     inset 0 0 0 1.5px #E5E7EB,
-    2px 2px 4px rgba(0, 0, 0, 0.15) !important;
+    var(--shadow-surface) !important;
 
   border-radius: 10px;
 }
 
 /* Sidebar internal sections */
 .sidebar .card-body {
-  background: #FFFFFF !important;
-  background-color: #FFFFFF !important;
+  background: var(--color-white) !important;
+  background-color: var(--color-white) !important;
 }
 
 /* Sidebar logo section */
 .sidebar-logo-container {
-  background: #FFFFFF !important;
-  border-bottom: 1px solid #E5E7EB;
+  background: var(--color-white) !important;
+  border-bottom: 1px solid var(--color-gray-200);
 }
 
 /* Sidebar menu area */
 .sidebar-menu-container {
-  background: #FFFFFF !important;
+  background: var(--color-white) !important;
 }
 
 /* Sidebar footer */
 .sidebar-footer {
-  background: #FFFFFF !important;
-  border-top: 1px solid #E5E7EB;
+  background: var(--color-white) !important;
+  border-top: 1px solid var(--color-gray-200);
 }
 
 /* Settings and Finance sidebar */
 .sidebar.settings-mode,
 .sidebar.finance-mode {
-  background: #FFFFFF !important;
+  background: var(--color-white) !important;
 }
 
 /* Split sidebar sections */
 .sidebar-split-body,
 .sidebar-rail,
 .sidebar-panel {
-  background: #FFFFFF !important;
+  background: var(--color-white) !important;
 }
 
 /* Sidebar separator */
 .sidebar-rail {
-  border-right: 1px solid #E5E7EB;
+  border-right: 1px solid var(--color-gray-200);
 }
 
 /* Mobile header */
@@ -762,20 +762,20 @@
 
 /* Mobile drawer */
 .mobile-drawer-content {
-  background: #FFFFFF !important;
-  box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.15);
+  background: var(--color-white) !important;
+  box-shadow: var(--shadow-surface);
 }
 
 /* Mobile drawer header */
 .mobile-drawer-header {
-  background: #FFFFFF;
-  border-bottom: 1px solid #E5E7EB;
+  background: var(--color-white);
+  border-bottom: 1px solid var(--color-gray-200);
 }
 
 /* Mobile drawer footer */
 .mobile-drawer-footer {
-  background: #FFFFFF !important;
-  border-top: 1px solid #E5E7EB;
+  background: var(--color-white) !important;
+  border-top: 1px solid var(--color-gray-200);
 }
 
 /* Preserve existing active menu colors */
@@ -784,7 +784,7 @@
 .sidebar-sub-item.active,
 .sidebar-finance-item.active,
 .mobile-drawer-item.active {
-  background-color: #E9F0FE;
+  background-color: var(--color-soft-blue);
 }
 
 /* Mobile responsiveness remains unchanged */
@@ -801,14 +801,14 @@
    ========================================================= */
 
 .sidebar {
-  background: #FFFFFF !important;
-  background-color: #FFFFFF !important;
+  background: var(--color-white) !important;
+  background-color: var(--color-white) !important;
 
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 
-  border: 1.5px solid #E5E7EB !important;
-  box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.15) !important;
+  border: 1.5px solid var(--color-gray-200) !important;
+  box-shadow: var(--shadow-surface) !important;
 
   border-radius: 10px;
   box-sizing: border-box;
@@ -821,41 +821,41 @@
 .sidebar-split-body,
 .sidebar-rail,
 .sidebar-panel {
-  background: #FFFFFF !important;
-  background-color: #FFFFFF !important;
+  background: var(--color-white) !important;
+  background-color: var(--color-white) !important;
 }
 
 /* Logo section */
 .sidebar-logo-container {
-  border-bottom: 1px solid #E5E7EB !important;
+  border-bottom: 1px solid var(--color-gray-200) !important;
 }
 
 /* Footer */
 .sidebar-footer {
-  background: #FFFFFF !important;
-  border-top: 1px solid #E5E7EB !important;
+  background: var(--color-white) !important;
+  border-top: 1px solid var(--color-gray-200) !important;
 }
 
 /* Split sidebar separator */
 .sidebar-rail {
-  border-right: 1px solid #E5E7EB !important;
+  border-right: 1px solid var(--color-gray-200) !important;
 }
 
 /* Mobile drawer */
 .mobile-drawer-content {
-  background: #FFFFFF !important;
-  border: 1.5px solid #E5E7EB;
-  box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.15) !important;
+  background: var(--color-white) !important;
+  border: 1.5px solid var(--color-gray-200);
+  box-shadow: var(--shadow-surface) !important;
 }
 
 .mobile-drawer-header {
-  background: #FFFFFF !important;
-  border-bottom: 1px solid #E5E7EB !important;
+  background: var(--color-white) !important;
+  border-bottom: 1px solid var(--color-gray-200) !important;
 }
 
 .mobile-drawer-footer {
-  background: #FFFFFF !important;
-  border-top: 1px solid #E5E7EB !important;
+  background: var(--color-white) !important;
+  border-top: 1px solid var(--color-gray-200) !important;
 }
 
 /* Preserve active menu colors */
@@ -864,7 +864,7 @@
 .sidebar-sub-item.active,
 .sidebar-finance-item.active,
 .mobile-drawer-item.active {
-  background-color: #E9F0FE;
+  background-color: var(--color-soft-blue);
 }
 
 /* Preserve mobile sidebar behavior */

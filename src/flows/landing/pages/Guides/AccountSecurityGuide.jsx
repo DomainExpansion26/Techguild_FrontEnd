@@ -10,6 +10,7 @@ import {
   StepsFlow,
   TipsPanel,
 } from "./guideArticleParts";
+import { COLORS } from "@/constants";
 
 const TOC = [
   { id: 1, label: "Overview" },
@@ -187,12 +188,12 @@ function ChangePasswordMock() {
       <span className="fg-form-label">New password</span>
       <div className="fg-fake-input">
         Enter new password
-        <Icon name="Eye" size={10} color="#94a3b8" />
+        <Icon name="Eye" size={10} color={COLORS.slate400} />
       </div>
       <span className="fg-form-label">Confirm new password</span>
       <div className="fg-fake-input">
         Confirm new password
-        <Icon name="Eye" size={10} color="#94a3b8" />
+        <Icon name="Eye" size={10} color={COLORS.slate400} />
       </div>
       <div className="fg-fake-btn">Update Password</div>
     </div>
@@ -206,7 +207,7 @@ function DevicesMock() {
       {DEVICES.map((device) => (
         <div className="fg-device" key={device.device}>
           <span className="fg-device-icon">
-            <Icon name={device.icon} size={10} color="#64748b" />
+            <Icon name={device.icon} size={10} color={COLORS.slate500} />
           </span>
           <div className="fg-device-info">
             <strong>{device.device}</strong>

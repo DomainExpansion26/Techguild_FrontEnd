@@ -10,6 +10,7 @@ import mailCommentIcon from "@/assets/mail-comment.png";
 import "./Verifyemail.css";
 import { authApi } from "@/services/api";
 import { APP_STRINGS, FORM_ERRORS } from "@/constants/string";
+import { COLORS } from "@/constants";
 
 function readPendingEmail(stateEmail) {
   if (stateEmail) return stateEmail;
@@ -249,7 +250,7 @@ export default function VerifyEmail() {
             <button
               type="button"
               className="btn btn-sm btn-link text-decoration-none"
-              style={{ color: "#103CA4", fontWeight: 600, fontSize: "13px" }}
+              style={{ color: COLORS.brandBlue, fontWeight: 600, fontSize: "13px" }}
               disabled={checking}
               onClick={() => checkVerifiedStatus(true)}
             >

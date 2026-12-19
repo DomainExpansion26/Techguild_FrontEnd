@@ -9,6 +9,7 @@ import { showSnackbar } from "@/store";
 import { APP_STRINGS } from "@/constants/string";
 import { ICON_SIZES } from "@/constants/sizes";
 import "./browse.css";
+import { COLORS } from "@/constants";
 
 const { BROWSE, MOCK } = APP_STRINGS.JOIN_PARTY;
 
@@ -135,13 +136,13 @@ export default function BrowseParties({ onView, onRequest }) {
             placeholder={BROWSE.SEARCH_PLACEHOLDER}
             value={query}
             onChange={(e) => resetTo(setQuery)(e.target.value)}
-            leftIcon={<Icon name="Search" size={ICON_SIZES.MD} color="#94a3b8" stroke="#94a3b8" />}
+            leftIcon={<Icon name="Search" size={ICON_SIZES.MD} color={COLORS.slate400} stroke={COLORS.slate400} />}
             containerClassName="jb-grow"
           />
           <SecondaryButton
             className="jb-btn"
             text={BROWSE.FILTERS}
-            icon={<Icon name="Settings" size={ICON_SIZES.MD} color="#334155" stroke="#334155" />}
+            icon={<Icon name="Settings" size={ICON_SIZES.MD} color={COLORS.slate700} stroke={COLORS.slate700} />}
             iconPosition="left"
           />
           <label className="jb-sort">
@@ -153,7 +154,7 @@ export default function BrowseParties({ onView, onRequest }) {
                 </option>
               ))}
             </select>
-            <Icon name="ChevronDown" size={ICON_SIZES.MD} color="#334155" stroke="#334155" />
+            <Icon name="ChevronDown" size={ICON_SIZES.MD} color={COLORS.slate700} stroke={COLORS.slate700} />
           </label>
         </div>
 
@@ -175,7 +176,7 @@ export default function BrowseParties({ onView, onRequest }) {
             onClick={() => resetTo(setCategory)(BROWSE.MORE_CATEGORIES[0])}
           >
             More
-            <Icon name="ChevronDown" size={ICON_SIZES.XS} color="#334155" stroke="#334155" />          </button>
+            <Icon name="ChevronDown" size={ICON_SIZES.XS} color={COLORS.slate700} stroke={COLORS.slate700} />          </button>
         </div>
       </Cards>
 
@@ -190,7 +191,7 @@ export default function BrowseParties({ onView, onRequest }) {
             className={`jb-view ${!listView ? "is-active" : ""}`}
             onClick={() => setListView(false)}
           >
-            <Icon name="LayoutDashboard" size={ICON_SIZES.MD} color="#103ca4" stroke="#103ca4" />
+            <Icon name="LayoutDashboard" size={ICON_SIZES.MD} color={COLORS.brandBlue} stroke={COLORS.brandBlue} />
           </button>
           <button
             type="button"
@@ -199,7 +200,7 @@ export default function BrowseParties({ onView, onRequest }) {
             className={`jb-view ${listView ? "is-active" : ""}`}
             onClick={() => setListView(true)}
           >
-            <Icon name="ClipboardList" size={ICON_SIZES.MD} color="#103ca4" stroke="#103ca4" />
+            <Icon name="ClipboardList" size={ICON_SIZES.MD} color={COLORS.brandBlue} stroke={COLORS.brandBlue} />
           </button>
         </div>
       </div>
@@ -218,7 +219,7 @@ export default function BrowseParties({ onView, onRequest }) {
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                backgroundColor: "#FFFFFF",
+                backgroundColor: COLORS.white,
                 borderRadius: "16px",
                 border: "1px solid #E5E7EB",
               }}
@@ -253,7 +254,7 @@ export default function BrowseParties({ onView, onRequest }) {
             disabled={page === 1}
             onClick={() => setPage((p) => Math.max(1, p - 1))}
           >
-            <Icon name="ChevronRight" size={ICON_SIZES.SM} color="#334155" stroke="#334155" style={{ transform: "rotate(180deg)" }} />
+            <Icon name="ChevronRight" size={ICON_SIZES.SM} color={COLORS.slate700} stroke={COLORS.slate700} style={{ transform: "rotate(180deg)" }} />
             {BROWSE.PREVIOUS}
           </button>
           {Array.from({ length: pages }, (_, i) => i + 1).map((n) => (
@@ -274,7 +275,7 @@ export default function BrowseParties({ onView, onRequest }) {
             onClick={() => setPage((p) => Math.min(pages, p + 1))}
           >
             {BROWSE.NEXT}
-            <Icon name="ChevronRight" size={ICON_SIZES.SM} color="#334155" stroke="#334155" />
+            <Icon name="ChevronRight" size={ICON_SIZES.SM} color={COLORS.slate700} stroke={COLORS.slate700} />
           </button>
         </nav>
       )}

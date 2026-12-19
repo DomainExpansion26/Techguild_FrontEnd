@@ -19,6 +19,7 @@ import {
   normalizeDraftSkills,
 } from "./questBoardData";
 import "./QuestBoard.css";
+import { COLORS } from "@/constants";
 
 const questStepSlugMap = {
   1: "basic-info",
@@ -1211,7 +1212,7 @@ export default function QuestBoard() {
                     <div className="vq-header-right">
                       <div className="vq-published-pill">
                         <span>{questStatusText}</span>
-                        <Icon name="CircleCheck" size={ICON_SIZES.XS} strokeWidth={2.2} color="#16A34A" stroke="#16A34A" />
+                        <Icon name="CircleCheck" size={ICON_SIZES.XS} strokeWidth={2.2} color={COLORS.green} stroke={COLORS.green} />
                       </div>
                       <span className="vq-published-time">
                         {questDateSource ? `Created ${questDateText}` : viewQuestStrings.HEADER.BADGE_SUB}
@@ -1253,7 +1254,7 @@ export default function QuestBoard() {
                         </div>
 
                         <div className="vq-timeline-footer">
-                          <Icon name="Calendar" size={ICON_SIZES.SM} color="#64748b" />
+                          <Icon name="Calendar" size={ICON_SIZES.SM} color={COLORS.slate500} />
                           <span>
                             {q.timeline_days != null
                               ? `Expected Timeline: ${questTimelineText}${questDateSource ? ` (Created ${questDateText})` : ""}`
@@ -1276,7 +1277,7 @@ export default function QuestBoard() {
                         {milestoneSummary.total === 0 ? (
                           <div className="vq-milestones-empty-state">
                             <div className="vq-milestone-lock-circle">
-                              <Icon name="ClipboardList" size={ICON_SIZES.MD} color="#475569" strokeWidth={1.8} />
+                              <Icon name="ClipboardList" size={ICON_SIZES.MD} color={COLORS.slate600} strokeWidth={1.8} />
                             </div>
                             <div className="vq-milestones-empty-title">No milestones configured yet</div>
                             <div className="vq-milestones-empty-status">
@@ -1331,7 +1332,7 @@ export default function QuestBoard() {
                             onClick={() => navigate("/client-task-management")}
                           >
                             <span>{viewQuestStrings.MILESTONE_PROGRESS_CARD.VIEW_BREAKDOWN}</span>
-                            <Icon name="ArrowRight" size={ICON_SIZES.XS} color="#103ca4" />
+                            <Icon name="ArrowRight" size={ICON_SIZES.XS} color={COLORS.brandBlue} />
                           </button>
                         </div>
                       </Cards>
@@ -1395,11 +1396,11 @@ export default function QuestBoard() {
                       <Cards shadow="none" className="vq-card">
                         <div className="vq-card-header">
                           <h3 className="vq-card-title">{viewQuestStrings.ESCROW_CARD.TITLE}</h3>
-                          <Icon name="Wallet" size={ICON_SIZES.DEFAULT} color="#94a3b8" />
+                          <Icon name="Wallet" size={ICON_SIZES.DEFAULT} color={COLORS.slate400} />
                         </div>
                         <div className="vq-escrow-amount">{questBudgetText}</div>
                         <div className="vq-escrow-funded-row">
-                          <Icon name="CircleCheckFill" size={ICON_SIZES.XS} color="#16A34A" />
+                          <Icon name="CircleCheckFill" size={ICON_SIZES.XS} color={COLORS.green} />
                           <span>{escrowStatusText}</span>
                         </div>
                         <div className="vq-escrow-callout">
@@ -1412,7 +1413,7 @@ export default function QuestBoard() {
                           onClick={() => navigate("/client-payouts")}
                         >
                           <span>{viewQuestStrings.ESCROW_CARD.VIEW_DETAILS}</span>
-                          <Icon name="ArrowRight" size={ICON_SIZES.XS} color="#103ca4" />
+                          <Icon name="ArrowRight" size={ICON_SIZES.XS} color={COLORS.brandBlue} />
                         </button>
                       </Cards>
 
@@ -1427,7 +1428,7 @@ export default function QuestBoard() {
                               <div className="vq-checklist-icon-col">
                                 {item.status === "completed" && (
                                   <div className="vq-checklist-completed-circle">
-                                    <Icon name="Check" size={ICON_SIZES.MICRO} strokeWidth={2.8} color="#ffffff" stroke="#ffffff" />
+                                    <Icon name="Check" size={ICON_SIZES.MICRO} strokeWidth={2.8} color={COLORS.white} stroke={COLORS.white} />
                                   </div>
                                 )}
                                 {item.status === "in_progress" && (
@@ -1598,7 +1599,7 @@ export default function QuestBoard() {
                         className="qb-ov-create-top-btn"
                         onClick={handleStartCreating}
                       >
-                        <Icon name="Plus" size={ICON_SIZES.SM} color="#ffffff" />
+                        <Icon name="Plus" size={ICON_SIZES.SM} color={COLORS.white} />
                         <span>Create New Quest</span>
                       </button>
                     </header>
@@ -1637,7 +1638,7 @@ export default function QuestBoard() {
                               onClick={handleStartCreating}
                             >
                               <span>Create New Quest</span>
-                              <Icon name="ArrowRight" size={ICON_SIZES.SM} color="#ffffff" />
+                              <Icon name="ArrowRight" size={ICON_SIZES.SM} color={COLORS.white} />
                             </button>
                           </div>
 
@@ -1649,7 +1650,7 @@ export default function QuestBoard() {
                               <span className="qb-ov-art-line w-55" />
                             </div>
                             <div className="qb-ov-art-badge">
-                              <Icon name="Briefcase" size={ICON_SIZES.DEFAULT} color="#ffffff" />
+                              <Icon name="Briefcase" size={ICON_SIZES.DEFAULT} color={COLORS.white} />
                             </div>
                           </div>
                         </Cards>
@@ -1708,7 +1709,7 @@ export default function QuestBoard() {
                               {myQuestsLoading ? (
                                 <div className="qb-ov-empty-dashed" role="status">
                                   <div className="qb-ov-empty-icon">
-                                    <Icon name="Clock" size={ICON_SIZES.SM} color="#94a3b8" />
+                                    <Icon name="Clock" size={ICON_SIZES.SM} color={COLORS.slate400} />
                                   </div>
                                   <div>
                                     <p className="qb-ov-empty-title">Loading created quests...</p>
@@ -1736,7 +1737,7 @@ export default function QuestBoard() {
                               ) : createdQuests.length === 0 ? (
                                 <div className="qb-ov-empty-dashed">
                                   <div className="qb-ov-empty-icon">
-                                    <Icon name="FileText" size={ICON_SIZES.SM} color="#94a3b8" />
+                                    <Icon name="FileText" size={ICON_SIZES.SM} color={COLORS.slate400} />
                                   </div>
                                   <div>
                                     <p className="qb-ov-empty-title">No created quests yet</p>
@@ -1812,7 +1813,7 @@ export default function QuestBoard() {
                                               <Icon
                                                 name="IndianRupee"
                                                 size={ICON_SIZES.SM}
-                                                color="#64748b"
+                                                color={COLORS.slate500}
                                               />
                                               <div>
                                                 <span className="qb-ov-metric-val">
@@ -1827,7 +1828,7 @@ export default function QuestBoard() {
                                               <Icon
                                                 name="Clock"
                                                 size={ICON_SIZES.SM}
-                                                color="#64748b"
+                                                color={COLORS.slate500}
                                               />
                                               <div>
                                                 <span className="qb-ov-metric-val">
@@ -1840,7 +1841,7 @@ export default function QuestBoard() {
                                               <Icon
                                                 name="Users"
                                                 size={ICON_SIZES.SM}
-                                                color="#64748b"
+                                                color={COLORS.slate500}
                                               />
                                               <div>
                                                 <span className="qb-ov-metric-val">
@@ -1875,7 +1876,7 @@ export default function QuestBoard() {
                                               <Icon
                                                 name="MoreHorizontal"
                                                 size={ICON_SIZES.SM}
-                                                color="#475569"
+                                                color={COLORS.slate600}
                                               />
                                             </button>
                                             {menuOpen && (
@@ -1953,7 +1954,7 @@ export default function QuestBoard() {
                               {myQuestsLoading ? (
                                 <div className="qb-ov-empty-dashed">
                                   <div className="qb-ov-empty-icon">
-                                    <Icon name="Clock" size={ICON_SIZES.SM} color="#94a3b8" />
+                                    <Icon name="Clock" size={ICON_SIZES.SM} color={COLORS.slate400} />
                                   </div>
                                   <div>
                                     <p className="qb-ov-empty-title">Loading active quests...</p>
@@ -1981,7 +1982,7 @@ export default function QuestBoard() {
                               ) : activeQuests.length === 0 ? (
                                 <div className="qb-ov-empty-dashed">
                                   <div className="qb-ov-empty-icon">
-                                    <Icon name="Clock" size={ICON_SIZES.SM} color="#94a3b8" />
+                                    <Icon name="Clock" size={ICON_SIZES.SM} color={COLORS.slate400} />
                                   </div>
                                   <div>
                                     <p className="qb-ov-empty-title">No active quests yet</p>
@@ -2040,7 +2041,7 @@ export default function QuestBoard() {
                                               <Icon
                                                 name="MoreHorizontal"
                                                 size={ICON_SIZES.SM}
-                                                color="#475569"
+                                                color={COLORS.slate600}
                                               />
                                             </button>
                                             {menuOpen && (
@@ -2081,7 +2082,7 @@ export default function QuestBoard() {
                                               <Icon
                                                 name="IndianRupee"
                                                 size={ICON_SIZES.SM}
-                                                color="#64748b"
+                                                color={COLORS.slate500}
                                               />
                                               <div>
                                                 <span className="qb-ov-metric-val">
@@ -2093,7 +2094,7 @@ export default function QuestBoard() {
                                               </div>
                                             </div>
                                             <div className="qb-ov-metric-item">
-                                              <Icon name="Clock" size={ICON_SIZES.SM} color="#64748b" />
+                                              <Icon name="Clock" size={ICON_SIZES.SM} color={COLORS.slate500} />
                                               <div>
                                                 <span className="qb-ov-metric-val">
                                                   {q.timelineLabel || "—"}
@@ -2133,7 +2134,7 @@ export default function QuestBoard() {
                               {myQuestsLoading ? (
                                 <div className="qb-ov-empty-dashed" role="status">
                                   <div className="qb-ov-empty-icon">
-                                    <Icon name="Clock" size={ICON_SIZES.SM} color="#94a3b8" />
+                                    <Icon name="Clock" size={ICON_SIZES.SM} color={COLORS.slate400} />
                                   </div>
                                   <div>
                                     <p className="qb-ov-empty-title">Loading drafts...</p>
@@ -2161,7 +2162,7 @@ export default function QuestBoard() {
                               ) : draftQuests.length === 0 ? (
                                 <div className="qb-ov-empty-dashed">
                                   <div className="qb-ov-empty-icon">
-                                    <Icon name="Pencil" size={ICON_SIZES.SM} color="#94a3b8" />
+                                    <Icon name="Pencil" size={ICON_SIZES.SM} color={COLORS.slate400} />
                                   </div>
                                   <div>
                                     <p className="qb-ov-empty-title">No draft quests available</p>
@@ -2255,7 +2256,7 @@ export default function QuestBoard() {
                                               <Icon
                                                 name="MoreHorizontal"
                                                 size={ICON_SIZES.SM}
-                                                color="#475569"
+                                                color={COLORS.slate600}
                                               />
                                             </button>
                                             {menuOpen && (
@@ -2335,7 +2336,7 @@ export default function QuestBoard() {
                               {myQuestsLoading ? (
                                 <div className="qb-ov-empty-dashed">
                                   <div className="qb-ov-empty-icon">
-                                    <Icon name="Clock" size={ICON_SIZES.SM} color="#94a3b8" />
+                                    <Icon name="Clock" size={ICON_SIZES.SM} color={COLORS.slate400} />
                                   </div>
                                   <div>
                                     <p className="qb-ov-empty-title">Loading completed quests...</p>
@@ -2363,7 +2364,7 @@ export default function QuestBoard() {
                               ) : completedQuests.length === 0 ? (
                                 <div className="qb-ov-empty-dashed">
                                   <div className="qb-ov-empty-icon">
-                                    <Icon name="Check" size={ICON_SIZES.SM} color="#94a3b8" />
+                                    <Icon name="Check" size={ICON_SIZES.SM} color={COLORS.slate400} />
                                   </div>
                                   <div>
                                     <p className="qb-ov-empty-title">No completed quests yet</p>
@@ -2450,7 +2451,7 @@ export default function QuestBoard() {
                               onClick={stat.onClick}
                             >
                               <span className="qb-ov-stat-left">
-                                <Icon name={stat.icon} size={ICON_SIZES.SM} color="#475569" />
+                                <Icon name={stat.icon} size={ICON_SIZES.SM} color={COLORS.slate600} />
                                 <span>{stat.label}</span>
                               </span>
                               <span className="qb-ov-stat-right">
@@ -2458,7 +2459,7 @@ export default function QuestBoard() {
                                 <Icon
                                   name="ChevronRight"
                                   size={ICON_SIZES.XS}
-                                  color="#94a3b8"
+                                  color={COLORS.slate400}
                                 />
                               </span>
                             </button>
@@ -2512,7 +2513,7 @@ export default function QuestBoard() {
                                   <Icon
                                     name="ChevronRight"
                                     size={ICON_SIZES.XS}
-                                    color="#94a3b8"
+                                    color={COLORS.slate400}
                                   />
                                 </button>
                               ))}
@@ -2526,7 +2527,7 @@ export default function QuestBoard() {
                             <Icon
                               name="CircleQuestionMark"
                               size={ICON_SIZES.DEFAULT}
-                              color="#103ca4"
+                              color={COLORS.brandBlue}
                             />
                             <h4 className="qb-need-help-title">Need Help?</h4>
                           </div>
@@ -2541,7 +2542,7 @@ export default function QuestBoard() {
                               onClick={() => setShowOnboardingGuide(true)}
                             >
                               <span>Quest Posting Guide</span>
-                              <Icon name="ArrowRight" size={ICON_SIZES.XS} color="#103ca4" />
+                              <Icon name="ArrowRight" size={ICON_SIZES.XS} color={COLORS.brandBlue} />
                             </button>
                             <button
                               type="button"
@@ -2549,7 +2550,7 @@ export default function QuestBoard() {
                               onClick={() => navigate("/client-help-support")}
                             >
                               <span>Contact Support</span>
-                              <Icon name="ArrowRight" size={ICON_SIZES.XS} color="#103ca4" />
+                              <Icon name="ArrowRight" size={ICON_SIZES.XS} color={COLORS.brandBlue} />
                             </button>
                           </div>
                         </Cards>
@@ -2557,7 +2558,7 @@ export default function QuestBoard() {
                         {/* 4. Tips for Posting a Successful Quest Card */}
                         <Cards shadow="none" className="qb-ov-side-card">
                           <div className="qb-ov-tips-header">
-                            <Icon name="Lightbulb" size={ICON_SIZES.SM} color="#64748b" />
+                            <Icon name="Lightbulb" size={ICON_SIZES.SM} color={COLORS.slate500} />
                             <h3 className="qb-ov-side-title">Tips for Posting a Successful Quest</h3>
                           </div>
                           <ul className="qb-ov-tips-list">
@@ -2617,11 +2618,11 @@ export default function QuestBoard() {
 
                         <div className="qb-trust-tags">
                           <div className="qb-trust-tag">
-                            <Icon name="CircleCheck" size={ICON_SIZES.MD} color="#103CA4" />
+                            <Icon name="CircleCheck" size={ICON_SIZES.MD} color={COLORS.brandBlue} />
                             <span>{qbStrings.WELCOME_CARD.TAG_VERIFIED}</span>
                           </div>
                           <div className="qb-trust-tag">
-                            <Icon name="ShieldCheck" size={ICON_SIZES.MD} color="#103CA4" />
+                            <Icon name="ShieldCheck" size={ICON_SIZES.MD} color={COLORS.brandBlue} />
                             <span>{qbStrings.WELCOME_CARD.TAG_ESCROW}</span>
                           </div>
                         </div>
@@ -2691,7 +2692,7 @@ export default function QuestBoard() {
                       {/* Need Help? Card */}
                       <Cards shadow="none" className="qb-need-help-card">
                         <div className="qb-need-help-header">
-                          <Icon name="CircleQuestionMark" size={ICON_SIZES.DEFAULT} color="#103ca4" />
+                          <Icon name="CircleQuestionMark" size={ICON_SIZES.DEFAULT} color={COLORS.brandBlue} />
                           <h4 className="qb-need-help-title">{qbStrings.HELP_CARD.TITLE}</h4>
                         </div>
                         <p className="qb-need-help-desc">{qbStrings.HELP_CARD.DESCRIPTION}</p>
@@ -2861,11 +2862,11 @@ export default function QuestBoard() {
                       />
                       {!titleError && !step1Errors.title ? (
                         <div className="qc-input-icon">
-                          <Icon name="Check" size={ICON_SIZES["2XS"]} color="#ffffff" strokeWidth={3} />
+                          <Icon name="Check" size={ICON_SIZES["2XS"]} color={COLORS.white} strokeWidth={3} />
                         </div>
                       ) : titleError ? (
                         <div className="qc-input-icon error">
-                          <Icon name="CircleAlert" size={ICON_SIZES["2XS"]} color="#ffffff" strokeWidth={2.5} />
+                          <Icon name="CircleAlert" size={ICON_SIZES["2XS"]} color={COLORS.white} strokeWidth={2.5} />
                         </div>
                       ) : null}
                     </div>
@@ -2927,10 +2928,10 @@ export default function QuestBoard() {
                       onKeyDown={handleCategoryTriggerKeyDown}
                     >
                       <span className="qc-select-left">
-                        <Icon name="Layers" size={ICON_SIZES.DEFAULT} color="#475569" />
+                        <Icon name="Layers" size={ICON_SIZES.DEFAULT} color={COLORS.slate600} />
                         <span>{selectedCategory}</span>
                       </span>
-                      <Icon name="ChevronDown" size={ICON_SIZES.MD} color="#64748b" />
+                      <Icon name="ChevronDown" size={ICON_SIZES.MD} color={COLORS.slate500} />
                     </button>
 
                     {categoryDropdownOpen && (
@@ -2943,7 +2944,7 @@ export default function QuestBoard() {
                           top: "100%",
                           left: 0,
                           right: 0,
-                          backgroundColor: "#ffffff",
+                          backgroundColor: COLORS.white,
                           border: "1px solid #cbd5e1",
                           borderRadius: "10px",
                           boxShadow: "0 8px 24px rgba(0,0,0,0.08)",
@@ -3277,9 +3278,9 @@ export default function QuestBoard() {
 
                     {/* Estimated Completion Date Row */}
                     <div className="qc-completion-date-row">
-                      <Icon name="Calendar" size={ICON_SIZES.SM} color="#475569" />
+                      <Icon name="Calendar" size={ICON_SIZES.SM} color={COLORS.slate600} />
                       <span>{step2Strings.TIMELINE_SECTION.COMPLETION_LABEL}</span>
-                      <span style={{ fontWeight: 700, color: "#111827" }}>
+                      <span style={{ fontWeight: 700, color: COLORS.blackSoft }}>
                         {estimatedCompletionDate}
                       </span>
                     </div>
@@ -3342,7 +3343,7 @@ export default function QuestBoard() {
                               )}
                               {isSel && !t.badge && (
                                 <div className="qc-type-check-badge">
-                                  <Icon name="Check" size={ICON_SIZES.MICRO} color="#ffffff" />
+                                  <Icon name="Check" size={ICON_SIZES.MICRO} color={COLORS.white} />
                                 </div>
                               )}
                             </div>
@@ -3382,7 +3383,7 @@ export default function QuestBoard() {
                       <div className="qc-summary-label">
                         {step2Strings.SUMMARY_CARD.FIELDS.PROJECT_TITLE}
                       </div>
-                      <div style={{ fontSize: "12.5px", fontWeight: 700, color: "#111827" }}>
+                      <div style={{ fontSize: "12.5px", fontWeight: 700, color: COLORS.blackSoft }}>
                         {questTitle.trim() || step2Strings.SUMMARY_CARD.FIELDS.PENDING}
                       </div>
                     </div>
@@ -3392,7 +3393,7 @@ export default function QuestBoard() {
                         <div className="qc-summary-label">
                           {step2Strings.SUMMARY_CARD.FIELDS.CATEGORY}
                         </div>
-                        <div style={{ fontSize: "12px", fontWeight: 700, color: "#111827" }}>
+                        <div style={{ fontSize: "12px", fontWeight: 700, color: COLORS.blackSoft }}>
                           {selectedCategory || step2Strings.SUMMARY_CARD.FIELDS.PENDING}
                         </div>
                       </div>
@@ -3428,14 +3429,14 @@ export default function QuestBoard() {
                   {/* Card 3: Helpful Tips */}
                   <Cards shadow="none" className="qc-helpful-tips-card">
                     <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "12px" }}>
-                      <Icon name="Lightbulb" size={ICON_SIZES.MID} color="#103ca4" />
-                      <h4 style={{ fontSize: "12px", fontWeight: 700, color: "#103ca4", margin: 0, letterSpacing: "0.5px" }}>
+                      <Icon name="Lightbulb" size={ICON_SIZES.MID} color={COLORS.brandBlue} />
+                      <h4 style={{ fontSize: "12px", fontWeight: 700, color: COLORS.brandBlue, margin: 0, letterSpacing: "0.5px" }}>
                         {step2Strings.HELPFUL_TIPS_CARD.TITLE}
                       </h4>
                     </div>
                     <ul style={{ listStyle: "disc", paddingLeft: "18px", margin: 0 }}>
                       {step2Strings.HELPFUL_TIPS_CARD.TIPS.map((tip, idx) => (
-                        <li key={idx} style={{ fontSize: "11.5px", color: "#334155", lineHeight: 1.45, marginBottom: "8px" }}>
+                        <li key={idx} style={{ fontSize: "11.5px", color: COLORS.slate700, lineHeight: 1.45, marginBottom: "8px" }}>
                           {tip}
                         </li>
                       ))}
@@ -3565,7 +3566,7 @@ export default function QuestBoard() {
                             <div className="qc-client-name">{step3Strings.PREVIEW_SECTION.CLIENT_NAME}</div>
                             <div className="qc-client-verified-row">
                               <div className="qc-verified-client-badge">
-                                <Icon name="Check" size={ICON_SIZES["4XS"]} strokeWidth={3} color="#ffffff" />
+                                <Icon name="Check" size={ICON_SIZES["4XS"]} strokeWidth={3} color={COLORS.white} />
                               </div>
                               <span>{step3Strings.PREVIEW_SECTION.CLIENT_VERIFIED}</span>
                             </div>
@@ -3602,7 +3603,7 @@ export default function QuestBoard() {
                       {step3Strings.READY_CARD.ITEMS.map((item, idx) => (
                         <div key={idx} className="qc-ready-item">
                           <div className="qc-ready-check-icon">
-                            <Icon name="Check" size={ICON_SIZES["3XS"]} color="#ffffff" />
+                            <Icon name="Check" size={ICON_SIZES["3XS"]} color={COLORS.white} />
                           </div>
                           <span>{item}</span>
                         </div>
@@ -3621,7 +3622,7 @@ export default function QuestBoard() {
                       <div className="qc-summary-label">
                         {step3Strings.SUMMARY_CARD.FIELDS.PROJECT_TITLE}
                       </div>
-                      <div style={{ fontSize: "12.5px", fontWeight: 700, color: "#111827" }}>
+                      <div style={{ fontSize: "12.5px", fontWeight: 700, color: COLORS.blackSoft }}>
                         {questTitle.trim() || createStrings.SUMMARY_CARD.FIELDS.PENDING}
                       </div>
                     </div>
@@ -3631,7 +3632,7 @@ export default function QuestBoard() {
                         <div className="qc-summary-label">
                           {step3Strings.SUMMARY_CARD.FIELDS.CATEGORY}
                         </div>
-                        <div style={{ fontSize: "12px", fontWeight: 700, color: "#111827" }}>
+                        <div style={{ fontSize: "12px", fontWeight: 700, color: COLORS.blackSoft }}>
                           {selectedCategory || createStrings.SUMMARY_CARD.FIELDS.PENDING}
                         </div>
                       </div>
@@ -3639,7 +3640,7 @@ export default function QuestBoard() {
                         <div className="qc-summary-label">
                           {step3Strings.SUMMARY_CARD.FIELDS.BUDGET}
                         </div>
-                        <div style={{ fontSize: "12px", fontWeight: 700, color: "#111827" }}>
+                        <div style={{ fontSize: "12px", fontWeight: 700, color: COLORS.blackSoft }}>
                           {formattedBudget || createStrings.SUMMARY_CARD.FIELDS.PENDING}
                         </div>
                       </div>
@@ -3647,7 +3648,7 @@ export default function QuestBoard() {
                         <div className="qc-summary-label">
                           {step3Strings.SUMMARY_CARD.FIELDS.TIMELINE}
                         </div>
-                        <div style={{ fontSize: "12px", fontWeight: 700, color: "#111827" }}>
+                        <div style={{ fontSize: "12px", fontWeight: 700, color: COLORS.blackSoft }}>
                           {formattedTimeline || createStrings.SUMMARY_CARD.FIELDS.PENDING}
                         </div>
                       </div>
@@ -3755,7 +3756,7 @@ export default function QuestBoard() {
 
                       <div className="qc-visibility-item">
                         <div className="qc-visibility-icon">
-                          <Icon name="Users" size={ICON_SIZES.SM} color="#475569" />
+                          <Icon name="Users" size={ICON_SIZES.SM} color={COLORS.slate600} />
                         </div>
                         <div>
                           <div className="qc-visibility-label">{step4Strings.VISIBILITY_CARD.ITEMS[1].label}</div>
@@ -3765,7 +3766,7 @@ export default function QuestBoard() {
 
                       <div className="qc-visibility-item">
                         <div className="qc-visibility-icon">
-                          <Icon name="ShieldCheck" size={ICON_SIZES.SM} color="#475569" />
+                          <Icon name="ShieldCheck" size={ICON_SIZES.SM} color={COLORS.slate600} />
                         </div>
                         <div>
                           <div className="qc-visibility-label">{step4Strings.VISIBILITY_CARD.ITEMS[2].label}</div>
@@ -3799,10 +3800,10 @@ export default function QuestBoard() {
                           }}
                         >
                           <div className="qc-action-row-left">
-                            <Icon name={act.icon} size={ICON_SIZES.SM} color="#64748b" />
+                            <Icon name={act.icon} size={ICON_SIZES.SM} color={COLORS.slate500} />
                             <span>{act.label}</span>
                           </div>
-                          <Icon name="ChevronRight" size={ICON_SIZES.XS} color="#94a3b8" />
+                          <Icon name="ChevronRight" size={ICON_SIZES.XS} color={COLORS.slate400} />
                         </button>
                       ))}
                     </div>
@@ -3811,7 +3812,7 @@ export default function QuestBoard() {
                   {/* Card 4: Pro Tip Card */}
                   <Cards shadow="none" className="qc-pro-tip-card">
                     <div className="qc-pro-tip-header">
-                      <Icon name="Lightbulb" size={ICON_SIZES.SM} color="#103ca4" />
+                      <Icon name="Lightbulb" size={ICON_SIZES.SM} color={COLORS.brandBlue} />
                       <span className="qc-pro-tip-title">{step4Strings.PRO_TIP_CARD.TITLE}</span>
                     </div>
                     <p className="qc-pro-tip-desc">{step4Strings.PRO_TIP_CARD.DESCRIPTION}</p>
@@ -3833,7 +3834,7 @@ export default function QuestBoard() {
                     disabled={!draftQuestId}
                     onClick={() => draftQuestId && goToViewQuest(draftQuestId, { justPublished: true })}
                   >
-                    <Icon name="Eye" size={ICON_SIZES.MD} color="#ffffff" stroke="#ffffff" />
+                    <Icon name="Eye" size={ICON_SIZES.MD} color={COLORS.white} stroke={COLORS.white} />
                     <span>{step4Strings.BOTTOM_BAR.VIEW_QUEST}</span>
                   </button>
                   <button

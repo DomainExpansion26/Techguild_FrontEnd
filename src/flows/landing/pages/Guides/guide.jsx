@@ -7,6 +7,7 @@ import PublicHeader from "@/flows/landing/LandingLink/PublicHeader/PublicHeader"
 import Footer from "@/flows/landing/LandingLink/Footer/Footer";
 import Icon from "@/Components/icons/Icon";
 import "./guide.css";
+import { COLORS } from "@/constants";
 
 const TOC = [
   { id: 1, label: "Introduction" },
@@ -104,7 +105,7 @@ function CheckItem({ children }) {
   return (
     <li className="gd-check">
       <span className="gd-check-icon" aria-hidden="true">
-        <Icon name="Check" size={9} color="#ffffff" strokeWidth={3} />
+        <Icon name="Check" size={9} color={COLORS.white} strokeWidth={3} />
       </span>
       <span>{children}</span>
     </li>
@@ -116,7 +117,7 @@ function Section({ id, icon, title, subtitle, children }) {
     <section className="gd-section" id={`gd-section-${id}`}>
       <div className="gd-section-head">
         <span className="gd-section-icon" aria-hidden="true">
-          <Icon name={icon} size={15} color="#2563eb" />
+          <Icon name={icon} size={15} color={COLORS.blue} />
         </span>
         <div>
           <h2 className="gd-section-title">
@@ -170,10 +171,10 @@ function MailMock() {
   return (
     <div className="gd-mock gd-mock-mail">
       <span className="gd-mock-mail-icon">
-        <Icon name="Mail" size={18} color="#ffffff" />
+        <Icon name="Mail" size={18} color={COLORS.white} />
       </span>
       <span className="gd-mock-mail-check">
-        <Icon name="Check" size={7} color="#ffffff" strokeWidth={3.5} />
+        <Icon name="Check" size={7} color={COLORS.white} strokeWidth={3.5} />
       </span>
     </div>
   );
@@ -213,8 +214,8 @@ export default function Guides() {
                   <svg width="18" height="22" viewBox="0 0 18 22" fill="none">
                     <path
                       d="M1.4 1.2 16 10.9l-6.2 1.4-3.1 6.2L1.4 1.2Z"
-                      fill="#0f172a"
-                      stroke="#ffffff"
+                      fill={COLORS.slate900}
+                      stroke={COLORS.white}
                       strokeWidth="1.2"
                     />
                   </svg>
@@ -255,7 +256,7 @@ export default function Guides() {
                   {INTRO_FEATURES.map((feature) => (
                     <div className="gd-feature" key={feature.title}>
                       <span className="gd-feature-icon" aria-hidden="true">
-                        <Icon name={feature.icon} size={14} color="#2563eb" />
+                        <Icon name={feature.icon} size={14} color={COLORS.blue} />
                       </span>
                       <div>
                         <strong>{feature.title}</strong>
@@ -298,7 +299,7 @@ export default function Guides() {
                   <div className="gd-verify-art" aria-hidden="true">
                     <div className="gd-verify-card">
                       <span className="gd-verify-avatar">
-                        <Icon name="User" size={18} color="#ffffff" />
+                        <Icon name="User" size={18} color={COLORS.white} />
                       </span>
                       <span className="gd-verify-lines">
                         <i />
@@ -307,7 +308,7 @@ export default function Guides() {
                       </span>
                     </div>
                     <span className="gd-verify-badge">
-                      <Icon name="Check" size={9} color="#ffffff" strokeWidth={3} />
+                      <Icon name="Check" size={9} color={COLORS.white} strokeWidth={3} />
                     </span>
                   </div>
                   <div className="gd-verify-list">
@@ -331,7 +332,7 @@ export default function Guides() {
                   {PROFILE_CARDS.map((card) => (
                     <div className="gd-profile-card" key={card.title}>
                       <strong className="gd-profile-title">
-                        <Icon name={card.icon} size={13} color="#2563eb" />
+                        <Icon name={card.icon} size={13} color={COLORS.blue} />
                         {card.title}
                       </strong>
                       <ul>
@@ -353,7 +354,7 @@ export default function Guides() {
                 <div className="gd-explore">
                   {EXPLORE_TILES.map((tile) => (
                     <div className="gd-explore-tile" key={tile.label}>
-                      <Icon name={tile.icon} size={16} color="#2563eb" />
+                      <Icon name={tile.icon} size={16} color={COLORS.blue} />
                       <span>{tile.label}</span>
                     </div>
                   ))}
@@ -377,14 +378,14 @@ export default function Guides() {
 
           <div className="gd-support-card">
             <span className="gd-support-icon" aria-hidden="true">
-              <Icon name="LifeBuoy" size={20} color="#2563eb" />
+              <Icon name="LifeBuoy" size={20} color={COLORS.blue} />
             </span>
             <div className="gd-support-copy">
               <strong>Need help getting started?</strong>
               <p>Our support team is here to help. Reach out anytime and we&apos;ll get back to you.</p>
             </div>
             <Link to="/contact" className="gd-support-btn">
-              <Icon name="MessageSquareMore" size={13} color="#ffffff" />
+              <Icon name="MessageSquareMore" size={13} color={COLORS.white} />
               Contact Support
             </Link>
           </div>

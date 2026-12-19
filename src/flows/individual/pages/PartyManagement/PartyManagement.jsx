@@ -4,6 +4,7 @@ import { useDispatch } from "react-redux";
 import { DashboardLayout, Loader } from "@/Components";
 import { teamsApi } from "@/services/api";
 import { showSnackbar } from "@/store";
+import { COLORS } from "@/constants";
 
 export default function PartyManagement() {
   const dispatch = useDispatch();
@@ -101,7 +102,7 @@ export default function PartyManagement() {
           <button
             type="button"
             className="btn btn-primary"
-            style={{ backgroundColor: "#103CA4", borderColor: "#103CA4" }}
+            style={{ backgroundColor: COLORS.brandBlue, borderColor: COLORS.brandBlue }}
             onClick={() => setShowCreateModal(true)}
           >
             + Create New Party
@@ -215,7 +216,7 @@ export default function PartyManagement() {
                     <button type="button" className="btn btn-secondary" onClick={() => setShowCreateModal(false)}>
                       Cancel
                     </button>
-                    <button type="submit" className="btn btn-primary" style={{ backgroundColor: "#103CA4", position: "relative" }} disabled={creating}>
+                    <button type="submit" className="btn btn-primary" style={{ backgroundColor: COLORS.brandBlue, position: "relative" }} disabled={creating}>
                       <span style={{ visibility: creating ? "hidden" : "visible" }}>Create Party</span>
                       {creating && (
                         <span style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", pointerEvents: "none" }}>
@@ -274,7 +275,7 @@ export default function PartyManagement() {
                     <button type="button" className="btn btn-secondary" onClick={() => setSelectedTeam(null)}>
                       Close
                     </button>
-                    <button type="submit" className="btn btn-primary" style={{ backgroundColor: "#103CA4", position: "relative" }} disabled={inviting}>
+                    <button type="submit" className="btn btn-primary" style={{ backgroundColor: COLORS.brandBlue, position: "relative" }} disabled={inviting}>
                       <span style={{ visibility: inviting ? "hidden" : "visible" }}>Send Invitation</span>
                       {inviting && (
                         <span style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", pointerEvents: "none" }}>

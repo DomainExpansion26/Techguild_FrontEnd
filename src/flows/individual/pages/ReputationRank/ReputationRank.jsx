@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { DashboardLayout, BaseCard, SecondaryButton } from "@/Components";
 import "./reputation-rank.css";
+import { COLORS } from "@/constants";
 
 const RANKS_LADDER = [
   { code: "F", status: "Current", state: "current" },
@@ -50,7 +51,7 @@ export default function ReputationRank() {
             type="button"
             className="rank-help-btn"
             onClick={() => navigate("/help-support")}
-            icon={<Info size={16} color="#2563eb" />}
+            icon={<Info size={16} color={COLORS.blue} />}
           >
             Need Help ? Contact us
           </SecondaryButton>
@@ -87,7 +88,7 @@ export default function ReputationRank() {
                       {/* Foreground Shield */}
                       <path
                         d="M48 10L72 19V48C72 67 48 81 48 81C48 81 24 67 24 48V19L48 10Z"
-                        fill="#dbeafe"
+                        fill={COLORS.lightBlue}
                         stroke="#93c5fd"
                         strokeWidth="2"
                       />
@@ -100,7 +101,7 @@ export default function ReputationRank() {
                         fontFamily="Georgia, 'Times New Roman', serif"
                         fontWeight="700"
                         fontSize="38"
-                        fill="#103ca4"
+                        fill={COLORS.brandBlue}
                       >
                         F
                       </text>

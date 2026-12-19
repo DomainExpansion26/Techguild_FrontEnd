@@ -9,6 +9,7 @@ import { ICON_SIZES } from "@/constants/sizes";
 import { showSnackbar } from "@/store";
 import { useDispatch } from "react-redux";
 import "./success.css";
+import { COLORS } from "@/constants";
 
 const { SUCCESS, ACTIONS } = APP_STRINGS.CREATE_PARTY;
 
@@ -21,14 +22,14 @@ const { SUCCESS, ACTIONS } = APP_STRINGS.CREATE_PARTY;
  */
 const CONFETTI = [
   { x: 151, y: -84, r: 8, color: "#3b82f6" },
-  { x: -116, y: -81, r: 8, color: "#ef4444" },
-  { x: 97, y: -69, r: 7, color: "#f59e0b" },
-  { x: -154, y: -59, r: 8, color: "#f59e0b" },
+  { x: -116, y: -81, r: 8, color: COLORS.redBright },
+  { x: 97, y: -69, r: 7, color: COLORS.amber },
+  { x: -154, y: -59, r: 8, color: COLORS.amber },
   { x: -83, y: -54, r: 7, color: "#3b82f6" },
-  { x: 129, y: -41, r: 8, color: "#ef4444" },
-  { x: 69, y: -16, r: 7, color: "#10b981" },
+  { x: 129, y: -41, r: 8, color: COLORS.redBright },
+  { x: 69, y: -16, r: 7, color: COLORS.emerald },
   { x: -55, y: -10, r: 5, color: "#a855f7" },
-  { x: 148, y: 7, r: 5, color: "#f59e0b" },
+  { x: 148, y: 7, r: 5, color: COLORS.amber },
   { x: -138, y: 17, r: 6, color: "#a855f7" },
 ];
 
@@ -75,13 +76,13 @@ export default function SuccessStep({ draft, submissionId, onViewParty, onGoToMa
               <Icon
                 name="Shield"
                 size={48}
-                color="#16a34a"
-                stroke="#16a34a"
-                fill="#16a34a"
+                color={COLORS.green}
+                stroke={COLORS.green}
+                fill={COLORS.green}
                 strokeWidth={1.5}
               />
               <span className="cp-success__tick">
-                <Icon name="Check" size={13} color="#ffffff" stroke="#ffffff" strokeWidth={3.5} />
+                <Icon name="Check" size={13} color={COLORS.white} stroke={COLORS.white} strokeWidth={3.5} />
               </span>
             </span>
           </span>
@@ -100,7 +101,7 @@ export default function SuccessStep({ draft, submissionId, onViewParty, onGoToMa
           <SecondaryButton
             className="cp-success__copy"
             text={SUCCESS.COPY_ID}
-            icon={<Icon name="Files" size={ICON_SIZES.SM} color="#374151" stroke="#374151" />}
+            icon={<Icon name="Files" size={ICON_SIZES.SM} color={COLORS.gray700} stroke={COLORS.gray700} />}
             iconPosition="left"
             onClick={copyId}
           />
@@ -110,14 +111,14 @@ export default function SuccessStep({ draft, submissionId, onViewParty, onGoToMa
           <SecondaryButton
             className="cp-success__view"
             text={ACTIONS.VIEW_PARTY}
-            icon={<Icon name="Eye" size={ICON_SIZES.SM} color="#374151" stroke="#374151" />}
+            icon={<Icon name="Eye" size={ICON_SIZES.SM} color={COLORS.gray700} stroke={COLORS.gray700} />}
             iconPosition="left"
             onClick={onViewParty}
           />
           <PrimaryButton
             className="cp-success__go"
             text={ACTIONS.GO_TO_MANAGEMENT}
-            icon={<Icon name="ArrowRight" size={ICON_SIZES.SM} color="#ffffff" stroke="#ffffff" />}
+            icon={<Icon name="ArrowRight" size={ICON_SIZES.SM} color={COLORS.white} stroke={COLORS.white} />}
             iconPosition="right"
             onClick={onGoToManagement}
           />

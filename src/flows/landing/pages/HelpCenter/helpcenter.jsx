@@ -8,6 +8,7 @@ import Footer from "@/flows/landing/LandingLink/Footer/Footer";
 import Icon from "@/Components/icons/Icon";
 import { showSnackbar } from "@/store/slices/snackbarSlice";
 import "./helpcenter.css";
+import { COLORS } from "@/constants";
 
 const POPULAR_SEARCHES = [
   "Create a quest",
@@ -65,7 +66,7 @@ export default function HelpCenter() {
 
             <form className="hc-search" role="search" onSubmit={handleSubmit}>
               <span className="hc-search-icon" aria-hidden="true">
-                <Icon name="Search" size={22} color="#94a3b8" />
+                <Icon name="Search" size={22} color={COLORS.slate400} />
               </span>
               <input
                 ref={inputRef}
@@ -89,7 +90,7 @@ export default function HelpCenter() {
                     className="hc-chip"
                     onClick={() => handlePopularSearch(term)}
                   >
-                    <Icon name="Search" size={16} color="#334155" />
+                    <Icon name="Search" size={16} color={COLORS.slate700} />
                     {term}
                   </button>
                 ))}
@@ -109,7 +110,7 @@ export default function HelpCenter() {
                 </p>
                 <Link to="/contact" className="hc-support-btn">
                   Contact Support
-                  <Icon name="ArrowRight" size={18} color="#ffffff" strokeWidth={2.2} />
+                  <Icon name="ArrowRight" size={18} color={COLORS.white} strokeWidth={2.2} />
                 </Link>
               </div>
 

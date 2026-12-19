@@ -8,6 +8,7 @@ import { Cards } from "@/Components";
 import Stepper from "@/Components/Stepper/Stepper";
 import PrimaryButton from "@/Components/Button/Primarybutton";
 import './VerificationHub.css'
+import { COLORS } from "@/constants";
 
 const cardProps = {
   variant: "base",
@@ -965,9 +966,9 @@ const VerifiedShieldIllustration = () => (
       stroke="#c7d6f7"
       strokeWidth="1.5"
     />
-    <rect x="27" y="34" width="46" height="32" rx="3" fill="#fff" stroke="#c7d6f7" />
+    <rect x="27" y="34" width="46" height="32" rx="3" fill={COLORS.white} stroke="#c7d6f7" />
     <path d="M27 42v-5a3 3 0 0 1 3-3h40a3 3 0 0 1 3 3v5Z" fill="#1238a5" />
-    <text x="50" y="40" fontSize="4" fontWeight="700" fill="#fff" textAnchor="middle">
+    <text x="50" y="40" fontSize="4" fontWeight="700" fill={COLORS.white} textAnchor="middle">
       IDENTITY
     </text>
     <circle cx="35" cy="53" r="4.5" fill="#cfdcf8" />
@@ -977,12 +978,12 @@ const VerifiedShieldIllustration = () => (
     <text x="50" y="75.4" fontSize="4.6" fontWeight="700" fill="#1f9d4d" textAnchor="middle">
       SUBMITTED
     </text>
-    <circle cx="82" cy="13" r="9" fill="#fff" />
+    <circle cx="82" cy="13" r="9" fill={COLORS.white} />
     <circle cx="82" cy="13" r="7.5" fill="#22c55e" />
     <path
       d="m78.5 13.2 2.6 2.6 4.6-5"
       fill="none"
-      stroke="#fff"
+      stroke={COLORS.white}
       strokeWidth="1.8"
       strokeLinecap="round"
       strokeLinejoin="round"

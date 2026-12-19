@@ -7,6 +7,7 @@ import Icon from "@/Components/icons/Icon";
 import { useAuth } from "@/context/AuthContext";
 import { profileApi } from "@/services/api";
 import { ICON_SIZES } from "@/constants/sizes";
+import { COLORS } from "@/constants";
 import "@/flows/individual/pages/DashBoard/dashboard.css";
 import VerifiedProfileIcon from "@/assets/icons/verifiedprofile.svg";
 import "./Profile.css";
@@ -746,6 +747,7 @@ export default function ClientProfile() {
   /**
    * STEPPER COMPONENT:
    * - Component: <Stepper /> imported from "@/Components"
+import { COLORS } from "@/constants";
    * - Location: Client Profile Multi-step flow
    * - Purpose: Renders the horizontal 3-step numbered tracker (Agency Info -> Services -> Review & Submit)
    */
@@ -774,7 +776,7 @@ export default function ClientProfile() {
             value={clientName}
             error={step1Errors.clientName}
             required
-            rightIcon={step1Errors.clientName ? <Icon name="TriangleAlert" size={ICON_SIZES.SM} color="#dc2626" /> : null}
+            rightIcon={step1Errors.clientName ? <Icon name="TriangleAlert" size={ICON_SIZES.SM} color={COLORS.red} /> : null}
             onChange={(e) => { setClientName(e.target.value); setStep1Errors((p) => ({ ...p, clientName: "" })); }}
           />
         </div>
@@ -790,7 +792,7 @@ export default function ClientProfile() {
               <span className="upload-btn-text">
                 {logoFile ? (logoFile.name || "Logo Selected") : "Upload Logo"}
               </span>
-              <Icon name="Upload" size={ICON_SIZES.MD} color="#ffffff" />
+              <Icon name="Upload" size={ICON_SIZES.MD} color={COLORS.white} />
             </label>
             <input id="client-logo-input" type="file" accept="image/*" className="hidden-input" onChange={handleLogoUpload} />
           </div>
@@ -822,7 +824,7 @@ export default function ClientProfile() {
           placeholder="Enter website URL (optional)"
           value={website}
           error={step1Errors.website}
-          rightIcon={step1Errors.website ? <Icon name="TriangleAlert" size={ICON_SIZES.SM} color="#dc2626" /> : null}
+          rightIcon={step1Errors.website ? <Icon name="TriangleAlert" size={ICON_SIZES.SM} color={COLORS.red} /> : null}
           onChange={(e) => { setWebsite(e.target.value); setStep1Errors((p) => ({ ...p, website: "" })); }}
         />
       </div>
@@ -868,7 +870,7 @@ export default function ClientProfile() {
           />
           {step1Errors.phone && (
             <span className="phone-error-icon">
-              <Icon name="TriangleAlert" size={ICON_SIZES.SM} color="#dc2626" />
+              <Icon name="TriangleAlert" size={ICON_SIZES.SM} color={COLORS.red} />
             </span>
           )}
           {phonePanelOpen && (
@@ -937,7 +939,7 @@ export default function ClientProfile() {
             value={city}
             error={step1Errors.city}
             required
-            rightIcon={step1Errors.city ? <Icon name="TriangleAlert" size={ICON_SIZES.SM} color="#dc2626" /> : null}
+            rightIcon={step1Errors.city ? <Icon name="TriangleAlert" size={ICON_SIZES.SM} color={COLORS.red} /> : null}
             onChange={(e) => { setCity(e.target.value); setStep1Errors((p) => ({ ...p, city: "" })); }}
           />
         </div>
@@ -972,7 +974,7 @@ export default function ClientProfile() {
           <PrimaryButton
             type="submit"
             text={isEditMode ? "Save Changes" : "Continue"}
-            icon={!isEditMode && <Icon name="ArrowRight" size={ICON_SIZES.DEFAULT} color="#ffffff" />}
+            icon={!isEditMode && <Icon name="ArrowRight" size={ICON_SIZES.DEFAULT} color={COLORS.white} />}
             iconPosition="right"
           />
         </div>
@@ -1046,7 +1048,7 @@ export default function ClientProfile() {
           <PrimaryButton
             type="submit"
             text={isEditMode ? "Save Changes" : "Continue"}
-            icon={!isEditMode && <Icon name="ArrowRight" size={ICON_SIZES.DEFAULT} color="#ffffff" />}
+            icon={!isEditMode && <Icon name="ArrowRight" size={ICON_SIZES.DEFAULT} color={COLORS.white} />}
             iconPosition="right"
           />
         </div>
@@ -1137,7 +1139,7 @@ export default function ClientProfile() {
             type="submit"
             disabled={isSubmitting}
             text={isSubmitting ? "Submitting..." : "Continue"}
-            icon={!isSubmitting && <Icon name="ArrowRight" size={ICON_SIZES.DEFAULT} color="#ffffff" />}
+            icon={!isSubmitting && <Icon name="ArrowRight" size={ICON_SIZES.DEFAULT} color={COLORS.white} />}
             iconPosition="right"
           />
         </div>
@@ -1217,7 +1219,7 @@ export default function ClientProfile() {
 
             <div className="completion-step-item d-flex flex-column align-items-center">
               <div className="completion-circle locked d-flex align-items-center justify-content-center bg-white">
-                <Icon name="Lock" size={ICON_SIZES.XS} color="#9ca3af" />
+                <Icon name="Lock" size={ICON_SIZES.XS} color={COLORS.gray400} />
               </div>
               <span className="completion-step-title text-muted mt-2">Identity Verified</span>
               <span className="completion-step-points text-muted">+40 Trust Points</span>
@@ -1225,7 +1227,7 @@ export default function ClientProfile() {
 
             <div className="completion-step-item d-flex flex-column align-items-center">
               <div className="completion-circle locked d-flex align-items-center justify-content-center bg-white">
-                <Icon name="Lock" size={ICON_SIZES.XS} color="#9ca3af" />
+                <Icon name="Lock" size={ICON_SIZES.XS} color={COLORS.gray400} />
               </div>
               <span className="completion-step-title text-muted mt-2">First Project/ Proposal</span>
               <span className="completion-step-points text-muted">+30 Trust Points</span>
@@ -1291,7 +1293,7 @@ export default function ClientProfile() {
                 }}
                 aria-label="Go back"
               >
-                <Icon name="ArrowLeft" size={ICON_SIZES['2XL']} color="#0b38a8" />
+                <Icon name="ArrowLeft" size={ICON_SIZES['2XL']} color={COLORS.navyBlue} />
               </button>
             </div>
 

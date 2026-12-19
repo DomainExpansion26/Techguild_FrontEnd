@@ -36,14 +36,14 @@
 .auth-home-title {
   font-size: clamp(20px, 3.2vh, 34px);
   font-weight: 700;
-  color: #111827;
+  color: var(--color-black-soft);
   line-height: 1.25;
   margin: 0;
   letter-spacing: -0.02em;
 }
 
 .auth-home-title .highlight-blue {
-  color: #2563EB;
+  color: var(--color-blue);
 }
 
 .auth-home-subtitle {
@@ -64,12 +64,12 @@
 }
 
 .logo-tech {
-  color: #111827;
+  color: var(--color-black-soft);
   font-weight: 600;
 }
 
 .logo-guild {
-  color: #111827;
+  color: var(--color-black-soft);
   font-weight: 600;
 }
 

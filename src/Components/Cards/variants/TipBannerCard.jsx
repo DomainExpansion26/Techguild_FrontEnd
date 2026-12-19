@@ -3,6 +3,7 @@ import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import BaseCard from './BaseCard';
 import Icon from '@/Components/icons/Icon';
+import { COLORS } from "@/constants";
 
 function renderIcon(icon, defaultSize = 14, iconColor = '#FF9D3B') {
   if (!icon) return null;
@@ -72,7 +73,7 @@ export default function TipBannerCard({
             style={{
               fontSize: '0.75rem',
               fontWeight: 600,
-              color: '#103CA4',
+              color: COLORS.brandBlue,
               textDecoration: 'none',
               flexShrink: 0,
             }}

@@ -26,14 +26,14 @@
   font-size: 36px;
   line-height: 44px;
   font-weight: 700;
-  color: #0f172a;
+  color: var(--color-slate-900);
 }
 
 .pmb-sub {
   margin: 8px 0 0;
   font-size: 15px;
   line-height: 22px;
-  color: #64748b;
+  color: var(--color-slate-500);
 }
 
 .pmb-headactions {
@@ -49,9 +49,9 @@
   justify-content: center;
   width: 40px;
   height: 40px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--color-slate-200);
   border-radius: 10px;
-  background-color: #ffffff;
+  background-color: var(--color-white);
   cursor: pointer;
 }
 
@@ -61,13 +61,13 @@
   gap: 8px;
   height: 40px;
   padding: 0 16px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--color-slate-200);
   border-radius: 10px;
-  background-color: #ffffff;
+  background-color: var(--color-white);
   cursor: pointer;
   font-size: 13px;
   font-weight: 510;
-  color: #334155;
+  color: var(--color-slate-700);
 }
 
 .pmb-how__dot {
@@ -104,7 +104,7 @@
   border-radius: 14px;
   font-size: 20px;
   font-weight: 700;
-  color: #ffffff;
+  color: var(--color-white);
 }
 
 .pmb-hero__name {
@@ -114,14 +114,14 @@
   font-size: 18px;
   line-height: 24px;
   font-weight: 700;
-  color: #0f172a;
+  color: var(--color-slate-900);
 }
 
 .pmb-hero__meta {
   margin-top: 3px;
   font-size: 13px;
   line-height: 18px;
-  color: #64748b;
+  color: var(--color-slate-500);
 }
 
 .pmb-pill {
@@ -162,13 +162,13 @@
   padding: 12px 10px 10px;
   border: 1px solid #dbe7f8;
   border-radius: 12px;
-  background-color: #ffffff;
+  background-color: var(--color-white);
 }
 
 .pmb-stat__value {
   font-size: 17px;
   font-weight: 700;
-  color: #0f172a;
+  color: var(--color-slate-900);
 }
 
 .pmb-stat__label {
@@ -176,7 +176,7 @@
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #94a3b8;
+  color: var(--color-slate-400);
 }
 
 /* ==========================================================================
@@ -194,13 +194,13 @@
 }
 
 .pmb-chip--rank {
-  background-color: #fef3c7;
-  color: #d97706;
+  background-color: var(--color-amber-light);
+  color: var(--color-amber-dark);
 }
 
 .pmb-chip--live {
-  background-color: #dcfce7;
-  color: #16a34a;
+  background-color: var(--color-green-light);
+  color: var(--color-green);
 }
 
 .pmb-chip--lead {
@@ -221,7 +221,7 @@
   display: flex;
   align-items: center;
   gap: 4px;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid var(--color-slate-200);
 }
 
 .pmb-tab {
@@ -233,15 +233,15 @@
   cursor: pointer;
   font-size: 14px;
   font-weight: 510;
-  color: #64748b;
+  color: var(--color-slate-500);
 }
 
 .pmb-tab:hover {
-  color: #0f172a;
+  color: var(--color-slate-900);
 }
 
 .pmb-tab.is-active {
-  color: #2563eb;
+  color: var(--color-blue);
   font-weight: 600;
 }
 
@@ -253,7 +253,7 @@
   bottom: -1px;
   height: 2px;
   border-radius: 2px;
-  background-color: #2563eb;
+  background-color: var(--color-blue);
 }
 
 /* ==========================================================================
@@ -296,7 +296,7 @@
   font-size: 16px;
   line-height: 22px;
   font-weight: 600;
-  color: #0f172a;
+  color: var(--color-slate-900);
 }
 
 .pmb-card__title {
@@ -304,7 +304,7 @@
   font-size: 14px;
   line-height: 20px;
   font-weight: 700;
-  color: #0f172a;
+  color: var(--color-slate-900);
 }
 
 .pmb-card__headrow {
@@ -318,7 +318,7 @@
   margin: 6px 0 0;
   font-size: 12px;
   line-height: 17px;
-  color: #64748b;
+  color: var(--color-slate-500);
 }
 
 .pmb-viewall {
@@ -331,7 +331,7 @@
   cursor: pointer;
   font-size: 13px;
   font-weight: 600;
-  color: #103ca4;
+  color: var(--color-brand-blue);
 }
 
 .pmb-solid {
@@ -342,11 +342,11 @@
   padding: 0 14px;
   border: none;
   border-radius: 8px;
-  background-color: #103ca4;
+  background-color: var(--color-brand-blue);
   cursor: pointer;
   font-size: 13px;
   font-weight: 600;
-  color: #ffffff;
+  color: var(--color-white);
 }
 
 /* ==========================================================================
@@ -389,13 +389,13 @@
   font-size: 15px;
   line-height: 20px;
   font-weight: 700;
-  color: #0f172a;
+  color: var(--color-slate-900);
 }
 
 .pmb-quest__client {
   margin-top: 2px;
   font-size: 12px;
-  color: #94a3b8;
+  color: var(--color-slate-400);
 }
 
 .pmb-quest__end {
@@ -417,8 +417,8 @@
 }
 
 .pmb-status--amber {
-  background-color: #fef3c7;
-  color: #b45309;
+  background-color: var(--color-amber-light);
+  color: var(--color-orange-brown);
 }
 
 .pmb-status--purple {
@@ -431,7 +431,7 @@
   align-items: center;
   gap: 4px;
   font-size: 12px;
-  color: #94a3b8;
+  color: var(--color-slate-400);
 }
 
 .pmb-quest__chips {
@@ -468,7 +468,7 @@
 
 .pmb-quest__progress-label {
   font-size: 12px;
-  color: #64748b;
+  color: var(--color-slate-500);
 }
 
 .pmb-bar {
@@ -483,13 +483,13 @@
   display: block;
   height: 100%;
   border-radius: 999px;
-  background-color: #103ca4;
+  background-color: var(--color-brand-blue);
 }
 
 .pmb-quest__pct {
   font-size: 12px;
   font-weight: 600;
-  color: #103ca4;
+  color: var(--color-brand-blue);
 }
 
 /* ==========================================================================
@@ -509,7 +509,7 @@
   align-items: center;
   gap: 12px;
   padding: 12px 14px;
-  border: 1px solid #f1f5f9;
+  border: 1px solid var(--color-slate-100);
   border-radius: 13px;
   background-color: #fafbfc;
 }
@@ -529,7 +529,7 @@
   border-radius: 50%;
   font-size: 13px;
   font-weight: 700;
-  color: #ffffff;
+  color: var(--color-white);
 }
 
 .pmb-avatar--sm {
@@ -555,7 +555,7 @@
 .pmb-member__role {
   margin-top: 2px;
   font-size: 12px;
-  color: #94a3b8;
+  color: var(--color-slate-400);
 }
 
 .pmb-online {
@@ -565,11 +565,11 @@
   flex-shrink: 0;
   font-size: 11px;
   font-weight: 600;
-  color: #16a34a;
+  color: var(--color-green);
 }
 
 .pmb-online--off {
-  color: #94a3b8;
+  color: var(--color-slate-400);
 }
 
 .pmb-online i {
@@ -629,13 +629,13 @@
   margin: 0;
   font-size: 14px;
   line-height: 20px;
-  color: #334155;
+  color: var(--color-slate-700);
 }
 
 .pmb-activity__time {
   flex-shrink: 0;
   font-size: 12px;
-  color: #94a3b8;
+  color: var(--color-slate-400);
 }
 
 /* ==========================================================================
@@ -658,7 +658,7 @@
 .pmb-card__handle {
   font-size: 12px;
   margin-top: 2px;
-  color: #94a3b8;
+  color: var(--color-slate-400);
 }
 
 .pmb-rows {
@@ -677,14 +677,14 @@
 
 .pmb-row dt {
   font-size: 12px;
-  color: #94a3b8;
+  color: var(--color-slate-400);
 }
 
 .pmb-row dd {
   margin: 0;
   font-size: 13px;
   font-weight: 600;
-  color: #334155;
+  color: var(--color-slate-700);
 }
 
 .pmb-row__code {
@@ -715,7 +715,7 @@
   align-items: center;
   gap: 8px;
   font-size: 13px;
-  color: #334155;
+  color: var(--color-slate-700);
 }
 
 .pmb-goal span {
@@ -725,7 +725,7 @@
 .pmb-goal b {
   font-size: 12px;
   font-weight: 600;
-  color: #64748b;
+  color: var(--color-slate-500);
 }
 
 .pmb-message {
@@ -738,15 +738,15 @@
   height: 38px;
   border: 1px solid #bfd2ff;
   border-radius: 10px;
-  background-color: #ffffff;
+  background-color: var(--color-white);
   cursor: pointer;
   font-size: 13px;
   font-weight: 600;
-  color: #103ca4;
+  color: var(--color-brand-blue);
 }
 
 .pmb-message:hover {
-  border-color: #103ca4;
+  border-color: var(--color-brand-blue);
 }
 
 /* ==========================================================================
@@ -770,11 +770,11 @@
   padding: 0 12px;
   border: 1px solid #e6ecf5;
   border-radius: 10px;
-  background-color: #ffffff;
+  background-color: var(--color-white);
   cursor: pointer;
   font-size: 13px;
   font-weight: 510;
-  color: #334155;
+  color: var(--color-slate-700);
 }
 
 .pmb-qa__btn:hover {
@@ -787,7 +787,7 @@
 }
 
 .pmb-qa__btn--leave {
-  color: #ef4444;
+  color: var(--color-red-bright);
 }
 
 /* ==========================================================================

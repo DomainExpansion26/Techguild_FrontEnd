@@ -8,6 +8,7 @@ import { ICON_SIZES } from "@/constants/sizes";
 import { showSnackbar } from "@/store";
 import { useDispatch } from "react-redux";
 import "./invitemembers.css";
+import { COLORS } from "@/constants";
 
 const { MEMBERS, LIMITS } = APP_STRINGS.CREATE_PARTY;
 
@@ -104,14 +105,14 @@ export default function InviteMembersStep({ draft, update }) {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               leftIcon={
-                <Icon name="Search" size={ICON_SIZES.MD} color="#9ca3af" stroke="#9ca3af" />
+                <Icon name="Search" size={ICON_SIZES.MD} color={COLORS.gray400} stroke={COLORS.gray400} />
               }
               containerClassName="cp-grow"
             />
             <SecondaryButton
               className="cp-filters-btn"
               text={MEMBERS.FILTERS}
-              icon={<Icon name="Settings" size={ICON_SIZES.MD} color="#374151" stroke="#374151" />}
+              icon={<Icon name="Settings" size={ICON_SIZES.MD} color={COLORS.gray700} stroke={COLORS.gray700} />}
               iconPosition="left"
             />
           </div>
@@ -156,8 +157,8 @@ export default function InviteMembersStep({ draft, update }) {
               <Icon
                 name={showAll ? "ChevronDown" : "ChevronRight"}
                 size={ICON_SIZES.SM}
-                color="#103ca4"
-                stroke="#103ca4"
+                color={COLORS.brandBlue}
+                stroke={COLORS.brandBlue}
                 style={{ transform: showAll ? "rotate(180deg)" : "none" }}
               />
             </button>
@@ -185,7 +186,7 @@ export default function InviteMembersStep({ draft, update }) {
 
             <div className="cp-invited__list">
               <div className="cp-user cp-user--invited">
-                <MemberAvatar name="Arjun Mehta" size={40} color="#103ca4" />
+                <MemberAvatar name="Arjun Mehta" size={40} color={COLORS.brandBlue} />
                 <div className="cp-user__who">
                   <p className="cp-user__name">
                     You (Arjun Mehta) <span className="cp-role-pill">{MEMBERS.ROLE_LEAD}</span>
@@ -215,7 +216,7 @@ export default function InviteMembersStep({ draft, update }) {
                     onClick={() => removeInvite(m.id)}
                     aria-label={`Remove ${m.name}`}
                   >
-                    <Icon name="Trash" size={ICON_SIZES.MD} color="#9ca3af" stroke="#9ca3af" />
+                    <Icon name="Trash" size={ICON_SIZES.MD} color={COLORS.gray400} stroke={COLORS.gray400} />
                   </button>
                 </div>
               ))}
@@ -225,7 +226,7 @@ export default function InviteMembersStep({ draft, update }) {
           {remaining > 0 ? (
             <div className="cp-minhint">
               <span className="cp-minhint__icon">
-                <Icon name="Users" size={ICON_SIZES.LG} color="#9ca3af" stroke="#9ca3af" />
+                <Icon name="Users" size={ICON_SIZES.LG} color={COLORS.gray400} stroke={COLORS.gray400} />
               </span>
               <p className="cp-minhint__title">
                 {MEMBERS.MIN_HINT_TITLE.replace("{n}", remaining)}
@@ -237,7 +238,7 @@ export default function InviteMembersStep({ draft, update }) {
           ) : (
             <div className="cp-minhint cp-minhint--done">
               <span className="cp-minhint__icon">
-                <Icon name="CircleCheck" size={ICON_SIZES.LG} color="#00a63e" stroke="#00a63e" />
+                <Icon name="CircleCheck" size={ICON_SIZES.LG} color={COLORS.greenBright} stroke={COLORS.greenBright} />
               </span>
               <p className="cp-minhint__title">
                 {LIMITS.MEMBERS_MIN} members reached — you can continue.
@@ -266,7 +267,7 @@ export default function InviteMembersStep({ draft, update }) {
             <PrimaryButton
               className="cp-linkcard__copy"
               text={MEMBERS.COPY_LINK}
-              icon={<Icon name="Files" size={ICON_SIZES.SM} color="#ffffff" stroke="#ffffff" />}
+              icon={<Icon name="Files" size={ICON_SIZES.SM} color={COLORS.white} stroke={COLORS.white} />}
               iconPosition="left"
               onClick={copyInviteLink}
             />

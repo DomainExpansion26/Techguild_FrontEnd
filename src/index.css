@@ -1,23 +1,7 @@
 
 /* 07-12-2026 */
 /* Global base styles and shared application design system */
-/* Merged with QA global layout resets */
-
-:root {
-  /* Page */
-  --page-bg: #F4F7FF;
-
-  /* Sidebar and Cards */
-  --surface-bg: #FFFFFF;
-  --surface-border: #E5E7EB;
-  --surface-border-width: 1.5px;
-
-  /* Shadow */
-  --surface-shadow: 2px 2px 4px rgba(0, 0, 0, 0.15);
-
-  /* Text */
-  --text-primary: #1A1A1A;
-}
+/* All design tokens live in src/constants/*.js and src/styles/tokens.css */
 
 /* Global Reset */
 * {
@@ -35,12 +19,10 @@ body,
   margin: 0;
   padding: 0;
 
-  background-color: var(--page-bg);
-  color: var(--text-primary);
+  background-color: var(--color-blue-white);
+  color: var(--color-charcoal);
 
-  font-family: 'SF Pro Display', 'SF Pro Text', 'Inter',
-    system-ui, -apple-system, BlinkMacSystemFont,
-    'Segoe UI', Roboto, sans-serif;
+  font-family: var(--font-family-primary);
 
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -147,25 +129,25 @@ img {
   padding: 9.5px 0 !important;
   font-size: 13.5px !important;
   font-weight: 600 !important;
-  border-radius: 8px !important;
-  background: #103CA4 !important;
-  color: #ffffff !important;
+  border-radius: var(--radius-md) !important;
+  background: var(--color-brand-blue) !important;
+  color: var(--color-white) !important;
   border: none !important;
-  box-shadow: 0 4px 14px rgba(16, 60, 164, 0.25) !important;
+  box-shadow: var(--shadow-primary-btn) !important;
   cursor: pointer !important;
   transition: all 0.25s ease !important;
   text-decoration: none !important;
 }
 
 .auth-primary-btn:hover {
-  background: #0c3188 !important;
-  color: #ffffff !important;
-  box-shadow: 0 6px 18px rgba(12, 49, 136, 0.35) !important;
+  background: var(--color-brand-blue-dark) !important;
+  color: var(--color-white) !important;
+  box-shadow: var(--shadow-primary-btn-hover) !important;
   transform: none !important;
 }
 
 .auth-primary-btn:active {
-  background: #092363 !important;
+  background: var(--color-deep-navy) !important;
   transform: none !important;
 }
 

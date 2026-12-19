@@ -95,7 +95,7 @@
   padding: 18px 22px;
   border-radius: 14px;
   box-shadow: 0 8px 18px rgba(16, 60, 164, 0.1);
-  background-color: #ffffff;
+  background-color: var(--color-white);
 }
 
 .pa-hero__chat {
@@ -107,7 +107,7 @@
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  border: 2px solid #ffffff;
+  border: 2px solid var(--color-white);
   margin-left: -5px;
 }
 
@@ -125,7 +125,7 @@
   width: 46px;
   height: 46px;
   border-radius: 50%;
-  background-color: #ffffff;
+  background-color: var(--color-white);
   box-shadow: 0 8px 18px rgba(16, 60, 164, 0.12);
 }
 
@@ -228,9 +228,9 @@
   align-items: center;
   gap: 20px;
   padding: 18px 20px;
-  border: 1px solid #e8edf5;
+  border: 1px solid var(--color-blue-gray-100);
   border-radius: 12px;
-  background-color: #ffffff;
+  background-color: var(--color-white);
 }
 
 .pa-app__logo {
@@ -243,7 +243,7 @@
   border-radius: 12px;
   font-size: 17px;
   font-weight: 700;
-  color: #ffffff;
+  color: var(--color-white);
 }
 
 .pa-app__ident {
@@ -314,7 +314,7 @@
   padding: 0 16px;
   border: 1px solid #b7d2ff;
   border-radius: 8px;
-  background-color: #ffffff;
+  background-color: var(--color-white);
   cursor: pointer;
   font-size: 13px;
   font-weight: 600;

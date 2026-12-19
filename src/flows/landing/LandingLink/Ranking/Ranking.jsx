@@ -8,6 +8,7 @@ import { PrimaryButton } from "@/Components";
 import Icon from "@/Components/icons/Icon";
 import rankingArt from "@/assets/landing-Img/Right Hero Graphic_ Ascending Staircase Graphic.png";
 import "./Ranking.css";
+import { COLORS } from "@/constants";
 
 const HOW_IT_WORKS = [
   {
@@ -129,7 +130,7 @@ export default function Ranking() {
             {BENEFITS.map(({ icon, title, text }) => (
               <article className="rk-benefit" key={title}>
                 <span className="rk-benefit-icon">
-                  <Icon name={icon} size={24} color="#103CA4" />
+                  <Icon name={icon} size={24} color={COLORS.brandBlue} />
                 </span>
                 <h3>{title}</h3>
                 <p>{text}</p>

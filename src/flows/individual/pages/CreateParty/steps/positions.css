@@ -6,11 +6,11 @@
 .cp-positions__empty {
   margin: 0;
   padding: 22px;
-  border: 1.5px dashed #cbd5e1;
+  border: 1.5px dashed var(--color-slate-300);
   border-radius: 12px;
   text-align: center;
   font-size: 13px;
-  color: #9ca3af;
+  color: var(--color-gray-400);
 }
 
 /* ==========================================================================
@@ -50,7 +50,7 @@
   font-size: 14px;
   line-height: 20px;
   font-weight: 600;
-  color: #111827;
+  color: var(--color-black-soft);
 }
 
 .cp-position__desc {
@@ -66,7 +66,7 @@
   font-weight: 700;
   letter-spacing: 0.4px;
   text-transform: uppercase;
-  color: #374151;
+  color: var(--color-gray-700);
 }
 
 .cp-position__chips {
@@ -79,7 +79,7 @@
 
 .cp-position__none {
   font-size: 12px;
-  color: #9ca3af;
+  color: var(--color-gray-400);
 }
 
 /* Skill chip — filled on the left, dashed "+ Add Skill" variant at the end. */
@@ -89,11 +89,11 @@
   gap: 5px;
   padding: 4px 9px;
   border-radius: 6px;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--color-gray-200);
   background-color: #f4f6fa;
   font-size: 12px;
   line-height: 16px;
-  color: #374151;
+  color: var(--color-gray-700);
   white-space: nowrap;
 }
 
@@ -111,20 +111,20 @@
 }
 
 .cp-skillchip__x:hover {
-  background-color: #e5e7eb;
+  background-color: var(--color-gray-200);
 }
 
 .cp-skillchip--add {
   border: 1px dashed #bfdbfe;
   background-color: transparent;
-  color: #103ca4;
+  color: var(--color-brand-blue);
   font-weight: 500;
   cursor: pointer;
   transition: background-color 0.18s ease;
 }
 
 .cp-skillchip--add:hover {
-  background-color: #eff6ff;
+  background-color: var(--color-ice-blue);
 }
 
 /* Whole-position delete — mirrors .cp-iconbtn (invitemembers.css) locally so
@@ -144,12 +144,12 @@
 }
 
 .cp-position__del:hover {
-  background-color: #fef2f2;
+  background-color: var(--color-red-pale);
 }
 
 .cp-position__del:hover svg {
-  color: #dc2626;
-  stroke: #dc2626;
+  color: var(--color-red);
+  stroke: var(--color-red);
 }
 
 /* ==========================================================================
@@ -168,20 +168,20 @@
   background-color: rgba(255, 255, 255, 0.6);
   font-size: 13px;
   font-weight: 600;
-  color: #103ca4;
+  color: var(--color-brand-blue);
   cursor: pointer;
   transition: background-color 0.18s ease;
 }
 
 .cp-addpos-dashed:hover {
-  background-color: #eff6ff;
+  background-color: var(--color-ice-blue);
 }
 
 .cp-addpos-dashed__circle {
   width: 18px;
   height: 18px;
   border-radius: 9px;
-  border: 1.5px solid #103ca4;
+  border: 1.5px solid var(--color-brand-blue);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -208,7 +208,7 @@
   font-size: 16px;
   line-height: 24px;
   font-weight: 700;
-  color: #111827;
+  color: var(--color-black-soft);
 }
 
 .cp-addpos-modal__body {
@@ -220,7 +220,7 @@
   margin-bottom: 6px;
   font-size: 13px;
   font-weight: 500;
-  color: #374151;
+  color: var(--color-gray-700);
 }
 
 .cp-addpos-modal__label--gap {
@@ -247,13 +247,13 @@
   background-color: transparent;
   font-size: 13px;
   font-weight: 600;
-  color: #103ca4;
+  color: var(--color-brand-blue);
   cursor: pointer;
   transition: background-color 0.18s ease;
 }
 
 .cp-addpos-modal__addskill:hover {
-  background-color: #eff6ff;
+  background-color: var(--color-ice-blue);
 }
 
 /* .popup-footer defaults to a stacked column; the compound selector outranks it. */
@@ -274,7 +274,7 @@
   border: none;
   font-size: 14px;
   font-weight: 500;
-  color: #103ca4;
+  color: var(--color-brand-blue);
 }
 
 .cp-addpos-modal__save.primary-btn {

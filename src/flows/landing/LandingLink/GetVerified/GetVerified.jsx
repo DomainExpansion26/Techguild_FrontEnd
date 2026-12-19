@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import DashboardShell from "@/flows/landing/LandingLink/DashboardShell/DashboardShell";
 import Icon from "@/Components/icons/Icon";
 import "./GetVerified.css";
+import { COLORS } from "@/constants";
 
 const WHY_CARDS = [
   {
@@ -77,10 +78,10 @@ export default function GetVerified() {
           <span className="gv-panel" aria-hidden="true" />
           <span className="gv-ring" aria-hidden="true" />
           <span className="gv-shield">
-            <Icon name="Shield" size={58} color="#103CA4" />
+            <Icon name="Shield" size={58} color={COLORS.brandBlue} />
           </span>
           <span className="gv-check">
-            <Icon name="Check" size={19} color="#ffffff" />
+            <Icon name="Check" size={19} color={COLORS.white} />
           </span>
           <span className="gv-mini gv-finger">
             <Icon name="Fingerprint" size={30} color="#4f46e5" />
@@ -116,7 +117,7 @@ export default function GetVerified() {
             <div className="gv-need-list">
               {NEEDED.map(({ icon, title, text }) => (
                 <div className="gv-need-row" key={title}>
-                  <Icon name={icon} size={20} color="#334155" />
+                  <Icon name={icon} size={20} color={COLORS.slate700} />
                   <div>
                     <h3>{title}</h3>
                     <p>{text}</p>
@@ -127,7 +128,7 @@ export default function GetVerified() {
           </section>
 
           <section className="gv-protected">
-            <Icon name="Lock" size={21} color="#103CA4" />
+            <Icon name="Lock" size={21} color={COLORS.brandBlue} />
             <div>
               <h3>Your information is protected</h3>
               <p>
@@ -141,7 +142,7 @@ export default function GetVerified() {
 
       <div className="gv-foot">
         <span>
-          <Icon name="Clock" size={20} color="#334155" />
+          <Icon name="Clock" size={20} color={COLORS.slate700} />
           Verification takes only a few minutes to begin.
         </span>
         <button type="button" className="dash-btn dash-btn-primary" onClick={goToLogin}>

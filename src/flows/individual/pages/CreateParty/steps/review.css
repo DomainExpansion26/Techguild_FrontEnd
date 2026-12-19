@@ -31,7 +31,7 @@
   height: 24px;
   border-radius: 50%;
   background-color: #eef2ff;
-  color: #103ca4;
+  color: var(--color-brand-blue);
   font-size: 12px;
   font-weight: 700;
 }
@@ -41,7 +41,7 @@
   font-size: 15px;
   line-height: 22px;
   font-weight: 700;
-  color: #111827;
+  color: var(--color-black-soft);
 }
 
 .cp-review__meta {
@@ -55,11 +55,11 @@
   flex-shrink: 0;
   padding: 0 14px;
   border-radius: 8px;
-  border: 1px solid #e5e7eb;
-  background-color: #ffffff;
+  border: 1px solid var(--color-gray-200);
+  background-color: var(--color-white);
   font-size: 13px;
   font-weight: 500;
-  color: #374151;
+  color: var(--color-gray-700);
 }
 
 /* ==========================================================================
@@ -91,7 +91,7 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  color: #103ca4;
+  color: var(--color-brand-blue);
 }
 
 /* Figma: 11px / w590 / #9ca3af with NO letter-spacing. Held at 12px for the
@@ -103,7 +103,7 @@
   font-size: 12px;
   font-weight: 500;
   line-height: 17px;
-  color: #9ca3af;
+  color: var(--color-gray-400);
 }
 
 .cp-review__label--spaced {
@@ -114,7 +114,7 @@
   font-size: 13px;
   line-height: 20px;
   font-weight: 500;
-  color: #111827;
+  color: var(--color-black-soft);
   overflow-wrap: anywhere;
 }
 
@@ -122,7 +122,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: #103ca4;
+  color: var(--color-brand-blue);
 }
 
 .cp-review__logo {
@@ -132,13 +132,13 @@
   width: 52px;
   height: 52px;
   border-radius: 10px;
-  background: linear-gradient(135deg, #092055 0%, #103ca4 100%);
+  background: linear-gradient(135deg, #092055 0%, var(--color-brand-blue) 100%);
 }
 
 .cp-review__empty {
   margin: 0;
   font-size: 13px;
-  color: #9ca3af;
+  color: var(--color-gray-400);
 }
 
 /* ==========================================================================
@@ -174,20 +174,20 @@
   width: 16px;
   height: 16px;
   border-radius: 50%;
-  background-color: #ffffff;
+  background-color: var(--color-white);
 }
 
 .cp-review__member-name {
   margin: 8px 0 0;
   font-size: 13px;
   font-weight: 600;
-  color: #111827;
+  color: var(--color-black-soft);
 }
 
 .cp-review__member-handle {
   margin: 0;
   font-size: 12px;
-  color: #9ca3af;
+  color: var(--color-gray-400);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -221,7 +221,7 @@
   background-color: #fff7ed;
   font-size: 13px;
   line-height: 20px;
-  color: #b45309;
+  color: var(--color-orange-brown);
 }
 
 @media (max-width: 900px) {
@@ -256,12 +256,12 @@
   margin: 0;
   font-size: 14px;
   font-weight: 600;
-  color: #103ca4;
+  color: var(--color-brand-blue);
 }
 
 .cp-why__body {
   margin: 4px 0 0;
   font-size: 13px;
   line-height: 20px;
-  color: #103ca4;
+  color: var(--color-brand-blue);
 }

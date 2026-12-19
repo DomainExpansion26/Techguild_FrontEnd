@@ -3,6 +3,7 @@ import { Popup, PrimaryButton, SecondaryButton } from "@/Components";
 import Icon from "@/Components/icons/Icon";
 import { APP_STRINGS } from "@/constants/string";
 import "./hallsmodal.css";
+import { COLORS } from "@/constants";
 
 const G = APP_STRINGS.GUILD_HALL;
 const H = G.HALLS;
@@ -263,7 +264,7 @@ function DetailView({ hall, onBack }) {
   return (
     <>
       <button type="button" className="hm-back" onClick={onBack}>
-        <Icon name="ChevronLeft" size={14} color="#103ca4" strokeWidth={1.7} />
+        <Icon name="ChevronLeft" size={14} color={COLORS.brandBlue} strokeWidth={1.7} />
         {H.BACK}
       </button>
 
@@ -327,7 +328,7 @@ function DetailView({ hall, onBack }) {
           <ul className="hm-list">
             {HAPPENS.map((item) => (
               <li className="hm-list-item" key={item}>
-                <Icon name="Check" size={16} color="#103ca4" strokeWidth={2} />
+                <Icon name="Check" size={16} color={COLORS.brandBlue} strokeWidth={2} />
                 {item}
               </li>
             ))}

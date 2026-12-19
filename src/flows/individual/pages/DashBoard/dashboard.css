@@ -69,7 +69,7 @@
 .trust-card-title {
   font-size: clamp(0.78rem, 0.85vw, 1.1rem);
   font-weight: 700;
-  color: #111827;
+  color: var(--color-black-soft);
   margin: 0;
 }
 
@@ -82,20 +82,20 @@
 .trust-card-value {
   font-size: clamp(1.6rem, 2.2vw, 3.0rem);
   font-weight: 800;
-  color: #111827;
+  color: var(--color-black-soft);
   line-height: 1;
 }
 
 .trust-card-unit {
   font-size: clamp(0.7rem, 0.75vw, 1.0rem);
   font-weight: 400;
-  color: #9ca3af;
+  color: var(--color-gray-400);
 }
 
 .trust-card-rank {
   font-size: clamp(0.7rem, 0.75vw, 1.0rem);
   font-weight: 400;
-  color: #9ca3af;
+  color: var(--color-gray-400);
 }
 
 .trust-card-badge {
@@ -105,7 +105,7 @@
 }
 
 .trust-badge-icon {
-  color: #10b981;
+  color: var(--color-emerald);
   flex-shrink: 0;
 }
 
@@ -117,19 +117,19 @@
 .trust-badge-text {
   font-size: clamp(0.72rem, 0.8vw, 1.0rem);
   font-weight: 400;
-  color: #374151;
+  color: var(--color-gray-700);
 }
 
 .trust-card-desc {
   font-size: clamp(0.68rem, 0.75vw, 1.0rem);
-  color: #6b7280;
+  color: var(--color-gray-500);
   line-height: 1.4;
   margin: 0;
 }
 
 .trust-card-link {
   font-size: clamp(0.7rem, 0.78vw, 1.0rem);
-  color: #103CA4;
+  color: var(--color-brand-blue);
   font-weight: 700;
   text-decoration: none;
   display: inline-flex;
@@ -172,7 +172,7 @@
 }
 
 .metric-card-icon {
-  color: #4b5563;
+  color: var(--color-gray-600);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -187,14 +187,14 @@
 .metric-card-value {
   font-size: clamp(1.6rem, 2.2vw, 3.0rem);
   font-weight: 700;
-  color: #111827;
+  color: var(--color-black-soft);
   line-height: 1;
   margin: 0;
 }
 
 .metric-card-desc {
   font-size: clamp(0.7rem, 0.76vw, 1.02rem);
-  color: #9ca3af;
+  color: var(--color-gray-400);
   line-height: 1.38;
   margin: 0;
   max-width: 100%;
@@ -209,7 +209,7 @@
 .activity-card-title {
   font-size: clamp(0.83rem, 0.9vw, 1.25rem);
   font-weight: 700;
-  color: #111827;
+  color: var(--color-black-soft);
   margin: 0;
   flex-shrink: 0;
 }
@@ -258,7 +258,7 @@
 .quests-card-text-main {
   font-size: clamp(0.78rem, 0.9vw, 1.2rem);
   font-weight: 500;
-  color: #6b7280;
+  color: var(--color-gray-500);
   margin: 0;
   line-height: 1.3;
 }
@@ -266,7 +266,7 @@
 .activity-card-text-sub,
 .quests-card-text-sub {
   font-size: clamp(0.72rem, 0.78vw, 1.04rem);
-  color: #9ca3af;
+  color: var(--color-gray-400);
   margin: 0;
   line-height: 1.4;
 }
@@ -285,7 +285,7 @@
 }
 
 .tip-banner-card {
-  background-color: #FFFBEB !important;
+  background-color: var(--color-amber-pale) !important;
   border: 1px solid #FDE68A !important;
   border-color: #FDE68A !important;
 }
@@ -448,8 +448,8 @@
    ========================================================= */
 
 .db-my-quest-card {
-  background: #fff;
-  border: 1px solid #e5e7eb;
+  background: var(--color-white);
+  border: 1px solid var(--color-gray-200);
   border-radius: 14px;
   display: flex;
   flex-direction: column;
@@ -463,7 +463,7 @@
   align-items: center;
   justify-content: space-between;
   padding: clamp(12px, 1.2vw, 20px) clamp(14px, 1.4vw, 24px);
-  border-bottom: 1px solid #f3f4f6;
+  border-bottom: 1px solid var(--color-gray-100);
   flex-shrink: 0;
   flex-wrap: wrap;
   gap: 8px;
@@ -472,7 +472,7 @@
 .db-my-quest-title {
   font-size: clamp(0.83rem, 0.9vw, 1.15rem);
   font-weight: 700;
-  color: #111827;
+  color: var(--color-black-soft);
   margin: 0;
 }
 
@@ -486,19 +486,19 @@
 .db-my-quest-tab {
   padding: 5px 14px;
   border-radius: 20px;
-  border: 1.5px solid #e5e7eb;
+  border: 1.5px solid var(--color-gray-200);
   background: transparent;
   font-size: clamp(0.72rem, 0.78vw, 0.9rem);
   font-weight: 500;
-  color: #6b7280;
+  color: var(--color-gray-500);
   cursor: pointer;
   transition: all 0.15s ease;
 }
 
 .db-my-quest-tab.active {
-  background: #103ca4;
-  border-color: #103ca4;
-  color: #fff;
+  background: var(--color-brand-blue);
+  border-color: var(--color-brand-blue);
+  color: var(--color-white);
 }
 
 .db-my-quest-filter-btn {
@@ -507,11 +507,11 @@
   gap: 5px;
   padding: 5px 12px;
   border-radius: 8px;
-  border: 1.5px solid #e5e7eb;
+  border: 1.5px solid var(--color-gray-200);
   background: transparent;
   font-size: clamp(0.72rem, 0.78vw, 0.9rem);
   font-weight: 500;
-  color: #374151;
+  color: var(--color-gray-700);
   cursor: pointer;
   transition: background 0.15s ease;
 }
@@ -537,14 +537,14 @@
   text-align: left;
   font-size: clamp(0.68rem, 0.72vw, 0.82rem);
   font-weight: 600;
-  color: #6b7280;
+  color: var(--color-gray-500);
   background: #f9fafb;
-  border-bottom: 1px solid #f3f4f6;
+  border-bottom: 1px solid var(--color-gray-100);
   white-space: nowrap;
 }
 
 .db-my-quest-table tbody tr {
-  border-bottom: 1px solid #f3f4f6;
+  border-bottom: 1px solid var(--color-gray-100);
   transition: background 0.12s;
 }
 
@@ -558,28 +558,28 @@
 
 .db-my-quest-table td {
   padding: clamp(8px, 0.9vw, 14px) clamp(10px, 1.0vw, 16px);
-  color: #374151;
+  color: var(--color-gray-700);
   vertical-align: middle;
   white-space: nowrap;
 }
 
 .db-my-quest-num {
-  color: #9ca3af;
+  color: var(--color-gray-400);
   font-weight: 500;
 }
 
 .db-my-quest-name {
   font-weight: 500;
-  color: #111827;
+  color: var(--color-black-soft);
 }
 
 .db-my-quest-date {
-  color: #6b7280;
+  color: var(--color-gray-500);
 }
 
 .db-my-quest-client {
   font-weight: 500;
-  color: #374151;
+  color: var(--color-gray-700);
 }
 
 /* Priority badges */
@@ -592,13 +592,13 @@
 }
 
 .db-prio-high {
-  background: #fee2e2;
-  color: #b91c1c;
+  background: var(--color-red-light);
+  color: var(--color-red-dark);
 }
 
 .db-prio-medium {
-  background: #fef3c7;
-  color: #d97706;
+  background: var(--color-amber-light);
+  color: var(--color-amber-dark);
 }
 
 .db-prio-low {
@@ -623,7 +623,7 @@
 
 .db-quest-prog-pct {
   font-size: clamp(0.68rem, 0.72vw, 0.82rem);
-  color: #6b7280;
+  color: var(--color-gray-500);
   min-width: 28px;
   text-align: right;
   flex-shrink: 0;
@@ -632,14 +632,14 @@
 .db-quest-prog-track {
   flex: 1;
   height: 5px;
-  background: #e5e7eb;
+  background: var(--color-gray-200);
   border-radius: 99px;
   overflow: hidden;
 }
 
 .db-quest-prog-fill {
   height: 100%;
-  background: #103ca4;
+  background: var(--color-brand-blue);
   border-radius: 99px;
   transition: width 0.3s ease;
 }
@@ -652,8 +652,8 @@
   padding: 5px 11px;
   border-radius: 8px;
   border: none;
-  background: #103ca4;
-  color: #fff;
+  background: var(--color-brand-blue);
+  color: var(--color-white);
   font-size: clamp(0.68rem, 0.72vw, 0.82rem);
   font-weight: 600;
   cursor: pointer;

@@ -6,6 +6,7 @@ import { Link, useNavigate } from "react-router-dom";
 import DashboardShell from "@/flows/landing/LandingLink/DashboardShell/DashboardShell";
 import Icon from "@/Components/icons/Icon";
 import "./VerifyOrganization.css";
+import { COLORS } from "@/constants";
 
 const VERIFY_ITEMS = [
   {
@@ -106,7 +107,7 @@ function HexBackdrop() {
       <polygon
         points="0,-10 9,-5 9,5 0,10 -9,5 -9,-5"
         transform="translate(246 32)"
-        fill="#ffffff"
+        fill={COLORS.white}
         opacity="0.75"
       />
       <polygon
@@ -157,18 +158,18 @@ export default function VerifyOrganization() {
           <HexBackdrop />
           <div className="vp-id-card">
             <span className="vp-id-logo">
-              <Icon name="Shield" size={22} color="#ffffff" />
+              <Icon name="Shield" size={22} color={COLORS.white} />
             </span>
             <span className="vp-seal">
-              <Icon name="BadgeCheck" size={30} color="#ffffff" />
+              <Icon name="BadgeCheck" size={30} color={COLORS.white} />
             </span>
             <strong>TechGuild Global</strong>
             <span className="vp-id-sub">Verified Organization</span>
             <div className="vp-id-icons">
-              <Icon name="Shield" size={14} color="#103CA4" />
-              <Icon name="Lock" size={14} color="#103CA4" />
-              <Icon name="Star" size={14} color="#103CA4" />
-              <Icon name="BadgeCheck" size={14} color="#103CA4" />
+              <Icon name="Shield" size={14} color={COLORS.brandBlue} />
+              <Icon name="Lock" size={14} color={COLORS.brandBlue} />
+              <Icon name="Star" size={14} color={COLORS.brandBlue} />
+              <Icon name="BadgeCheck" size={14} color={COLORS.brandBlue} />
             </div>
           </div>
         </div>
@@ -194,7 +195,7 @@ export default function VerifyOrganization() {
           </section>
 
           <div className="vp-note">
-            <Icon name="Lock" size={20} color="#103CA4" />
+            <Icon name="Lock" size={20} color={COLORS.brandBlue} />
             <p>
               Your information is securely encrypted and only used for verification purposes to maintain a trusted,
               professional ecosystem.
@@ -205,11 +206,11 @@ export default function VerifyOrganization() {
         <aside className="vp-right">
           <section className="vp-status-card">
             <span className="vp-status-icon">
-              <Icon name="ClipboardList" size={24} color="#334155" />
+              <Icon name="ClipboardList" size={24} color={COLORS.slate700} />
             </span>
             <h2>Your Verification Status</h2>
             <span className="vp-status-pill">
-              <Icon name="Clock" size={14} color="#103CA4" />
+              <Icon name="Clock" size={14} color={COLORS.brandBlue} />
               Not Started
             </span>
             <p>Complete the process to unlock the "Verified Organization" badge.</p>
@@ -219,7 +220,7 @@ export default function VerifyOrganization() {
             <h2>Why Verify?</h2>
             {WHY_VERIFY.map((item) => (
               <div className="vp-why-row" key={item}>
-                <Icon name="CircleCheck" size={19} color="#10b981" />
+                <Icon name="CircleCheck" size={19} color={COLORS.emerald} />
                 <span>{item}</span>
               </div>
             ))}

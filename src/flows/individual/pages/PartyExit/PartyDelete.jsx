@@ -19,6 +19,7 @@ import {
   CONSENT_MEMBERS,
 } from "./partyExitData";
 import "./partypexit.css";
+import { COLORS } from "@/constants";
 
 const D = APP_STRINGS.PARTY_DELETE;
 const { ELIGIBILITY: EL } = D;
@@ -40,7 +41,7 @@ function EligibilityGrid() {
     >
       <header className="px-card__head">
         <h3 className="px-card__title">
-          <Icon name="CircleQuestionMark" size={ICON_SIZES.MD} color="#103ca4" stroke="#103ca4" />
+          <Icon name="CircleQuestionMark" size={ICON_SIZES.MD} color={COLORS.brandBlue} stroke={COLORS.brandBlue} />
           {EL.TITLE}
         </h3>
         <span className="px-chip px-chip--count">
@@ -67,7 +68,7 @@ function EligibilityGrid() {
       </div>
 
       <div className="px-note px-note--danger">
-        <Icon name="ShieldAlert" size={ICON_SIZES.SM} color="#dc2626" stroke="#dc2626" />
+        <Icon name="ShieldAlert" size={ICON_SIZES.SM} color={COLORS.red} stroke={COLORS.red} />
         <span>{EL.NOTE}</span>
       </div>
     </Cards>
@@ -114,7 +115,7 @@ function DeletionExplainer() {
         <ul className="px-list">
           {DELETES.map((t) => (
             <li key={t} className="px-list__item px-list__item--bad">
-              <Icon name="X" size={ICON_SIZES.XS} color="#dc2626" stroke="#dc2626" />
+              <Icon name="X" size={ICON_SIZES.XS} color={COLORS.red} stroke={COLORS.red} />
               {t}
             </li>
           ))}
@@ -124,7 +125,7 @@ function DeletionExplainer() {
         <ul className="px-list">
           {KEEPS.map((t) => (
             <li key={t} className="px-list__item px-list__item--good">
-              <Icon name="Check" size={ICON_SIZES.XS} color="#16a34a" stroke="#16a34a" strokeWidth={3} />
+              <Icon name="Check" size={ICON_SIZES.XS} color={COLORS.green} stroke={COLORS.green} strokeWidth={3} />
               {t}
             </li>
           ))}
@@ -146,7 +147,7 @@ function ConsentPanel() {
       padding="24px 28px"
     >
       <h3 className="px-card__title">
-        <Icon name="ClipboardList" size={ICON_SIZES.MD} color="#103ca4" stroke="#103ca4" />
+        <Icon name="ClipboardList" size={ICON_SIZES.MD} color={COLORS.brandBlue} stroke={COLORS.brandBlue} />
         {EL.TITLE}
       </h3>
       <p className="px-section__hint">
@@ -169,7 +170,7 @@ function ConsentPanel() {
       </div>
 
       <div className="px-note">
-        <Icon name="Clock" size={ICON_SIZES.SM} color="#d97706" stroke="#d97706" />
+        <Icon name="Clock" size={ICON_SIZES.SM} color={COLORS.amberDark} stroke={COLORS.amberDark} />
         <span>{EL.NOTE}</span>
       </div>
     </Cards>
@@ -207,7 +208,7 @@ export default function PartyDelete() {
               <h1 className="px-head__title">
                 {D.TITLE}
                 <span className="px-chip px-chip--danger">
-                  <Icon name="TriangleAlert" size={ICON_SIZES.XS} color="#dc2626" stroke="#dc2626" />
+                  <Icon name="TriangleAlert" size={ICON_SIZES.XS} color={COLORS.red} stroke={COLORS.red} />
                   {D.BADGE}
                 </span>
               </h1>
@@ -216,7 +217,7 @@ export default function PartyDelete() {
             <SecondaryButton
               className="px-btn"
               text={D.BACK}
-              icon={<Icon name="ArrowLeft" size={ICON_SIZES.XS} color="#103ca4" stroke="#103ca4" />}
+              icon={<Icon name="ArrowLeft" size={ICON_SIZES.XS} color={COLORS.brandBlue} stroke={COLORS.brandBlue} />}
               iconPosition="left"
             />
           </header>
@@ -237,7 +238,7 @@ export default function PartyDelete() {
             padding="24px 28px"
           >
             <h3 className="px-card__title">
-              <Icon name="Trash" size={ICON_SIZES.MD} color="#dc2626" stroke="#dc2626" />
+              <Icon name="Trash" size={ICON_SIZES.MD} color={COLORS.red} stroke={COLORS.red} />
               {D.CONFIRM.TITLE}
             </h3>
             <p className="px-section__hint">

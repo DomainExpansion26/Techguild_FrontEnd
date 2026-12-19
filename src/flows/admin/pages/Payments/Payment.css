@@ -26,7 +26,7 @@
 .admin-pay-sub {
   margin: 4px 0 0;
   font-size: 13px;
-  color: #64748b;
+  color: var(--color-slate-500);
 }
 
 .admin-pay-tabs {
@@ -37,8 +37,8 @@
 
 .admin-pay-tab {
   border: 1px solid #dbe2ef;
-  background: #ffffff;
-  color: #334155;
+  background: var(--color-white);
+  color: var(--color-slate-700);
   font-size: 13px;
   font-weight: 600;
   padding: 8px 14px;
@@ -47,9 +47,9 @@
 }
 
 .admin-pay-tab.active {
-  background: #103ca4;
-  border-color: #103ca4;
-  color: #ffffff;
+  background: var(--color-brand-blue);
+  border-color: var(--color-brand-blue);
+  color: var(--color-white);
 }
 
 .admin-pay-stats {
@@ -60,13 +60,13 @@
 
 .admin-pay-stat-label {
   font-size: 12px;
-  color: #64748b;
+  color: var(--color-slate-500);
 }
 
 .admin-pay-stat-val {
   font-size: 20px;
   font-weight: 700;
-  color: #0f1f3d;
+  color: var(--color-dark-navy);
   margin-top: 6px;
 }
 
@@ -86,7 +86,7 @@
   border-radius: 8px;
   font-size: 13px;
   color: #111f3a;
-  background: #ffffff;
+  background: var(--color-white);
 }
 
 .admin-pay-table-wrap {
@@ -102,15 +102,15 @@
 .admin-pay-table th {
   text-align: left;
   padding: 10px 12px;
-  border-bottom: 1px solid #e5e7eb;
-  color: #64748b;
+  border-bottom: 1px solid var(--color-gray-200);
+  color: var(--color-slate-500);
   font-weight: 600;
   white-space: nowrap;
 }
 
 .admin-pay-table td {
   padding: 12px;
-  border-bottom: 1px solid #f1f5f9;
+  border-bottom: 1px solid var(--color-slate-100);
   color: #1e293b;
   vertical-align: middle;
 }
@@ -118,7 +118,7 @@
 .admin-pay-mono {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 11.5px;
-  color: #334155;
+  color: var(--color-slate-700);
 }
 
 .admin-pay-pill {
@@ -132,18 +132,18 @@
 }
 
 .admin-pay-pill--ok {
-  background: #dcfce7;
-  color: #15803d;
+  background: var(--color-green-light);
+  color: var(--color-green-dark);
 }
 
 .admin-pay-pill--hold {
-  background: #fef3c7;
-  color: #b45309;
+  background: var(--color-amber-light);
+  color: var(--color-orange-brown);
 }
 
 .admin-pay-pill--danger {
-  background: #fee2e2;
-  color: #b91c1c;
+  background: var(--color-red-light);
+  color: var(--color-red-dark);
 }
 
 .admin-pay-actions {
@@ -153,8 +153,8 @@
 }
 
 .admin-pay-btn {
-  border: 1px solid #cbd5e1;
-  background: #ffffff;
+  border: 1px solid var(--color-slate-300);
+  background: var(--color-white);
   color: #1e293b;
   font-size: 11.5px;
   font-weight: 600;
@@ -164,15 +164,15 @@
 }
 
 .admin-pay-btn--primary {
-  background: #103ca4;
-  border-color: #103ca4;
-  color: #ffffff;
+  background: var(--color-brand-blue);
+  border-color: var(--color-brand-blue);
+  color: var(--color-white);
 }
 
 .admin-pay-btn--warn {
-  background: #fffbeb;
-  border-color: #f59e0b;
-  color: #b45309;
+  background: var(--color-amber-pale);
+  border-color: var(--color-amber);
+  color: var(--color-orange-brown);
 }
 
 .admin-pay-modal-form {
@@ -195,11 +195,11 @@
   gap: 8px;
   align-items: flex-start;
   font-size: 12.5px;
-  color: #334155;
-  background: #f8fafc;
+  color: var(--color-slate-700);
+  background: var(--color-slate-50);
   padding: 10px 12px;
   border-radius: 8px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--color-slate-200);
 }
 
 @media (max-width: 960px) {

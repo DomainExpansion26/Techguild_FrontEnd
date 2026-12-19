@@ -10,6 +10,7 @@ import {
   StepsFlow,
   TipsPanel,
 } from "./guideArticleParts";
+import { COLORS } from "@/constants";
 
 const TOC = [
   { id: 1, label: "Overview" },
@@ -157,7 +158,7 @@ function CreateQuestMock() {
       <span className="fg-form-label">Category</span>
       <div className="fg-fake-select">
         Select category
-        <Icon name="ChevronDown" size={10} color="#94a3b8" />
+        <Icon name="ChevronDown" size={10} color={COLORS.slate400} />
       </div>
       <div className="fg-fake-btn">Post Quest</div>
     </div>
@@ -171,7 +172,7 @@ function ApplicationsMock() {
       {APPLICANTS.map((applicant) => (
         <div className="fg-applicant" key={applicant.name}>
           <span className="fg-avatar">
-            <Icon name="User" size={10} color="#94a3b8" />
+            <Icon name="User" size={10} color={COLORS.slate400} />
           </span>
           <div className="fg-applicant-info">
             <strong>{applicant.name}</strong>

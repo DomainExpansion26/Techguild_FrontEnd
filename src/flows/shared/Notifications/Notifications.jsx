@@ -16,6 +16,7 @@ import {
   getNotificationSettingsPath,
 } from "@/services/api/modules/notificationsApi";
 import "./Notifications.css";
+import { COLORS } from "@/constants";
 
 /* ==========================================================================
    Static config
@@ -605,7 +606,7 @@ export default function Notifications() {
                 <Icon
                   name="Bell"
                   size={26}
-                  color="#ffffff"
+                  color={COLORS.white}
                 />
               </div>
 

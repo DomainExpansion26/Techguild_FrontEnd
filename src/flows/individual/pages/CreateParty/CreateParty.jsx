@@ -15,6 +15,7 @@ import { ICON_SIZES } from "@/constants/sizes";
 import { showSnackbar } from "@/store";
 import { ScrollArea, BackLink } from "@/flows/shared/party/PartyUi";
 import "./createparty.css";
+import { COLORS } from "@/constants";
 
 const { HEADER, STEPS, ACTIONS, LIMITS, VALIDATION } = APP_STRINGS.CREATE_PARTY;
 
@@ -275,8 +276,8 @@ export default function CreateParty() {
                       <Icon
                         name={PANEL_ICONS[current.id]}
                         size={ICON_SIZES.LG}
-                        color="#103ca4"
-                        stroke="#103ca4"
+                        color={COLORS.brandBlue}
+                        stroke={COLORS.brandBlue}
                       />
                     </span>
                     <div>
@@ -318,7 +319,7 @@ export default function CreateParty() {
                     className="cp-footer__back"
                     text={ACTIONS.BACK}
                     icon={
-                      <Icon name="ArrowLeft" size={ICON_SIZES.SM} color="#374151" stroke="#374151" />
+                      <Icon name="ArrowLeft" size={ICON_SIZES.SM} color={COLORS.gray700} stroke={COLORS.gray700} />
                     }
                     iconPosition="left"
                     disabled={currentIndex === 0}
@@ -339,8 +340,8 @@ export default function CreateParty() {
                           <Icon
                             name="ArrowRight"
                             size={ICON_SIZES.SM}
-                            color="#ffffff"
-                            stroke="#ffffff"
+                            color={COLORS.white}
+                            stroke={COLORS.white}
                           />
                         }
                         iconPosition="right"
@@ -354,8 +355,8 @@ export default function CreateParty() {
                           <Icon
                             name="ArrowRight"
                             size={ICON_SIZES.SM}
-                            color="#ffffff"
-                            stroke="#ffffff"
+                            color={COLORS.white}
+                            stroke={COLORS.white}
                           />
                         }
                         iconPosition="right"

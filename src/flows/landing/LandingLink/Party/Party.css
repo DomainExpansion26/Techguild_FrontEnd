@@ -5,7 +5,7 @@
   overflow-x: hidden;
   overflow-y: auto;
   background: #f5f9ff;
-  color: #0b1220;
+  color: var(--color-midnight);
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
@@ -34,7 +34,7 @@
 
 .pt-eyebrow {
   margin: 0 0 16px;
-  color: #103CA4;
+  color: var(--color-brand-blue);
   font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.1em;
@@ -42,7 +42,7 @@
 
 .pt-hero h1 {
   margin: 0 0 18px;
-  color: #0b1220;
+  color: var(--color-midnight);
   font-size: 42px;
   font-weight: 800;
   letter-spacing: -0.025em;
@@ -52,7 +52,7 @@
 .pt-lead {
   max-width: 460px;
   margin: 0 0 18px;
-  color: #0b1220;
+  color: var(--color-midnight);
   font-size: 17px;
   font-weight: 700;
   line-height: 1.45;
@@ -61,7 +61,7 @@
 .pt-text {
   max-width: 540px;
   margin: 0 0 26px;
-  color: #64748b;
+  color: var(--color-slate-500);
   font-size: 14.5px;
   line-height: 1.65;
 }
@@ -72,7 +72,7 @@
   gap: 10px;
   padding: 13px 22px;
   border-radius: 8px;
-  background: #103CA4;
+  background: var(--color-brand-blue);
   font-size: 14px;
 }
 
@@ -95,7 +95,7 @@
   max-width: 500px;
   padding: 14px 16px 18px;
   overflow: hidden;
-  background: #ffffff;
+  background: var(--color-white);
   border-radius: 14px;
   box-shadow: 0 30px 70px rgba(16, 60, 164, 0.13);
 }
@@ -105,12 +105,12 @@
   align-items: center;
   gap: 9px;
   padding-bottom: 11px;
-  border-bottom: 1px solid #f1f5f9;
+  border-bottom: 1px solid var(--color-slate-100);
 }
 
 .pt-dash-brand {
   flex: 0 0 auto;
-  color: #0b1220;
+  color: var(--color-midnight);
   font-size: 11px;
   font-weight: 800;
   letter-spacing: -0.02em;
@@ -125,8 +125,8 @@
   padding: 0 9px;
   overflow: hidden;
   border-radius: 6px;
-  background: #f1f5f9;
-  color: #94a3b8;
+  background: var(--color-slate-100);
+  color: var(--color-slate-400);
   font-size: 8.5px;
   white-space: nowrap;
 }
@@ -144,8 +144,8 @@
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background: #DBEAFE;
-  color: #103CA4;
+  background: var(--color-light-blue);
+  color: var(--color-brand-blue);
   font-size: 7px;
   font-weight: 700;
 }
@@ -169,15 +169,15 @@
   gap: 6px;
   padding: 5px 6px;
   border-radius: 5px;
-  color: #64748b;
+  color: var(--color-slate-500);
   font-size: 8.5px;
   font-weight: 500;
   white-space: nowrap;
 }
 
 .pt-dash-side span.on {
-  background: #EFF6FF;
-  color: #103CA4;
+  background: var(--color-ice-blue);
+  color: var(--color-brand-blue);
   font-weight: 600;
 }
 
@@ -198,8 +198,8 @@
   width: 28px;
   height: 28px;
   clip-path: polygon(25% 3%, 75% 3%, 100% 50%, 75% 97%, 25% 97%, 0 50%);
-  background: #0b1220;
-  color: #ffffff;
+  background: var(--color-midnight);
+  color: var(--color-white);
   font-size: 8px;
   font-weight: 800;
 }
@@ -213,7 +213,7 @@
   display: flex;
   align-items: center;
   gap: 4px;
-  color: #0b1220;
+  color: var(--color-midnight);
   font-size: 9.5px;
   font-weight: 700;
 }
@@ -222,7 +222,7 @@
   display: block;
   margin-top: 1px;
   overflow: hidden;
-  color: #475569;
+  color: var(--color-slate-600);
   font-size: 7.2px;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -230,7 +230,7 @@
 
 .pt-dash-title p {
   margin: 2px 0 0;
-  color: #94a3b8;
+  color: var(--color-slate-400);
   font-size: 6.8px;
   line-height: 1.4;
 }
@@ -243,18 +243,18 @@
 
 .pt-dash-btns span {
   padding: 4px 6px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--color-slate-200);
   border-radius: 4px;
-  color: #334155;
+  color: var(--color-slate-700);
   font-size: 6.4px;
   font-weight: 600;
   white-space: nowrap;
 }
 
 .pt-dash-btns span.primary {
-  border-color: #103CA4;
-  background: #103CA4;
-  color: #ffffff;
+  border-color: var(--color-brand-blue);
+  background: var(--color-brand-blue);
+  color: var(--color-white);
 }
 
 .pt-dash-tags {
@@ -266,9 +266,9 @@
 
 .pt-dash-tags span {
   padding: 3px 5px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--color-slate-200);
   border-radius: 999px;
-  color: #64748b;
+  color: var(--color-slate-500);
   font-size: 6.3px;
   white-space: nowrap;
 }
@@ -290,7 +290,7 @@
 .pt-dash-stats strong {
   display: block;
   margin-bottom: 2px;
-  color: #103CA4;
+  color: var(--color-brand-blue);
   font-size: 11px;
   font-weight: 800;
 }
@@ -300,7 +300,7 @@
   align-items: center;
   justify-content: center;
   gap: 2px;
-  color: #94a3b8;
+  color: var(--color-slate-400);
   font-size: 5.8px;
   white-space: nowrap;
 }
@@ -311,7 +311,7 @@
 
 .pt-help h2 {
   margin: 0 0 24px;
-  color: #0b1220;
+  color: var(--color-midnight);
   font-size: 26px;
   font-weight: 800;
   letter-spacing: -0.02em;

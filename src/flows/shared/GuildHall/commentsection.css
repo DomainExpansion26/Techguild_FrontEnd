@@ -10,9 +10,9 @@
   overflow-y: auto !important;
   scrollbar-width: none;
   -ms-overflow-style: none;
-  background: #ffffff;
-  border: 1.5px solid #E5E7EB;
-  box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.15);
+  background: var(--color-white);
+  border: 1.5px solid var(--color-gray-200);
+  box-shadow: var(--shadow-surface);
 }
 
 .cm-card::-webkit-scrollbar {
@@ -70,7 +70,7 @@
   background-color: #eaf1ff;
   font-size: 12px;
   font-weight: 700;
-  color: #103ca4;
+  color: var(--color-brand-blue);
 }
 
 .cm-sub {
@@ -87,7 +87,7 @@
   padding: 2px;
   border: 1px solid #eef2f9;
   border-radius: 10px;
-  background-color: #ffffff;
+  background-color: var(--color-white);
   flex-shrink: 0;
 }
 
@@ -106,7 +106,7 @@
 
 .cm-sort-btn.is-active {
   border-color: #dde5f4;
-  background-color: #ffffff;
+  background-color: var(--color-white);
   font-weight: 600;
   color: #1f3255;
   box-shadow: 0 1px 2px rgba(33, 97, 234, 0.06);
@@ -141,7 +141,7 @@
   padding: 0 14px;
   border: 1px solid #dde5f4;
   border-radius: 10px;
-  background-color: #ffffff;
+  background-color: var(--color-white);
   font-family: inherit;
   font-size: 14px;
   color: #10244a;
@@ -153,7 +153,7 @@
 }
 
 .cm-field:focus {
-  border-color: #103ca4;
+  border-color: var(--color-brand-blue);
 }
 
 .cm-field--active {
@@ -193,9 +193,9 @@
 }
 
 .cm-btn--primary {
-  background-color: #103ca4 !important;
-  border: 1px solid #103ca4 !important;
-  color: #ffffff !important;
+  background-color: var(--color-brand-blue) !important;
+  border: 1px solid var(--color-brand-blue) !important;
+  color: var(--color-white) !important;
 }
 
 .cm-btn--primary:disabled {
@@ -206,24 +206,24 @@
 }
 
 .cm-btn--ghost {
-  background-color: #ffffff !important;
+  background-color: var(--color-white) !important;
   border: 1px solid #dde5f4 !important;
   color: #6b7a99 !important;
 }
 
 .cm-btn--ghost:hover:not(:disabled) {
-  background-color: #f8fafc !important;
-  border-color: #cbd5e1 !important;
+  background-color: var(--color-slate-50) !important;
+  border-color: var(--color-slate-300) !important;
 }
 
 .cm-btn--outline {
   height: 41px;
   padding: 0 20px;
   border: 1px solid #dde5f4 !important;
-  background-color: #ffffff !important;
+  background-color: var(--color-white) !important;
   border-radius: 10px;
   font-size: 14px;
-  color: #103ca4 !important;
+  color: var(--color-brand-blue) !important;
 }
 
 .cm-btn--outline:hover:not(:disabled) {
@@ -311,9 +311,9 @@
   width: max-content;
   min-width: 158px;
   padding: 6px;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--color-gray-200);
   border-radius: 13px;
-  background: #ffffff;
+  background: var(--color-white);
   box-shadow: 0 6px 20px rgba(16, 60, 164, 0.12);
 }
 
@@ -324,9 +324,9 @@
   right: 10px;
   width: 9px;
   height: 9px;
-  background: #ffffff;
-  border-top: 1px solid #e5e7eb;
-  border-left: 1px solid #e5e7eb;
+  background: var(--color-white);
+  border-top: 1px solid var(--color-gray-200);
+  border-left: 1px solid var(--color-gray-200);
   transform: rotate(45deg);
 }
 
@@ -356,8 +356,8 @@
 }
 
 .cm-menu-btn--edit {
-  background-color: #eef4ff;
-  color: #103ca4;
+  background-color: var(--color-pale-blue);
+  color: var(--color-brand-blue);
 }
 
 .cm-menu-btn--edit:hover {
@@ -432,7 +432,7 @@
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  background-color: #103ca4;
+  background-color: var(--color-brand-blue);
 }
 
 .cm-comment-role {
@@ -470,7 +470,7 @@
 }
 
 .cm-like.is-liked {
-  color: #103ca4;
+  color: var(--color-brand-blue);
 }
 
 .cm-like-count {
@@ -489,7 +489,7 @@
 }
 
 .cm-reply-link:hover {
-  color: #103ca4;
+  color: var(--color-brand-blue);
 }
 
 /* --------------------------------------------------------------------------

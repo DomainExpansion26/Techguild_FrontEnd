@@ -9,6 +9,7 @@ import Footer from "@/flows/landing/LandingLink/Footer/Footer";
 import Icon from "@/Components/icons/Icon";
 import questBoardShot from "@/assets/landing-Img/Right Column_ Interactive App Interface Preview (1).png";
 import "./learnmoreQuest.css";
+import { COLORS } from "@/constants";
 
 const FREELANCER_POINTS = [
   "Browse all available quests in one place",
@@ -64,7 +65,7 @@ function HelpCard({ icon, title, subtitle, points }) {
     <article className="lmq-help-card">
       <div className="lmq-help-head">
         <span className="lmq-help-icon">
-          <Icon name={icon} size={24} color="#103CA4" />
+          <Icon name={icon} size={24} color={COLORS.brandBlue} />
         </span>
         <div>
           <h3>{title}</h3>
@@ -76,7 +77,7 @@ function HelpCard({ icon, title, subtitle, points }) {
         {points.map((point) => (
           <li key={point}>
             <span className="lmq-bullet">
-              <Icon name="Check" size={11} color="#ffffff" strokeWidth={3} />
+              <Icon name="Check" size={11} color={COLORS.white} strokeWidth={3} />
             </span>
             <span>{point}</span>
           </li>
@@ -149,7 +150,7 @@ export default function LearnMoreQuest() {
               {FILTERS.map(({ icon, title, text }) => (
                 <article className="lmq-filter-card" key={title}>
                   <span className="lmq-filter-icon">
-                    <Icon name={icon} size={20} color="#103CA4" />
+                    <Icon name={icon} size={20} color={COLORS.brandBlue} />
                   </span>
                   <h3>{title}</h3>
                   <p>{text}</p>
@@ -163,7 +164,7 @@ export default function LearnMoreQuest() {
           <div className="lmq-wrap">
             <div className="lmq-cta">
               <span className="lmq-cta-icon">
-                <Icon name="Lightbulb" size={28} color="#103CA4" />
+                <Icon name="Lightbulb" size={28} color={COLORS.brandBlue} />
               </span>
 
               <div className="lmq-cta-copy">
@@ -177,7 +178,7 @@ export default function LearnMoreQuest() {
 
               <Link to="/login" state={{ from: "/quest-board" }} className="lmq-cta-btn">
                 Explore the Quest Board
-                <Icon name="ArrowRight" size={16} color="#ffffff" strokeWidth={2.2} />
+                <Icon name="ArrowRight" size={16} color={COLORS.white} strokeWidth={2.2} />
               </Link>
             </div>
           </div>

@@ -27,6 +27,7 @@ import {
   requestPlanUpgrade,
 } from "./subscriptionService";
 import "./Subscription.css";
+import { COLORS } from "@/constants";
 
 function formatInr(amount) {
   return `₹${Number(amount).toLocaleString("en-IN")}`;
@@ -152,7 +153,7 @@ export default function Subscription() {
     if (cell.type === "included") {
       return (
         <span className="sub-table-status sub-table-status--included" aria-label="Included">
-          <Icon name="Check" size={16} color="#10b981" strokeWidth={2.5} />
+          <Icon name="Check" size={16} color={COLORS.emerald} strokeWidth={2.5} />
         </span>
       );
     }
@@ -160,7 +161,7 @@ export default function Subscription() {
     if (cell.type === "highlight") {
       return (
         <span className="sub-table-highlight">
-          <Icon name="Star" size={14} color="#2563eb" fill="#2563eb" strokeWidth={1.75} />
+          <Icon name="Star" size={14} color={COLORS.blue} fill={COLORS.blue} strokeWidth={1.75} />
           <span>{cell.label}</span>
         </span>
       );
@@ -172,7 +173,7 @@ export default function Subscription() {
 
     return (
       <span className="sub-table-status sub-table-status--excluded" aria-label="Not included">
-        <Icon name="Minus" size={14} color="#94a3b8" strokeWidth={2} />
+        <Icon name="Minus" size={14} color={COLORS.slate400} strokeWidth={2} />
       </span>
     );
   };
@@ -186,7 +187,7 @@ export default function Subscription() {
             <h1 className="sub-page-title">Subscription</h1>
             <SecondaryButton
               className="sub-help-btn"
-              icon={<Icon name="HelpCircle" size={16} color="#475569" strokeWidth={2} />}
+              icon={<Icon name="HelpCircle" size={16} color={COLORS.slate600} strokeWidth={2} />}
               iconPosition="left"
               onClick={() => setHelpModalOpen(true)}
             >
@@ -246,11 +247,11 @@ export default function Subscription() {
                     />
                     <path
                       d="M4 40 C24 37, 36 28, 54 27 C72 26, 88 15, 116 6"
-                      stroke="#2563eb"
+                      stroke={COLORS.blue}
                       strokeWidth="2.5"
                       strokeLinecap="round"
                     />
-                    <circle cx="114" cy="7" r="3" fill="#2563eb" />
+                    <circle cx="114" cy="7" r="3" fill={COLORS.blue} />
                   </svg>
                 </div>
               </div>
@@ -289,7 +290,7 @@ export default function Subscription() {
               <div className="sub-card-inner">
                 <div className="sub-plan-top">
                   <span className="sub-plan-icon sub-plan-icon--basic">
-                    <Icon name={BASIC_PLAN.icon} size={18} color="#2563eb" strokeWidth={2} />
+                    <Icon name={BASIC_PLAN.icon} size={18} color={COLORS.blue} strokeWidth={2} />
                   </span>
                   <Cards.Badge className="sub-badge sub-badge--current">
                     {BASIC_PLAN.badge}
@@ -313,7 +314,7 @@ export default function Subscription() {
                   {BASIC_PLAN.features.map((feature) => (
                     <li key={feature} className="sub-feature-item">
                       <span className="sub-feature-check" aria-hidden="true">
-                        <Icon name="Check" size={12} color="#ffffff" strokeWidth={3} />
+                        <Icon name="Check" size={12} color={COLORS.white} strokeWidth={3} />
                       </span>
                       <span className="sub-feature-title">{feature}</span>
                     </li>
@@ -333,7 +334,7 @@ export default function Subscription() {
               <div className="sub-card-inner">
                 <div className="sub-plan-top">
                   <span className="sub-plan-icon sub-plan-icon--advanced">
-                    <Icon name={ADVANCED_PLAN.icon} size={18} color="#103CA4" strokeWidth={2} />
+                    <Icon name={ADVANCED_PLAN.icon} size={18} color={COLORS.brandBlue} strokeWidth={2} />
                   </span>
                   <Cards.Badge className="sub-badge sub-badge--popular">
                     {ADVANCED_PLAN.badge}
@@ -364,7 +365,7 @@ export default function Subscription() {
                   {ADVANCED_PLAN.features.map((feature) => (
                     <li key={feature.title} className="sub-feature-item sub-feature-item--detailed">
                       <span className="sub-feature-check" aria-hidden="true">
-                        <Icon name="Check" size={12} color="#ffffff" strokeWidth={3} />
+                        <Icon name="Check" size={12} color={COLORS.white} strokeWidth={3} />
                       </span>
                       <div className="sub-feature-copy">
                         <div className="sub-feature-title-row">
@@ -380,7 +381,7 @@ export default function Subscription() {
                 <div className="sub-plan-footer">
                   <PrimaryButton
                     className="sub-upgrade-btn"
-                    icon={<Icon name="ArrowRight" size={16} color="#ffffff" strokeWidth={2.2} />}
+                    icon={<Icon name="ArrowRight" size={16} color={COLORS.white} strokeWidth={2.2} />}
                     iconPosition="right"
                     onClick={() => setUpgradeModalOpen(true)}
                   >
@@ -395,7 +396,7 @@ export default function Subscription() {
               <div className="sub-card-inner">
                 <div className="sub-plan-top">
                   <span className="sub-plan-icon sub-plan-icon--addons">
-                    <Icon name="Sparkles" size={18} color="#d97706" strokeWidth={2} />
+                    <Icon name="Sparkles" size={18} color={COLORS.amberDark} strokeWidth={2} />
                   </span>
                 </div>
 
@@ -439,7 +440,7 @@ export default function Subscription() {
                             className={`sub-addon-btn ${isAdded ? "is-added" : ""}`}
                             icon={
                               isAdded ? (
-                                <Icon name="Check" size={13} color="#ffffff" strokeWidth={2.5} />
+                                <Icon name="Check" size={13} color={COLORS.white} strokeWidth={2.5} />
                               ) : null
                             }
                             iconPosition="left"
@@ -487,15 +488,15 @@ export default function Subscription() {
 
               <div className="sub-compare-legend">
                 <span className="sub-legend-item">
-                  <Icon name="Check" size={14} color="#10b981" strokeWidth={2.5} />
+                  <Icon name="Check" size={14} color={COLORS.emerald} strokeWidth={2.5} />
                   <span>Included</span>
                 </span>
                 <span className="sub-legend-item">
-                  <Icon name="Minus" size={14} color="#94a3b8" strokeWidth={2} />
+                  <Icon name="Minus" size={14} color={COLORS.slate400} strokeWidth={2} />
                   <span>Not included</span>
                 </span>
                 <span className="sub-legend-item">
-                  <Icon name="Star" size={14} color="#2563eb" fill="#2563eb" strokeWidth={1.75} />
+                  <Icon name="Star" size={14} color={COLORS.blue} fill={COLORS.blue} strokeWidth={1.75} />
                   <span>Advanced / Higher limits</span>
                 </span>
               </div>
@@ -613,7 +614,7 @@ export default function Subscription() {
             <div className="sub-bottom-cta-inner">
               <div className="sub-bottom-cta-left">
                 <span className="sub-gift-icon" aria-hidden="true">
-                  <Icon name="Gift" size={22} color="#103CA4" strokeWidth={2} />
+                  <Icon name="Gift" size={22} color={COLORS.brandBlue} strokeWidth={2} />
                 </span>
                 <div>
                   <h3 className="sub-bottom-cta-title">
@@ -628,7 +629,7 @@ export default function Subscription() {
 
               <PrimaryButton
                 className="sub-cta-btn"
-                icon={<Icon name="ArrowRight" size={16} color="#ffffff" strokeWidth={2.2} />}
+                icon={<Icon name="ArrowRight" size={16} color={COLORS.white} strokeWidth={2.2} />}
                 iconPosition="right"
                 onClick={handleGetStartedFree}
               >
@@ -651,7 +652,7 @@ export default function Subscription() {
         }
         icon={
           <span className="sub-modal-icon">
-            <Icon name="Crown" size={26} color="#103CA4" strokeWidth={2} />
+            <Icon name="Crown" size={26} color={COLORS.brandBlue} strokeWidth={2} />
           </span>
         }
         footer={
@@ -710,7 +711,7 @@ export default function Subscription() {
         subtitle="Our support team can help you pick the right plan or answer billing questions."
         icon={
           <span className="sub-modal-icon">
-            <Icon name="HelpCircle" size={26} color="#103CA4" strokeWidth={2} />
+            <Icon name="HelpCircle" size={26} color={COLORS.brandBlue} strokeWidth={2} />
           </span>
         }
         footer={
@@ -732,7 +733,7 @@ export default function Subscription() {
         <div className="sub-modal-body">
           <div className="sub-help-contact-box">
             <div className="sub-help-contact-row">
-              <Icon name="Mail" size={18} color="#103CA4" />
+              <Icon name="Mail" size={18} color={COLORS.brandBlue} />
               <div>
                 <div className="sub-help-contact-label">Email Support</div>
                 <a
@@ -744,7 +745,7 @@ export default function Subscription() {
               </div>
             </div>
             <div className="sub-help-contact-row">
-              <Icon name="Clock" size={18} color="#103CA4" />
+              <Icon name="Clock" size={18} color={COLORS.brandBlue} />
               <div>
                 <div className="sub-help-contact-label">Support Hours</div>
                 <div className="sub-help-contact-text">

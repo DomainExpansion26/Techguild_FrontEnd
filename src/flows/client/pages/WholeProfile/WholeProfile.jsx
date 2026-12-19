@@ -13,6 +13,7 @@ import { projectsApi } from "@/services/api";
 import { showSnackbar } from "@/store";
 import { ICON_SIZES } from "@/constants/sizes";
 import "./WholeProfile.css";
+import { COLORS } from "@/constants";
 
 
 const TRUST_RANKS = [
@@ -1166,7 +1167,7 @@ export default function WholeProfile() {
 
                     <div className="wp-badge-row">
                       <span className="wp-badge verified">
-                        <Icon name="CheckCircle2" size={ICON_SIZES.XS} color="#16a34a" /> Verified Client
+                        <Icon name="CheckCircle2" size={ICON_SIZES.XS} color={COLORS.green} /> Verified Client
                       </span>
                       <span className="wp-badge hiring">
                         <span className="wp-dot" /> Actively Hiring
@@ -1187,7 +1188,7 @@ export default function WholeProfile() {
                     {/* Public URL — website-style link, e.g. techguild.com/u/techstart-inc */}
                     <div className="wp-website-url-row mt-2">
                       <span className="wp-website-url-icon">
-                        <Icon name="Globe" size={ICON_SIZES.SM} color="#64748b" />
+                        <Icon name="Globe" size={ICON_SIZES.SM} color={COLORS.slate500} />
                       </span>
                       <button
                         type="button"
@@ -1227,7 +1228,7 @@ export default function WholeProfile() {
                     <p className="wp-intro-text">{intro}</p>
 
                     <span className="wp-badge verified wp-hiring-top-talent">
-                      <Icon name="CheckCircle2" size={ICON_SIZES.XS} color="#16a34a" /> Hiring Top Talent on TechGuild
+                      <Icon name="CheckCircle2" size={ICON_SIZES.XS} color={COLORS.green} /> Hiring Top Talent on TechGuild
                     </span>
                   </div>
                 </div>
@@ -1258,7 +1259,7 @@ export default function WholeProfile() {
                     </div>
                     <div className="wp-about-me-body">
                       <div className="wp-about-me-icon-box">
-                        <Icon name="User2" size={ICON_SIZES['3XL']} color="#94a3b8" strokeWidth={1.8} />
+                        <Icon name="User2" size={ICON_SIZES['3XL']} color={COLORS.slate400} strokeWidth={1.8} />
                       </div>
                       <h4 className="wp-about-me-heading">
                         Tell Freelancers &amp; Agencies about your company
@@ -1431,7 +1432,7 @@ export default function WholeProfile() {
                   </div>
                   <div className="wp-empty-card-body">
                     <div className="wp-empty-icon-box">
-                      <Icon name="Star" size={ICON_SIZES['5XL']} color="#cbd5e1" strokeWidth={1.5} fill="none" />
+                      <Icon name="Star" size={ICON_SIZES['5XL']} color={COLORS.slate300} strokeWidth={1.5} fill="none" />
                     </div>
                     <h4 className="wp-empty-heading">No reviews yet.</h4>
                     <p className="wp-empty-desc">
@@ -1482,7 +1483,7 @@ export default function WholeProfile() {
                             className="wp-link-action"
                             aria-label={`Open ${item.label}`}
                           >
-                            <Icon name="ExternalLink" size={ICON_SIZES.MD} color="#94a3b8" />
+                            <Icon name="ExternalLink" size={ICON_SIZES.MD} color={COLORS.slate400} />
                           </a>
                         ) : (
                           <button
@@ -1491,7 +1492,7 @@ export default function WholeProfile() {
                             aria-label={`Download ${item.label}`}
                             onClick={() => handleDownloadFile(item.fileUrl, item.value)}
                           >
-                            <Icon name="Download" size={ICON_SIZES.MD} color="#94a3b8" />
+                            <Icon name="Download" size={ICON_SIZES.MD} color={COLORS.slate400} />
                           </button>
                         )}
                       </div>
@@ -1549,7 +1550,7 @@ export default function WholeProfile() {
                     {recentActivities.map((act) => (
                       <div className="wp-activity-row" key={act.id}>
                         <div className="wp-activity-icon">
-                          <Icon name={act.iconName} size={ICON_SIZES.SM} color="#16a34a" />
+                          <Icon name={act.iconName} size={ICON_SIZES.SM} color={COLORS.green} />
                         </div>
                         <span className="wp-activity-text">{act.title}</span>
                         <span className="wp-activity-time">{act.time}</span>
@@ -1606,7 +1607,7 @@ export default function WholeProfile() {
                       >
                         <div className="wp-action-left">
                           <div className="wp-action-icon-wrap">
-                            <Icon name={action.iconName} size={ICON_SIZES.MD} color="#2563eb" />
+                            <Icon name={action.iconName} size={ICON_SIZES.MD} color={COLORS.blue} />
                           </div>
                           <span className="wp-action-text">{action.label}</span>
                         </div>
@@ -1721,13 +1722,13 @@ export default function WholeProfile() {
                         </div>
                         <div className="wp-rank-ring" role="img" aria-label={`${completedQuests} of ${QUEST_GOAL} quests complete`}>
                           <svg width="64" height="64" viewBox="0 0 64 64">
-                            <circle cx="32" cy="32" r={ringRadius} fill="none" stroke="#e2e8f0" strokeWidth="6" />
+                            <circle cx="32" cy="32" r={ringRadius} fill="none" stroke={COLORS.slate200} strokeWidth="6" />
                             <circle
                               cx="32"
                               cy="32"
                               r={ringRadius}
                               fill="none"
-                              stroke="#103CA4"
+                              stroke={COLORS.brandBlue}
                               strokeWidth="6"
                               strokeLinecap="round"
                               strokeDasharray={ringCircumference}
@@ -2320,7 +2321,7 @@ export default function WholeProfile() {
                 <div className="small fw-bold text-dark mb-1">Your Live Public URL:</div>
                 <div className="wp-live-url-row">
                   <span className="wp-website-url-icon">
-                    <Icon name="Globe" size={ICON_SIZES.SM} color="#64748b" />
+                    <Icon name="Globe" size={ICON_SIZES.SM} color={COLORS.slate500} />
                   </span>
                   <button
                     type="button"

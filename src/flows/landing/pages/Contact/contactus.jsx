@@ -8,6 +8,7 @@ import Footer from "@/flows/landing/LandingLink/Footer/Footer";
 import Icon from "@/Components/icons/Icon";
 import { showSnackbar } from "@/store/slices/snackbarSlice";
 import "./contactus.css";
+import { COLORS } from "@/constants";
 
 const INITIAL_FORM = {
   firstName: "",
@@ -151,7 +152,7 @@ function ContactUs() {
               <div className="ctu-reach-list">
                 <div className="ctu-reach-row">
                   <span className="ctu-reach-icon">
-                    <Icon name="Mail" size={20} color="#103CA4" />
+                    <Icon name="Mail" size={20} color={COLORS.brandBlue} />
                   </span>
                   <div className="ctu-reach-text">
                     <strong>Email</strong>
@@ -166,7 +167,7 @@ function ContactUs() {
 
                 <div className="ctu-reach-row">
                   <span className="ctu-reach-icon">
-                    <Icon name="Phone" size={20} color="#103CA4" />
+                    <Icon name="Phone" size={20} color={COLORS.brandBlue} />
                   </span>
                   <div className="ctu-reach-text">
                     <strong>Phone</strong>
@@ -181,7 +182,7 @@ function ContactUs() {
 
                 <div className="ctu-reach-row">
                   <span className="ctu-reach-icon">
-                    <Icon name="MapPin" size={20} color="#103CA4" />
+                    <Icon name="MapPin" size={20} color={COLORS.brandBlue} />
                   </span>
                   <div className="ctu-reach-text">
                     <strong>Headquarters</strong>
@@ -201,7 +202,7 @@ function ContactUs() {
               <div className="ctu-office-grid">
                 <div className="ctu-office">
                   <span className="ctu-office-icon">
-                    <Icon name="Building2" size={18} color="#103CA4" />
+                    <Icon name="Building2" size={18} color={COLORS.brandBlue} />
                   </span>
                   <div>
                     <strong>Pune, India</strong>
@@ -210,7 +211,7 @@ function ContactUs() {
                 </div>
                 <div className="ctu-office">
                   <span className="ctu-office-icon">
-                    <Icon name="Globe" size={18} color="#103CA4" />
+                    <Icon name="Globe" size={18} color={COLORS.brandBlue} />
                   </span>
                   <div>
                     <strong>Global</strong>

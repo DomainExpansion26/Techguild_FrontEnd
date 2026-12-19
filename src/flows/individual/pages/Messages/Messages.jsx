@@ -5,6 +5,7 @@ import Icon from "@/Components/icons/Icon";
 import { useAuth } from "@/context/AuthContext";
 import { communicationApi, taskManagementApi } from "@/services/api";
 import "./messages.css";
+import { COLORS } from "@/constants";
 
 const QUICK_REACTIONS = ["👍", "❤️", "😂", "🎉", "🚀"];
 
@@ -1505,7 +1506,7 @@ export default function Messages({ role = "individual" } = {}) {
           <div className="communication-browser-heading">
             <h1>Communication</h1>
             <span className="communication-heading-icon" aria-hidden="true">
-              <Icon name="MessageSquareMore" size={18} color="#ffffff" />
+              <Icon name="MessageSquareMore" size={18} color={COLORS.white} />
             </span>
           </div>
 
@@ -2132,7 +2133,7 @@ export default function Messages({ role = "individual" } = {}) {
                   onClick={() => fileInputRef.current?.click()}
                   disabled={uploadingFile || (!selectedQuestId && !selectedDmChannel?.id && !selectedPartyChannel?.id)}
                 >
-                  <Icon name="Upload" size={16} color="#ffffff" />
+                  <Icon name="Upload" size={16} color={COLORS.white} />
                 </button>
                 <input
                   type="text"
@@ -2143,7 +2144,7 @@ export default function Messages({ role = "individual" } = {}) {
                   disabled={sendingMessage || (!selectedQuestId && !selectedDmChannel?.id && !selectedPartyChannel?.id)}
                 />
                 <button type="submit" disabled={sendingMessage || !messageDraft.trim()} aria-label="Send message">
-                  <Icon name="Send" size={17} color="#ffffff" />
+                  <Icon name="Send" size={17} color={COLORS.white} />
                 </button>
               </form>
               {sendMessageError && (

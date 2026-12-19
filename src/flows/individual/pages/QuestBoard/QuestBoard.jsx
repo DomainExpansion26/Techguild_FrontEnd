@@ -12,6 +12,7 @@ import { profileApi, questsApi } from "@/services/api";
 import { showSnackbar } from "@/store";
 import { useAuth } from "@/context/AuthContext";
 import "./QuestBoard.css";
+import { COLORS } from "@/constants";
 
 const PAGE_SIZE = 12;
 
@@ -20,7 +21,7 @@ const TRUST_RANK_MIN = { F: 0, E: 100, D: 250, C: 500, B: 1000, A: 2000, S: 5000
 
 const HOW_QUEST_STEPS = [
   { icon: "Search", title: "Discover", desc: "Explore Quests that match your skills and interests.", color: "#1e40af", tone: "ic-blue" },
-  { icon: "RefreshCw", title: "Review", desc: "Check project requirements, budget, timeline, and client details.", color: "#7c3aed", tone: "ic-purple" },
+  { icon: "RefreshCw", title: "Review", desc: "Check project requirements, budget, timeline, and client details.", color: COLORS.violet, tone: "ic-purple" },
   { icon: "play", title: "Apply", desc: "Submit your application and showcase why you're the right fit.", color: "#0f766e", tone: "ic-teal" },
   { icon: "Trophy", title: "Deliver & Grow", desc: "Complete the Quest, earn trust, and strengthen your Guild reputation.", color: "#1e3a8a", tone: "ic-navy" },
 ];
@@ -206,10 +207,10 @@ function QuestCard({ q, onView, onApply, onSave }) {
       <p className="ind-qb-quest-desc">{q.desc}</p>
       <p className="ind-qb-price"><strong>{q.budget}</strong> {q.type}</p>
       <p className="ind-qb-meta">
-        <span><Icon name="Clock" size={ICON_SIZES.XS} color="#6b7280" /> {q.dur}</span>
+        <span><Icon name="Clock" size={ICON_SIZES.XS} color={COLORS.gray500} /> {q.dur}</span>
         {q.asap
           ? <span className="asap"><Icon name="TriangleAlert" size={ICON_SIZES.XS} color="#d92d20" /> ASAP</span>
-          : <span><Icon name="Calendar" size={ICON_SIZES.XS} color="#6b7280" /> {q.date}</span>}
+          : <span><Icon name="Calendar" size={ICON_SIZES.XS} color={COLORS.gray500} /> {q.date}</span>}
       </p>
       {visibleSkills.length > 0 && (
         <div className="ind-qb-skills">
@@ -229,7 +230,7 @@ function QuestCard({ q, onView, onApply, onSave }) {
           {q.clientLogo && <img src={q.clientLogo} alt={q.client} onError={(e) => { e.currentTarget.style.display = "none"; }} />}
         </span>
         <div className="ind-qb-client-text">
-          <strong>{q.client} <Icon name="BadgeCheckFill" size={ICON_SIZES.XS} color="#2563eb" /> <em className={q.rankTone || "rk-blue"}>RANK {q.rank}</em></strong>
+          <strong>{q.client} <Icon name="BadgeCheckFill" size={ICON_SIZES.XS} color={COLORS.blue} /> <em className={q.rankTone || "rk-blue"}>RANK {q.rank}</em></strong>
           <span className="ind-qb-muted sm">{q.trust} &nbsp; {q.count}</span>
         </div>
       </div>
@@ -566,9 +567,9 @@ export default function QuestBoard() {
   const profileStrength = Math.max(0, Math.min(100, rawStrength > 0 && rawStrength <= 1 ? rawStrength * 100 : rawStrength));
   const homeStats = [
     { label: "APPLIED", value: String(kpis.applied_count ?? 0), sub: "Lifetime submissions", subTone: "gray", color: "#1e5eff", icon: "FileText" },
-    { label: "UNDER REVIEW", value: String(kpis.under_review_count ?? 0), sub: "Awaiting client decision", subTone: "orange", color: "#16a34a", icon: "Clock" },
-    { label: "SHORTLISTED", value: String(kpis.shortlisted_count ?? 0), sub: "Final candidate stages", subTone: "orange", color: "#f59e0b", icon: "Bookmark" },
-    { label: "ACTIVE QUEST", value: String(kpis.active_quests_count ?? 0), sub: "In progress delivery", subTone: "blue", color: "#7c3aed", icon: "NotebookText" },
+    { label: "UNDER REVIEW", value: String(kpis.under_review_count ?? 0), sub: "Awaiting client decision", subTone: "orange", color: COLORS.green, icon: "Clock" },
+    { label: "SHORTLISTED", value: String(kpis.shortlisted_count ?? 0), sub: "Final candidate stages", subTone: "orange", color: COLORS.amber, icon: "Bookmark" },
+    { label: "ACTIVE QUEST", value: String(kpis.active_quests_count ?? 0), sub: "In progress delivery", subTone: "blue", color: COLORS.violet, icon: "NotebookText" },
   ];
 
   const recentApplications = useMemo(() => {
@@ -656,7 +657,7 @@ export default function QuestBoard() {
                       ["Skill-Matched Opportunities:", "Discover Quests aligned with your skills and experience."],
                       ["Trust-Based Growth:", "Build your Trust Score through successful project delivery."],
                     ].map(([b, d]) => (
-                      <div key={b} className="ind-qb-point"><Icon name="CircleCheck" size={ICON_SIZES.DEFAULT} color="#16a34a" strokeWidth={1.8} /><p><strong>{b}</strong> {d}</p></div>
+                      <div key={b} className="ind-qb-point"><Icon name="CircleCheck" size={ICON_SIZES.DEFAULT} color={COLORS.green} strokeWidth={1.8} /><p><strong>{b}</strong> {d}</p></div>
                     ))}
                   </div>
                   <div className="ind-qb-hero-actions">
@@ -696,9 +697,9 @@ export default function QuestBoard() {
                     <span className="ind-qb-avatar photo">{profileInitials}{profileAvatar && <img src={profileAvatar} alt={profileName} onError={(e) => { e.currentTarget.style.display = "none"; }} />}</span>
                     <div className="ind-qb-me-text"><strong>{profileName}</strong><span className="ind-qb-rank">{profileRank}</span></div>
                   </div>
-                  <div className="ind-qb-prow"><span className="ind-qb-plabel"><Icon name="Shield" size={ICON_SIZES.XS} color="#6b7280" /> Trust Score</span><strong className="green">{formatTrustScore(trustScoreValue)}</strong></div>
-                  <div className="ind-qb-prow"><span className="ind-qb-plabel"><Icon name="BadgeCheck" size={ICON_SIZES.XS} color="#6b7280" /> Skills Verified</span><strong>{skillsVerified}</strong></div>
-                  <div className="ind-qb-prow"><span className="ind-qb-plabel"><Icon name="CircleCheck" size={ICON_SIZES.XS} color="#6b7280" /> Quests Completed</span><strong>{questsCompleted}</strong></div>
+                  <div className="ind-qb-prow"><span className="ind-qb-plabel"><Icon name="Shield" size={ICON_SIZES.XS} color={COLORS.gray500} /> Trust Score</span><strong className="green">{formatTrustScore(trustScoreValue)}</strong></div>
+                  <div className="ind-qb-prow"><span className="ind-qb-plabel"><Icon name="BadgeCheck" size={ICON_SIZES.XS} color={COLORS.gray500} /> Skills Verified</span><strong>{skillsVerified}</strong></div>
+                  <div className="ind-qb-prow"><span className="ind-qb-plabel"><Icon name="CircleCheck" size={ICON_SIZES.XS} color={COLORS.gray500} /> Quests Completed</span><strong>{questsCompleted}</strong></div>
                   <div className="ind-qb-strength">
                     <div className="ind-qb-strength-top"><span>Profile Strength</span><em>{profileStrength}%</em></div>
                     <div className="ind-qb-bar"><i style={{ width: `${profileStrength}%` }} /></div>
@@ -708,10 +709,10 @@ export default function QuestBoard() {
                 <Cards variant="base" shadow="none" className="ind-qb-card why-card">
                   <h4 className="ind-qb-h4">Why Freelancers Choose TechGuild</h4>
                   <div className="ind-qb-why">
-                    <Cards variant="base" shadow="none" className="ind-qb-why-item"><Icon name="ShieldCheck" size={ICON_SIZES.DEFAULT} color="#103CA4" strokeWidth={1.8} /><span>Verified Opportunities</span></Cards>
-                    <Cards variant="base" shadow="none" className="ind-qb-why-item"><Icon name="Eye" size={ICON_SIZES.DEFAULT} color="#7c3aed" strokeWidth={1.8} /><span>Transparent Projects</span></Cards>
+                    <Cards variant="base" shadow="none" className="ind-qb-why-item"><Icon name="ShieldCheck" size={ICON_SIZES.DEFAULT} color={COLORS.brandBlue} strokeWidth={1.8} /><span>Verified Opportunities</span></Cards>
+                    <Cards variant="base" shadow="none" className="ind-qb-why-item"><Icon name="Eye" size={ICON_SIZES.DEFAULT} color={COLORS.violet} strokeWidth={1.8} /><span>Transparent Projects</span></Cards>
                     <Cards variant="base" shadow="none" className="ind-qb-why-item"><Icon name="Medal" size={ICON_SIZES.DEFAULT} color="#0d9488" strokeWidth={1.8} /><span>Reputation That Matters</span></Cards>
-                    <Cards variant="base" shadow="none" className="ind-qb-why-item"><Icon name="TrendingUp" size={ICON_SIZES.DEFAULT} color="#16a34a" strokeWidth={1.8} /><span>Professional Growth</span></Cards>
+                    <Cards variant="base" shadow="none" className="ind-qb-why-item"><Icon name="TrendingUp" size={ICON_SIZES.DEFAULT} color={COLORS.green} strokeWidth={1.8} /><span>Professional Growth</span></Cards>
                   </div>
                 </Cards>
               </div>
@@ -789,15 +790,15 @@ export default function QuestBoard() {
                     {(detailQuest.description || activeQuest.desc || "").split(/\n{2,}/)[0]}
                   </p>
                   <p className="ind-qb-detail-meta">
-                    <span><Icon name="Clock" size={ICON_SIZES.XS} color="#6b7280" /> Posted {timeAgo(detailQuest.published_at || detailQuest.created_at || activeQuest.raw?.published_at)}</span>
-                    <span><Icon name="Eye" size={ICON_SIZES.XS} color="#6b7280" /> Views: {detailQuest.views_count ?? activeQuest.viewsCount ?? 0}</span>
-                    <span><Icon name="Users" size={ICON_SIZES.XS} color="#6b7280" /> Applicants: {detailQuest.applicants_count ?? activeQuest.applicantsCount ?? 0}</span>
+                    <span><Icon name="Clock" size={ICON_SIZES.XS} color={COLORS.gray500} /> Posted {timeAgo(detailQuest.published_at || detailQuest.created_at || activeQuest.raw?.published_at)}</span>
+                    <span><Icon name="Eye" size={ICON_SIZES.XS} color={COLORS.gray500} /> Views: {detailQuest.views_count ?? activeQuest.viewsCount ?? 0}</span>
+                    <span><Icon name="Users" size={ICON_SIZES.XS} color={COLORS.gray500} /> Applicants: {detailQuest.applicants_count ?? activeQuest.applicantsCount ?? 0}</span>
                   </p>
                 </div>
                 <div className="ind-qb-top-right">
                   <div className="ind-qb-budget-top">
                     <span className="cap ind-qb-budget-cap">BUDGET</span>
-                    <span className="ind-qb-open"><Icon name="CircleCheck" size={12} color="#fff" strokeWidth={2} /> {detailStatus}</span>
+                    <span className="ind-qb-open"><Icon name="CircleCheck" size={12} color={COLORS.white} strokeWidth={2} /> {detailStatus}</span>
                   </div>
                   <strong className="ind-qb-budget-value">{activeQuest.budget || formatINR(detailQuest.budget_inr)}</strong>
                   <span className="ind-qb-muted sm">{activeQuest.type || "Fixed Price"}</span>
@@ -845,8 +846,8 @@ export default function QuestBoard() {
                     )}
                   </span>
                   <div className="ind-qb-client-info">
-                    <strong>{detailQuest.client_name || activeQuest.client || "Client"} <Icon name="BadgeCheckFill" size={ICON_SIZES.XS} color="#16a34a" /></strong>
-                    <span className="ind-qb-muted sm ind-qb-loc"><Icon name="MapPin" size={12} color="#6b7280" /> {detailQuest.client_location || detailQuest.industry || detailQuest.category || "TechGuild Client"}</span>
+                    <strong>{detailQuest.client_name || activeQuest.client || "Client"} <Icon name="BadgeCheckFill" size={ICON_SIZES.XS} color={COLORS.green} /></strong>
+                    <span className="ind-qb-muted sm ind-qb-loc"><Icon name="MapPin" size={12} color={COLORS.gray500} /> {detailQuest.client_location || detailQuest.industry || detailQuest.category || "TechGuild Client"}</span>
                   </div>
                 </div>
                 <div className="ind-qb-client-stats">
@@ -866,7 +867,7 @@ export default function QuestBoard() {
                     <div><span>Applicants</span><strong>{detailQuest.applicants_count ?? activeQuest.applicantsCount ?? 0}</strong></div>
                   )}
                   {detailQuest.client_rating != null ? (
-                    <div><span>Avg Rating</span><strong className="amber">{detailQuest.client_rating} <Icon name="Star" size={12} color="#f59e0b" /></strong></div>
+                    <div><span>Avg Rating</span><strong className="amber">{detailQuest.client_rating} <Icon name="Star" size={12} color={COLORS.amber} /></strong></div>
                   ) : (
                     <div><span>Views</span><strong>{detailQuest.views_count ?? activeQuest.viewsCount ?? 0}</strong></div>
                   )}
@@ -883,8 +884,8 @@ export default function QuestBoard() {
               </Cards>
               <Cards shadow="none" className="ind-qb-card ind-qb-before-card">
                 <span className="cap ind-qb-before-cap">BEFORE YOU ACCEPT</span>
-                <p className="ind-qb-before-line"><Icon name="Info" size={ICON_SIZES.SM} color="#6b7280" /> <span>{detailMilestones.length > 0 ? `Review the ${detailMilestones.length} milestone${detailMilestones.length > 1 ? "s" : ""} defined for this quest.` : "Review the full milestone schedule."}</span></p>
-                <p className="ind-qb-before-line"><Icon name="Info" size={ICON_SIZES.SM} color="#6b7280" /> <span>{detailSkills.length > 0 ? `Ensure you have the required ${detailSkills[0]} bandwidth.` : "Ensure you have the required bandwidth."}</span></p>
+                <p className="ind-qb-before-line"><Icon name="Info" size={ICON_SIZES.SM} color={COLORS.gray500} /> <span>{detailMilestones.length > 0 ? `Review the ${detailMilestones.length} milestone${detailMilestones.length > 1 ? "s" : ""} defined for this quest.` : "Review the full milestone schedule."}</span></p>
+                <p className="ind-qb-before-line"><Icon name="Info" size={ICON_SIZES.SM} color={COLORS.gray500} /> <span>{detailSkills.length > 0 ? `Ensure you have the required ${detailSkills[0]} bandwidth.` : "Ensure you have the required bandwidth."}</span></p>
               </Cards>
               <div className="ind-qb-nav">
                 <SecondaryButton
@@ -896,7 +897,7 @@ export default function QuestBoard() {
                 />
                 <PrimaryButton
                   text="Apply Quest"
-                  icon={<Icon name="ArrowRight" size={ICON_SIZES.SM} color="#fff" />}
+                  icon={<Icon name="ArrowRight" size={ICON_SIZES.SM} color={COLORS.white} />}
                   iconPosition="right"
                   onClick={() => openApply(selected)}
                   className="ind-qb-primary ind-qb-apply-quest"
@@ -916,7 +917,7 @@ export default function QuestBoard() {
               </div>
               <PrimaryButton
                 text="Explore Available Quests"
-                icon={<Icon name="ArrowRight" size={14} color="#fff" />}
+                icon={<Icon name="ArrowRight" size={14} color={COLORS.white} />}
                 iconPosition="right"
                 onClick={() => setStep("list")}
                 className="ind-qb-primary ind-qb-explore-btn"
@@ -927,7 +928,7 @@ export default function QuestBoard() {
                 <div className="ind-qb-stats">
                   {homeStats.map((s) => (
                     <Cards key={s.label} shadow="none" className="ind-qb-card ind-qb-stat" style={{ "--stat-color": s.color }}>
-                      <div className="ind-qb-stat-top"><span className="cap ind-qb-stat-cap">{s.label}</span><span className="ind-qb-stat-ic" style={{ background: s.color }}><Icon name={s.icon} size={14} color="#fff" strokeWidth={2} /></span></div>
+                      <div className="ind-qb-stat-top"><span className="cap ind-qb-stat-cap">{s.label}</span><span className="ind-qb-stat-ic" style={{ background: s.color }}><Icon name={s.icon} size={14} color={COLORS.white} strokeWidth={2} /></span></div>
                       <h2 className="ind-qb-stat-val">{s.value}</h2>
                       <span className={`ind-qb-muted sm ind-qb-stat-sub ${s.subTone}`}>{s.sub}</span>
                     </Cards>
@@ -949,7 +950,7 @@ export default function QuestBoard() {
                           <span className="ind-qb-app-tags">{a.questType}</span>
                           {a.clientRank && (
                             <span className="ind-qb-app-rank">
-                              <Icon name="BadgeCheckFill" size={11} color="#2563eb" /> {a.clientRank}
+                              <Icon name="BadgeCheckFill" size={11} color={COLORS.blue} /> {a.clientRank}
                             </span>
                           )}
                         </div>
@@ -993,10 +994,10 @@ export default function QuestBoard() {
                   <div className="ind-qb-row">
                     <span className="cap ind-qb-side-cap">YOUR GUILD PROFILE</span>
                     <button type="button" className="ind-qb-icon-link" aria-label="Settings" onClick={() => navigate("/settings")}>
-                      <Icon name="Settings" size={14} color="#9ca3af" />
+                      <Icon name="Settings" size={14} color={COLORS.gray400} />
                     </button>
                   </div>
-                  <div className="ind-qb-me"><span className="ind-qb-avatar ind-qb-avatar-blue">{profileInitials}</span><div><strong>{profileRank} Specialist <Icon name="BadgeCheckFill" size={12} color="#2563eb" /></strong><span className="ind-qb-muted sm">Guild Performance Overview</span></div></div>
+                  <div className="ind-qb-me"><span className="ind-qb-avatar ind-qb-avatar-blue">{profileInitials}</span><div><strong>{profileRank} Specialist <Icon name="BadgeCheckFill" size={12} color={COLORS.blue} /></strong><span className="ind-qb-muted sm">Guild Performance Overview</span></div></div>
                   <div className="ind-qb-profile-stats">
                     <div><span>Trust Score</span><strong>{formatTrustScore(trustScoreValue)}</strong></div>
                     <div><span>Profile Strength</span><strong>{profileStrength}%</strong></div>
@@ -1033,9 +1034,9 @@ export default function QuestBoard() {
           <div className="ind-qb-scrim" onClick={() => setFilterOpen(false)} />
           <aside className="ind-qb-drawer ind-qb-filter-drawer">
             <header className="ind-qb-filter-head">
-              <span className="ind-qb-filter-head-title"><Icon name="ListFilter" size={16} color="#fff" /> Filter</span>
+              <span className="ind-qb-filter-head-title"><Icon name="ListFilter" size={16} color={COLORS.white} /> Filter</span>
               <button type="button" className="ind-qb-filter-close" onClick={() => setFilterOpen(false)} aria-label="Close filter">
-                <Icon name="X" size={14} color="#fff" strokeWidth={2} />
+                <Icon name="X" size={14} color={COLORS.white} strokeWidth={2} />
               </button>
             </header>
             <div className="ind-qb-filter-body">
@@ -1056,7 +1057,7 @@ export default function QuestBoard() {
 
               <span className="ind-qb-filter-cap">REQUIRED SKILLS</span>
               <div className="ind-qb-skill-search">
-                <Icon name="Search" size={14} color="#9ca3af" />
+                <Icon name="Search" size={14} color={COLORS.gray400} />
                 <input placeholder="Search here" value={skillSearch} onChange={(e) => setSkillSearch(e.target.value)} />
               </div>
               <div className="ind-qb-filter-skills">
@@ -1089,7 +1090,7 @@ export default function QuestBoard() {
                       onClick={() => setFilterTimelines((p) => (on ? p.filter((x) => x !== t) : [...p, t]))}
                     >
                       <span className={`ind-qb-checkbox ${on ? "on" : ""}`}>
-                        {on && <Icon name="Check" size={12} color="#fff" strokeWidth={3} />}
+                        {on && <Icon name="Check" size={12} color={COLORS.white} strokeWidth={3} />}
                       </span>
                       <span>{t}</span>
                     </button>
@@ -1139,9 +1140,9 @@ export default function QuestBoard() {
           <div className="ind-qb-scrim" onClick={() => setSortOpen(false)} />
           <aside className="ind-qb-drawer ind-qb-sort-drawer">
             <header className="ind-qb-sort-head">
-              <span className="ind-qb-sort-head-title"><Icon name="ListFilter" size={16} color="#fff" /> Sort</span>
+              <span className="ind-qb-sort-head-title"><Icon name="ListFilter" size={16} color={COLORS.white} /> Sort</span>
               <button type="button" className="ind-qb-sort-close" onClick={() => setSortOpen(false)} aria-label="Close sort">
-                <Icon name="X" size={14} color="#fff" strokeWidth={2} />
+                <Icon name="X" size={14} color={COLORS.white} strokeWidth={2} />
               </button>
             </header>
             <div className="ind-qb-sort-body">
@@ -1187,7 +1188,7 @@ export default function QuestBoard() {
             <div className="ind-qb-modal-head">
               <div><h2>Apply to Quest</h2><p className="ind-qb-muted sm">Submit your application for this Quest.</p></div>
               <button type="button" className="ind-qb-x" onClick={() => setApplyOpen(false)} aria-label="Close">
-                <Icon name="X" size={16} color="#111827" strokeWidth={2} />
+                <Icon name="X" size={16} color={COLORS.blackSoft} strokeWidth={2} />
               </button>
             </div>
             <div className="ind-qb-modal-body">
@@ -1197,7 +1198,7 @@ export default function QuestBoard() {
                     <strong>{selected?.title || "Quest"}</strong>
                     <span className="ind-qb-apply-meta">
                       <em className="ind-qb-mini-pill">{detailType} Quest</em>
-                      <span className="ind-qb-apply-days"><Icon name="Clock" size={12} color="#6b7280" /> {selected?.dur || "—"}</span>
+                      <span className="ind-qb-apply-days"><Icon name="Clock" size={12} color={COLORS.gray500} /> {selected?.dur || "—"}</span>
                     </span>
                   </div>
                   <strong className="blue ind-qb-apply-budget">{selected?.budget || "—"}</strong>
@@ -1216,7 +1217,7 @@ export default function QuestBoard() {
                   <div className="ind-qb-apply-client-meta">
                     <span className="ind-qb-apply-client-name">{selected?.client || "Client"}</span>
                     <div className="ind-qb-apply-client-badges">
-                      <span className="ind-qb-verified"><Icon name="BadgeCheckFill" size={12} color="#16a34a" /> Verified Client</span>
+                      <span className="ind-qb-verified"><Icon name="BadgeCheckFill" size={12} color={COLORS.green} /> Verified Client</span>
                       <span className="ind-qb-dot" aria-hidden="true">·</span>
                       <span className="ind-qb-rank-a">Rank {selected?.rank || "—"}</span>
                     </div>
@@ -1262,14 +1263,14 @@ export default function QuestBoard() {
       {successOpen && (
         <div className="ind-qb-scrim center ind-qb-modal-scrim" onClick={() => { setSuccessOpen(false); setStep("list"); }}>
           <div className="ind-qb-modal narrow ind-qb-success-modal" onClick={(e) => e.stopPropagation()}>
-            <span className="ind-qb-tick"><Icon name="Check" size={20} color="#fff" strokeWidth={2.5} /></span>
+            <span className="ind-qb-tick"><Icon name="Check" size={20} color={COLORS.white} strokeWidth={2.5} /></span>
             <h2 className="ind-qb-success-title">Quest Applied!</h2>
             <p className="ind-qb-muted sm ind-qb-success-sub">Your application has been submitted successfully. The client will review it shortly.</p>
             <div className="ind-qb-success-box">
               <span className="cap ind-qb-success-cap">QUEST</span>
               <strong className="ind-qb-success-quest">{selected?.title || "Quest"}</strong>
               <div className="ind-qb-success-grid">
-                <div><span className="cap ind-qb-success-cap">CLIENT</span><span className="ind-qb-success-val">{selected?.client || "Client"} <Icon name="BadgeCheckFill" size={12} color="#16a34a" /></span></div>
+                <div><span className="cap ind-qb-success-cap">CLIENT</span><span className="ind-qb-success-val">{selected?.client || "Client"} <Icon name="BadgeCheckFill" size={12} color={COLORS.green} /></span></div>
                 <div><span className="cap ind-qb-success-cap">STATUS</span><span className="ind-qb-success-status"><i /> Submitted</span></div>
                 <div><span className="cap ind-qb-success-cap">BUDGET</span><span className="ind-qb-success-val">{selected?.budget || "—"}</span></div>
                 <div><span className="cap ind-qb-success-cap">TIMELINE</span><span className="ind-qb-success-val">{selected?.dur || "—"}</span></div>
@@ -1287,7 +1288,7 @@ export default function QuestBoard() {
             </div>
             <div className="ind-qb-modal-btns center ind-qb-success-btns">
               <SecondaryButton text="View My Quests" onClick={() => { setSuccessOpen(false); setStep("home"); }} className="ind-qb-outline ind-qb-view-btn" />
-              <PrimaryButton text="Go to Quest Board" icon={<Icon name="ArrowRight" size={14} color="#fff" />} iconPosition="right" onClick={() => { setSuccessOpen(false); setStep("list"); }} className="ind-qb-primary ind-qb-go-btn" />
+              <PrimaryButton text="Go to Quest Board" icon={<Icon name="ArrowRight" size={14} color={COLORS.white} />} iconPosition="right" onClick={() => { setSuccessOpen(false); setStep("list"); }} className="ind-qb-primary ind-qb-go-btn" />
             </div>
           </div>
         </div>

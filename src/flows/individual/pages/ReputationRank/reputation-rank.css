@@ -32,7 +32,7 @@
 .rank-page-title {
   font-size: 28px;
   font-weight: 800;
-  color: #0f172a;
+  color: var(--color-slate-900);
   margin: 0 0 6px 0;
   letter-spacing: -0.025em;
   line-height: 1.2;
@@ -40,7 +40,7 @@
 
 .rank-page-subtitle {
   font-size: 13.5px;
-  color: #64748b;
+  color: var(--color-slate-500);
   margin: 0;
   font-weight: 400;
   line-height: 1.5;
@@ -96,14 +96,14 @@
 .rank-card-title {
   font-size: 18px !important;
   font-weight: 700 !important;
-  color: #0f172a !important;
+  color: var(--color-slate-900) !important;
   margin: 0 0 4px 0 !important;
   letter-spacing: -0.015em;
 }
 
 .rank-card-subtitle {
   font-size: 13px !important;
-  color: #64748b !important;
+  color: var(--color-slate-500) !important;
   margin: 0 0 18px 0 !important;
   line-height: 1.45;
 }
@@ -142,8 +142,8 @@
 
 .rank-shield-pill.tg-card-badge {
   position: static !important;
-  background: #ffffff !important;
-  background-color: #ffffff !important;
+  background: var(--color-white) !important;
+  background-color: var(--color-white) !important;
   border-radius: 9999px !important;
   padding: 5px 20px !important;
   font-size: 12.5px !important;
@@ -196,10 +196,10 @@
 .rank-step-node.completed,
 .rank-step-node.completed.tg-card,
 .card.rank-step-node.completed {
-  --tg-card-bg: #103ca4 !important;
-  background: #103ca4 !important;
-  background-color: #103ca4 !important;
-  color: #ffffff !important;
+  --tg-card-bg: var(--color-brand-blue) !important;
+  background: var(--color-brand-blue) !important;
+  background-color: var(--color-brand-blue) !important;
+  color: var(--color-white) !important;
   box-shadow: 0 2px 6px rgba(16, 60, 164, 0.35) !important;
   border: none !important;
 }
@@ -207,22 +207,22 @@
 .rank-step-node.active-target,
 .rank-step-node.active-target.tg-card,
 .card.rank-step-node.active-target {
-  --tg-card-bg: #ffffff !important;
-  background: #ffffff !important;
-  background-color: #ffffff !important;
+  --tg-card-bg: var(--color-white) !important;
+  background: var(--color-white) !important;
+  background-color: var(--color-white) !important;
   border: 1.5px solid #3b82f6 !important;
-  color: #1d4ed8 !important;
+  color: var(--color-blue-dark) !important;
   box-shadow: none !important;
 }
 
 .rank-step-node.locked,
 .rank-step-node.locked.tg-card,
 .card.rank-step-node.locked {
-  --tg-card-bg: #f1f5f9 !important;
-  background: #f1f5f9 !important;
-  background-color: #f1f5f9 !important;
-  border: 1px solid #e2e8f0 !important;
-  color: #94a3b8 !important;
+  --tg-card-bg: var(--color-slate-100) !important;
+  background: var(--color-slate-100) !important;
+  background-color: var(--color-slate-100) !important;
+  border: 1px solid var(--color-slate-200) !important;
+  color: var(--color-slate-400) !important;
   font-size: 12.5px !important;
   box-shadow: none !important;
 }
@@ -230,7 +230,7 @@
 .rank-step-line {
   flex: 1;
   height: 2px;
-  background: #e2e8f0;
+  background: var(--color-slate-200);
   margin: 0 4px;
   z-index: 1;
 }
@@ -257,14 +257,14 @@
 
 .rank-summary-label {
   font-size: 12px;
-  color: #64748b;
+  color: var(--color-slate-500);
   font-weight: 400;
 }
 
 .rank-summary-value {
   font-size: 15px;
   font-weight: 700;
-  color: #0f172a;
+  color: var(--color-slate-900);
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -272,18 +272,18 @@
 
 .rank-summary-value.interactive {
   cursor: pointer;
-  color: #0f172a;
+  color: var(--color-slate-900);
   transition: color 0.15s ease;
 }
 
 .rank-summary-value.interactive:hover {
-  color: #2563eb;
+  color: var(--color-blue);
 }
 
 .rank-summary-divider {
   width: 1px;
   height: 32px;
-  background: #e2e8f0;
+  background: var(--color-slate-200);
 }
 
 /* Next Rank Preview Card */
@@ -303,7 +303,7 @@
   justify-content: center !important;
   font-size: 20px !important;
   font-weight: 800 !important;
-  color: #1d4ed8 !important;
+  color: var(--color-blue-dark) !important;
   border: none !important;
   box-shadow: none !important;
   padding: 0 !important;
@@ -312,7 +312,7 @@
 .next-rank-name {
   font-size: 20px;
   font-weight: 700;
-  color: #0f172a;
+  color: var(--color-slate-900);
   letter-spacing: -0.015em;
 }
 
@@ -328,7 +328,7 @@
   align-items: center !important;
   gap: 10px !important;
   font-size: 12.5px !important;
-  color: #64748b !important;
+  color: var(--color-slate-500) !important;
   font-weight: 500 !important;
   background: transparent !important;
   background-color: transparent !important;
@@ -348,7 +348,7 @@
   align-items: center !important;
   justify-content: center !important;
   flex-shrink: 0 !important;
-  color: #2563eb !important;
+  color: var(--color-blue) !important;
   background: transparent !important;
   box-shadow: none !important;
   padding: 0 !important;
@@ -393,25 +393,25 @@
 .rank-req-icon-box.green {
   background: #e8fdf0 !important;
   background-color: #e8fdf0 !important;
-  color: #16a34a !important;
+  color: var(--color-green) !important;
 }
 
 .rank-req-icon-box.blue {
-  background: #eff6ff !important;
-  background-color: #eff6ff !important;
-  color: #2563eb !important;
+  background: var(--color-ice-blue) !important;
+  background-color: var(--color-ice-blue) !important;
+  color: var(--color-blue) !important;
 }
 
 .rank-req-title {
   font-size: 14px;
   font-weight: 600;
-  color: #0f172a;
+  color: var(--color-slate-900);
   margin: 0 0 2px 0;
 }
 
 .rank-req-desc {
   font-size: 12px;
-  color: #64748b;
+  color: var(--color-slate-500);
   margin: 0;
 }
 
@@ -424,7 +424,7 @@
 .rank-req-progress-text {
   font-size: 13.5px;
   font-weight: 700;
-  color: #0f172a;
+  color: var(--color-slate-900);
 }
 
 .rank-req-party-status {
@@ -436,13 +436,13 @@
 .rank-req-party-label {
   font-size: 13px;
   font-weight: 700;
-  color: #0f172a;
+  color: var(--color-slate-900);
 }
 
 .rank-req-party-link {
   font-size: 11.5px;
   font-weight: 600;
-  color: #2563eb;
+  color: var(--color-blue);
   text-decoration: none;
   cursor: pointer;
   display: inline-flex;
@@ -470,9 +470,9 @@
 }
 
 .rank-badge.completed {
-  background: #dcfce7 !important;
-  background-color: #dcfce7 !important;
-  color: #15803d !important;
+  background: var(--color-green-light) !important;
+  background-color: var(--color-green-light) !important;
+  color: var(--color-green-dark) !important;
 }
 
 .rank-badge.in-progress {
@@ -482,9 +482,9 @@
 }
 
 .rank-badge.required {
-  background: #fef3c7 !important;
-  background-color: #fef3c7 !important;
-  color: #d97706 !important;
+  background: var(--color-amber-light) !important;
+  background-color: var(--color-amber-light) !important;
+  color: var(--color-amber-dark) !important;
 }
 
 /* Why Rank Up Card */
@@ -507,7 +507,7 @@
 }
 
 .why-rank-icon {
-  color: #2563eb;
+  color: var(--color-blue);
   flex-shrink: 0;
   margin-top: 2px;
 }
@@ -515,13 +515,13 @@
 .why-rank-title {
   font-size: 13.5px;
   font-weight: 700;
-  color: #0f172a;
+  color: var(--color-slate-900);
   margin: 0 0 2px 0;
 }
 
 .why-rank-desc {
   font-size: 11.5px;
-  color: #64748b;
+  color: var(--color-slate-500);
   line-height: 1.45;
   margin: 0;
 }
@@ -538,7 +538,7 @@
   left: 26px;
   right: 26px;
   height: 2px;
-  background: #e2e8f0;
+  background: var(--color-slate-200);
   z-index: 1;
 }
 
@@ -580,10 +580,10 @@
 .rank-ladder-card.current,
 .rank-ladder-card.current.tg-card,
 .card.rank-ladder-card.current {
-  --tg-card-bg: #103ca4 !important;
-  background: #103ca4 !important;
-  background-color: #103ca4 !important;
-  color: #ffffff !important;
+  --tg-card-bg: var(--color-brand-blue) !important;
+  background: var(--color-brand-blue) !important;
+  background-color: var(--color-brand-blue) !important;
+  color: var(--color-white) !important;
   box-shadow: 0 4px 8px rgba(16, 60, 164, 0.35) !important;
   border: none !important;
 }
@@ -591,9 +591,9 @@
 .rank-ladder-card.next,
 .rank-ladder-card.next.tg-card,
 .card.rank-ladder-card.next {
-  --tg-card-bg: #ffffff !important;
-  background: #ffffff !important;
-  background-color: #ffffff !important;
+  --tg-card-bg: var(--color-white) !important;
+  background: var(--color-white) !important;
+  background-color: var(--color-white) !important;
   border: 1.5px solid #bfdbfe !important;
   color: #1e40af !important;
   box-shadow: none !important;
@@ -602,11 +602,11 @@
 .rank-ladder-card.locked,
 .rank-ladder-card.locked.tg-card,
 .card.rank-ladder-card.locked {
-  --tg-card-bg: #f1f5f9 !important;
-  background: #f1f5f9 !important;
-  background-color: #f1f5f9 !important;
-  border: 1px solid #e2e8f0 !important;
-  color: #64748b !important;
+  --tg-card-bg: var(--color-slate-100) !important;
+  background: var(--color-slate-100) !important;
+  background-color: var(--color-slate-100) !important;
+  border: 1px solid var(--color-slate-200) !important;
+  color: var(--color-slate-500) !important;
   box-shadow: none !important;
 }
 
@@ -622,7 +622,7 @@
 
 .rank-ladder-lock-icon {
   margin-top: 3px;
-  color: #94a3b8;
+  color: var(--color-slate-400);
 }
 
 .rank-ladder-meta {
@@ -636,26 +636,26 @@
 .rank-ladder-code {
   font-size: 11px;
   font-weight: 700;
-  color: #0f172a;
+  color: var(--color-slate-900);
 }
 
 .rank-ladder-code.current {
-  color: #103ca4;
+  color: var(--color-brand-blue);
 }
 
 .rank-ladder-status {
   font-size: 10px;
   font-weight: 500;
-  color: #94a3b8;
+  color: var(--color-slate-400);
 }
 
 .rank-ladder-status.current {
-  color: #103ca4;
+  color: var(--color-brand-blue);
   font-weight: 700;
 }
 
 .rank-ladder-status.next {
-  color: #64748b;
+  color: var(--color-slate-500);
   font-weight: 600;
 }
 
@@ -668,7 +668,7 @@
 }
 
 .rank-tips-icon {
-  color: #2563eb;
+  color: var(--color-blue);
 }
 
 .rank-tips-list {
@@ -690,14 +690,14 @@
 }
 
 .rank-tip-check {
-  color: #2563eb;
+  color: var(--color-blue);
   flex-shrink: 0;
   margin-top: 2px;
 }
 
 .rank-tip-text {
   font-size: 12px;
-  color: #475569;
+  color: var(--color-slate-600);
   font-weight: 500;
   line-height: 1.45;
 }

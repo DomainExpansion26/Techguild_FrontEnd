@@ -1,0 +1,271 @@
+/* ==========================================================================
+   TechGuild Centralized Design System Tokens (Static CSS Fallbacks)
+   Synced at runtime from `src/constants/*.js` via `applyDesignTokens()`.
+
+   Color naming is simple and color-name-wise (e.g. --color-brand-blue,
+   --color-white, --color-gray-200, --color-slate-500, --color-green,
+   --color-red, --color-amber), with semantic aliases pointing to them.
+   ========================================================================== */
+
+:root {
+  /* ========================================================================
+     1. COLOR PALETTE (Color-Name Wise)
+     ======================================================================== */
+
+  /* Whites & Blues */
+  --color-white: #ffffff;
+  --color-blue-white: #f4f7ff;
+  --color-ice-blue: #eff6ff;
+  --color-pale-blue: #eef4ff;
+  --color-soft-blue: #e9f0fe;
+  --color-light-blue: #dbeafe;
+  --color-blue-border: #c7d7fe;
+  --color-sky-blue: #0ea5e9;
+  --color-blue: #2563eb;
+  --color-blue-dark: #1d4ed8;
+  --color-royal-blue: #1745b2;
+  --color-brand-blue: #103ca4;
+  --color-brand-blue-dark: #0c3188;
+  --color-navy-blue: #0b38a8;
+  --color-deep-navy: #092363;
+  --color-dark-navy: #0f1f3d;
+  --color-midnight: #0b1220;
+
+  /* Blue-Grays */
+  --color-blue-gray-100: #e8edf5;
+  --color-blue-gray-150: #e7edf8;
+  --color-blue-gray-500: #71809f;
+
+  /* Slates */
+  --color-slate-50: #f8fafc;
+  --color-slate-100: #f1f5f9;
+  --color-slate-200: #e2e8f0;
+  --color-slate-300: #cbd5e1;
+  --color-slate-400: #94a3b8;
+  --color-slate-500: #64748b;
+  --color-slate-600: #475569;
+  --color-slate-700: #334155;
+  --color-slate-900: #0f172a;
+
+  /* Grays & Blacks */
+  --color-gray-50: #f5f7fa;
+  --color-gray-100: #f3f4f6;
+  --color-gray-200: #e5e7eb;
+  --color-gray-300: #d1d5db;
+  --color-gray-400: #9ca3af;
+  --color-gray-500: #6b7280;
+  --color-gray-600: #4b5563;
+  --color-gray-700: #374151;
+  --color-charcoal: #1a1a1a;
+  --color-black-soft: #111827;
+
+  /* Greens */
+  --color-green-pale: #f0fdf4;
+  --color-green-light: #dcfce7;
+  --color-emerald: #10b981;
+  --color-green-bright: #00a63e;
+  --color-green: #16a34a;
+  --color-green-dark: #15803d;
+
+  /* Reds */
+  --color-red-pale: #fef2f2;
+  --color-red-light: #fee2e2;
+  --color-red-bright: #ef4444;
+  --color-red: #dc2626;
+  --color-red-dark: #b91c1c;
+
+  /* Ambers / Oranges */
+  --color-amber-pale: #fffbeb;
+  --color-amber-light: #fef3c7;
+  --color-amber: #f59e0b;
+  --color-amber-dark: #d97706;
+  --color-orange-brown: #b45309;
+
+  /* Purples / Violets */
+  --color-purple-pale: #f5f3ff;
+  --color-violet: #7c3aed;
+  --color-purple: #9333ea;
+
+  /* ========================================================================
+     2. SEMANTIC ALIASES (Reference the color-name palette above)
+     ======================================================================== */
+  --color-primary: var(--color-brand-blue);
+  --color-primary-hover: var(--color-brand-blue-dark);
+  --color-primary-dark: var(--color-navy-blue);
+  --color-primary-active: var(--color-deep-navy);
+  --color-primary-soft: var(--color-royal-blue);
+  --color-accent: var(--color-blue);
+  --color-accent-blue: var(--color-blue-dark);
+  --color-secondary: var(--color-slate-500);
+
+  --color-bg: var(--color-blue-white);
+  --color-surface: var(--color-white);
+  --color-surface-muted: var(--color-slate-50);
+  --color-surface-subtle: var(--color-slate-100);
+  --color-surface-alt: var(--color-gray-100);
+  --color-surface-tint: var(--color-gray-50);
+
+  --color-text-primary: var(--color-black-soft);
+  --color-text-base: var(--color-charcoal);
+  --color-text-heading: var(--color-slate-900);
+  --color-text-dark: var(--color-midnight);
+  --color-text-navy: var(--color-dark-navy);
+  --color-text-body-strong: var(--color-slate-700);
+  --color-text-body: var(--color-slate-600);
+  --color-text-gray: var(--color-gray-700);
+  --color-text-gray-secondary: var(--color-gray-600);
+  --color-text-secondary: var(--color-slate-500);
+  --color-text-gray-muted: var(--color-gray-500);
+  --color-text-slate-blue: var(--color-blue-gray-500);
+  --color-text-muted: var(--color-slate-400);
+  --color-text-placeholder: var(--color-gray-400);
+  --color-text-inverse: var(--color-white);
+
+  --color-border: var(--color-gray-200);
+  --color-border-light: var(--color-slate-200);
+  --color-border-soft: var(--color-blue-gray-100);
+  --color-border-blue-soft: var(--color-blue-gray-150);
+  --color-border-muted: var(--color-slate-300);
+  --color-border-input: var(--color-gray-300);
+
+  --color-success: var(--color-green);
+  --color-success-alt: var(--color-green-bright);
+  --color-success-dark: var(--color-green-dark);
+  --color-success-light: var(--color-emerald);
+  --color-success-bg: var(--color-green-light);
+  --color-success-bg-soft: var(--color-green-pale);
+
+  --color-error: var(--color-red);
+  --color-error-light: var(--color-red-bright);
+  --color-error-dark: var(--color-red-dark);
+  --color-error-bg: var(--color-red-light);
+  --color-error-bg-soft: var(--color-red-pale);
+
+  --color-warning: var(--color-amber-dark);
+  --color-warning-alt: var(--color-amber);
+  --color-warning-dark: var(--color-orange-brown);
+  --color-warning-bg: var(--color-amber-light);
+  --color-warning-bg-soft: var(--color-amber-pale);
+
+  --color-info: var(--color-blue);
+  --color-info-alt: var(--color-sky-blue);
+  --color-info-bg: var(--color-ice-blue);
+  --color-info-bg-soft: var(--color-pale-blue);
+  --color-info-bg-active: var(--color-soft-blue);
+  --color-info-border: var(--color-light-blue);
+  --color-info-border-light: var(--color-blue-border);
+
+  --color-purple-alt: var(--color-violet);
+  --color-purple-bg: var(--color-purple-pale);
+  --color-disabled: var(--color-slate-300);
+
+  /* Legacy app variable aliases */
+  --page-bg: var(--color-blue-white);
+  --page-background: var(--color-blue-white);
+  --surface-bg: var(--color-white);
+  --surface-background: var(--color-white);
+  --surface-border: var(--color-gray-200);
+  --surface-border-width: 1.5px;
+  --surface-shadow: var(--shadow-surface);
+  --text-primary: var(--color-charcoal);
+
+  /* ========================================================================
+     3. TYPOGRAPHY
+     ======================================================================== */
+  --font-family-primary: 'SF Pro Display', 'SF Pro Text', 'Inter',
+    system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-family-inter: 'Inter', 'SF Pro', system-ui, -apple-system, sans-serif;
+  --font-family-montserrat: 'Montserrat', 'Inter', sans-serif;
+  --font-family-hanken: 'Hanken Grotesk', 'Inter', sans-serif;
+  --font-family-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+
+  --font-size-micro: 10px;
+  --font-size-caption: 11px;
+  --font-size-xs: 12px;
+  --font-size-sm: 13px;
+  --font-size-md: 14px;
+  --font-size-base: 15px;
+  --font-size-lg: 16px;
+  --font-size-xl: 18px;
+  --font-size-xxl: 20px;
+  --font-size-title: 24px;
+  --font-size-heading: 32px;
+
+  --line-height-none: 1;
+  --line-height-tight: 1.2;
+  --line-height-snug: 1.35;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.65;
+
+  /* ========================================================================
+     4. SPACING
+     ======================================================================== */
+  --space-0: 0px;
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 16px;
+  --space-xl: 20px;
+  --space-xxl: 24px;
+  --space-xxxl: 32px;
+  --space-section: 40px;
+
+  /* ========================================================================
+     5. RADIUS
+     ======================================================================== */
+  --radius-none: 0px;
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 12px;
+  --radius-xxl: 16px;
+  --radius-modal: 20px;
+  --radius-card: 16px;
+  --radius-pill: 999px;
+  --radius-full: 9999px;
+
+  /* ========================================================================
+     6. SHADOWS
+     ======================================================================== */
+  --shadow-none: none;
+  --shadow-xs: 0 1px 3px rgba(0, 0, 0, 0.04);
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.04);
+  --shadow-surface: 2px 2px 4px rgba(0, 0, 0, 0.15);
+  --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.12);
+  --shadow-card: 0 2px 12px rgba(15, 23, 42, 0.05);
+  --shadow-dropdown: 0 12px 32px rgba(0, 0, 0, 0.12);
+  --shadow-modal: 0 24px 64px rgba(15, 23, 42, 0.25);
+  --shadow-primary-btn: 0 4px 14px rgba(16, 60, 164, 0.25);
+  --shadow-primary-btn-hover: 0 6px 18px rgba(12, 49, 136, 0.35);
+  --shadow-focus: 0 0 0 3px rgba(11, 56, 168, 0.1);
+  --shadow-focus-strong: 0 0 0 3px rgba(16, 60, 164, 0.15);
+  --shadow-focus-soft: 0 0 0 3px rgba(16, 60, 164, 0.12);
+
+  /* ========================================================================
+     7. LAYOUT
+     ======================================================================== */
+  --layout-header-height: 64px;
+  --layout-sidebar-width: 211px;
+  --layout-sidebar-split-width: 272px;
+  --layout-sidebar-collapsed-width: 78px;
+  --layout-container-max-width: 1440px;
+  --layout-drawer-max-width: 320px;
+
+  /* ========================================================================
+     8. BREAKPOINTS
+     ======================================================================== */
+  --bp-mobile: 480px;
+  --bp-tablet: 768px;
+  --bp-drawer: 991px;
+  --bp-laptop: 1024px;
+  --bp-desktop: 1280px;
+  --bp-large-desktop: 1440px;
+}

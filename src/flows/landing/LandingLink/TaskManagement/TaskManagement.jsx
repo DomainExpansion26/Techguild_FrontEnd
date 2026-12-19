@@ -10,6 +10,7 @@ import FeatureHelp from "@/flows/landing/LandingLink/FeatureHelp/FeatureHelp";
 import PrimaryButton from "@/Components/Button/Primarybutton";
 import Icon from "@/Components/icons/Icon";
 import "./TaskManagement.css";
+import { COLORS } from "@/constants";
 
 const NAV = ["Dashboard", "My Quests", "Task Management", "Communication", "Finance", "Guild Hall", "Rank Progression", "Subscription", "Settings"];
 
@@ -54,12 +55,12 @@ function TaskDashboard() {
       <div className="tm-dash-top">
         <span className="tm-brand">TechGuild</span>
         <span className="tm-search">
-          <Icon name="Search" size={10} color="#94a3b8" />
+          <Icon name="Search" size={10} color={COLORS.slate400} />
           Search quests, clients or keywords...
         </span>
         <span className="tm-tools">
-          <Icon name="Bell" size={12} color="#64748b" />
-          <Icon name="MessageSquareMore" size={12} color="#64748b" />
+          <Icon name="Bell" size={12} color={COLORS.slate500} />
+          <Icon name="MessageSquareMore" size={12} color={COLORS.slate500} />
           <span className="tm-avatar">A</span>
         </span>
       </div>
@@ -116,7 +117,7 @@ function TaskDashboard() {
             <div className="tm-ms-list">
               {MILESTONES.map((m) => (
                 <div className="tm-ms" key={m.title}>
-                  <Icon name="ClipboardList" size={12} color="#103CA4" />
+                  <Icon name="ClipboardList" size={12} color={COLORS.brandBlue} />
                   <strong>{m.title}</strong>
                   <span className={`tm-status ${m.tone}`}>{m.status}</span>
                   <span>{m.due}</span>

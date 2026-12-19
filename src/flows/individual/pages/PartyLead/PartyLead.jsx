@@ -12,6 +12,7 @@ import { APP_STRINGS } from "@/constants/string";
 import { ICON_SIZES } from "@/constants/sizes";
 import { partyApi, getPartyApiError } from "@/services/api/modules/partyApi";
 import "./partylead.css";
+import { COLORS } from "@/constants";
 
 const EMPTY_PARTY = {
   id: "",
@@ -89,7 +90,7 @@ function SlotStack({ confirmed, max }) {
       ))}
       {Array.from({ length: empty }, (_, i) => (
         <span key={`empty-${i}`} className="pl-slot pl-slot--empty" aria-hidden="true">
-          <Icon name="Plus" size={ICON_SIZES.XS} color="#94a3b8" stroke="#94a3b8" strokeWidth={2.4} />
+          <Icon name="Plus" size={ICON_SIZES.XS} color={COLORS.slate400} stroke={COLORS.slate400} strokeWidth={2.4} />
         </span>
       ))}
     </div>
@@ -123,13 +124,13 @@ function MemberRow({ member, onRemove }) {
         )}
         {member.isLead ? (
           <span className="pl-chip pl-chip--confirmed">
-            <Icon name="Check" size={ICON_SIZES["2XS"]} color="#16a34a" stroke="#16a34a" strokeWidth={3} />
+            <Icon name="Check" size={ICON_SIZES["2XS"]} color={COLORS.green} stroke={COLORS.green} strokeWidth={3} />
             {M.CONFIRMED_CHIP}
           </span>
         ) : (
           <>
             <span className="pl-chip pl-chip--confirmed">
-              <Icon name="Check" size={ICON_SIZES["2XS"]} color="#16a34a" stroke="#16a34a" strokeWidth={3} />
+              <Icon name="Check" size={ICON_SIZES["2XS"]} color={COLORS.green} stroke={COLORS.green} strokeWidth={3} />
               {M.CONFIRMED_CHIP}
             </span>
             <button
@@ -138,7 +139,7 @@ function MemberRow({ member, onRemove }) {
               aria-label={M.REMOVE.replace("{name}", member.name)}
               onClick={() => onRemove(member)}
             >
-              <Icon name="Trash" size={ICON_SIZES.XS} color="#ef4444" stroke="#ef4444" />
+              <Icon name="Trash" size={ICON_SIZES.XS} color={COLORS.redBright} stroke={COLORS.redBright} />
             </button>
           </>
         )}
@@ -187,7 +188,7 @@ function RequestCard({ request, onAccept, onDecline }) {
           <div className="pl-req__name">
             {request.name}
             <span className="pl-chip pl-chip--wants">
-              <Icon name="UserPlus" size={ICON_SIZES["2XS"]} color="#103ca4" stroke="#103ca4" />
+              <Icon name="UserPlus" size={ICON_SIZES["2XS"]} color={COLORS.brandBlue} stroke={COLORS.brandBlue} />
               {REQUESTS.WANTS_TO_JOIN}
             </span>
           </div>
@@ -200,21 +201,21 @@ function RequestCard({ request, onAccept, onDecline }) {
           <PrimaryButton
             className="pl-btn--sm"
             text={REQUESTS.ACCEPT}
-            icon={<Icon name="Check" size={ICON_SIZES["2XS"]} color="#ffffff" stroke="#ffffff" strokeWidth={3} />}
+            icon={<Icon name="Check" size={ICON_SIZES["2XS"]} color={COLORS.white} stroke={COLORS.white} strokeWidth={3} />}
             iconPosition="left"
             onClick={() => onAccept(request)}
           />
           <SecondaryButton
             className="pl-btn--sm"
             text={REQUESTS.DECLINE}
-            icon={<Icon name="X" size={ICON_SIZES["2XS"]} color="#ef4444" stroke="#ef4444" strokeWidth={3} />}
+            icon={<Icon name="X" size={ICON_SIZES["2XS"]} color={COLORS.redBright} stroke={COLORS.redBright} strokeWidth={3} />}
             iconPosition="left"
             onClick={() => onDecline(request)}
           />
           <SecondaryButton
             className="pl-btn--sm"
             text={REQUESTS.VIEW_PROFILE}
-            icon={<Icon name="Eye" size={ICON_SIZES["2XS"]} color="#64748b" stroke="#64748b" />}
+            icon={<Icon name="Eye" size={ICON_SIZES["2XS"]} color={COLORS.slate500} stroke={COLORS.slate500} />}
             iconPosition="left"
           />
         </div>
@@ -284,7 +285,7 @@ export default function PartyLead() {
               handle: m.handle ?? m.username ?? "",
               role: m.role ?? "",
               lead: m.role === "lead" || m.role === "team_lead",
-              color: "#103ca4",
+              color: COLORS.brandBlue,
             }));
             setMembers(nextMembers);
           }
@@ -300,7 +301,7 @@ export default function PartyLead() {
               name: inv.invited_user_name ?? inv.invited_user_id ?? "",
               role: inv.status ?? "pending",
               message: inv.message ?? "",
-              color: "#103ca4",
+              color: COLORS.brandBlue,
             }));
             setInvites(nextInvites);
           }
@@ -478,7 +479,7 @@ export default function PartyLead() {
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                backgroundColor: "#FFFFFF",
+                backgroundColor: COLORS.white,
                 borderRadius: "16px",
                 border: "1px solid #E5E7EB",
                 boxSizing: "border-box",
@@ -523,18 +524,18 @@ export default function PartyLead() {
 
             <div className="pl-head__actions">
               <button type="button" className="pl-iconbtn" aria-label={HEADER.REFRESH}>
-                <Icon name="RefreshCw" size={ICON_SIZES.SM} color="#334155" stroke="#334155" />
+                <Icon name="RefreshCw" size={ICON_SIZES.SM} color={COLORS.slate700} stroke={COLORS.slate700} />
               </button>
               <SecondaryButton
                 className="pl-btn--sm"
                 text={HEADER.HOW_IT_WORKS}
-                icon={<Icon name="CircleQuestionMark" size={ICON_SIZES.XS} color="#334155" stroke="#334155" />}
+                icon={<Icon name="CircleQuestionMark" size={ICON_SIZES.XS} color={COLORS.slate700} stroke={COLORS.slate700} />}
                 iconPosition="left"
               />
               <SecondaryButton
                 className="pl-btn--sm"
                 text={HEADER.SETTINGS}
-                icon={<Icon name="Settings" size={ICON_SIZES.XS} color="#334155" stroke="#334155" />}
+                icon={<Icon name="Settings" size={ICON_SIZES.XS} color={COLORS.slate700} stroke={COLORS.slate700} />}
                 iconPosition="left"
               />
             </div>
@@ -574,7 +575,7 @@ export default function PartyLead() {
             </div>
 
             <div className="pl-warn">
-              <Icon name="TriangleAlert" size={ICON_SIZES.SM} color="#d97706" stroke="#d97706" />
+              <Icon name="TriangleAlert" size={ICON_SIZES.SM} color={COLORS.amberDark} stroke={COLORS.amberDark} />
               <p>{warnText}</p>
               <PrimaryButton
                 className="pl-btn--sm"
@@ -621,7 +622,7 @@ export default function PartyLead() {
                       <SecondaryButton
                         className="pl-btn--sm"
                         text={M.INVITE}
-                        icon={<Icon name="UserPlus" size={ICON_SIZES.XS} color="#103ca4" stroke="#103ca4" />}
+                        icon={<Icon name="UserPlus" size={ICON_SIZES.XS} color={COLORS.brandBlue} stroke={COLORS.brandBlue} />}
                         iconPosition="left"
                       />
                     </header>
@@ -658,7 +659,7 @@ export default function PartyLead() {
 
                     {invites.length > 0 && (
                       <div className="pl-note">
-                        <Icon name="Clock" size={ICON_SIZES.XS} color="#d97706" stroke="#d97706" />
+                        <Icon name="Clock" size={ICON_SIZES.XS} color={COLORS.amberDark} stroke={COLORS.amberDark} />
                         <span>{INVITES.EXPIRY}</span>
                       </div>
                     )}
@@ -704,7 +705,7 @@ export default function PartyLead() {
                     {activity.map((a) => (
                       <li key={a.id} className="pl-tl">
                         <span className="pl-tl__dot" style={{ backgroundColor: TONE[a.tone] }}>
-                          <Icon name={a.icon} size={ICON_SIZES["2XS"]} color="#ffffff" stroke="#ffffff" />
+                          <Icon name={a.icon} size={ICON_SIZES["2XS"]} color={COLORS.white} stroke={COLORS.white} />
                         </span>
                         <div>
                           <p className="pl-tl__text">{a.text}</p>
@@ -741,9 +742,9 @@ export default function PartyLead() {
                     <li key={c.key} className={`pl-check__row ${c.done ? "is-done" : ""}`}>
                       <span className="pl-check__mark">
                         {c.done ? (
-                          <Icon name="CircleCheck" size={ICON_SIZES.SM} color="#16a34a" stroke="#16a34a" />
+                          <Icon name="CircleCheck" size={ICON_SIZES.SM} color={COLORS.green} stroke={COLORS.green} />
                         ) : (
-                          <Icon name="Circle" size={ICON_SIZES.SM} color="#cbd5e1" stroke="#cbd5e1" />
+                          <Icon name="Circle" size={ICON_SIZES.SM} color={COLORS.slate300} stroke={COLORS.slate300} />
                         )}
                       </span>
                       <span className="pl-check__text">
@@ -771,7 +772,7 @@ export default function PartyLead() {
                     <span className="pl-progress__fill" style={{ width: `${filled}%` }} />
                   </div>
                   <p className="pl-locked">
-                    <Icon name="Lock" size={ICON_SIZES["2XS"]} color="#94a3b8" stroke="#94a3b8" />
+                    <Icon name="Lock" size={ICON_SIZES["2XS"]} color={COLORS.slate400} stroke={COLORS.slate400} />
                     {C.LOCKED.replace("{n}", needed)}
                   </p>
                   <p className="pl-rail__hint">{C.HINT}</p>
@@ -794,7 +795,7 @@ export default function PartyLead() {
                 <header className="pl-card__head">
                   <h3 className="pl-rail__title">{INFO.TITLE}</h3>
                   <button type="button" className="pl-linkbtn">
-                    <Icon name="Pencil" size={ICON_SIZES["2XS"]} color="#103ca4" stroke="#103ca4" />
+                    <Icon name="Pencil" size={ICON_SIZES["2XS"]} color={COLORS.brandBlue} stroke={COLORS.brandBlue} />
                     {INFO.EDIT}
                   </button>
                 </header>
@@ -816,7 +817,7 @@ export default function PartyLead() {
                       aria-label={INFO.COPY_ID}
                       onClick={copyGuildId}
                     >
-                      <Icon name="Copy" size={ICON_SIZES.XS} color="#64748b" stroke="#64748b" />
+                      <Icon name="Copy" size={ICON_SIZES.XS} color={COLORS.slate500} stroke={COLORS.slate500} />
                     </button>
                   </div>
                 </div>
@@ -835,7 +836,7 @@ export default function PartyLead() {
                       >
                         <Icon name={a.icon} size={ICON_SIZES.SM} color={TONE[a.tone]} stroke={TONE[a.tone]} />
                         <span>{a.label}</span>
-                        <Icon name="ChevronRight" size={ICON_SIZES.XS} color="#94a3b8" stroke="#94a3b8" />
+                        <Icon name="ChevronRight" size={ICON_SIZES.XS} color={COLORS.slate400} stroke={COLORS.slate400} />
                       </button>
                     </li>
                   ))}
@@ -845,7 +846,7 @@ export default function PartyLead() {
               {/* Lead tips */}
               <Cards variant="base" className="pl-tips" radius="lg" bg="#eef4ff" border="1px solid #bfd2ff" padding="20px">
                 <h3 className="pl-rail__title">
-                  <Icon name="Lightbulb" size={ICON_SIZES.SM} color="#103ca4" stroke="#103ca4" />
+                  <Icon name="Lightbulb" size={ICON_SIZES.SM} color={COLORS.brandBlue} stroke={COLORS.brandBlue} />
                   {TIPS.TITLE}
                 </h3>
                 <ul className="pl-tips__list">

@@ -19,6 +19,7 @@ import { showSnackbar } from "@/store";
 import { RANK_TONES } from "@/flows/individual/pages/JoinParty/partyData";
 import { APPLICATIONS, STATUS_STYLES, EXPLORE_IDS } from "./appliedData";
 import "./appliedparty.css";
+import { COLORS } from "@/constants";
 
 const { HEADER, HERO, APPLICATIONS: A, EXPLORE, TIP, MESSAGES } =
   APP_STRINGS.PARTY_APPLIED;
@@ -102,7 +103,7 @@ export default function AppliedParty() {
                 <span className="pa-hero__tile">
                   <Icon name="Send" size={26} color="#075bff" stroke="#075bff" />
                   <span className="pa-hero__chat">
-                    <span style={{ backgroundColor: "#2563eb" }} />
+                    <span style={{ backgroundColor: COLORS.blue }} />
                     <span style={{ backgroundColor: "#a855f7" }} />
                     <span style={{ backgroundColor: "#22c55e" }} />
                   </span>
@@ -258,8 +259,8 @@ export default function AppliedParty() {
               <Icon
                 name="Lightbulb"
                 size={ICON_SIZES.SM}
-                color="#f59e0b"
-                stroke="#f59e0b"
+                color={COLORS.amber}
+                stroke={COLORS.amber}
               />
               <p>{TIP.TEXT}</p>
               <button type="button" className="pa-strip__cta" onClick={noop}>

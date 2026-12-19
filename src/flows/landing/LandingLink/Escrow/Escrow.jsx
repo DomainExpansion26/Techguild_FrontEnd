@@ -6,6 +6,7 @@ import Footer from "@/flows/landing/LandingLink/Footer/Footer";
 import PrimaryButton from "@/Components/Button/Primarybutton";
 import Icon from "@/Components/icons/Icon";
 import "./Escrow.css";
+import { COLORS } from "@/constants";
 
 const STEPS = [
   {
@@ -179,7 +180,7 @@ export default function Escrow() {
 
             <div className="es-side-card">
               <span className="es-side-icon">
-                <Icon name="User" size={24} color="#103CA4" />
+                <Icon name="User" size={24} color={COLORS.brandBlue} />
               </span>
               <strong>Client</strong>
               <p>Funds are secured in escrow</p>
@@ -188,7 +189,7 @@ export default function Escrow() {
             <div className="es-escrow-card">
               <span className="es-arch">
                 <span className="es-lock">
-                  <Icon name="Lock" size={22} color="#ffffff" fill="#ffffff" />
+                  <Icon name="Lock" size={22} color={COLORS.white} fill={COLORS.white} />
                 </span>
               </span>
               <strong>TechGuild Escrow</strong>
@@ -216,7 +217,7 @@ export default function Escrow() {
           </div>
           <aside className="es-safe-card">
             <span className="es-safe-icon">
-              <Icon name="Check" size={22} color="#ffffff" strokeWidth={2.5} />
+              <Icon name="Check" size={22} color={COLORS.white} strokeWidth={2.5} />
             </span>
             <div>
               <h3>Safe. Transparent. Fair.</h3>
@@ -234,7 +235,7 @@ export default function Escrow() {
               <article className="es-step" key={n}>
                 <div className="es-step-top">
                   <span className="es-step-num">{n}</span>
-                  <Icon name={icon} size={21} color="#103CA4" />
+                  <Icon name={icon} size={21} color={COLORS.brandBlue} />
                 </div>
                 <h3>{title}</h3>
                 <p>{text}</p>
@@ -260,7 +261,7 @@ export default function Escrow() {
                   {benefits.map(({ title: benefitTitle, text }) => (
                     <div className="es-benefit-row" key={benefitTitle}>
                       <span className="es-check">
-                        <Icon name="Check" size={11} color="#ffffff" strokeWidth={3} />
+                        <Icon name="Check" size={11} color={COLORS.white} strokeWidth={3} />
                       </span>
                       <div>
                         <strong>{benefitTitle}</strong>
@@ -281,13 +282,13 @@ export default function Escrow() {
           <div className="es-example-card">
             <div className="es-project">
               <span className="es-project-icon">
-                <Icon name="FileText" size={26} color="#103CA4" />
+                <Icon name="FileText" size={26} color={COLORS.brandBlue} />
               </span>
               <strong>Website Redesign</strong>
               <span className="es-project-label">Total Project Amount</span>
               <p className="es-project-total">₹ 20,000</p>
               <span className="es-held">
-                <Icon name="Lock" size={14} color="#103CA4" />
+                <Icon name="Lock" size={14} color={COLORS.brandBlue} />
                 Held in Escrow
               </span>
             </div>
@@ -297,7 +298,7 @@ export default function Escrow() {
                 <div className="es-ms" key={title}>
                   <span className="es-ms-dot" />
                   <span className="es-ms-icon">
-                    <Icon name={icon} size={18} color="#103CA4" />
+                    <Icon name={icon} size={18} color={COLORS.brandBlue} />
                   </span>
                   <div className="es-ms-info">
                     <strong>{title}</strong>
@@ -318,7 +319,7 @@ export default function Escrow() {
             {NOTES.map(({ icon, title, text }) => (
               <article className="es-note" key={title}>
                 <span className="es-note-icon">
-                  <Icon name={icon} size={20} color="#103CA4" />
+                  <Icon name={icon} size={20} color={COLORS.brandBlue} />
                 </span>
                 <div>
                   <h3>{title}</h3>

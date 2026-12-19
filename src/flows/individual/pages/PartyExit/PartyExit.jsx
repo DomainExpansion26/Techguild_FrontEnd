@@ -19,6 +19,7 @@ import {
   TRANSFER_CANDIDATES,
 } from "./partyExitData";
 import "./partypexit.css";
+import { COLORS } from "@/constants";
 
 const X = APP_STRINGS.PARTY_EXIT;
 
@@ -45,7 +46,7 @@ export function PartyIdentityCard({ party, showLeadBadge = false, leadLabel }) {
         <div className="px-party__body">
           <div className="px-party__nameline">
             <h2 className="px-party__name">{party.name}</h2>
-            <Icon name="Verified" size={ICON_SIZES.SM} color="#2563eb" stroke="#2563eb" />
+            <Icon name="Verified" size={ICON_SIZES.SM} color={COLORS.blue} stroke={COLORS.blue} />
             {showLeadBadge && <span className="px-chip px-chip--lead">{leadLabel}</span>}
           </div>
 
@@ -57,15 +58,15 @@ export function PartyIdentityCard({ party, showLeadBadge = false, leadLabel }) {
 
         <ul className="px-party__meta">
           <li>
-            <Icon name="Users" size={ICON_SIZES.XS} color="#64748b" stroke="#64748b" />
+            <Icon name="Users" size={ICON_SIZES.XS} color={COLORS.slate500} stroke={COLORS.slate500} />
             {party.members} Members
           </li>
           <li>
-            <Icon name="Briefcase" size={ICON_SIZES.XS} color="#64748b" stroke="#64748b" />
+            <Icon name="Briefcase" size={ICON_SIZES.XS} color={COLORS.slate500} stroke={COLORS.slate500} />
             {party.activeQuests} Active Quests
           </li>
           <li>
-            <Icon name="Calendar" size={ICON_SIZES.XS} color="#64748b" stroke="#64748b" />
+            <Icon name="Calendar" size={ICON_SIZES.XS} color={COLORS.slate500} stroke={COLORS.slate500} />
             Created on {party.created}
           </li>
         </ul>
@@ -102,7 +103,7 @@ export function ReasonPicker({ value, onChange, title, hint }) {
             >
               <span className={`px-radio ${on ? "is-on" : ""}`} />
               <span className="px-reason__icon">
-                <Icon name={r.icon} size={ICON_SIZES.SM} color="#64748b" stroke="#64748b" />
+                <Icon name={r.icon} size={ICON_SIZES.SM} color={COLORS.slate500} stroke={COLORS.slate500} />
               </span>
               <span className="px-reason__body">
                 <span className="px-reason__label">{r.label}</span>
@@ -124,7 +125,7 @@ export function ActionFooter({ note, noteTone = "muted", cancelText, actionText,
   return (
     <div className="px-footer">
       <p className={`px-footer__note px-footer__note--${noteTone}`}>
-        <Icon name="Lock" size={ICON_SIZES.XS} color="#94a3b8" stroke="#94a3b8" />
+        <Icon name="Lock" size={ICON_SIZES.XS} color={COLORS.slate400} stroke={COLORS.slate400} />
         {note}
       </p>
 
@@ -140,7 +141,7 @@ export function ActionFooter({ note, noteTone = "muted", cancelText, actionText,
 function WarnBanner({ title, items }) {
   return (
     <div className="px-warn">
-      <Icon name="TriangleAlert" size={ICON_SIZES.MD} color="#d97706" stroke="#d97706" />
+      <Icon name="TriangleAlert" size={ICON_SIZES.MD} color={COLORS.amberDark} stroke={COLORS.amberDark} />
       <div>
         <p className="px-warn__title">{title}</p>
         <ul className="px-warn__list">
@@ -216,7 +217,7 @@ export default function PartyExit({ onDone }) {
             <SecondaryButton
               className="px-btn"
               text={X.BACK}
-              icon={<Icon name="ArrowLeft" size={ICON_SIZES.XS} color="#103ca4" stroke="#103ca4" />}
+              icon={<Icon name="ArrowLeft" size={ICON_SIZES.XS} color={COLORS.brandBlue} stroke={COLORS.brandBlue} />}
               iconPosition="left"
             />
           </header>
@@ -232,7 +233,7 @@ export default function PartyExit({ onDone }) {
           {isLead && (
             <section className="px-section">
               <h3 className="px-section__title">
-                <Icon name="BadgeCheck" size={ICON_SIZES.MD} color="#d97706" stroke="#d97706" />
+                <Icon name="BadgeCheck" size={ICON_SIZES.MD} color={COLORS.amberDark} stroke={COLORS.amberDark} />
                 {X.LEAD.TRANSFER_TITLE}
                 <span className="px-chip px-chip--required">{X.LEAD.REQUIRED}</span>
               </h3>

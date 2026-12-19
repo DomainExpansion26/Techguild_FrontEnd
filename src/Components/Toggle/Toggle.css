@@ -9,9 +9,9 @@
   --toggle-padding: 3px;
   --toggle-thumb-size: 18px;
 
-  --toggle-active-bg: #103CA4;
+  --toggle-active-bg: var(--color-brand-blue);
   --toggle-inactive-bg: #e0e0e0;
-  --toggle-thumb-bg: #ffffff;
+  --toggle-thumb-bg: var(--color-white);
 
   position: relative;
   display: inline-block;

@@ -16,6 +16,7 @@ import {
 } from "@/services/api";
 import { showSnackbar } from "@/store";
 import "./Payment.css";
+import { COLORS } from "@/constants";
 
 const INITIAL_LEDGER_RECORDS = [
   {
@@ -363,13 +364,13 @@ export default function Payment() {
                       </td>
                       <td>
                         <div>{r.customer}</div>
-                        <div style={{ color: "#64748b" }}>
+                        <div style={{ color: COLORS.slate500 }}>
                           {r.seller} ({r.linkedAccountId})
                         </div>
                       </td>
                       <td>
                         <div><strong>{inr(r.grossAmount)}</strong></div>
-                        <div style={{ color: "#64748b" }}>
+                        <div style={{ color: COLORS.slate500 }}>
                           Fee {inr(r.platformFee)} · Seller {inr(r.sellerAmount)}
                         </div>
                       </td>

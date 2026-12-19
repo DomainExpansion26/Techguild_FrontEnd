@@ -6,6 +6,9 @@ import BrandLogo from "../BrandLogo/BrandLogo";
 import AvatarContent from "@/Components/Common/AvatarContent";
 import { useAuth } from "@/context/AuthContext";
 import {
+  COLORS,
+  SIZES,
+  STRINGS,
   INDIVIDUAL_MENU_ITEMS,
   CLIENT_MENU_ITEMS,
   AGENCY_MENU_ITEMS,
@@ -13,7 +16,7 @@ import {
   SETTINGS_SUBMENU_ITEMS,
   FINANCE_SUBMENU_ITEMS,
   INDIVIDUAL_FINANCE_SUBMENU_ITEMS,
-} from "@/constants/navigation";
+} from "@/constants";
 import "./navbar.css";
 
 export default function Navbar({
@@ -69,12 +72,12 @@ export default function Navbar({
   const menuItems = items || resolvedMenuItems;
 
   const roleLabel = isAdminFlow
-    ? "Administrator"
+    ? STRINGS.nav.roles.admin
     : isAgencyFlow
-    ? "Agency"
+    ? STRINGS.nav.roles.agency
     : isClientFlow
-    ? "Client"
-    : "Freelancer";
+    ? STRINGS.nav.roles.client
+    : STRINGS.nav.roles.freelancer;
 
   const isSettingsPath =
     currentPath.startsWith("/settings") ||
@@ -217,10 +220,10 @@ export default function Navbar({
             type="button"
             className="mobile-hamburger-btn border-0 bg-transparent p-0 d-flex align-items-center justify-content-center"
             onClick={() => setIsMobileOpen(true)}
-            aria-label="Open Menu"
+            aria-label={STRINGS.aria.openMenu}
             aria-expanded={isMobileOpen}
           >
-            <Icon name="Menu" size={24} color="#111827" />
+            <Icon name="Menu" size={SIZES.icon.lg} color={COLORS.blackSoft} />
           </button>
 
           <BrandLogo />
@@ -230,7 +233,7 @@ export default function Navbar({
           <button
             type="button"
             className="icon-btn"
-            aria-label="Notifications"
+            aria-label={STRINGS.aria.notifications}
             onClick={(e) => {
               if (onBellClick) {
                 onBellClick(e);
@@ -239,16 +242,16 @@ export default function Navbar({
               }
             }}
           >
-            <Icon name="Bell" size={20} />
+            <Icon name="Bell" size={SIZES.icon.md} />
           </button>
 
           <button
             type="button"
             className="icon-btn"
-            aria-label="Messages"
+            aria-label={STRINGS.aria.messages}
             onClick={onMailClick}
           >
-            <Icon name="Mail" size={20} />
+            <Icon name="Mail" size={SIZES.icon.md} />
           </button>
 
           <div
@@ -367,7 +370,7 @@ export default function Navbar({
               </div>
 
               <div className="sidebar-panel">
-                <div className="sidebar-panel-header">SETTINGS</div>
+                <div className="sidebar-panel-header">{STRINGS.nav.settingsHeader}</div>
 
                 <ul className="sidebar-sub-menu">
                   {settingsSubMenuItems.map((subItem) => {
@@ -440,7 +443,7 @@ export default function Navbar({
               </div>
 
               <div className="sidebar-panel">
-                <div className="sidebar-panel-header">FINANCE</div>
+                <div className="sidebar-panel-header">{STRINGS.nav.financeHeader}</div>
 
                 <ul className="sidebar-sub-menu">
                   {financeSubMenuItems.map((subItem) => {
@@ -493,9 +496,9 @@ export default function Navbar({
                   type="button"
                   className="mobile-drawer-close border-0 bg-transparent p-1 ms-2 d-flex align-items-center justify-content-center"
                   onClick={() => setIsMobileOpen(false)}
-                  aria-label="Close Menu"
+                  aria-label={STRINGS.aria.closeMenu}
                 >
-                  <Icon name="X" size={18} color="#111827" />
+                  <Icon name="X" size={SIZES.icon.default} color={COLORS.blackSoft} />
                 </button>
               </div>
 
@@ -640,7 +643,7 @@ export default function Navbar({
               </div>
             </div>
 
-            <Icon name="ChevronRight" size={18} color="#6b7280" />
+            <Icon name="ChevronRight" size={SIZES.icon.default} color={COLORS.gray500} />
           </div>
         </div>
       </div>

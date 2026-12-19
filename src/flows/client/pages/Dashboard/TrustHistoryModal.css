@@ -18,7 +18,7 @@
   gap: 24px;
   width: min(100%, 680px);
   padding: 28px;
-  background: #fff;
+  background: var(--color-white);
   border-radius: 12px;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
 }
@@ -31,21 +31,21 @@
   height: 30px;
   border: 0;
   background: transparent;
-  color: #64748b;
+  color: var(--color-slate-500);
   font-size: 25px;
   cursor: pointer;
 }
 
 .trust-history-left h2 {
   margin: 0 0 7px;
-  color: #111827;
+  color: var(--color-black-soft);
   font-size: 17px;
   font-weight: 700;
 }
 
 .trust-history-description {
   margin: 0 0 20px;
-  color: #64748b;
+  color: var(--color-slate-500);
   font-size: 11px;
   line-height: 1.6;
 }
@@ -61,7 +61,7 @@
   align-items: center;
   gap: 9px;
   min-height: 33px;
-  border-bottom: 1px solid #f1f5f9;
+  border-bottom: 1px solid var(--color-slate-100);
   font-size: 11px;
 }
 
@@ -72,36 +72,36 @@
   flex: 0 0 16px;
   width: 16px;
   height: 16px;
-  border: 1px solid #16a34a;
+  border: 1px solid var(--color-green);
   border-radius: 50%;
-  color: #16a34a;
+  color: var(--color-green);
   font-size: 10px;
 }
 
 .trust-history-item-title {
   flex: 1;
-  color: #334155;
+  color: var(--color-slate-700);
 }
 
 .trust-history-points {
   white-space: nowrap;
   padding: 4px 7px;
   border-radius: 20px;
-  background: #eff6ff;
-  color: #2563eb;
+  background: var(--color-ice-blue);
+  color: var(--color-blue);
   font-size: 10px;
   font-weight: 600;
 }
 
 .trust-history-points span {
-  color: #16a34a;
+  color: var(--color-green);
 }
 
 .trust-history-summary {
   align-self: start;
   margin-top: 3px;
   padding: 16px 13px;
-  border: 1px solid #dbeafe;
+  border: 1px solid var(--color-light-blue);
   border-radius: 9px;
   background: #f8fbff;
   text-align: center;
@@ -109,7 +109,7 @@
 
 .trust-history-summary h3 {
   margin: 0 0 12px;
-  color: #334155;
+  color: var(--color-slate-700);
   font-size: 11px;
 }
 
@@ -118,7 +118,7 @@
   align-items: center;
   justify-content: center;
   gap: 6px;
-  color: #111827;
+  color: var(--color-black-soft);
 }
 
 .trust-history-total strong {
@@ -126,24 +126,24 @@
 }
 
 .trust-history-total span:last-child {
-  color: #64748b;
+  color: var(--color-slate-500);
   font-size: 11px;
 }
 
 .trust-history-star {
-  color: #16a34a;
+  color: var(--color-green);
 }
 
 .trust-history-rank {
   margin: 8px 0;
-  color: #2563eb;
+  color: var(--color-blue);
   font-size: 12px;
   font-weight: 700;
 }
 
 .trust-history-summary-note {
   margin: 10px 0 0;
-  color: #64748b;
+  color: var(--color-slate-500);
   font-size: 10px;
   line-height: 1.5;
 }

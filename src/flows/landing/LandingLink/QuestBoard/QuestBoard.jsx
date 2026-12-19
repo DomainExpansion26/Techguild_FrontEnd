@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import DashboardShell from "@/flows/landing/LandingLink/DashboardShell/DashboardShell";
 import Icon from "@/Components/icons/Icon";
 import "./QuestBoard.css";
+import { COLORS } from "@/constants";
 
 const PROCESS = [
   { title: "1. Create", icon: "FileText", tone: "teal", text: "Draft your scope, requirements, and milestones." },
@@ -48,7 +49,7 @@ function QuestArt() {
       <circle cx="118" cy="86" r="18" fill="#c68a63" />
       <path d="M100 82c2-14 10-21 22-20 12 1 18 10 17 22-6-6-13-9-21-9-7 0-13 2-18 7Z" fill="#1c2433" />
       <path d="M98 116c8-8 34-8 42 0l10 52c-20 8-42 8-62 0l10-52Z" fill="#22304f" />
-      <path d="M112 116h12l6 13-12 15-12-15 6-13Z" fill="#ffffff" />
+      <path d="M112 116h12l6 13-12 15-12-15 6-13Z" fill={COLORS.white} />
       <path d="M98 120c-8 8-10 20-10 30 0 6 4 9 9 9s8-4 8-9l4-22-11-8Z" fill="#22304f" />
       <path d="M136 122c18 2 30 8 36 18 4 7 0 13-6 15-6 2-10-2-12-7-6-9-14-14-22-16l4-10Z" fill="#22304f" />
       <circle cx="168" cy="150" r="8" fill="#c68a63" />
@@ -113,7 +114,7 @@ export default function QuestBoard() {
           <section className="qb-welcome">
             <div className="qb-welcome-copy">
               <span className="qb-pill">
-                <Icon name="Sparkles" size={14} color="#103CA4" />
+                <Icon name="Sparkles" size={14} color={COLORS.brandBlue} />
                 GETTING STARTED
               </span>
               <h2>Welcome to Quest Creation</h2>
@@ -125,11 +126,11 @@ export default function QuestBoard() {
               </p>
               <div className="qb-trust">
                 <span>
-                  <Icon name="BadgeCheck" size={17} color="#103CA4" />
+                  <Icon name="BadgeCheck" size={17} color={COLORS.brandBlue} />
                   Verified Experts
                 </span>
                 <span>
-                  <Icon name="Lock" size={17} color="#103CA4" />
+                  <Icon name="Lock" size={17} color={COLORS.brandBlue} />
                   Escrow Protected
                 </span>
               </div>
@@ -144,7 +145,7 @@ export default function QuestBoard() {
             {PROCESS.map(({ title, icon, tone, text }) => (
               <article className="qb-process-card" key={title}>
                 <span className={`qb-process-icon ${tone}`}>
-                  <Icon name={icon} size={22} color="#ffffff" />
+                  <Icon name={icon} size={22} color={COLORS.white} />
                 </span>
                 <h3>{title}</h3>
                 <p>{text}</p>
@@ -155,12 +156,12 @@ export default function QuestBoard() {
           <section className="qb-why">
             <div className="qb-why-head">
               <h2>Why Post a Quest on TechGuild?</h2>
-              <Icon name="Sparkles" size={20} color="#103CA4" />
+              <Icon name="Sparkles" size={20} color={COLORS.brandBlue} />
             </div>
             <div className="qb-why-grid">
               {WHY.map(({ title, text }) => (
                 <div className="qb-why-item" key={title}>
-                  <Icon name="CircleCheck" size={20} color="#10b981" />
+                  <Icon name="CircleCheck" size={20} color={COLORS.emerald} />
                   <div>
                     <h3>{title}</h3>
                     <p>{text}</p>
@@ -178,7 +179,7 @@ export default function QuestBoard() {
 
           <section className="qb-side-card qb-setup">
             <span className="qb-setup-icon">
-              <Icon name="Clock" size={23} color="#334155" />
+              <Icon name="Clock" size={23} color={COLORS.slate700} />
             </span>
             <p className="qb-side-label">SETUP TIME</p>
             <strong>5 - 10 Minutes</strong>
@@ -196,7 +197,7 @@ export default function QuestBoard() {
           </section>
 
           <section className="qb-help">
-            <Icon name="CircleQuestionMark" size={25} color="#103CA4" />
+            <Icon name="CircleQuestionMark" size={25} color={COLORS.brandBlue} />
             <h2>Need Help?</h2>
             <p>
               Unsure about how to structure your escrow? Our guides cover best practices for client-contractor

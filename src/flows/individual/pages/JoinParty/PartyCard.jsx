@@ -7,6 +7,7 @@ import { APP_STRINGS } from "@/constants/string";
 import { ICON_SIZES } from "@/constants/sizes";
 import { RANK_TONES } from "./partyData";
 import "./partycard.css";
+import { COLORS } from "@/constants";
 
 const { BROWSE } = APP_STRINGS.JOIN_PARTY;
 
@@ -36,14 +37,14 @@ export default function PartyCard({ party, onView, onRequest }) {
             {party.name}
             {party.verified && (
               <span className="jc__verified" aria-label="Verified">
-                <Icon name="CircleCheck" size={ICON_SIZES.SM} color="#103ca4" stroke="#103ca4" />
+                <Icon name="CircleCheck" size={ICON_SIZES.SM} color={COLORS.brandBlue} stroke={COLORS.brandBlue} />
               </span>
             )}
           </div>
           <div className="jc__meta">
             {party.category}
             <span className="jc__sep">·</span>
-            <Icon name="Users" size={ICON_SIZES["2XS"]} color="#94a3b8" stroke="#94a3b8" />
+            <Icon name="Users" size={ICON_SIZES["2XS"]} color={COLORS.slate400} stroke={COLORS.slate400} />
             {party.members} Members
           </div>
         </div>
@@ -88,11 +89,11 @@ export default function PartyCard({ party, onView, onRequest }) {
 
       <div className="jc__stats">
         <span>
-          <Icon name="Files" size={ICON_SIZES.XS} color="#94a3b8" stroke="#94a3b8" />
+          <Icon name="Files" size={ICON_SIZES.XS} color={COLORS.slate400} stroke={COLORS.slate400} />
           {party.activeQuests} Active Quests
         </span>
         <span>
-          <Icon name="TrendingUp" size={ICON_SIZES.XS} color="#94a3b8" stroke="#94a3b8" />
+          <Icon name="TrendingUp" size={ICON_SIZES.XS} color={COLORS.slate400} stroke={COLORS.slate400} />
           {party.success}% Success Rate
         </span>
       </div>

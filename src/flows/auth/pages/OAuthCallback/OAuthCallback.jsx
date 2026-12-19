@@ -8,6 +8,7 @@ import { prefetchPostLogin } from "@/app/prefetch";
 import { APP_STRINGS, APP_CONFIG } from "@/constants/string";
 import { ROLES, normalizeRole } from "@/permissions/roles";
 import { resolvePostLoginPath, readPendingRedirect, clearPendingRedirect } from "@/utils/postLoginRoute";
+import { COLORS } from "@/constants";
 
 function decodeJwtPayload(token) {
   try {
@@ -322,8 +323,8 @@ export default function OAuthCallback() {
   if (error) {
     return (
       <div style={{ padding: "40px", textAlign: "center" }}>
-        <h3 style={{ color: "#dc2626" }}>{STRINGS.ERROR_TITLE}</h3>
-        <p style={{ color: "#4b5563" }}>{error}</p>
+        <h3 style={{ color: COLORS.red }}>{STRINGS.ERROR_TITLE}</h3>
+        <p style={{ color: COLORS.gray600 }}>{error}</p>
         <button
           onClick={() => navigate("/login")}
           className="btn btn-primary"

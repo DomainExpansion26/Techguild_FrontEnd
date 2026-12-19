@@ -6,8 +6,8 @@
   height: 100vh;
   overflow-x: hidden;
   overflow-y: auto;
-  background: #ffffff;
-  color: #0b1220;
+  background: var(--color-white);
+  color: var(--color-midnight);
   font-family: 'SF Pro Display', 'SF Pro Text', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   scrollbar-width: none;
   -ms-overflow-style: none;
@@ -42,7 +42,7 @@
 
 .ctu-eyebrow {
   margin: 0 0 16px;
-  color: #103CA4;
+  color: var(--color-brand-blue);
   font-size: 12.5px;
   font-weight: 700;
   letter-spacing: 0.16em;
@@ -61,7 +61,7 @@
 .ctu-hero-sub {
   margin: 18px auto 0;
   max-width: 600px;
-  color: #64748b;
+  color: var(--color-slate-500);
   font-size: 17px;
   line-height: 1.7;
 }
@@ -85,7 +85,7 @@
 .ctu-card {
   border: 1px solid #e3e9f2;
   border-radius: 14px;
-  background: #ffffff;
+  background: var(--color-white);
   box-shadow: 0 8px 24px rgba(15, 35, 75, 0.04);
 }
 
@@ -99,7 +99,7 @@
 
 .ctu-card-sub {
   margin: 0;
-  color: #64748b;
+  color: var(--color-slate-500);
   font-size: 13px;
   line-height: 1.6;
 }
@@ -132,13 +132,13 @@
 .ctu-field>span {
   display: block;
   margin-bottom: 8px;
-  color: #0b1220;
+  color: var(--color-midnight);
   font-size: 12.5px;
   font-weight: 700;
 }
 
 .ctu-field em {
-  color: #103CA4;
+  color: var(--color-brand-blue);
   font-style: normal;
 }
 
@@ -149,8 +149,8 @@
   border: 1px solid #dfe5ee;
   border-radius: 8px;
   outline: none;
-  background: #ffffff;
-  color: #0b1220;
+  background: var(--color-white);
+  color: var(--color-midnight);
   font-family: inherit;
   font-size: 13px;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
@@ -175,7 +175,7 @@
 
 .ctu-field input:focus,
 .ctu-field textarea:focus {
-  border-color: #103CA4;
+  border-color: var(--color-brand-blue);
   box-shadow: 0 0 0 3px rgba(16, 60, 164, 0.1);
 }
 
@@ -185,7 +185,7 @@
 
 .ctu-counter {
   margin: 7px 0 16px;
-  color: #94a3b8;
+  color: var(--color-slate-400);
   font-size: 11px;
   text-align: right;
 }
@@ -200,7 +200,7 @@
   border: 0;
   border-radius: 8px;
   background: #1c3fa8;
-  color: #ffffff;
+  color: var(--color-white);
   font-family: inherit;
   font-size: 13.5px;
   font-weight: 600;
@@ -253,13 +253,13 @@
 
 .ctu-reach-icon svg path,
 .ctu-office-icon svg path {
-  stroke: #103CA4;
+  stroke: var(--color-brand-blue);
 }
 
 .ctu-reach-text strong {
   display: block;
   margin-bottom: 3px;
-  color: #0b1220;
+  color: var(--color-midnight);
   font-size: 13px;
   font-weight: 700;
 }
@@ -275,7 +275,7 @@
 }
 
 .ctu-reach-text a:hover {
-  color: #103CA4;
+  color: var(--color-brand-blue);
 }
 
 .ctu-reach-text .ctu-reach-note {
@@ -365,8 +365,8 @@
   height: 34px;
   border: 1px solid #dfe6f1;
   border-radius: 8px;
-  background: #ffffff;
-  color: #0b1220;
+  background: var(--color-white);
+  color: var(--color-midnight);
   text-decoration: none;
   transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
 }
@@ -374,7 +374,7 @@
 .ctu-social a:hover {
   border-color: #b9ccf4;
   background: #f5f9ff;
-  color: #103CA4;
+  color: var(--color-brand-blue);
 }
 
 .ctu-social .ctu-social-linkedin svg path {

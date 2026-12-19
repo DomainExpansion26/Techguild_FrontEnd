@@ -8,6 +8,7 @@ import Icon from "@/Components/icons/Icon";
 import heroArt from "@/assets/landing-Img/Group 38022.png";
 import ecosystem from "@/assets/landing-Img/about-ecosystem.png";
 import "./About.css";
+import { COLORS } from "@/constants";
 
 const PURPOSE_POINTS = [
   {
@@ -92,7 +93,7 @@ function About() {
                 </div>
                 <div className="ab-purpose-aside">
                   <span className="ab-aside-icon">
-                    <Icon name="Users" size={22} color="#1d4ed8" />
+                    <Icon name="Users" size={22} color={COLORS.blueDark} />
                   </span>
                   <h3>A trusted ecosystem for modern work</h3>
                   <p className="ab-muted">
@@ -106,7 +107,7 @@ function About() {
                 {PURPOSE_POINTS.map((point) => (
                   <article key={point.title} className="ab-purpose-point">
                     <span className="ab-round-icon">
-                      <Icon name={point.icon} size={20} color="#1d4ed8" />
+                      <Icon name={point.icon} size={20} color={COLORS.blueDark} />
                     </span>
                     <h4>{point.title}</h4>
                     <p>{point.text}</p>
@@ -134,7 +135,7 @@ function About() {
                   {APPROACH_POINTS.map((point) => (
                     <li key={point}>
                       <span>
-                        <Icon name="Check" size={13} color="#ffffff" strokeWidth={2.5} />
+                        <Icon name="Check" size={13} color={COLORS.white} strokeWidth={2.5} />
                       </span>
                       {point}
                     </li>
@@ -153,10 +154,10 @@ function About() {
                 </div>
                 <div className="ab-cta-actions">
                   <Link to="/login" state={{ from: "/quest-board" }} className="ab-btn ab-btn-primary">
-                    Explore quests <Icon name="ArrowRight" size={16} color="#ffffff" />
+                    Explore quests <Icon name="ArrowRight" size={16} color={COLORS.white} />
                   </Link>
                   <Link to="/login" state={{ from: "/escrow" }} className="ab-btn ab-btn-light">
-                    Learn about escrow <Icon name="ArrowRight" size={16} color="#103CA4" />
+                    Learn about escrow <Icon name="ArrowRight" size={16} color={COLORS.brandBlue} />
                   </Link>
                 </div>
               </div>

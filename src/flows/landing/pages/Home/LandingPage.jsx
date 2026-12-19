@@ -24,6 +24,7 @@ import taskMgmt from "@/assets/landing-Img/TaskMgmtShot.png";
 import frontCard from "@/assets/landing-Img/GuildCardFrontNew.png";
 import backCard from "@/assets/landing-Img/GuildCardBackNew.png";
 import logoMark from "@/assets/landing-Img/ttttttt 1@2x.png";
+import { COLORS } from "@/constants";
 
 /* ---------- data ---------- */
 
@@ -201,25 +202,25 @@ export default function LandingPage() {
 
           <div className="tg-hero-visual">
             <div className="tg-dash">
-              <div className="tg-dash-url"><Icon name="Shield" size={12} color="#103CA4" /> app.techguild.io</div>
+              <div className="tg-dash-url"><Icon name="Shield" size={12} color={COLORS.brandBlue} /> app.techguild.io</div>
               <div className="tg-dash-body">
                 <aside className="tg-dash-side">
                   <p className="tg-dash-brand"><b>TG</b> TechGuild</p>
                   <ul>
-                    <li className="on"><Icon name="Layers" size={16} color="#103CA4" /> Dashboard</li>
-                    <li><Icon name="Search" size={16} color="#94a3b8" /> Quest Board</li>
-                    <li><Icon name="Users" size={16} color="#94a3b8" /> My Party</li>
-                    <li><Icon name="Lock" size={16} color="#94a3b8" /> Escrow</li>
-                    <li><Icon name="Star" size={16} color="#94a3b8" /> Rank</li>
+                    <li className="on"><Icon name="Layers" size={16} color={COLORS.brandBlue} /> Dashboard</li>
+                    <li><Icon name="Search" size={16} color={COLORS.slate400} /> Quest Board</li>
+                    <li><Icon name="Users" size={16} color={COLORS.slate400} /> My Party</li>
+                    <li><Icon name="Lock" size={16} color={COLORS.slate400} /> Escrow</li>
+                    <li><Icon name="Star" size={16} color={COLORS.slate400} /> Rank</li>
                   </ul>
                 </aside>
                 <div className="tg-dash-main">
                   <p className="tg-dash-welcome">Welcome back,</p>
                   <p className="tg-dash-user">Aarav Mehta · <span>Rank D</span></p>
                   <div className="tg-dash-stats">
-                    <div><Icon name="TrendingUp" size={16} color="#103CA4" /><span>Trust Points</span><strong>8,420</strong></div>
-                    <div><Icon name="Briefcase" size={16} color="#103CA4" /><span>Active Quests</span><strong>5</strong></div>
-                    <div><Icon name="Lock" size={16} color="#103CA4" /><span>In Escrow</span><strong>₹2.4L</strong></div>
+                    <div><Icon name="TrendingUp" size={16} color={COLORS.brandBlue} /><span>Trust Points</span><strong>8,420</strong></div>
+                    <div><Icon name="Briefcase" size={16} color={COLORS.brandBlue} /><span>Active Quests</span><strong>5</strong></div>
+                    <div><Icon name="Lock" size={16} color={COLORS.brandBlue} /><span>In Escrow</span><strong>₹2.4L</strong></div>
                   </div>
                   <div className="tg-dash-ms">
                     <p><strong>Milestone progress</strong><span>Website Redesign</span></p>
@@ -304,7 +305,7 @@ export default function LandingPage() {
               ["Layers", "Structured Quests", "Clear budgets, milestones, timelines, requirements, and outcomes."],
             ].map(([icon, t, d]) => (
               <div key={t} className="tg-why-card">
-                <span className="tg-why-ico"><Icon name={icon} size={22} color="#103CA4" /></span>
+                <span className="tg-why-ico"><Icon name={icon} size={22} color={COLORS.brandBlue} /></span>
                 <h3>{t}</h3><p>{d}</p>
               </div>
             ))}
@@ -336,7 +337,7 @@ export default function LandingPage() {
                   e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`);
                 }}
               >
-                <span className="tg-svc-ico"><Icon name={icon} size={24} color="#ffffff" /></span>
+                <span className="tg-svc-ico"><Icon name={icon} size={24} color={COLORS.white} /></span>
                 <h3>{t}</h3><p>{d}</p>
               </div>
             ))}
@@ -539,7 +540,7 @@ export default function LandingPage() {
           <div className="tg-trust-grid">
             {TRUST_CARDS.map((c) => (
               <div key={c.title} className="tg-trust-card">
-                <span className="tg-trust-ico"><Icon name={c.icon} size={20} color="#103CA4" /></span>
+                <span className="tg-trust-ico"><Icon name={c.icon} size={20} color={COLORS.brandBlue} /></span>
                 <h4>{c.title}</h4><p>{c.text}</p>
               </div>
             ))}
@@ -656,7 +657,7 @@ export default function LandingPage() {
             {FAQS.map((f, i) => (
               <div key={f.q} className={`tg-faq-item${openFaq === i ? " open" : ""}`}>
                 <button type="button" onClick={() => setOpenFaq(openFaq === i ? null : i)}>
-                  {f.q}<span className="tg-faq-chev"><Icon name="ChevronDown" size={18} color="#94a3b8" /></span>
+                  {f.q}<span className="tg-faq-chev"><Icon name="ChevronDown" size={18} color={COLORS.slate400} /></span>
                 </button>
                 {openFaq === i && <p>{f.a}</p>}
               </div>

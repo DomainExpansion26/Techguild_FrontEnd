@@ -6,7 +6,7 @@
 
 .cpm-popup .popup-header {
   padding-bottom: 14px;
-  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 1px solid var(--color-gray-200);
   gap: 6px;
 }
 
@@ -39,10 +39,10 @@
   justify-content: center;
   gap: 8px;
   padding: 14px 16px;
-  background: #ffffff;
-  border: 1px solid #e5e7eb;
+  background: var(--color-white);
+  border: 1px solid var(--color-gray-200);
   border-radius: 10px;
-  color: #374151;
+  color: var(--color-gray-700);
   font-size: 14px;
   font-weight: 500;
   cursor: pointer;
@@ -54,8 +54,8 @@
 }
 
 .cpm-method-tab.active {
-  border: 1.5px solid #103ca4;
-  color: #103ca4;
+  border: 1.5px solid var(--color-brand-blue);
+  color: var(--color-brand-blue);
   box-shadow: 0 2px 8px rgba(16, 60, 164, 0.08);
 }
 
@@ -90,7 +90,7 @@
   display: inline-flex;
   align-items: center;
   padding: 3px 6px;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--color-gray-200);
   border-radius: 4px;
   background: #f9fafb;
 }
@@ -118,13 +118,13 @@
   align-items: center;
   gap: 8px;
   font-size: 12px;
-  color: #374151;
+  color: var(--color-gray-700);
   cursor: pointer;
   user-select: none;
 }
 
 .cpm-checkbox-row input {
-  accent-color: #103ca4;
+  accent-color: var(--color-brand-blue);
   width: 14px;
   height: 14px;
 }
@@ -132,7 +132,7 @@
 .cpm-helper-text {
   margin: -6px 0 0;
   font-size: 12px;
-  color: #6b7280;
+  color: var(--color-gray-500);
 }
 
 .cpm-otp-wrap {
@@ -146,7 +146,7 @@
 .cpm-inline-error {
   margin: 0;
   font-size: 12px;
-  color: #dc2626;
+  color: var(--color-red);
 }
 
 .cpm-verify-info-wrap {
@@ -168,14 +168,14 @@
 }
 
 .cpm-status-green-icon {
-  color: #16a34a;
+  color: var(--color-green);
   flex-shrink: 0;
 }
 
 .cpm-info-box {
   width: 100%;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
+  background: var(--color-slate-50);
+  border: 1px solid var(--color-slate-200);
   border-radius: 10px;
   padding: 14px 18px;
   display: flex;
@@ -186,7 +186,7 @@
 .cpm-info-box p {
   margin: 0;
   font-size: 12.5px;
-  color: #4b5563;
+  color: var(--color-gray-600);
   line-height: 1.5;
 }
 
@@ -206,21 +206,21 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #ffffff;
+  color: var(--color-white);
 }
 
 .cpm-status-circle.success {
-  background-color: #16a34a;
+  background-color: var(--color-green);
 }
 
 .cpm-status-circle.error {
-  background-color: #dc2626;
+  background-color: var(--color-red);
 }
 
 .cpm-status-message {
   margin: 0;
   font-size: 14px;
-  color: #374151;
+  color: var(--color-gray-700);
   text-align: center;
 }
 
@@ -237,14 +237,14 @@
   border-radius: 8px;
   border: none;
   background: #e8efff;
-  color: #103ca4;
+  color: var(--color-brand-blue);
   font-size: 14px;
   font-weight: 600;
 }
 
 .cpm-footer-actions .cpm-btn-secondary:hover:not(:disabled) {
   background: #dbe6fe;
-  color: #103ca4;
+  color: var(--color-brand-blue);
 }
 
 .cpm-footer-actions .cpm-btn-primary {

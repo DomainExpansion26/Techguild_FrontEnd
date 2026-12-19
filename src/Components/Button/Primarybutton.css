@@ -2,7 +2,7 @@
   width: 100%;
   height: 46px;
   border: none;
-  background: #103CA4;
+  background: var(--color-brand-blue);
   color: white;
   border-radius: 10px;
   font-size: 15px;
@@ -16,19 +16,19 @@
 }
 
 .primary-btn:hover:not(:disabled) {
-  background: #0c3188;
+  background: var(--color-brand-blue-dark);
   color: white;
   box-shadow: none;
   transform: none;
 }
 
 .primary-btn:active:not(:disabled) {
-  background: #092363;
+  background: var(--color-deep-navy);
   transform: none;
 }
 
 .primary-btn:disabled {
-  background: #103CA4;
+  background: var(--color-brand-blue);
   color: white;
   cursor: not-allowed;
   transform: none;
@@ -36,7 +36,7 @@
 }
 
 .primary-btn:disabled:hover {
-  background: #103CA4;
+  background: var(--color-brand-blue);
   color: white;
   box-shadow: none;
   transform: none;

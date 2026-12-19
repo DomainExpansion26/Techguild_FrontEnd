@@ -34,7 +34,7 @@
   max-width: 850px;
   max-height: 85vh;
   overflow: hidden;
-  background: #ffffff;
+  background: var(--color-white);
   border-radius: 16px;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
   animation: trustModalSlide 0.25s ease;
@@ -54,8 +54,8 @@
   padding: 0;
   border: none;
   border-radius: 50%;
-  background: #f3f4f6;
-  color: #374151;
+  background: var(--color-gray-100);
+  color: var(--color-gray-700);
   font-size: 25px;
   line-height: 1;
   cursor: pointer;
@@ -63,12 +63,12 @@
 }
 
 .trust-history-close:hover {
-  background: #e5e7eb;
-  color: #111827;
+  background: var(--color-gray-200);
+  color: var(--color-black-soft);
 }
 
 .trust-history-close:focus-visible {
-  outline: 2px solid #2563eb;
+  outline: 2px solid var(--color-blue);
   outline-offset: 3px;
 }
 
@@ -80,7 +80,7 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
-  scrollbar-color: #cbd5e1 transparent;
+  scrollbar-color: var(--color-slate-300) transparent;
 }
 
 .trust-history-left::-webkit-scrollbar,
@@ -91,7 +91,7 @@
 .trust-history-left::-webkit-scrollbar-thumb,
 .trust-history-modal::-webkit-scrollbar-thumb {
   border-radius: 10px;
-  background: #cbd5e1;
+  background: var(--color-slate-300);
 }
 
 .trust-history-left h2 {
@@ -104,7 +104,7 @@
 
 .trust-history-description {
   margin: 0 0 24px;
-  color: #6b7280;
+  color: var(--color-gray-500);
   font-size: 13px;
   line-height: 1.6;
 }
@@ -138,14 +138,14 @@
   height: 23px;
   border-radius: 50%;
   background: #e8f7ef;
-  color: #16a34a;
+  color: var(--color-green);
   font-size: 14px;
   font-weight: 700;
 }
 
 .trust-history-item-title {
   min-width: 0;
-  color: #374151;
+  color: var(--color-gray-700);
   font-size: 13px;
   font-weight: 500;
   line-height: 1.5;
@@ -179,7 +179,7 @@
 
 .trust-history-summary h3 {
   margin: 0 0 22px;
-  color: #475569;
+  color: var(--color-slate-600);
   font-size: 14px;
   font-weight: 600;
 }
@@ -199,7 +199,7 @@
 }
 
 .trust-history-total > span:last-child {
-  color: #64748b;
+  color: var(--color-slate-500);
   font-size: 16px;
   font-weight: 600;
 }
@@ -218,7 +218,7 @@
   padding: 8px 18px;
   border: 1px solid #dbe5f1;
   border-radius: 20px;
-  background: #ffffff;
+  background: var(--color-white);
   color: #245b9e;
   font-size: 13px;
   font-weight: 700;
@@ -227,7 +227,7 @@
 .trust-history-summary-note {
   max-width: 220px;
   margin: 0;
-  color: #64748b;
+  color: var(--color-slate-500);
   font-size: 12px;
   line-height: 1.7;
 }

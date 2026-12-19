@@ -8,6 +8,7 @@ import Footer from "@/flows/landing/LandingLink/Footer/Footer";
 import Icon from "@/Components/icons/Icon";
 import { showSnackbar } from "@/store/slices/snackbarSlice";
 import "./guideArticle.css";
+import { COLORS } from "@/constants";
 
 export default function FullGuideLayout({
   title,
@@ -60,7 +61,7 @@ export default function FullGuideLayout({
                   <i />
                 </span>
                 <span className="fg-art-icon">
-                  <Icon name={icon} size={16} color="#ffffff" />
+                  <Icon name={icon} size={16} color={COLORS.white} />
                 </span>
                 <span className="fg-art-lines">
                   <i />
@@ -73,7 +74,7 @@ export default function FullGuideLayout({
                   <path
                     d="M1.4 1.2 16 10.9l-6.2 1.4-3.1 6.2L1.4 1.2Z"
                     fill="#1e40af"
-                    stroke="#ffffff"
+                    stroke={COLORS.white}
                     strokeWidth="1.2"
                   />
                 </svg>
@@ -85,7 +86,7 @@ export default function FullGuideLayout({
         <div className="fg-wrap">
           <form className="fg-search" role="search" onSubmit={handleSearch}>
             <span className="fg-search-icon" aria-hidden="true">
-              <Icon name="Search" size={14} color="#94a3b8" />
+              <Icon name="Search" size={14} color={COLORS.slate400} />
             </span>
             <input
               ref={inputRef}

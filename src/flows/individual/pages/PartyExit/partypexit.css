@@ -32,14 +32,14 @@
   font-size: 26px;
   line-height: 34px;
   font-weight: 700;
-  color: #0f172a;
+  color: var(--color-slate-900);
 }
 
 .px-head__sub {
   margin: 4px 0 0;
   font-size: 13px;
   line-height: 20px;
-  color: #64748b;
+  color: var(--color-slate-500);
 }
 
 /* ==========================================================================
@@ -57,11 +57,11 @@
 }
 
 .px-btn--danger {
-  background-color: #dc2626;
+  background-color: var(--color-red);
 }
 
 .px-btn--danger:hover:not(:disabled) {
-  background-color: #b91c1c;
+  background-color: var(--color-red-dark);
 }
 
 /* ==========================================================================
@@ -87,7 +87,7 @@
   width: 56px;
   height: 56px;
   border-radius: 14px;
-  color: #ffffff;
+  color: var(--color-white);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -117,7 +117,7 @@
   font-size: 17px;
   line-height: 24px;
   font-weight: 700;
-  color: #0f172a;
+  color: var(--color-slate-900);
 }
 
 .px-party__meta {
@@ -136,7 +136,7 @@
   align-items: center;
   gap: 6px;
   font-size: 12px;
-  color: #64748b;
+  color: var(--color-slate-500);
   white-space: nowrap;
 }
 
@@ -144,7 +144,7 @@
   width: 6px;
   height: 6px;
   border-radius: 3px;
-  background-color: #16a34a;
+  background-color: var(--color-green);
 }
 
 /* ==========================================================================
@@ -163,34 +163,34 @@
 }
 
 .px-chip--active {
-  background-color: #f0fdf4;
-  color: #16a34a;
+  background-color: var(--color-green-pale);
+  color: var(--color-green);
 }
 
 .px-chip--lead {
-  background-color: #fffbeb;
-  color: #d97706;
+  background-color: var(--color-amber-pale);
+  color: var(--color-amber-dark);
 }
 
 .px-chip--required {
-  background-color: #fffbeb;
-  color: #d97706;
+  background-color: var(--color-amber-pale);
+  color: var(--color-amber-dark);
 }
 
 .px-chip--danger {
-  background-color: #fef2f2;
-  color: #dc2626;
+  background-color: var(--color-red-pale);
+  color: var(--color-red);
 }
 
 .px-chip--count {
-  background-color: #f0fdf4;
-  color: #16a34a;
+  background-color: var(--color-green-pale);
+  color: var(--color-green);
 }
 
 .px-optional {
   font-size: 12px;
   font-weight: 500;
-  color: #94a3b8;
+  color: var(--color-slate-400);
 }
 
 /* ==========================================================================
@@ -243,14 +243,14 @@
   font-size: 15px;
   line-height: 22px;
   font-weight: 700;
-  color: #0f172a;
+  color: var(--color-slate-900);
 }
 
 .px-section__hint {
   margin: 4px 0 0;
   font-size: 12px;
   line-height: 18px;
-  color: #64748b;
+  color: var(--color-slate-500);
 }
 
 /* ==========================================================================
@@ -293,7 +293,7 @@
   width: 18px;
   height: 18px;
   border-radius: 9px;
-  border: 2px solid #cbd5e1;
+  border: 2px solid var(--color-slate-300);
   flex-shrink: 0;
   display: inline-flex;
   align-items: center;
@@ -301,9 +301,9 @@
 }
 
 .px-radio.is-on {
-  border-color: #103ca4;
-  box-shadow: inset 0 0 0 4px #ffffff;
-  background-color: #103ca4;
+  border-color: var(--color-brand-blue);
+  box-shadow: inset 0 0 0 4px var(--color-white);
+  background-color: var(--color-brand-blue);
 }
 
 .px-radio--end {
@@ -328,13 +328,13 @@
 .px-reason__label {
   font-size: 13px;
   font-weight: 700;
-  color: #0f172a;
+  color: var(--color-slate-900);
 }
 
 .px-reason__desc {
   font-size: 12px;
   line-height: 17px;
-  color: #64748b;
+  color: var(--color-slate-500);
 }
 
 /* ==========================================================================
@@ -369,7 +369,7 @@
   width: 36px;
   height: 36px;
   border-radius: 18px;
-  color: #ffffff;
+  color: var(--color-white);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -394,17 +394,17 @@
 .px-successor__name {
   font-size: 13px;
   font-weight: 700;
-  color: #0f172a;
+  color: var(--color-slate-900);
 }
 
 .px-successor__role {
   font-size: 12px;
-  color: #64748b;
+  color: var(--color-slate-500);
 }
 
 .px-successor__meta {
   font-size: 12px;
-  color: #94a3b8;
+  color: var(--color-slate-400);
 }
 
 /* ==========================================================================
@@ -421,17 +421,17 @@
   padding: 16px 20px 28px;
   border-radius: 16px;
   border: 1px solid #e5eaf3;
-  background-color: #ffffff;
+  background-color: var(--color-white);
   font-family: inherit;
   font-size: 13px;
   line-height: 20px;
-  color: #0f172a;
+  color: var(--color-slate-900);
   resize: vertical;
   box-sizing: border-box;
 }
 
 .px-textarea__field::placeholder {
-  color: #94a3b8;
+  color: var(--color-slate-400);
 }
 
 .px-textarea__field:focus {
@@ -444,7 +444,7 @@
   right: 16px;
   bottom: 10px;
   font-size: 12px;
-  color: #94a3b8;
+  color: var(--color-slate-400);
 }
 
 /* ==========================================================================
@@ -469,7 +469,7 @@
   gap: 8px;
   margin: 0;
   font-size: 12px;
-  color: #94a3b8;
+  color: var(--color-slate-400);
   min-width: 0;
 }
 
@@ -503,7 +503,7 @@
   font-size: 15px;
   line-height: 22px;
   font-weight: 700;
-  color: #0f172a;
+  color: var(--color-slate-900);
 }
 
 .px-card__title--gap {
@@ -527,7 +527,7 @@
 }
 
 .px-elig.is-met {
-  background-color: #f0fdf4;
+  background-color: var(--color-green-pale);
   border: 1px solid #bbf7d0;
 }
 
@@ -546,13 +546,13 @@
 .px-elig b {
   font-size: 13px;
   font-weight: 700;
-  color: #0f172a;
+  color: var(--color-slate-900);
 }
 
 .px-elig em {
   font-style: normal;
   font-size: 12px;
-  color: #64748b;
+  color: var(--color-slate-500);
 }
 
 .px-note {
@@ -562,7 +562,7 @@
   margin-top: 14px;
   padding: 12px 16px;
   border-radius: 14px;
-  background-color: #fffbeb;
+  background-color: var(--color-amber-pale);
   border: 1px solid #fde68a;
   font-size: 12px;
   line-height: 18px;
@@ -570,9 +570,9 @@
 }
 
 .px-note--danger {
-  background-color: #fef2f2;
+  background-color: var(--color-red-pale);
   border-color: #fecaca;
-  color: #b91c1c;
+  color: var(--color-red-dark);
 }
 
 /* ==========================================================================
@@ -604,7 +604,7 @@
   width: 26px;
   height: 26px;
   border-radius: 13px;
-  color: #ffffff;
+  color: var(--color-white);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -617,14 +617,14 @@
   display: block;
   font-size: 13px;
   font-weight: 700;
-  color: #0f172a;
+  color: var(--color-slate-900);
 }
 
 .px-step em {
   font-style: normal;
   font-size: 12px;
   line-height: 18px;
-  color: #64748b;
+  color: var(--color-slate-500);
 }
 
 .px-list {
@@ -647,13 +647,13 @@
 }
 
 .px-list__item--bad {
-  background-color: #fef2f2;
-  color: #b91c1c;
+  background-color: var(--color-red-pale);
+  color: var(--color-red-dark);
 }
 
 .px-list__item--good {
-  background-color: #f0fdf4;
-  color: #15803d;
+  background-color: var(--color-green-pale);
+  color: var(--color-green-dark);
 }
 
 /* ==========================================================================
@@ -680,14 +680,14 @@
 }
 
 .px-consent__card.is-auto {
-  border-color: #103ca4;
+  border-color: var(--color-brand-blue);
   background-color: #e1ebff;
 }
 
 .px-consent__name {
   font-size: 12px;
   font-weight: 700;
-  color: #0f172a;
+  color: var(--color-slate-900);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -696,7 +696,7 @@
 
 .px-consent__role {
   font-size: 12px;
-  color: #64748b;
+  color: var(--color-slate-500);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -705,11 +705,11 @@
 
 .px-consent__state {
   font-size: 12px;
-  color: #94a3b8;
+  color: var(--color-slate-400);
 }
 
 .px-consent__state.is-auto {
-  color: #103ca4;
+  color: var(--color-brand-blue);
   font-weight: 600;
 }
 
@@ -723,15 +723,15 @@
   padding: 0 20px;
   border-radius: 10px;
   border: 1px solid #e5eaf3;
-  background-color: #ffffff;
+  background-color: var(--color-white);
   font-family: inherit;
   font-size: 13px;
-  color: #0f172a;
+  color: var(--color-slate-900);
   box-sizing: border-box;
 }
 
 .px-confirm::placeholder {
-  color: #94a3b8;
+  color: var(--color-slate-400);
 }
 
 .px-confirm:focus {

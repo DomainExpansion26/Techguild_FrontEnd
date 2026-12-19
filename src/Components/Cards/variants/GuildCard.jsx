@@ -3,6 +3,7 @@
 import Icon from '@/Components/icons/Icon';
 import { APP_STRINGS } from '@/constants/string';
 import { CARD_SIZES, ICON_SIZES } from '@/constants/sizes';
+import { COLORS } from "@/constants";
 
 export default function GuildCard({
   guildCard,
@@ -96,7 +97,7 @@ export default function GuildCard({
         aspectRatio: SIZES_CFG.ASPECT_RATIO,
         overflow: 'hidden',
         borderRadius: SIZES_CFG.BORDER_RADIUS,
-        color: '#ffffff',
+        color: COLORS.white,
         background: 'linear-gradient(132deg, #092055 0%, #0d2c6e 35%, #0f3984 70%, #124095 100%)',
         boxShadow: '0 10px 24px rgba(7, 25, 66, 0.35)',
         isolation: 'isolate',
@@ -133,7 +134,7 @@ export default function GuildCard({
         }}
       >
         <div style={{ fontSize: 'clamp(12px, 1.15vw, 15px)', fontWeight: 800, letterSpacing: '-0.02em', lineHeight: 1 }}>
-          <span style={{ color: '#ffffff' }}>{STRINGS.BRAND_FIRST}</span>
+          <span style={{ color: COLORS.white }}>{STRINGS.BRAND_FIRST}</span>
           <span style={{ color: '#3b82f6' }}>{STRINGS.BRAND_SECOND}</span>
         </div>
         <span
@@ -192,7 +193,7 @@ export default function GuildCard({
                 justifyContent: 'center',
                 borderRadius: '25.56px',
                 background: 'linear-gradient(135deg, #1A3F8F 0%, #0D2A67 100%)',
-                color: '#ffffff',
+                color: COLORS.white,
                 fontSize: 'clamp(18px, 1.9vw, 24px)',
                 fontWeight: 800,
                 letterSpacing: '-0.01em',
@@ -230,12 +231,12 @@ export default function GuildCard({
               borderRadius: '50%',
               background: '#1545a8',
               border: '2.5px solid #092055',
-              color: '#ffffff',
+              color: COLORS.white,
               boxShadow: '0 2px 8px rgba(0, 0, 0, 0.5)',
               zIndex: 20,
             }}
           >
-            <Icon name="Check" size={ICON_SIZES['2XS']} color="#ffffff" strokeWidth={3.5} />
+            <Icon name="Check" size={ICON_SIZES['2XS']} color={COLORS.white} strokeWidth={3.5} />
           </span>
         </div>
 
@@ -258,7 +259,7 @@ export default function GuildCard({
               lineHeight: 1.15,
               fontWeight: 800,
               letterSpacing: '-0.02em',
-              color: '#ffffff',
+              color: COLORS.white,
               overflowWrap: 'anywhere',
             }}
           >
@@ -313,14 +314,14 @@ export default function GuildCard({
                 borderRadius: '999px',
                 background: 'rgba(17, 77, 171, 0.45)',
                 border: '1px solid rgba(59, 130, 246, 0.55)',
-                color: '#ffffff',
+                color: COLORS.white,
                 fontSize: 'clamp(7px, 0.62vw, 8.5px)',
                 fontWeight: 700,
                 letterSpacing: '0.08em',
                 width: 'fit-content',
               }}
             >
-              <Icon name="Shield" size={ICON_SIZES['2XS']} color="#ffffff" strokeWidth={2} />
+              <Icon name="Shield" size={ICON_SIZES['2XS']} color={COLORS.white} strokeWidth={2} />
               <span>{verifiedText}</span>
             </div>
           )}
@@ -335,7 +336,7 @@ export default function GuildCard({
                 margin: '0 0 4px',
                 fontSize: 'clamp(7.5px, 0.68vw, 9.5px)',
                 lineHeight: 1.2,
-                color: '#cbd5e1',
+                color: COLORS.slate300,
                 fontWeight: 400,
               }}
             >
@@ -352,7 +353,7 @@ export default function GuildCard({
                   flexShrink: 0,
                 }}
               >
-                <Icon name="MapPin" size={ICON_SIZES['2XS']} color="#ffffff" strokeWidth={1.8} />
+                <Icon name="MapPin" size={ICON_SIZES['2XS']} color={COLORS.white} strokeWidth={1.8} />
               </div>
               <span style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                 {displayLocation}
@@ -369,7 +370,7 @@ export default function GuildCard({
                 gap: '7px',
                 fontSize: 'clamp(7.5px, 0.68vw, 9.5px)',
                 lineHeight: 1.2,
-                color: '#cbd5e1',
+                color: COLORS.slate300,
                 fontWeight: 400,
               }}
             >
@@ -386,7 +387,7 @@ export default function GuildCard({
                   flexShrink: 0,
                 }}
               >
-                <Icon name="Globe" size={ICON_SIZES['2XS']} color="#ffffff" strokeWidth={1.8} />
+                <Icon name="Globe" size={ICON_SIZES['2XS']} color={COLORS.white} strokeWidth={1.8} />
               </div>
               <span style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                 {displayLinkText}
@@ -414,7 +415,7 @@ export default function GuildCard({
                     borderRadius: '999px',
                     background: 'rgba(255, 255, 255, 0.12)',
                     border: '1px solid rgba(255, 255, 255, 0.2)',
-                    color: '#e2e8f0',
+                    color: COLORS.slate200,
                     fontSize: 'clamp(6.5px, 0.6vw, 8px)',
                     fontWeight: 500,
                     letterSpacing: '0.01em',
@@ -527,7 +528,7 @@ export default function GuildCard({
               lineHeight: 1,
               fontWeight: 700,
               letterSpacing: '0.03em',
-              color: '#ffffff',
+              color: COLORS.white,
             }}
           >
             {displayGuildId}
@@ -556,7 +557,7 @@ export default function GuildCard({
               lineHeight: 1,
               fontWeight: 700,
               letterSpacing: '0.03em',
-              color: '#ffffff',
+              color: COLORS.white,
             }}
           >
             {displayMemberSince}

@@ -1,5 +1,6 @@
 import React from "react";
 import Icon from "@/Components/icons/Icon";
+import { COLORS } from "@/constants";
 
 export default function EmptyState({
   icon = "FolderOpen",
@@ -17,7 +18,7 @@ export default function EmptyState({
         justifyContent: "center",
         padding: "48px 24px",
         textAlign: "center",
-        backgroundColor: "#ffffff",
+        backgroundColor: COLORS.white,
         borderRadius: "12px",
         border: "1px dashed #e5e7eb",
         width: "100%",
@@ -30,18 +31,18 @@ export default function EmptyState({
           width: "52px",
           height: "52px",
           borderRadius: "50%",
-          backgroundColor: "#f3f4f6",
+          backgroundColor: COLORS.gray100,
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
           marginBottom: "16px",
-          color: "#6b7280",
+          color: COLORS.gray500,
         }}
       >
         <Icon name={icon} size={26} />
       </div>
-      <h3 style={{ fontSize: "16px", fontWeight: 600, color: "#111827", margin: "0 0 6px 0" }}>{title}</h3>
-      <p style={{ fontSize: "13px", color: "#6b7280", margin: "0 0 18px 0", maxWidth: "340px", lineHeight: "1.5" }}>
+      <h3 style={{ fontSize: "16px", fontWeight: 600, color: COLORS.blackSoft, margin: "0 0 6px 0" }}>{title}</h3>
+      <p style={{ fontSize: "13px", color: COLORS.gray500, margin: "0 0 18px 0", maxWidth: "340px", lineHeight: "1.5" }}>
         {description}
       </p>
       {actionText && onAction && (

@@ -6,6 +6,7 @@ import { DashboardLayout, Loader } from "@/Components";
 import { taskManagementApi } from "@/services/api";
 import { showSnackbar } from "@/store";
 import "./projects.css";
+import { COLORS } from "@/constants";
 
 function formatQuestBudget(quest) {
   if (quest.budget_inr != null) {
@@ -531,7 +532,7 @@ export default function Projects() {
                   <button
                     type="submit"
                     className="btn btn-primary px-4 fw-semibold"
-                    style={{ backgroundColor: "#103CA4", borderColor: "#103CA4", position: "relative" }}
+                    style={{ backgroundColor: COLORS.brandBlue, borderColor: COLORS.brandBlue, position: "relative" }}
                     disabled={submitting}
                   >
                     <span style={{ visibility: submitting ? "hidden" : "visible" }}>Send Proposal</span>

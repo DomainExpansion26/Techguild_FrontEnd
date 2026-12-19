@@ -20,6 +20,7 @@ import TrustHistoryModal from "./TrustHistoryModal";
 import { APP_STRINGS } from "@/constants/string";
 
 import "./dashboard.css";
+import { COLORS } from "@/constants";
 
 const DASHBOARD_STRINGS = APP_STRINGS.DASHBOARD.INDIVIDUAL;
 
@@ -131,13 +132,13 @@ function MyQuestTable({ quests }) {
             <Icon
               name="SlidersHorizontal"
               size={14}
-              color="#374151"
+              color={COLORS.gray700}
             />
             <span>Filter</span>
             <Icon
               name="ChevronDown"
               size={13}
-              color="#374151"
+              color={COLORS.gray700}
             />
           </button>
         </div>
@@ -200,7 +201,7 @@ function MyQuestTable({ quests }) {
                     <Icon
                       name="Plus"
                       size={12}
-                      color="#fff"
+                      color={COLORS.white}
                       strokeWidth={2.5}
                     />
                     Create Milestones

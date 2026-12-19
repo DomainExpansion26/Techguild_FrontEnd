@@ -5,6 +5,7 @@ import { Route, Routes } from "react-router-dom";
 import { LoadingSpinner, NotFound } from "@/Components/feedback";
 import { useAuth } from "@/context/AuthContext";
 import { ROLES } from "@/permissions/roles";
+import { STRINGS } from "@/constants";
 
 import { authRoutes } from "@/flows/auth/routes";
 import { landingRoutes } from "@/flows/landing/routes";
@@ -26,7 +27,7 @@ function QuestBoardEntry() {
   const { isAuthenticated, isLoading } = useAuth();
 
   if (isLoading) {
-    return <LoadingSpinner fullScreen text="Loading TechGuild..." />;
+    return <LoadingSpinner fullScreen text={STRINGS.messages.loadingApp} />;
   }
 
   if (!isAuthenticated) {
@@ -46,7 +47,7 @@ export default function AppRoutes() {
       fallback={
         <LoadingSpinner
           fullScreen
-          text="Loading TechGuild..."
+          text={STRINGS.messages.loadingApp}
         />
       }
     >

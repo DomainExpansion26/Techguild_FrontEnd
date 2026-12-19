@@ -21,7 +21,7 @@
 }
 
 .comingsoon-logo-tech {
-  color: #fff;
+  color: var(--color-white);
 }
 
 .comingsoon-logo-guild {
@@ -29,7 +29,7 @@
 }
 
 .comingsoon-card {
-  background: #fff;
+  background: var(--color-white);
   border-radius: 24px;
   padding: 48px 44px;
   max-width: 460px;
@@ -43,8 +43,8 @@
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: #103CA4;
-  background: #eef4ff;
+  color: var(--color-brand-blue);
+  background: var(--color-pale-blue);
   border-radius: 999px;
   padding: 6px 16px;
   margin-bottom: 18px;
@@ -54,7 +54,7 @@
   font-size: 30px;
   font-weight: 800;
   letter-spacing: -0.02em;
-  color: #0b1220;
+  color: var(--color-midnight);
   margin: 0 0 12px;
 }
 
@@ -74,8 +74,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: #103CA4;
-  color: #fff;
+  background: var(--color-brand-blue);
+  color: var(--color-white);
   border-radius: 999px;
   padding: 13px 32px;
   font-weight: 700;
@@ -86,7 +86,7 @@
 
 .comingsoon-btn-primary:hover {
   background: #1a44bd;
-  color: #fff;
+  color: var(--color-white);
 }
 
 @media (max-width: 576px) {

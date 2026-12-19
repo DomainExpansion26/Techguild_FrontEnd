@@ -22,6 +22,7 @@ import {
 import { apiClient, milestonesApi, questsApi } from "@/services/api";
 import TechGuildLoader from "@/flows/shared/GuildHall/TechGuildLoader";
 import "./1_Client_TM.css";
+import { COLORS } from "@/constants";
 
 const TASK_MANAGEMENT_MENU_ITEMS = CLIENT_MENU_ITEMS.filter(
 	(item) => item.id !== "party-formation"
@@ -279,7 +280,7 @@ function EmptyQuestsPanel({ onPreviewActiveQuest, onPreviewMilestones, onPreview
 			<div className="ctm-empty-illustration" aria-hidden="true">
 				<svg viewBox="0 0 180 120" role="presentation" focusable="false">
 					<path d="M17 105h145" stroke="#e0e7ff" strokeWidth="8" strokeLinecap="round" />
-					<rect x="72" y="38" width="77" height="55" rx="6" fill="#fff" stroke="#c7d2fe" strokeWidth="5" />
+					<rect x="72" y="38" width="77" height="55" rx="6" fill={COLORS.white} stroke="#c7d2fe" strokeWidth="5" />
 					<path d="M83 51h39M83 59h30M83 67h24" stroke="#93a4ff" strokeWidth="3" strokeLinecap="round" />
 					<path d="M106 93v7m-12 2h25" stroke="#aab9ff" strokeWidth="4" strokeLinecap="round" />
 					<rect x="74" y="91" width="74" height="9" rx="4" fill="#f4f6fb" stroke="#cfd5e4" strokeWidth="2" />
@@ -1487,7 +1488,7 @@ export function ActiveQuest_TM({
 								<button
 									type="button"
 									onClick={handleOpenAllActivities}
-									style={{ marginLeft: "auto", background: "none", border: 0, padding: 0, cursor: "pointer", display: "inline-flex", alignItems: "center", gap: "2px", font: "inherit", fontSize: "12px", fontWeight: 600, color: "#103ca4" }}
+									style={{ marginLeft: "auto", background: "none", border: 0, padding: 0, cursor: "pointer", display: "inline-flex", alignItems: "center", gap: "2px", font: "inherit", fontSize: "12px", fontWeight: 600, color: COLORS.brandBlue }}
 								>
 									View All <ChevronRight size={13} />
 								</button>
@@ -1783,7 +1784,7 @@ export function ActiveQuest_TM({
 							<X size={20} strokeWidth={2.5} />
 						</button>
 						<section className="vtm-card" role="dialog" aria-modal="true" aria-label="All Quest Activities" style={{ padding: "24px", maxHeight: "70vh", overflowY: "auto" }}>
-							<h2 style={{ margin: "0 0 14px", fontSize: "18px", fontWeight: 700, color: "#111827" }}>All Quest Activity</h2>
+							<h2 style={{ margin: "0 0 14px", fontSize: "18px", fontWeight: 700, color: COLORS.blackSoft }}>All Quest Activity</h2>
 							{isLoadingAllActivities ? (
 								<TechGuildLoader size={140} className="tg-loader-wrap--overlay" />
 							) : allActivitiesError ? (

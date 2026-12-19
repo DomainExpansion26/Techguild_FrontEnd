@@ -22,6 +22,7 @@ import {
   getRankVariant,
 } from "./applicationsData";
 import "./Applications.css";
+import { COLORS } from "@/constants";
 
 const PENDING_STATUSES = new Set(["submitted", "pending", "shortlisted", "under_review"]);
 
@@ -375,7 +376,7 @@ export default function Applications() {
             className="qa-back-link"
             onClick={() => navigate(questBoardBase)}
           >
-            <Icon name="ArrowLeft" size={ICON_SIZES.XS} color="#103ca4" strokeWidth={2.2} />
+            <Icon name="ArrowLeft" size={ICON_SIZES.XS} color={COLORS.brandBlue} strokeWidth={2.2} />
             <span>Back to Quest Board</span>
           </button>
 
@@ -391,7 +392,7 @@ export default function Applications() {
 
             <Cards shadow="none" className="qa-total-card" aria-label="Total Applications">
               <div className="qa-total-icon-wrap">
-                <Icon name="Users" size={ICON_SIZES.MD} color="#103ca4" />
+                <Icon name="Users" size={ICON_SIZES.MD} color={COLORS.brandBlue} />
               </div>
               <div className="qa-total-meta">
                 <span className="qa-total-label">Total Applications</span>
@@ -411,7 +412,7 @@ export default function Applications() {
           {/* Filter / Search Bar */}
           <Cards shadow="none" className="qa-toolbar-card">
             <div className="qa-toolbar-left">
-              <Icon name="FileText" size={ICON_SIZES.SM} color="#103ca4" />
+              <Icon name="FileText" size={ICON_SIZES.SM} color={COLORS.brandBlue} />
               <span className="qa-toolbar-title">
                 All Applications ({loading ? "…" : visibleApplicationsCount})
               </span>
@@ -421,7 +422,7 @@ export default function Applications() {
             </div>
 
             <div className="qa-search-wrap">
-              <Icon name="Search" size={ICON_SIZES.SM} color="#94a3b8" className="qa-search-icon" />
+              <Icon name="Search" size={ICON_SIZES.SM} color={COLORS.slate400} className="qa-search-icon" />
               <input
                 type="search"
                 className="qa-search-input"
@@ -440,7 +441,7 @@ export default function Applications() {
                     setPageByQuest({});
                   }}
                 >
-                  <Icon name="X" size={ICON_SIZES.XS} color="#64748b" />
+                  <Icon name="X" size={ICON_SIZES.XS} color={COLORS.slate500} />
                 </button>
               )}
             </div>
@@ -466,7 +467,7 @@ export default function Applications() {
           ) : processedGroups.length === 0 ? (
             <Cards shadow="none" className="qa-state-card">
               <div className="qa-empty-icon-circle">
-                <Icon name="FileText" size={ICON_SIZES.MD} color="#94a3b8" />
+                <Icon name="FileText" size={ICON_SIZES.MD} color={COLORS.slate400} />
               </div>
               <h2 className="qa-state-title">No quests posted yet</h2>
               <p className="qa-state-sub">
@@ -527,7 +528,7 @@ export default function Applications() {
                       <div className="qa-quest-right">
                         <div className="qa-quest-metrics">
                           <div className="qa-metric-item">
-                            <Icon name="IndianRupee" size={ICON_SIZES.SM} color="#64748b" />
+                            <Icon name="IndianRupee" size={ICON_SIZES.SM} color={COLORS.slate500} />
                             <div>
                               <span className="qa-metric-val">{formatBudgetInr(quest.budgetInr)}</span>
                               <span className="qa-metric-lbl">Budget</span>
@@ -535,7 +536,7 @@ export default function Applications() {
                           </div>
 
                           <div className="qa-metric-item">
-                            <Icon name="Clock" size={ICON_SIZES.SM} color="#64748b" />
+                            <Icon name="Clock" size={ICON_SIZES.SM} color={COLORS.slate500} />
                             <div>
                               <span className="qa-metric-val">{quest.timelineLabel}</span>
                               <span className="qa-metric-lbl">Timeline</span>
@@ -543,7 +544,7 @@ export default function Applications() {
                           </div>
 
                           <div className="qa-metric-item">
-                            <Icon name="Users" size={ICON_SIZES.SM} color="#64748b" />
+                            <Icon name="Users" size={ICON_SIZES.SM} color={COLORS.slate500} />
                             <div>
                               <span className="qa-metric-val">
                                 {quest.applicationsError ? "—" : allApps.length}
@@ -559,7 +560,7 @@ export default function Applications() {
                           onClick={() => handleQuestAction(quest)}
                         >
                           <span>{isDraft ? "Edit Quest" : "View Quest Details"}</span>
-                          <Icon name="ArrowRight" size={ICON_SIZES.XS} color="#334155" />
+                          <Icon name="ArrowRight" size={ICON_SIZES.XS} color={COLORS.slate700} />
                         </button>
                       </div>
                     </div>
@@ -670,8 +671,8 @@ export default function Applications() {
                                                 <Icon
                                                   name="BadgeCheckFill"
                                                   size={ICON_SIZES.XS}
-                                                  color="#2563eb"
-                                                  fill="#2563eb"
+                                                  color={COLORS.blue}
+                                                  fill={COLORS.blue}
                                                   className="qa-verified-icon"
                                                 />
                                               )}
@@ -786,7 +787,7 @@ export default function Applications() {
                                             <Icon
                                               name="ChevronRight"
                                               size={ICON_SIZES.SM}
-                                              color="#64748b"
+                                              color={COLORS.slate500}
                                             />
                                           </button>
                                         </div>
@@ -876,7 +877,7 @@ export default function Applications() {
                       ) : allApps.length === 0 ? (
                         <div className="qa-table-empty">
                           <div className="qa-empty-icon-circle">
-                            <Icon name="FileText" size={ICON_SIZES.SM} color="#94a3b8" />
+                            <Icon name="FileText" size={ICON_SIZES.SM} color={COLORS.slate400} />
                           </div>
                           <div>
                             <p className="qa-table-empty-title">No applications yet</p>

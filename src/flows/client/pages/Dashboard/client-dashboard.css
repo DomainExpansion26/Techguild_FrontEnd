@@ -225,7 +225,7 @@
 
   background: transparent;
 
-  color: #103CA4;
+  color: var(--color-brand-blue);
 
   font-size: 12px;
   line-height: 14px;
@@ -926,14 +926,14 @@
 .trust-history-section .section-heading h2 {
   font-size: 20px;
   font-weight: 600;
-  color: #111827;
+  color: var(--color-black-soft);
 }
 
 .trust-history-card {
   width: 100%;
   padding: 24px;
-  background: #ffffff;
-  border: 1px solid #e5e7eb;
+  background: var(--color-white);
+  border: 1px solid var(--color-gray-200);
   border-radius: 12px;
 }
 
@@ -941,13 +941,13 @@
   margin: 0 0 6px;
   font-size: 16px;
   font-weight: 600;
-  color: #111827;
+  color: var(--color-black-soft);
 }
 
 .trust-history-header p {
   margin: 0;
   font-size: 14px;
-  color: #6b7280;
+  color: var(--color-gray-500);
 }
 
 .trust-history-empty {
@@ -961,12 +961,12 @@
 .trust-history-empty p {
   margin: 0 0 8px;
   font-weight: 600;
-  color: #374151;
+  color: var(--color-gray-700);
 }
 
 .trust-history-empty span {
   font-size: 13px;
-  color: #6b7280;
+  color: var(--color-gray-500);
 }
 
 
@@ -990,19 +990,19 @@
 
 .service-category-chip {
   padding: 10px 16px;
-  border: 1px solid #d1d5db;
+  border: 1px solid var(--color-gray-300);
   border-radius: 24px;
-  background: #ffffff;
-  color: #111827;
+  background: var(--color-white);
+  color: var(--color-black-soft);
   font-size: 14px;
   cursor: pointer;
 }
 
 .service-category-chip:hover,
 .service-category-chip.selected {
-  border-color: #103ca4;
+  border-color: var(--color-brand-blue);
   background: #f0f5ff;
-  color: #103ca4;
+  color: var(--color-brand-blue);
 }
 
 .service-categories-actions {
@@ -1013,17 +1013,17 @@
 
 .service-categories-actions button {
   padding: 11px 20px;
-  border: 1px solid #103ca4;
+  border: 1px solid var(--color-brand-blue);
   border-radius: 8px;
-  background: #ffffff;
-  color: #103ca4;
+  background: var(--color-white);
+  color: var(--color-brand-blue);
   font-weight: 600;
   cursor: pointer;
 }
 
 .service-categories-actions button:last-child {
-  background: #103ca4;
-  color: #ffffff;
+  background: var(--color-brand-blue);
+  color: var(--color-white);
 }
 
 .service-categories-actions button:disabled {
@@ -1051,7 +1051,7 @@
   max-width: 560px;
   max-height: 85vh;
   overflow-y: auto;
-  background: #ffffff;
+  background: var(--color-white);
   border-radius: 14px;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
 }
@@ -1062,7 +1062,7 @@
   justify-content: space-between;
   gap: 16px;
   padding: 22px 24px;
-  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 1px solid var(--color-gray-200);
 }
 
 .budget-guide-header h2 {
@@ -1074,14 +1074,14 @@
 
 .budget-guide-header p {
   margin: 0;
-  color: #6b7280;
+  color: var(--color-gray-500);
   font-size: 13px;
 }
 
 .budget-guide-close {
   border: none;
   background: transparent;
-  color: #6b7280;
+  color: var(--color-gray-500);
   font-size: 28px;
   line-height: 1;
   cursor: pointer;
@@ -1103,7 +1103,7 @@
 
 .budget-guide-item p {
   margin: 0;
-  color: #6b7280;
+  color: var(--color-gray-500);
   font-size: 13px;
   line-height: 1.6;
 }
@@ -1112,15 +1112,15 @@
   display: flex;
   justify-content: flex-end;
   padding: 16px 24px;
-  border-top: 1px solid #e5e7eb;
+  border-top: 1px solid var(--color-gray-200);
 }
 
 .budget-guide-done {
   padding: 10px 22px;
-  border: 1px solid #103ca4;
+  border: 1px solid var(--color-brand-blue);
   border-radius: 8px;
-  background: #103ca4;
-  color: #ffffff;
+  background: var(--color-brand-blue);
+  color: var(--color-white);
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
@@ -1176,7 +1176,7 @@
   max-height: 90vh;
   overflow-y: auto;
 
-  background: #ffffff;
+  background: var(--color-white);
   border-radius: 8px;
 
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
@@ -1220,7 +1220,7 @@
   width: 100%;
   padding: 12px 10px;
 
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--color-gray-200);
   border-radius: 12px;
 
   box-sizing: border-box;
@@ -1230,9 +1230,9 @@
   margin: 0 0 9px;
   padding-bottom: 9px;
 
-  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 1px solid var(--color-gray-200);
 
-  color: #374151;
+  color: var(--color-gray-700);
   font-size: 12px;
   font-weight: 600;
 }
@@ -1299,7 +1299,7 @@
   width: 33%;
 
   background: #1744a5;
-  color: #ffffff;
+  color: var(--color-white);
 }
 
 .budget-guide-payout-button:hover {

@@ -17,6 +17,7 @@ import { settingsApi } from "@/services/api";
 import { showSnackbar } from "@/store";
 import "../settings.css";
 import "./DeactivateAccount.css";
+import { COLORS } from "@/constants";
 
 export default function DeactivateAccount() {
   const navigate = useNavigate();
@@ -175,7 +176,7 @@ export default function DeactivateAccount() {
                 <Icon
                   name="TriangleAlert"
                   size={16}
-                  color="#DC2626"
+                  color={COLORS.red}
                   strokeWidth={1.33}
                   className="deactivate-warning-icon"
                 />
@@ -221,7 +222,7 @@ export default function DeactivateAccount() {
               }
               onClick={handleConfirmAction}
               disabled={submitting}
-              style={{ backgroundColor: "#DC2626", borderColor: "#DC2626" }}
+              style={{ backgroundColor: COLORS.red, borderColor: COLORS.red }}
             />
           </div>
         }

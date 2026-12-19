@@ -3,6 +3,7 @@ import React from "react";
 import Icon from "@/Components/icons/Icon";
 import { ICON_SIZES } from "@/constants/sizes";
 import "./partyui.css";
+import { COLORS } from "@/constants";
 
 /**
  * Multiline variant of `TextInput`.
@@ -75,7 +76,7 @@ export function FieldHint({ status, children }) {
   return (
     <span className={`cp-hint cp-hint--${tone}`}>
       {status === "success" && (
-        <Icon name="CircleCheck" size={ICON_SIZES.XS} color="#00a63e" stroke="#00a63e" />
+        <Icon name="CircleCheck" size={ICON_SIZES.XS} color={COLORS.greenBright} stroke={COLORS.greenBright} />
       )}
       {children}
     </span>
@@ -160,7 +161,7 @@ export function ScrollArea({ children, className = "", ...rest }) {
 export function BackLink({ label, onClick }) {
   return (
     <button type="button" className="party-back" onClick={onClick}>
-      <Icon name="ArrowLeft" size={ICON_SIZES.SM} color="#103ca4" stroke="#103ca4" />
+      <Icon name="ArrowLeft" size={ICON_SIZES.SM} color={COLORS.brandBlue} stroke={COLORS.brandBlue} />
       {label}
     </button>
   );

@@ -13,6 +13,7 @@ import {
   triggerReceiptDownload,
 } from "@/services/api";
 import "./Payments.css";
+import { COLORS } from "@/constants";
 
 /* Icon tones follow the client-profile pattern (whole_Profile hiringStats):
    badgeBg + iconColor with explicit Icon size/color/stroke/fill props. */
@@ -129,7 +130,7 @@ function OverviewPanel({ onNavigate, onPay }) {
               className="fin-link"
               onClick={() => onNavigate("escrow")}
             >
-              Escrow <Icon name="ChevronRight" size={ICON_SIZES.XS} color="#2563eb" stroke="#2563eb" fill="none" />
+              Escrow <Icon name="ChevronRight" size={ICON_SIZES.XS} color={COLORS.blue} stroke={COLORS.blue} fill="none" />
             </button>
           </div>
 
@@ -150,7 +151,7 @@ function OverviewPanel({ onNavigate, onPay }) {
 
           <div className="fin-pay-wrap">
             <button type="button" className="fin-pay-btn" onClick={onPay}>
-              <Icon name="Send" size={ICON_SIZES.XS} color="#ffffff" stroke="#ffffff" fill="none" /> Pay Now
+              <Icon name="Send" size={ICON_SIZES.XS} color={COLORS.white} stroke={COLORS.white} fill="none" /> Pay Now
             </button>
           </div>
         </div>
@@ -655,7 +656,7 @@ function TxnDetail({ detail, onBack }) {
           <p className="txn-subtitle">View complete information about this transaction.</p>
         </div>
         <button type="button" className="txn-outline-btn" onClick={handleDownloadReceipt}>
-          <Icon name="Download" size={ICON_SIZES.SM} color="#1D4ED8" stroke="#1D4ED8" fill="none" />
+          <Icon name="Download" size={ICON_SIZES.SM} color={COLORS.blueDark} stroke={COLORS.blueDark} fill="none" />
           Download Receipt
         </button>
       </div>
@@ -674,7 +675,7 @@ function TxnDetail({ detail, onBack }) {
             <span>Quest / Project</span>
             <strong className="txn-link">
               {detail.quest}
-              <Icon name="ExternalLink" size={ICON_SIZES.XS} color="#2563EB" stroke="#2563EB" fill="none" />
+              <Icon name="ExternalLink" size={ICON_SIZES.XS} color={COLORS.blue} stroke={COLORS.blue} fill="none" />
             </strong>
           </div>
           <div className="txn-info-row">
@@ -685,14 +686,14 @@ function TxnDetail({ detail, onBack }) {
             <span>From</span>
             <strong className="txn-link">
               {detail.from}
-              <Icon name="ExternalLink" size={ICON_SIZES.XS} color="#2563EB" stroke="#2563EB" fill="none" />
+              <Icon name="ExternalLink" size={ICON_SIZES.XS} color={COLORS.blue} stroke={COLORS.blue} fill="none" />
             </strong>
           </div>
           <div className="txn-info-row">
             <span>To</span>
             <strong className="txn-link">
               {detail.to}
-              <Icon name="ExternalLink" size={ICON_SIZES.XS} color="#2563EB" stroke="#2563EB" fill="none" />
+              <Icon name="ExternalLink" size={ICON_SIZES.XS} color={COLORS.blue} stroke={COLORS.blue} fill="none" />
             </strong>
           </div>
           <div className="txn-info-row">
@@ -718,8 +719,8 @@ function TxnDetail({ detail, onBack }) {
                   <Icon
                     name={s.failed ? "X" : "Check"}
                     size={ICON_SIZES.XS}
-                    color="#ffffff"
-                    stroke="#ffffff"
+                    color={COLORS.white}
+                    stroke={COLORS.white}
                     fill="none"
                   />
                 </span>
@@ -748,7 +749,7 @@ function TxnDetail({ detail, onBack }) {
       </div>
 
       <div className="txn-note">
-        <Icon name="Info" size={ICON_SIZES.MD} color="#2563EB" stroke="#2563EB" fill="none" />
+        <Icon name="Info" size={ICON_SIZES.MD} color={COLORS.blue} stroke={COLORS.blue} fill="none" />
         <div>
           <strong>Important Note</strong>
           <p>This payment includes the milestone amount and your allocated TechGuild Platform Fee. The platform fee is paid by you on top of the milestone amount and does not reduce the freelancer&apos;s earnings.</p>
@@ -758,7 +759,7 @@ function TxnDetail({ detail, onBack }) {
       <div className="txn-bottom-grid">
         <div className="fin-card txn-bottom-card">
           <span className="txn-bottom-ico txn-bottom-ico--purple">
-            <Icon name="FileText" size={ICON_SIZES.MD} color="#9333EA" stroke="#9333EA" fill="none" />
+            <Icon name="FileText" size={ICON_SIZES.MD} color={COLORS.purple} stroke={COLORS.purple} fill="none" />
           </span>
           <h4>Related Milestone</h4>
           <strong>{detail.relatedMilestone}</strong>
@@ -767,7 +768,7 @@ function TxnDetail({ detail, onBack }) {
         </div>
         <div className="fin-card txn-bottom-card">
           <span className="txn-bottom-ico txn-bottom-ico--blue">
-            <Icon name="Headphones" size={ICON_SIZES.MD} color="#1D4ED8" stroke="#1D4ED8" fill="none" />
+            <Icon name="Headphones" size={ICON_SIZES.MD} color={COLORS.blueDark} stroke={COLORS.blueDark} fill="none" />
           </span>
           <h4>Need Help?</h4>
           <span className="txn-bottom-sub">If you have any questions about this payment, our support team is here.</span>
@@ -825,7 +826,7 @@ function TransactionsPanel() {
           <p className="txn-subtitle">View and track all your payment transactions, including milestone payments, platform fees, and refunds.</p>
         </div>
         <button type="button" className="txn-outline-btn">
-          <Icon name="Download" size={ICON_SIZES.SM} color="#1D4ED8" stroke="#1D4ED8" fill="none" />
+          <Icon name="Download" size={ICON_SIZES.SM} color={COLORS.blueDark} stroke={COLORS.blueDark} fill="none" />
           Export Statement
         </button>
       </div>
@@ -842,13 +843,13 @@ function TransactionsPanel() {
             />
           </label>
           <button type="button" className="txn-tool-btn">
-            <Icon name="Funnel" size={ICON_SIZES.SM} color="#4B5563" stroke="#4B5563" fill="none" />
+            <Icon name="Funnel" size={ICON_SIZES.SM} color={COLORS.gray600} stroke={COLORS.gray600} fill="none" />
             Filters
           </button>
           <button type="button" className="txn-tool-btn">
-            <Icon name="Calendar" size={ICON_SIZES.SM} color="#4B5563" stroke="#4B5563" fill="none" />
+            <Icon name="Calendar" size={ICON_SIZES.SM} color={COLORS.gray600} stroke={COLORS.gray600} fill="none" />
             24 May 2025 – 30 May 2025
-            <Icon name="ChevronDown" size={ICON_SIZES.XS} color="#4B5563" stroke="#4B5563" fill="none" />
+            <Icon name="ChevronDown" size={ICON_SIZES.XS} color={COLORS.gray600} stroke={COLORS.gray600} fill="none" />
           </button>
         </div>
         <div className="txn-pills">
@@ -955,7 +956,7 @@ function TransactionsPanel() {
       </div>
 
       <div className="txn-footnote">
-        <Icon name="Info" size={ICON_SIZES.MD} color="#2563EB" stroke="#2563EB" fill="none" />
+        <Icon name="Info" size={ICON_SIZES.MD} color={COLORS.blue} stroke={COLORS.blue} fill="none" />
         <p>Transactions are updated in real-time. If you don&apos;t see your recent transaction, please refresh the page.</p>
       </div>
     </div>
@@ -979,21 +980,21 @@ function PaymentMethodsPanel({ banks, upis, onVerifyBank, onRemoveBank, onRemove
           <h1 className="finance-title txn-title">Payment Methods</h1>
         </div>
         <button type="button" className="txn-outline-btn" onClick={() => onAdd("card")}>
-          <Icon name="Plus" size={ICON_SIZES.SM} color="#1D4ED8" stroke="#1D4ED8" fill="none" />
+          <Icon name="Plus" size={ICON_SIZES.SM} color={COLORS.blueDark} stroke={COLORS.blueDark} fill="none" />
           Add Payment Method
         </button>
       </div>
 
       <div className="fin-card pm-card">
         <div className="pm-info">
-          <Icon name="ShieldCheck" size={ICON_SIZES.MD} color="#2563EB" stroke="#2563EB" fill="none" />
+          <Icon name="ShieldCheck" size={ICON_SIZES.MD} color={COLORS.blue} stroke={COLORS.blue} fill="none" />
           <p>Bank accounts are verified with a <strong>₹1 test deposit</strong> before they can be used for withdrawals. Your details are encrypted and never shared with clients.</p>
         </div>
 
         <div className="pm-section-head">
           <h3>Bank Accounts</h3>
           <button type="button" className="pm-add-btn" onClick={() => onAdd("bank")}>
-            <Icon name="Plus" size={ICON_SIZES.XS} color="#334155" stroke="#334155" fill="none" />
+            <Icon name="Plus" size={ICON_SIZES.XS} color={COLORS.slate700} stroke={COLORS.slate700} fill="none" />
             Add Bank Account
           </button>
         </div>
@@ -1001,7 +1002,7 @@ function PaymentMethodsPanel({ banks, upis, onVerifyBank, onRemoveBank, onRemove
         {banks.map((b) => (
           <div key={b.id} className="pm-row">
             <span className="pm-row-icon pm-ico--blue">
-              <Icon name="Landmark" size={ICON_SIZES.DEFAULT} color="#1D4ED8" stroke="#1D4ED8" fill="none" />
+              <Icon name="Landmark" size={ICON_SIZES.DEFAULT} color={COLORS.blueDark} stroke={COLORS.blueDark} fill="none" />
             </span>
             <div className="pm-row-text">
               <div className="pm-row-name">{b.bank}</div>
@@ -1029,7 +1030,7 @@ function PaymentMethodsPanel({ banks, upis, onVerifyBank, onRemoveBank, onRemove
         <div className="pm-section-head">
           <h3>UPI IDs</h3>
           <button type="button" className="pm-add-btn" onClick={() => onAdd("upi")}>
-            <Icon name="Plus" size={ICON_SIZES.XS} color="#334155" stroke="#334155" fill="none" />
+            <Icon name="Plus" size={ICON_SIZES.XS} color={COLORS.slate700} stroke={COLORS.slate700} fill="none" />
             Add UPI ID
           </button>
         </div>
@@ -1037,7 +1038,7 @@ function PaymentMethodsPanel({ banks, upis, onVerifyBank, onRemoveBank, onRemove
         {upis.map((u) => (
           <div key={u.id} className="pm-row">
             <span className="pm-row-icon pm-ico--purple">
-              <Icon name="Smartphone" size={ICON_SIZES.DEFAULT} color="#9333EA" stroke="#9333EA" fill="none" />
+              <Icon name="Smartphone" size={ICON_SIZES.DEFAULT} color={COLORS.purple} stroke={COLORS.purple} fill="none" />
             </span>
             <div className="pm-row-text">
               <div className="pm-row-name">{u.handle}</div>
@@ -1099,7 +1100,7 @@ function ChooseMethodModal({ banks, upis, selectedId, onSelect, onVerify, onClos
           >
             <span className={`pm-radio ${selectedId === b.id ? "on" : ""}`} />
             <span className="pm-row-icon pm-ico--blue">
-              <Icon name="Landmark" size={ICON_SIZES.DEFAULT} color="#1D4ED8" stroke="#1D4ED8" fill="none" />
+              <Icon name="Landmark" size={ICON_SIZES.DEFAULT} color={COLORS.blueDark} stroke={COLORS.blueDark} fill="none" />
             </span>
             <span className="pm-choose-text">
               <span className="pm-row-name">{b.bank}</span>
@@ -1133,7 +1134,7 @@ function ChooseMethodModal({ banks, upis, selectedId, onSelect, onVerify, onClos
           >
             <span className={`pm-radio ${selectedId === u.id ? "on" : ""}`} />
             <span className="pm-row-icon pm-ico--purple">
-              <Icon name="Smartphone" size={ICON_SIZES.DEFAULT} color="#9333EA" stroke="#9333EA" fill="none" />
+              <Icon name="Smartphone" size={ICON_SIZES.DEFAULT} color={COLORS.purple} stroke={COLORS.purple} fill="none" />
             </span>
             <span className="pm-choose-text">
               <span className="pm-row-name">{u.handle}</span>
@@ -1172,13 +1173,13 @@ function ReviewPayModal({ pay, onClose, onBack, onContinue }) {
             <p className="pm-modal-sub pm-modal-sub--left">Review the payment details before continuing.</p>
           </div>
           <button type="button" className="rv-close" onClick={onClose} aria-label="Close">
-            <Icon name="X" size={ICON_SIZES.MD} color="#64748B" stroke="#64748B" fill="none" />
+            <Icon name="X" size={ICON_SIZES.MD} color={COLORS.slate500} stroke={COLORS.slate500} fill="none" />
           </button>
         </div>
 
         <div className="rv-quest">
           <span className="rv-quest-ico">
-            <Icon name="FileText" size={ICON_SIZES.DEFAULT} color="#1D4ED8" stroke="#1D4ED8" fill="none" />
+            <Icon name="FileText" size={ICON_SIZES.DEFAULT} color={COLORS.blueDark} stroke={COLORS.blueDark} fill="none" />
           </span>
           <span className="rv-quest-text">
             <span className="rv-quest-name">{p.project}</span>
@@ -1209,7 +1210,7 @@ function ReviewPayModal({ pay, onClose, onBack, onContinue }) {
           </button>
           <button type="button" className="pm-btn-primary pm-btn--with-icon" onClick={onContinue}>
             Continue
-            <Icon name="ArrowRight" size={ICON_SIZES.SM} color="#ffffff" stroke="#ffffff" fill="none" />
+            <Icon name="ArrowRight" size={ICON_SIZES.SM} color={COLORS.white} stroke={COLORS.white} fill="none" />
           </button>
         </div>
       </div>
@@ -1407,7 +1408,7 @@ function BankVerifyModal({ last4, ifsc, onCancel, onVerify }) {
         <h3 className="pm-modal-title pm-modal-title--center">Verify Bank Account</h3>
         <div className="pm-upi-line">
           <span className="pm-mini-check">
-            <Icon name="Check" size={ICON_SIZES.XS} color="#ffffff" stroke="#ffffff" fill="none" />
+            <Icon name="Check" size={ICON_SIZES.XS} color={COLORS.white} stroke={COLORS.white} fill="none" />
           </span>
           <span>We&apos;re validating your account ending ****{last4} with IFSC {ifsc}</span>
         </div>
@@ -1447,7 +1448,7 @@ function UpiVerifyModal({ handle, onCancel, onConfirm, onExpire }) {
         <h3 className="pm-modal-title pm-modal-title--center">Verify UPI ID</h3>
         <div className="pm-upi-line">
           <span className="pm-mini-check">
-            <Icon name="Check" size={ICON_SIZES.XS} color="#ffffff" stroke="#ffffff" fill="none" />
+            <Icon name="Check" size={ICON_SIZES.XS} color={COLORS.white} stroke={COLORS.white} fill="none" />
           </span>
           <span>We&apos;re initiating a ₹1 deduction request to your UPI ID ({handle})</span>
         </div>
@@ -1531,8 +1532,8 @@ function ResultModal({ ok, title, message, onClose, onRetry }) {
           <Icon
             name={ok ? "Check" : "X"}
             size={ICON_SIZES["4XL"]}
-            color="#ffffff"
-            stroke="#ffffff"
+            color={COLORS.white}
+            stroke={COLORS.white}
             fill="none"
           />
         </span>
@@ -1563,7 +1564,7 @@ function FinanceBackButton({ onBack }) {
         onClick={onBack}
         aria-label="Go back to overview"
       >
-        <Icon name="ArrowLeft" size={ICON_SIZES["2XL"]} color="#0b38a8" />
+        <Icon name="ArrowLeft" size={ICON_SIZES["2XL"]} color={COLORS.navyBlue} />
       </button>
     </div>
   );

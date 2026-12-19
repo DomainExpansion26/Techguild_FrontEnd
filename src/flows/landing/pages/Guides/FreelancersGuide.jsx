@@ -12,6 +12,7 @@ import {
   StepsFlow,
   TipsPanel,
 } from "./guideArticleParts";
+import { COLORS } from "@/constants";
 
 const TOC = [
   { id: 1, label: "Overview" },
@@ -146,11 +147,11 @@ function FindWorkMock() {
   return (
     <MockCard>
       <div className="fg-mock-title">
-        <Icon name="Search" size={10} color="#2563eb" />
+        <Icon name="Search" size={10} color={COLORS.blue} />
         Find Work
       </div>
       <div className="fg-mock-search">
-        <Icon name="Search" size={9} color="#94a3b8" />
+        <Icon name="Search" size={9} color={COLORS.slate400} />
         Search quests...
       </div>
       <div className="fg-chips">

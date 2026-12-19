@@ -6,6 +6,7 @@ import PublicHeader from "@/flows/landing/LandingLink/PublicHeader/PublicHeader"
 import Footer from "@/flows/landing/LandingLink/Footer/Footer";
 import Icon from "@/Components/icons/Icon";
 import "./legal.css";
+import { COLORS } from "@/constants";
 
 const NAV_ITEMS = [
   { key: "privacy", label: "Privacy Policy", icon: "FileText", to: "/privacy-policy" },
@@ -46,15 +47,15 @@ function ShieldArt() {
         stroke="#1740b4"
         strokeWidth="2"
       />
-      <path d="M165 30c15 7 28 9 38 11v25c0 26-15 44-38 54-23-10-38-28-38-54V41c10-2 23-4 38-11Z" fill="#ffffff" opacity="0.1" />
+      <path d="M165 30c15 7 28 9 38 11v25c0 26-15 44-38 54-23-10-38-28-38-54V41c10-2 23-4 38-11Z" fill={COLORS.white} opacity="0.1" />
 
-      <rect x="146" y="66" width="38" height="30" rx="5" fill="#ffffff" />
-      <path d="M154 66v-8a11 11 0 0 1 22 0v8" fill="none" stroke="#ffffff" strokeWidth="6" strokeLinecap="round" />
+      <rect x="146" y="66" width="38" height="30" rx="5" fill={COLORS.white} />
+      <path d="M154 66v-8a11 11 0 0 1 22 0v8" fill="none" stroke={COLORS.white} strokeWidth="6" strokeLinecap="round" />
       <circle cx="165" cy="80" r="4" fill="#2f7cf6" />
       <rect x="163" y="82" width="4" height="8" rx="2" fill="#2f7cf6" />
 
       <circle cx="119" cy="101" r="15" fill="#21c45d" />
-      <path d="M112 101l5 5 9-10" fill="none" stroke="#ffffff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M112 101l5 5 9-10" fill="none" stroke={COLORS.white} strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
@@ -63,13 +64,13 @@ function TermsArt() {
   return (
     <svg viewBox="0 0 300 180" role="img" aria-label="Document with a check mark">
       <rect x="196" y="20" width="40" height="116" rx="18" fill="#0b63f6" transform="rotate(7 216 78)" />
-      <rect x="70" y="30" width="146" height="118" rx="18" fill="#ffffff" />
+      <rect x="70" y="30" width="146" height="118" rx="18" fill={COLORS.white} />
       <rect x="92" y="54" width="82" height="13" rx="6.5" fill="#1e63f0" />
       <rect x="92" y="79" width="100" height="9" rx="4.5" fill="#dfe9f8" />
       <rect x="92" y="97" width="82" height="9" rx="4.5" fill="#e8effa" />
       <rect x="92" y="115" width="94" height="9" rx="4.5" fill="#e8effa" />
       <circle cx="78" cy="46" r="16" fill="#21c45d" />
-      <path d="M70 46l6 6 10-12" fill="none" stroke="#ffffff" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M70 46l6 6 10-12" fill="none" stroke={COLORS.white} strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
       <path d="M96 26c18-8 42-9 60-4" fill="none" stroke="#dbe7f8" strokeWidth="8" strokeLinecap="round" />
     </svg>
   );
@@ -139,7 +140,7 @@ export function LegalSection({ index, title, children }) {
         <Icon
           name="ChevronDown"
           size={14}
-          color="#94a3b8"
+          color={COLORS.slate400}
           className={`lg-chevron${open ? " is-open" : ""}`}
         />
       </button>
@@ -198,7 +199,7 @@ export function CheckList({ items = [] }) {
       {items.map((item) => (
         <li className="lg-check-item" key={item}>
           <span className="lg-check-dot">
-            <Icon name="Check" size={9} color="#ffffff" strokeWidth={3} />
+            <Icon name="Check" size={9} color={COLORS.white} strokeWidth={3} />
           </span>
           <span>{item}</span>
         </li>
@@ -213,7 +214,7 @@ export function CheckGrid({ items = [] }) {
       {items.map((item) => (
         <div className="lg-check-item" key={item}>
           <span className="lg-check-dot">
-            <Icon name="Check" size={9} color="#ffffff" strokeWidth={3} />
+            <Icon name="Check" size={9} color={COLORS.white} strokeWidth={3} />
           </span>
           <span>{item}</span>
         </div>

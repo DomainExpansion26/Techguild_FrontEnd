@@ -46,11 +46,11 @@
   font-size: 14px;
   line-height: 21px;
   font-weight: 600;
-  color: #111827;
+  color: var(--color-black-soft);
 }
 
 .cp-fieldset__label .required-star {
-  color: #dc2626;
+  color: var(--color-red);
   margin-left: 2px;
 }
 
@@ -68,13 +68,13 @@
   align-items: center;
   gap: 8px;
   padding: 9px 16px;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--color-gray-200);
   border-radius: 999px;
-  background-color: #ffffff;
+  background-color: var(--color-white);
   font-size: 13px;
   font-weight: 500;
   line-height: 20px;
-  color: #374151;
+  color: var(--color-gray-700);
   cursor: pointer;
   white-space: nowrap;
   transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
@@ -86,14 +86,14 @@
 }
 
 .cp-chip.is-selected {
-  border-color: #103ca4;
+  border-color: var(--color-brand-blue);
   background-color: #eef2ff;
-  color: #103ca4;
+  color: var(--color-brand-blue);
   font-weight: 600;
 }
 
 .cp-chip:focus-visible {
-  outline: 2px solid #103ca4;
+  outline: 2px solid var(--color-brand-blue);
   outline-offset: 2px;
 }
 
@@ -115,7 +115,7 @@
   gap: 6px;
   min-height: 150px;
   padding: 20px;
-  border: 1.5px dashed #cbd5e1;
+  border: 1.5px dashed var(--color-slate-300);
   border-radius: 12px;
   background-color: rgba(255, 255, 255, 0.45);
   cursor: pointer;
@@ -124,7 +124,7 @@
 }
 
 .cp-dropzone:hover {
-  border-color: #103ca4;
+  border-color: var(--color-brand-blue);
   background-color: #f5f8ff;
 }
 
@@ -149,14 +149,14 @@
   font-size: 14px;
   line-height: 21px;
   font-weight: 600;
-  color: #374151;
+  color: var(--color-gray-700);
   word-break: break-all;
 }
 
 .cp-dropzone__hint {
   font-size: 12px;
   line-height: 18px;
-  color: #9ca3af;
+  color: var(--color-gray-400);
 }
 
 .cp-guidelines {
@@ -168,7 +168,7 @@
   font-size: 14px;
   font-weight: 600;
   line-height: 21px;
-  color: #111827;
+  color: var(--color-black-soft);
 }
 
 .cp-guidelines__list {
@@ -186,7 +186,7 @@
   gap: 8px;
   font-size: 12px;
   line-height: 18px;
-  color: #374151;
+  color: var(--color-gray-700);
 }
 
 @media (max-width: 900px) {

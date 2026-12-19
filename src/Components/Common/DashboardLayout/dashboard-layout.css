@@ -5,17 +5,7 @@
    Appearance Update: Dashboard and Profile
 ========================================= */
 
-/* =========================================
-   ROOT VARIABLES
-========================================= */
-
-:root {
-  --page-background: #F4F7FF;
-  --surface-background: #FFFFFF;
-  --surface-border: #E5E7EB;
-  --surface-border-width: 1.5px;
-  --surface-shadow: 2px 2px 4px rgba(0, 0, 0, 0.15);
-}
+/* Design tokens are centralized in src/constants/*.js and src/styles/tokens.css */
 
 /* =========================================
    GLOBAL BOX SIZING

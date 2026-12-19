@@ -10,6 +10,7 @@ import { useDispatch } from "react-redux";
 import { shortLocation } from "./partyData";
 import { showSnackbar } from "@/store";
 import "./joinrail.css";
+import { COLORS } from "@/constants";
 
 const { RAIL_BROWSE, DETAIL, REQUEST, MOCK } = APP_STRINGS.JOIN_PARTY;
 
@@ -64,7 +65,7 @@ export function BrowseRail() {
         <PrimaryButton
           className="jr__cta"
           text={RAIL_BROWSE.COMPLETE_PROFILE}
-          icon={<Icon name="ArrowRight" size={ICON_SIZES.SM} color="#ffffff" stroke="#ffffff" />}
+          icon={<Icon name="ArrowRight" size={ICON_SIZES.SM} color={COLORS.white} stroke={COLORS.white} />}
           iconPosition="right"
           onClick={() => navigate("/profile")}
         />
@@ -90,7 +91,7 @@ export function BrowseRail() {
             <span className="jr__matched-value">{MOCK.MATCHED_PARTIES} Parties</span>
           </div>
           <span className="jr__matched-icon">
-            <Icon name="Users" size={ICON_SIZES.LG} color="#103ca4" stroke="#103ca4" />
+            <Icon name="Users" size={ICON_SIZES.LG} color={COLORS.brandBlue} stroke={COLORS.brandBlue} />
           </span>
         </div>
       </Cards>
@@ -98,7 +99,7 @@ export function BrowseRail() {
       <Cards variant="base" className="jr jr--tips" radius="md" bg="rgba(255,255,255,0.6)" border="1px solid #e7edf8" padding="22px">
         <div className="jr__head">
           <span className="jr__tipicon">
-            <Icon name="Lightbulb" size={ICON_SIZES.LG} color="#f59e0b" stroke="#f59e0b" />
+            <Icon name="Lightbulb" size={ICON_SIZES.LG} color={COLORS.amber} stroke={COLORS.amber} />
           </span>
           <h3 className="jr__title">{RAIL_BROWSE.TIPS_TITLE}</h3>
         </div>
@@ -144,7 +145,7 @@ export function DetailRail({ party, onRequest }) {
           <SecondaryButton
             className="jr__half"
             text={DETAIL.VIEW_PROFILE}
-            icon={<Icon name="ExternalLink" size={ICON_SIZES.XS} color="#334155" stroke="#334155" />}
+            icon={<Icon name="ExternalLink" size={ICON_SIZES.XS} color={COLORS.slate700} stroke={COLORS.slate700} />}
             iconPosition="left"
           />
         </div>
@@ -170,7 +171,7 @@ function Fact({ icon, label, value }) {
   return (
     <div className="jr__fact">
       <dt>
-        <Icon name={icon} size={ICON_SIZES.SM} color="#94a3b8" stroke="#94a3b8" />
+        <Icon name={icon} size={ICON_SIZES.SM} color={COLORS.slate400} stroke={COLORS.slate400} />
         {label}
       </dt>
       <dd>{value}</dd>
@@ -196,7 +197,7 @@ export function CopyIdCard({ id, label }) {
           <span className="jr__id-value">{id}</span>
         </div>
         <button type="button" className="jr__id-copy" onClick={copy} aria-label={`Copy ${label}`}>
-          <Icon name="Files" size={ICON_SIZES.MD} color="#64748b" stroke="#64748b" />
+          <Icon name="Files" size={ICON_SIZES.MD} color={COLORS.slate500} stroke={COLORS.slate500} />
         </button>
       </div>
     </Cards>
@@ -218,7 +219,7 @@ export function RequestRail({ party, matchPct }) {
           <div>
             <div className="jr__ident-name">
               {party.name}
-              {party.verified && <Icon name="CircleCheck" size={ICON_SIZES.SM} color="#103ca4" stroke="#103ca4" />}
+              {party.verified && <Icon name="CircleCheck" size={ICON_SIZES.SM} color={COLORS.brandBlue} stroke={COLORS.brandBlue} />}
             </div>
             <div className="jr__rating">
               <Stars value={party.rating} size={ICON_SIZES.XS} />
@@ -249,10 +250,10 @@ export function RequestRail({ party, matchPct }) {
           <span className="jr__pill jr__pill--green">{matchPct}%</span>
         </div>
         <div className="jr__progress" role="progressbar" aria-valuenow={matchPct} aria-valuemin={0} aria-valuemax={100}>
-          <span style={{ width: `${matchPct}%`, backgroundColor: "#00a63e" }} />
+          <span style={{ width: `${matchPct}%`, backgroundColor: COLORS.greenBright }} />
         </div>
         <div className="jr__label jr__label--green">
-          <Icon name="Check" size={ICON_SIZES.XS} color="#00a63e" stroke="#00a63e" strokeWidth={3} />
+          <Icon name="Check" size={ICON_SIZES.XS} color={COLORS.greenBright} stroke={COLORS.greenBright} strokeWidth={3} />
           {REQUEST.SKILLS_YOU_HAVE}
         </div>
         <div className="jr__chips">
@@ -273,7 +274,7 @@ export function RequestRail({ party, matchPct }) {
         <RequirementList items={RAIL_BROWSE.REQUIREMENTS} doneLabel="requirements met" />
         <div className="jr__warn">
           <p className="jr__warn-title">
-            <Icon name="TriangleAlert" size={ICON_SIZES.SM} color="#b45309" stroke="#b45309" />
+            <Icon name="TriangleAlert" size={ICON_SIZES.SM} color={COLORS.orangeBrown} stroke={COLORS.orangeBrown} />
             {REQUEST.PORTFOLIO_MISSING_TITLE}
           </p>
           <p className="jr__warn-body">{REQUEST.PORTFOLIO_MISSING_BODY}</p>
@@ -282,7 +283,7 @@ export function RequestRail({ party, matchPct }) {
 
       <Cards variant="base" className="jr jr--tips" radius="md" bg="#eef4ff" border="1px solid #c7d7fe" padding="22px">
         <h3 className="jr__title jr__title--blue">
-          <Icon name="Lightbulb" size={ICON_SIZES.MD} color="#103ca4" stroke="#103ca4" />
+          <Icon name="Lightbulb" size={ICON_SIZES.MD} color={COLORS.brandBlue} stroke={COLORS.brandBlue} />
           {REQUEST.TIPS_TITLE}
         </h3>
         <ul className="jr__bullets">

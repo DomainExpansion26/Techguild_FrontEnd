@@ -2,6 +2,7 @@ import React from "react";
 import { DashboardLayout, Cards } from "@/Components";
 import Icon from "@/Components/icons/Icon";
 import "./helpsupport.css";
+import { COLORS } from "@/constants";
 
 export default function HelpSupport() {
   const faqs = [
@@ -13,10 +14,10 @@ export default function HelpSupport() {
   return (
     <DashboardLayout>
       <div className="dashboard-content p-4" style={{ maxWidth: "1000px", margin: "0 auto", width: "100%", flex: 1, minHeight: 0, overflowY: "auto" }}>
-        <h1 style={{ fontSize: "22px", fontWeight: "700", color: "#111827", marginBottom: "4px" }}>
+        <h1 style={{ fontSize: "22px", fontWeight: "700", color: COLORS.blackSoft, marginBottom: "4px" }}>
           Help Center & Community Support
         </h1>
-        <p style={{ fontSize: "14px", color: "#6b7280", marginBottom: "24px" }}>
+        <p style={{ fontSize: "14px", color: COLORS.gray500, marginBottom: "24px" }}>
           Find answers to common questions, platform guidelines, and connect with the TechGuild team.
         </p>
 

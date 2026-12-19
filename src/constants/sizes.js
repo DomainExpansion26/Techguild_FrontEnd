@@ -1,8 +1,13 @@
 /**
- * Centralized sizing constants for the Tech Guild design system.
- * Includes icon sizes, spacing, border radii, font sizes, avatar dimensions,
- * layout breakpoints, and component-specific dimensions.
+ * Centralized sizing constants for the TechGuild design system.
+ * Reuses SPACING, RADIUS, BREAKPOINTS, and FONT_SIZE tokens while preserving
+ * all legacy uppercase exports used across existing modules.
  */
+
+import { SPACING } from "./spacing";
+import { RADIUS_PX } from "./radius";
+import { FONT_SIZE } from "./typography";
+import { BREAKPOINTS } from "./breakpoints";
 
 // ==========================================
 // 1. COMMON DESIGN SYSTEM SIZES
@@ -31,56 +36,39 @@ export const ICON_SIZES = {
   MAX: 48,
 };
 
-/** Spacing & gap scale in pixels */
-export const SPACING = {
-  NONE: 0,
-  "3XS": 2,
-  "2XS": 4,
-  XS: 6,
-  SM: 8,
-  MD: 10,
-  DEFAULT: 12,
-  LG: 14,
-  XL: 16,
-  "2XL": 20,
-  "3XL": 24,
-  "4XL": 32,
-  "5XL": 40,
-  "6XL": 48,
-  "7XL": 64,
-};
+export { SPACING, BREAKPOINTS };
 
-/** Border radius tokens */
+/** Border radius tokens (string px values) */
 export const BORDER_RADIUS = {
-  NONE: "0px",
-  XS: "4px",
+  NONE: RADIUS_PX.none,
+  XS: RADIUS_PX.xs,
   SM: "5px",
-  MD: "6px",
-  DEFAULT: "8px",
-  LG: "10px",
-  XL: "12px",
-  "2XL": "16px",
-  "3XL": "24px",
-  CARD: "16px",
-  ROUNDED_FULL: "50%",
-  PILL: "9999px",
+  MD: RADIUS_PX.sm,
+  DEFAULT: RADIUS_PX.md,
+  LG: RADIUS_PX.lg,
+  XL: RADIUS_PX.xl,
+  "2XL": RADIUS_PX.xxl,
+  "3XL": RADIUS_PX["3xl"],
+  CARD: RADIUS_PX.card,
+  ROUNDED_FULL: RADIUS_PX.circle,
+  PILL: RADIUS_PX.full,
 };
 
-/** Standard typography font sizes */
+/** Standard typography font sizes (string px values) */
 export const FONT_SIZES = {
-  "2XS": "10px",
-  XS: "11px",
-  SM: "12px",
-  BASE: "13px",
-  MD: "14px",
-  LG: "15px",
-  XL: "16px",
-  "2XL": "18px",
-  "3XL": "20px",
-  "4XL": "24px",
-  "5XL": "28px",
-  "6XL": "32px",
-  TITLE: "36px",
+  "2XS": `${FONT_SIZE.micro}px`,
+  XS: `${FONT_SIZE.caption}px`,
+  SM: `${FONT_SIZE.xs}px`,
+  BASE: `${FONT_SIZE.sm}px`,
+  MD: `${FONT_SIZE.md}px`,
+  LG: `${FONT_SIZE.base}px`,
+  XL: `${FONT_SIZE.lg}px`,
+  "2XL": `${FONT_SIZE.xl}px`,
+  "3XL": `${FONT_SIZE.xxl}px`,
+  "4XL": `${FONT_SIZE.title}px`,
+  "5XL": `${FONT_SIZE["title-lg"]}px`,
+  "6XL": `${FONT_SIZE.heading}px`,
+  TITLE: `${FONT_SIZE.display}px`,
 };
 
 /** Avatar image / placeholder dimensions in pixels */
@@ -94,15 +82,6 @@ export const AVATAR_SIZES = {
   "2XL": 64,
   "3XL": 80,
   HERO: 118,
-};
-
-/** Responsive viewport breakpoints in pixels */
-export const BREAKPOINTS = {
-  SM: 640,
-  MD: 768,
-  LG: 1024,
-  XL: 1280,
-  "2XL": 1536,
 };
 
 // ==========================================
@@ -146,8 +125,8 @@ export const CARD_SIZES = {
 export const FORM_SIZES = {
   INPUT_HEIGHT_SM: "36px",
   INPUT_HEIGHT_MD: "42px",
-  INPUT_HEIGHT_LG: "48px",
-  INPUT_RADIUS: "8px",
+  INPUT_HEIGHT_LG: "50px",
+  INPUT_RADIUS: "10px",
   TEXTAREA_MIN_HEIGHT: "90px",
   MAX_BIO_LENGTH: 300,
 };
@@ -174,10 +153,58 @@ export const BUTTON_SIZES = {
   },
 };
 
+/** Global layout shell dimensions (px) */
+export const LAYOUT_SIZES = {
+  headerHeight: 64,
+  sidebarWidth: 211,
+  sidebarSplitWidth: 272,
+  sidebarCollapsedWidth: 78,
+  sidebarRailWidth: 58,
+  containerMaxWidth: 1440,
+  drawerMaxWidth: 320,
+  tableRowHeight: 48,
+};
+
 // ==========================================
 // 3. MASTER SIZES OBJECT
 // ==========================================
 export const SIZES = {
+  // Standardized lowercase structure
+  font: {
+    xs: FONT_SIZE.xs,
+    sm: FONT_SIZE.md,
+    md: FONT_SIZE.lg,
+    lg: FONT_SIZE.xl,
+    xl: FONT_SIZE.xxl,
+    xxl: FONT_SIZE.title,
+    heading: FONT_SIZE.heading,
+  },
+  icon: {
+    xs: 14,
+    sm: 16,
+    default: 18,
+    md: 20,
+    lg: 24,
+    xl: 32,
+  },
+  button: {
+    sm: 32,
+    md: 40,
+    lg: 48,
+  },
+  input: {
+    sm: 36,
+    md: 42,
+    lg: 50,
+  },
+  layout: LAYOUT_SIZES,
+  modal: {
+    sm: 400,
+    md: 596,
+    lg: 800,
+  },
+
+  // Legacy uppercase structure (preserved for existing imports)
   ICON: ICON_SIZES,
   SPACING,
   RADIUS: BORDER_RADIUS,

@@ -19,6 +19,7 @@ import {
 } from "@/constants/string";
 import { ICON_SIZES, FORM_SIZES } from "@/constants/sizes";
 import "./profile.css";
+import { COLORS } from "@/constants";
 
 const WELCOME_STRINGS = APP_STRINGS.PROFILE.WELCOME_SCREEN;
 const WIZARD_STRINGS = APP_STRINGS.PROFILE.WIZARD;
@@ -723,7 +724,7 @@ const handleFinalSubmit = async (e) => {
             type="submit"
             disabled={!isComplete}
             text={WIZARD_STRINGS.BUTTONS.CONTINUE}
-            icon={<Icon name="ArrowRight" size={ICON_SIZES.DEFAULT} color="#ffffff" />}
+            icon={<Icon name="ArrowRight" size={ICON_SIZES.DEFAULT} color={COLORS.white} />}
             iconPosition="right"
           />
         </div>
@@ -754,7 +755,7 @@ const handleFinalSubmit = async (e) => {
             <Icon
               name={formData.profilePhoto || formData.profilePhotoName ? "Check" : "Upload"}
               size={ICON_SIZES.MD}
-              color="#ffffff"
+              color={COLORS.white}
             />
           </label>
           <input
@@ -1148,7 +1149,7 @@ const handleFinalSubmit = async (e) => {
             onClick={() => navigate("/whole-profile")}
             aria-label="Go back"
           >
-            <Icon name="ArrowLeft" size={ICON_SIZES['2XL']} color="#103CA4" />
+            <Icon name="ArrowLeft" size={ICON_SIZES['2XL']} color={COLORS.brandBlue} />
           </button>
         </div>
 
@@ -1187,7 +1188,7 @@ const handleFinalSubmit = async (e) => {
               {PROFILE_COMPLETION_MILESTONES.map((item) => (
                 <div key={item.id} className="completion-step-item d-flex flex-column align-items-center">
                   <div className={`completion-circle ${item.completed ? "active" : "locked"} d-flex align-items-center justify-content-center`}>
-                    {item.completed ? <span className="dot-white"></span> : <Icon name="Lock" size={ICON_SIZES.MD} color="#9ca3af" />}
+                    {item.completed ? <span className="dot-white"></span> : <Icon name="Lock" size={ICON_SIZES.MD} color={COLORS.gray400} />}
                   </div>
                   <span className={`completion-step-title mt-2 ${item.completed ? "fw-bold text-dark" : "text-muted"}`}>
                     {item.title}
@@ -1249,7 +1250,7 @@ const handleFinalSubmit = async (e) => {
           />
 
           <div className="profile-welcome-security-badge">
-            <Icon name="Shield" size={ICON_SIZES.SM || 16} color="#64748b" />
+            <Icon name="Shield" size={ICON_SIZES.SM || 16} color={COLORS.slate500} />
             <span>{WELCOME_STRINGS.HERO.SECURITY_NOTE}</span>
           </div>
         </Cards>
@@ -1302,7 +1303,7 @@ const handleFinalSubmit = async (e) => {
 
         {/* 4. Footer Note */}
         <footer className="profile-welcome-footer-note">
-          <Icon name="Lock" size={ICON_SIZES.SM || 14} color="#64748b" />
+          <Icon name="Lock" size={ICON_SIZES.SM || 14} color={COLORS.slate500} />
           <span>{WELCOME_STRINGS.FOOTER_NOTE}</span>
         </footer>
       </div>
@@ -1328,7 +1329,7 @@ const handleFinalSubmit = async (e) => {
                       onClick={handleBackTop}
                       aria-label="Go back"
                     >
-                      <Icon name="ArrowLeft" size={ICON_SIZES['2XL']} color="#0b38a8" />
+                      <Icon name="ArrowLeft" size={ICON_SIZES['2XL']} color={COLORS.navyBlue} />
                     </button>
                   </div>
                   <div className="profile-header-section shrink-0">

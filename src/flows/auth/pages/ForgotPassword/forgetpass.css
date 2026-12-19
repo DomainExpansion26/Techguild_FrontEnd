@@ -2,18 +2,18 @@
 /* 9-11-2026 */
 /* ===== Forgot Password — Figma frame 119:13 ("Forgot Password", 1440x900) ===== */
 .forgetpass-page {
-  --forget-primary: #103CA4;
+  --forget-primary: var(--color-brand-blue);
   --forget-ink: #000000;
   --forget-muted: #59595d;
   /* Figma #79797D, shifted for AA (was 4.33:1) */
-  --forget-placeholder: #6b7280;
+  --forget-placeholder: var(--color-gray-500);
   /* Figma #8E8E93, shifted for AA (was 3.26:1) */
   --forget-border: #b3b3b3;
   /* input + social stroke */
   --forget-divider: #7e8a7d;
   /* OR divider lines */
-  --forget-error-bg: #fee2e2;
-  --forget-error-text: #b91c1c;
+  --forget-error-bg: var(--color-red-light);
+  --forget-error-text: var(--color-red-dark);
   --forget-card-radius: 14px;
   --forget-field-radius: 9px;
 
@@ -200,7 +200,7 @@
   font-size: 15px;
   font-weight: 400;
   color: var(--forget-ink);
-  background: #ffffff;
+  background: var(--color-white);
   border: 1px solid var(--forget-border);
   border-radius: var(--forget-field-radius);
   padding: 8px 0;

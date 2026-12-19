@@ -5,6 +5,7 @@ import PrimaryButton from "@/Components/Button/Primarybutton";
 import "./HelpSupport.css";
 import { Car } from "lucide-react";
 import EmptyState from "@/Components/feedback/EmptyState";
+import { COLORS } from "@/constants";
 
 
 export default function HelpSupport() {
@@ -234,7 +235,7 @@ const handleViewTicket = (ticket) => {
           <Icon
             name={openFaq === idx ? "ChevronUp" : "ChevronDown"}
             size={17}
-            color="#4b5563"
+            color={COLORS.gray600}
           />
         </button>
 

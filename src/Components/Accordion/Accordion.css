@@ -14,7 +14,7 @@
 
 .tg-accordion-item {
   background: rgba(255, 255, 255, 0.88);
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--color-slate-200);
   border-radius: 12px;
   box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
   transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
@@ -22,11 +22,11 @@
 }
 
 .tg-accordion-item:hover {
-  border-color: #cbd5e1;
+  border-color: var(--color-slate-300);
 }
 
 .tg-accordion-item.is-open {
-  background: #ffffff;
+  background: var(--color-white);
   border-color: #bfdbfe;
   box-shadow: 0 6px 18px rgba(16, 60, 164, 0.08);
 }
@@ -42,14 +42,14 @@
   border: none;
   text-align: left;
   cursor: pointer;
-  color: #111827;
+  color: var(--color-black-soft);
   font-size: 14px;
   font-weight: 600;
   line-height: 1.4;
 }
 
 .tg-accordion-trigger:focus-visible {
-  outline: 2px solid #103CA4;
+  outline: 2px solid var(--color-brand-blue);
   outline-offset: -2px;
 }
 
@@ -76,8 +76,8 @@
 
 .tg-accordion-answer {
   padding-top: 10px;
-  border-top: 1px solid #f1f5f9;
-  color: #4b5563;
+  border-top: 1px solid var(--color-slate-100);
+  color: var(--color-gray-600);
   font-size: 13.5px;
   line-height: 1.6;
 }

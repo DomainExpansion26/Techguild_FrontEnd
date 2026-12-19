@@ -8,6 +8,7 @@ import { ICON_SIZES } from "@/constants/sizes";
 import partyHero from "@/assets/party-hero.jpg";
 import { ScrollArea } from "@/flows/shared/party/PartyUi";
 import "./PartyFormation.css";
+import { COLORS } from "@/constants";
 
 const { PAGE, HERO, RANK_PROGRESSION, BENEFITS, HOW_IT_WORKS, CTA } = APP_STRINGS.PARTY;
 
@@ -55,15 +56,15 @@ export default function PartyFormation() {
   // Do NOT substitute Tailwind-ish equivalents — they read visibly different.
   // Rank rings are the accent colour at 19% paint opacity over a 2px stroke.
   const rankTones = {
-    "rank": { color: "#103ca4", bg: "#eff6ff", border: "rgba(16, 60, 164, 0.19)" },
-    "projects": { color: "#16a34a", bg: "#f0fdf4", border: "rgba(22, 163, 74, 0.19)" },
+    "rank": { color: COLORS.brandBlue, bg: "#eff6ff", border: "rgba(16, 60, 164, 0.19)" },
+    "projects": { color: COLORS.green, bg: "#f0fdf4", border: "rgba(22, 163, 74, 0.19)" },
     "party": { color: "#949292", bg: "#eef2ff", border: "rgba(124, 58, 237, 0.19)" },
     "next-rank": { color: "#ea580c", bg: "#fff7ed", border: "rgba(234, 88, 12, 0.19)" },
   };
 
   const benefitTones = [
     { bg: "#f3e8ff", color: "#9810fa" },
-    { bg: "#dcfce7", color: "#00a63e" },
+    { bg: "#dcfce7", color: COLORS.greenBright },
     { bg: "#ffedd4", color: "#f54900" },
     { bg: "#ffe2e2", color: "#e7000b" },
   ];
@@ -128,7 +129,7 @@ export default function PartyFormation() {
             <div className="pf-hero__actions">
               <PrimaryButton
                 className="pf-hero__btn pf-hero__btn--primary"
-                icon={<Icon name="Plus" size={ICON_SIZES.MD} color="#ffffff" stroke="#ffffff" />}
+                icon={<Icon name="Plus" size={ICON_SIZES.MD} color={COLORS.white} stroke={COLORS.white} />}
                 iconPosition="left"
                 onClick={() => navigate("/party-formation/create")}
               >
@@ -139,7 +140,7 @@ export default function PartyFormation() {
               </PrimaryButton>
               <SecondaryButton
                 className="pf-hero__btn pf-hero__btn--secondary"
-                icon={<Icon name="UserPlus" size={ICON_SIZES.MD} color="#103ca4" stroke="#103ca4" />}
+                icon={<Icon name="UserPlus" size={ICON_SIZES.MD} color={COLORS.brandBlue} stroke={COLORS.brandBlue} />}
                 iconPosition="left"
                 onClick={() => navigate("/party-formation/join")}
               >
@@ -164,7 +165,7 @@ export default function PartyFormation() {
           <h3 className="pf-card__title">{RANK_PROGRESSION.TITLE}</h3>
 
           <div className="pf-callout">
-            <Icon name="CircleQuestionMark" size={ICON_SIZES.DEFAULT} color="#103ca4" stroke="#103ca4" />
+            <Icon name="CircleQuestionMark" size={ICON_SIZES.DEFAULT} color={COLORS.brandBlue} stroke={COLORS.brandBlue} />
             <div className="pf-callout__text">
               <p className="pf-callout__title">{RANK_PROGRESSION.NOTICE}</p>
               <p className="pf-callout__sub">{RANK_PROGRESSION.NOTICE_SUB}</p>
@@ -191,7 +192,7 @@ export default function PartyFormation() {
           </div>
 
           <div className="pf-callout pf-callout--muted">
-            <Icon name="CircleQuestionMark" size={ICON_SIZES.MD} color="#103ca4" stroke="#103ca4" />
+            <Icon name="CircleQuestionMark" size={ICON_SIZES.MD} color={COLORS.brandBlue} stroke={COLORS.brandBlue} />
             <div className="pf-callout__text">
               <p className="pf-callout__title pf-callout__title--sm">{RANK_PROGRESSION.IMPORTANT_LABEL}</p>
               <p className="pf-callout__sub">{RANK_PROGRESSION.IMPORTANT_TEXT}</p>
@@ -260,7 +261,7 @@ export default function PartyFormation() {
         <section className="pf-cta">
           <div className="pf-cta__left">
             <span className="pf-cta__icon">
-              <Icon name="Shield" size={ICON_SIZES["4XL"]} color="#ffffff" stroke="#ffffff" />
+              <Icon name="Shield" size={ICON_SIZES["4XL"]} color={COLORS.white} stroke={COLORS.white} />
             </span>
             <div className="pf-cta__copy">
               <h2 className="pf-cta__title">{CTA.TITLE}</h2>
@@ -270,7 +271,7 @@ export default function PartyFormation() {
           <PrimaryButton
             className="pf-cta__btn"
             text={CTA.BUTTON}
-            icon={<Icon name="ArrowRight" size={ICON_SIZES.SM} color="#103ca4" stroke="#103ca4" />}
+            icon={<Icon name="ArrowRight" size={ICON_SIZES.SM} color={COLORS.brandBlue} stroke={COLORS.brandBlue} />}
             iconPosition="right"
             onClick={() => navigate("/party-formation/create")}
           />

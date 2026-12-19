@@ -3,6 +3,7 @@ import { Cards, PrimaryButton, SecondaryButton } from "@/Components";
 import Icon from "@/Components/icons/Icon";
 import { APP_STRINGS } from "@/constants/string";
 import "./commentsection.css";
+import { COLORS } from "@/constants";
 
 const G = APP_STRINGS.GUILD_HALL;
 const C = G.COMMENTS;
@@ -39,7 +40,7 @@ const INITIAL_COMMENTS = [
         author: {
           name: "Devang Shah",
           initials: "DS",
-          color: "#fee2e2",
+          color: COLORS.redLight,
           ink: "#b91c1c",
           role: "Growth Marketer",
         },
@@ -72,7 +73,7 @@ const INITIAL_COMMENTS = [
     author: {
       name: "Meera Patel",
       initials: "MP",
-      color: "#fef3c7",
+      color: COLORS.amberLight,
       ink: "#b45309",
       role: "Frontend Engineer",
     },
@@ -91,7 +92,7 @@ const EARLIER_COMMENTS = [
     author: {
       name: "Kabir Sen",
       initials: "KS",
-      color: "#dcfce7",
+      color: COLORS.greenLight,
       ink: "#15803d",
       role: "UX Researcher",
     },
@@ -115,7 +116,7 @@ function Avatar({ person, variant = "sm" }) {
 function VerifiedBadge() {
   return (
     <span className="cm-verified" role="img" aria-label={G.POST.VERIFIED}>
-      <Icon name="Check" size={8} color="#ffffff" strokeWidth={3} />
+      <Icon name="Check" size={8} color={COLORS.white} strokeWidth={3} />
     </span>
   );
 }

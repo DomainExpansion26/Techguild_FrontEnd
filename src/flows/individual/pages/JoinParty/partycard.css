@@ -23,7 +23,7 @@
   width: 44px;
   height: 44px;
   border-radius: 12px;
-  color: #ffffff;
+  color: var(--color-white);
   font-size: 14px;
   font-weight: 700;
 }
@@ -40,7 +40,7 @@
   font-size: 15px;
   line-height: 20px;
   font-weight: 700;
-  color: #0f172a;
+  color: var(--color-slate-900);
 }
 
 .jc__verified {
@@ -55,11 +55,11 @@
   margin-top: 2px;
   font-size: 12px;
   line-height: 17px;
-  color: #64748b;
+  color: var(--color-slate-500);
 }
 
 .jc__sep {
-  color: #cbd5e1;
+  color: var(--color-slate-300);
 }
 
 .jc__rank {
@@ -100,7 +100,7 @@
   font-weight: 500;
   line-height: 16px;
   letter-spacing: 0.04em;
-  color: #94a3b8;
+  color: var(--color-slate-400);
 }
 
 .jc__chips {
@@ -113,9 +113,9 @@
   display: inline-flex;
   align-items: center;
   padding: 4px 10px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--color-slate-200);
   border-radius: 999px;
-  background-color: #ffffff;
+  background-color: var(--color-white);
   font-size: 12px;
   line-height: 17px;
   font-weight: 510;
@@ -125,9 +125,9 @@
 
 /* "Looking For" chips read as actions -> navy on a tinted pill */
 .jc__chip--role {
-  border-color: #c7d7fe;
-  background-color: #eef4ff;
-  color: #103ca4;
+  border-color: var(--color-blue-border);
+  background-color: var(--color-pale-blue);
+  color: var(--color-brand-blue);
 }
 
 /* ==========================================================================
@@ -151,7 +151,7 @@
   gap: 12px;
   margin-top: 12px;
   font-size: 12px;
-  color: #64748b;
+  color: var(--color-slate-500);
 }
 
 .jc__stats span {
@@ -180,15 +180,15 @@
 }
 
 .jc__view.secondary-btn {
-  border: 1px solid #e2e8f0;
-  background-color: #ffffff;
-  color: #103ca4;
+  border: 1px solid var(--color-slate-200);
+  background-color: var(--color-white);
+  color: var(--color-brand-blue);
 }
 
 .jc__view.secondary-btn:hover:not(:disabled) {
   background-color: #f5f8ff;
-  border-color: #c7d7fe;
-  color: #0c3188;
+  border-color: var(--color-blue-border);
+  color: var(--color-brand-blue-dark);
 }
 
 @media (max-width: 480px) {

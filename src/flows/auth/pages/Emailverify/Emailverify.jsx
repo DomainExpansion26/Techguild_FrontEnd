@@ -10,6 +10,7 @@ import mailImage from "@/assets/mail.png";
 import "./Emailverify.css";
 import { authApi } from "@/services/api";
 import { APP_STRINGS, FORM_ERRORS } from "@/constants/string";
+import { COLORS } from "@/constants";
 
 const initialState = {
   status: "verifying", // verifying | success | error
@@ -159,7 +160,7 @@ export default function EmailVerified() {
                 <Link to="/verify-email" className="btn btn-sm btn-outline-secondary">
                   Resend Verification Email
                 </Link>
-                <Link to="/login" className="btn btn-sm text-white" style={{ backgroundColor: "#103CA4" }}>
+                <Link to="/login" className="btn btn-sm text-white" style={{ backgroundColor: COLORS.brandBlue }}>
                   Sign In
                 </Link>
               </div>

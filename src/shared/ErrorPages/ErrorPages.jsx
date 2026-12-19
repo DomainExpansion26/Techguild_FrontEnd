@@ -27,6 +27,7 @@ import {
   Plane,
 } from "lucide-react";
 import "./ErrorPages.css";
+import { COLORS } from "@/constants";
 
 /* ==========================================================================
    1. HIGH-FIDELITY VECTOR ILLUSTRATIONS (MATCHING FIGMA SCREENS 1 - 5)
@@ -73,12 +74,12 @@ export function Illustration505({ className = "", style = {} }) {
 
       {/* Background Soft Foliage & Decorative Accents */}
       <g opacity="0.45">
-        <circle cx="108" cy="180" r="22" fill="#DBEAFE" />
+        <circle cx="108" cy="180" r="22" fill={COLORS.lightBlue} />
         <circle cx="128" cy="172" r="28" fill="#E0EDFE" />
-        <circle cx="150" cy="184" r="20" fill="#DBEAFE" />
+        <circle cx="150" cy="184" r="20" fill={COLORS.lightBlue} />
         <line x1="128" y1="198" x2="128" y2="236" stroke="#BFDBFE" strokeWidth="2.5" strokeLinecap="round" />
 
-        <circle cx="410" cy="185" r="18" fill="#DBEAFE" />
+        <circle cx="410" cy="185" r="18" fill={COLORS.lightBlue} />
         <circle cx="426" cy="178" r="22" fill="#E0EDFE" />
         <line x1="426" y1="200" x2="426" y2="236" stroke="#BFDBFE" strokeWidth="2.5" strokeLinecap="round" />
 
@@ -90,53 +91,53 @@ export function Illustration505({ className = "", style = {} }) {
 
       {/* Traffic Cone on Left */}
       <g transform="translate(185, 185)">
-        <ellipse cx="14" cy="50" rx="14" ry="4" fill="#0F172A" opacity="0.2" />
-        <polygon points="3,48 25,48 23,45 5,45" fill="#1D4ED8" />
-        <polygon points="14,12 7,45 21,45" fill="#1D4ED8" />
-        <polygon points="11,24 17,24 18,30 10,30" fill="#FFFFFF" />
-        <polygon points="9,36 19,36 20,41 8,41" fill="#FFFFFF" />
+        <ellipse cx="14" cy="50" rx="14" ry="4" fill={COLORS.slate900} opacity="0.2" />
+        <polygon points="3,48 25,48 23,45 5,45" fill={COLORS.blueDark} />
+        <polygon points="14,12 7,45 21,45" fill={COLORS.blueDark} />
+        <polygon points="11,24 17,24 18,30 10,30" fill={COLORS.white} />
+        <polygon points="9,36 19,36 20,41 8,41" fill={COLORS.white} />
       </g>
 
       {/* Monitor Stand & Base */}
-      <rect x="246" y="180" width="18" height="34" rx="2" fill="#334155" />
+      <rect x="246" y="180" width="18" height="34" rx="2" fill={COLORS.slate700} />
       <path d="M222 214 C222 211 228 210 255 210 C282 210 288 211 288 214 L284 218 H226 Z" fill="#1E293B" />
 
       {/* Monitor Outer Frame & Inner Screen */}
       <rect x="175" y="55" width="160" height="126" rx="9" fill="url(#monitorBodyGrad505)" filter="url(#shadowLight505)" />
-      <rect x="183" y="63" width="144" height="106" rx="5" fill="#FFFFFF" />
+      <rect x="183" y="63" width="144" height="106" rx="5" fill={COLORS.white} />
 
       {/* Window bar indicators */}
-      <line x1="190" y1="71" x2="198" y2="71" stroke="#E2E8F0" strokeWidth="2.5" strokeLinecap="round" />
-      <circle cx="316" cy="71" r="2" fill="#CBD5E1" />
-      <circle cx="322" cy="71" r="2" fill="#CBD5E1" />
+      <line x1="190" y1="71" x2="198" y2="71" stroke={COLORS.slate200} strokeWidth="2.5" strokeLinecap="round" />
+      <circle cx="316" cy="71" r="2" fill={COLORS.slate300} />
+      <circle cx="322" cy="71" r="2" fill={COLORS.slate300} />
 
       {/* "505" Digits with middle 0 in vibrant blue */}
       <g style={{ fontFamily: "Inter, system-ui, -apple-system, sans-serif", fontWeight: 800 }}>
-        <text x="202" y="132" fontSize="42" fill="#0F172A" letterSpacing="-1">5</text>
-        <text x="231" y="132" fontSize="42" fill="#1D4ED8" letterSpacing="-1">0</text>
-        <text x="264" y="132" fontSize="42" fill="#0F172A" letterSpacing="-1">5</text>
+        <text x="202" y="132" fontSize="42" fill={COLORS.slate900} letterSpacing="-1">5</text>
+        <text x="231" y="132" fontSize="42" fill={COLORS.blueDark} letterSpacing="-1">0</text>
+        <text x="264" y="132" fontSize="42" fill={COLORS.slate900} letterSpacing="-1">5</text>
       </g>
 
       {/* Road Sign on Right: "SOMETHING WENT WRONG" */}
       <g transform="translate(352, 90)">
-        <rect x="28" y="15" width="5" height="130" rx="1.5" fill="#475569" />
-        <ellipse cx="30.5" cy="144" rx="8" ry="2.5" fill="#0F172A" opacity="0.2" />
+        <rect x="28" y="15" width="5" height="130" rx="1.5" fill={COLORS.slate600} />
+        <ellipse cx="30.5" cy="144" rx="8" ry="2.5" fill={COLORS.slate900} opacity="0.2" />
 
         <path d="M6 18 H66 L78 28 L66 38 H6 Z" fill="url(#signGrad505)" filter="url(#shadowLight505)" />
-        <text x="12" y="25" fill="#FFFFFF" fontSize="5.2" fontWeight="800" fontFamily="system-ui, -apple-system, sans-serif" letterSpacing="0.4">
+        <text x="12" y="25" fill={COLORS.white} fontSize="5.2" fontWeight="800" fontFamily="system-ui, -apple-system, sans-serif" letterSpacing="0.4">
           SOMETHING
         </text>
-        <text x="10" y="33" fill="#FFFFFF" fontSize="5.2" fontWeight="800" fontFamily="system-ui, -apple-system, sans-serif" letterSpacing="0.4">
+        <text x="10" y="33" fill={COLORS.white} fontSize="5.2" fontWeight="800" fontFamily="system-ui, -apple-system, sans-serif" letterSpacing="0.4">
           WENT WRONG
         </text>
       </g>
 
       {/* Magnifying Glass Overlap */}
       <g transform="translate(290, 110)">
-        <rect x="44" y="44" width="13" height="38" rx="5" transform="rotate(-45 44 44)" fill="#103CA4" />
-        <circle cx="34" cy="34" r="32" fill="#FFFFFF" stroke="#103CA4" strokeWidth="8" />
+        <rect x="44" y="44" width="13" height="38" rx="5" transform="rotate(-45 44 44)" fill={COLORS.brandBlue} />
+        <circle cx="34" cy="34" r="32" fill={COLORS.white} stroke={COLORS.brandBlue} strokeWidth="8" />
         <circle cx="34" cy="34" r="28" fill="url(#lensGrad505)" />
-        <path d="M18 24 A 20 20 0 0 1 42 16" stroke="#FFFFFF" strokeWidth="3" strokeLinecap="round" opacity="0.8" />
+        <path d="M18 24 A 20 20 0 0 1 42 16" stroke={COLORS.white} strokeWidth="3" strokeLinecap="round" opacity="0.8" />
       </g>
     </svg>
   );
@@ -179,12 +180,12 @@ export function Illustration404({ className = "", style = {} }) {
 
       {/* Background Soft Foliage & Decorative Accents */}
       <g opacity="0.45">
-        <circle cx="108" cy="180" r="22" fill="#DBEAFE" />
+        <circle cx="108" cy="180" r="22" fill={COLORS.lightBlue} />
         <circle cx="128" cy="172" r="28" fill="#E0EDFE" />
-        <circle cx="150" cy="184" r="20" fill="#DBEAFE" />
+        <circle cx="150" cy="184" r="20" fill={COLORS.lightBlue} />
         <line x1="128" y1="198" x2="128" y2="236" stroke="#BFDBFE" strokeWidth="2.5" strokeLinecap="round" />
 
-        <circle cx="410" cy="185" r="18" fill="#DBEAFE" />
+        <circle cx="410" cy="185" r="18" fill={COLORS.lightBlue} />
         <circle cx="426" cy="178" r="22" fill="#E0EDFE" />
         <line x1="426" y1="200" x2="426" y2="236" stroke="#BFDBFE" strokeWidth="2.5" strokeLinecap="round" />
 
@@ -196,53 +197,53 @@ export function Illustration404({ className = "", style = {} }) {
 
       {/* Traffic Cone on Left */}
       <g transform="translate(185, 185)">
-        <ellipse cx="14" cy="50" rx="14" ry="4" fill="#0F172A" opacity="0.2" />
-        <polygon points="3,48 25,48 23,45 5,45" fill="#1D4ED8" />
-        <polygon points="14,12 7,45 21,45" fill="#1D4ED8" />
-        <polygon points="11,24 17,24 18,30 10,30" fill="#FFFFFF" />
-        <polygon points="9,36 19,36 20,41 8,41" fill="#FFFFFF" />
+        <ellipse cx="14" cy="50" rx="14" ry="4" fill={COLORS.slate900} opacity="0.2" />
+        <polygon points="3,48 25,48 23,45 5,45" fill={COLORS.blueDark} />
+        <polygon points="14,12 7,45 21,45" fill={COLORS.blueDark} />
+        <polygon points="11,24 17,24 18,30 10,30" fill={COLORS.white} />
+        <polygon points="9,36 19,36 20,41 8,41" fill={COLORS.white} />
       </g>
 
       {/* Monitor Stand & Base */}
-      <rect x="246" y="180" width="18" height="34" rx="2" fill="#334155" />
+      <rect x="246" y="180" width="18" height="34" rx="2" fill={COLORS.slate700} />
       <path d="M222 214 C222 211 228 210 255 210 C282 210 288 211 288 214 L284 218 H226 Z" fill="#1E293B" />
 
       {/* Monitor Outer Frame & Inner Screen */}
       <rect x="175" y="55" width="160" height="126" rx="9" fill="url(#monitorBodyGrad404)" filter="url(#shadowLight404)" />
-      <rect x="183" y="63" width="144" height="106" rx="5" fill="#FFFFFF" />
+      <rect x="183" y="63" width="144" height="106" rx="5" fill={COLORS.white} />
 
       {/* Browser dots */}
-      <circle cx="192" cy="71" r="2" fill="#CBD5E1" />
-      <circle cx="198" cy="71" r="2" fill="#CBD5E1" />
-      <circle cx="204" cy="71" r="2" fill="#CBD5E1" />
+      <circle cx="192" cy="71" r="2" fill={COLORS.slate300} />
+      <circle cx="198" cy="71" r="2" fill={COLORS.slate300} />
+      <circle cx="204" cy="71" r="2" fill={COLORS.slate300} />
 
       {/* "404" Digits with middle 0 in vibrant blue */}
       <g style={{ fontFamily: "Inter, system-ui, -apple-system, sans-serif", fontWeight: 800 }}>
-        <text x="202" y="132" fontSize="42" fill="#0F172A" letterSpacing="-1">4</text>
-        <text x="231" y="132" fontSize="42" fill="#1D4ED8" letterSpacing="-1">0</text>
-        <text x="264" y="132" fontSize="42" fill="#0F172A" letterSpacing="-1">4</text>
+        <text x="202" y="132" fontSize="42" fill={COLORS.slate900} letterSpacing="-1">4</text>
+        <text x="231" y="132" fontSize="42" fill={COLORS.blueDark} letterSpacing="-1">0</text>
+        <text x="264" y="132" fontSize="42" fill={COLORS.slate900} letterSpacing="-1">4</text>
       </g>
 
       {/* Road Sign on Right: "PAGE NOT FOUND" */}
       <g transform="translate(352, 90)">
-        <rect x="28" y="15" width="5" height="130" rx="1.5" fill="#475569" />
-        <ellipse cx="30.5" cy="144" rx="8" ry="2.5" fill="#0F172A" opacity="0.2" />
+        <rect x="28" y="15" width="5" height="130" rx="1.5" fill={COLORS.slate600} />
+        <ellipse cx="30.5" cy="144" rx="8" ry="2.5" fill={COLORS.slate900} opacity="0.2" />
 
         <path d="M6 18 H66 L78 28 L66 38 H6 Z" fill="url(#signGrad404)" filter="url(#shadowLight404)" />
-        <text x="16" y="25" fill="#FFFFFF" fontSize="5.5" fontWeight="800" fontFamily="system-ui, -apple-system, sans-serif" letterSpacing="0.4">
+        <text x="16" y="25" fill={COLORS.white} fontSize="5.5" fontWeight="800" fontFamily="system-ui, -apple-system, sans-serif" letterSpacing="0.4">
           PAGE
         </text>
-        <text x="10" y="33" fill="#FFFFFF" fontSize="5.5" fontWeight="800" fontFamily="system-ui, -apple-system, sans-serif" letterSpacing="0.4">
+        <text x="10" y="33" fill={COLORS.white} fontSize="5.5" fontWeight="800" fontFamily="system-ui, -apple-system, sans-serif" letterSpacing="0.4">
           NOT FOUND
         </text>
       </g>
 
       {/* Magnifying Glass Overlap */}
       <g transform="translate(290, 110)">
-        <rect x="44" y="44" width="13" height="38" rx="5" transform="rotate(-45 44 44)" fill="#103CA4" />
-        <circle cx="34" cy="34" r="32" fill="#FFFFFF" stroke="#103CA4" strokeWidth="8" />
+        <rect x="44" y="44" width="13" height="38" rx="5" transform="rotate(-45 44 44)" fill={COLORS.brandBlue} />
+        <circle cx="34" cy="34" r="32" fill={COLORS.white} stroke={COLORS.brandBlue} strokeWidth="8" />
         <circle cx="34" cy="34" r="28" fill="url(#lensGrad404)" />
-        <path d="M18 24 A 20 20 0 0 1 42 16" stroke="#FFFFFF" strokeWidth="3" strokeLinecap="round" opacity="0.8" />
+        <path d="M18 24 A 20 20 0 0 1 42 16" stroke={COLORS.white} strokeWidth="3" strokeLinecap="round" opacity="0.8" />
       </g>
     </svg>
   );
@@ -271,63 +272,63 @@ export function IllustrationOffline({ className = "", style = {} }) {
       <GroundShadow id="groundGlowOffline" />
 
       {/* Background Soft Circles */}
-      <circle cx="260" cy="130" r="86" fill="#F1F5F9" opacity="0.5" />
-      <circle cx="210" cy="140" r="50" fill="#E2E8F0" opacity="0.4" />
-      <circle cx="310" cy="140" r="50" fill="#E2E8F0" opacity="0.4" />
+      <circle cx="260" cy="130" r="86" fill={COLORS.slate100} opacity="0.5" />
+      <circle cx="210" cy="140" r="50" fill={COLORS.slate200} opacity="0.4" />
+      <circle cx="310" cy="140" r="50" fill={COLORS.slate200} opacity="0.4" />
 
       {/* Potted Plant on Left Desk */}
       <g transform="translate(170, 150)">
-        <polygon points="12,50 28,50 32,32 8,32" fill="#FFFFFF" stroke="#E2E8F0" strokeWidth="1.5" />
-        <path d="M20 32 C12 20 6 8 10 2 C16 4 22 14 20 32 Z" fill="#2563EB" />
+        <polygon points="12,50 28,50 32,32 8,32" fill={COLORS.white} stroke={COLORS.slate200} strokeWidth="1.5" />
+        <path d="M20 32 C12 20 6 8 10 2 C16 4 22 14 20 32 Z" fill={COLORS.blue} />
         <path d="M20 32 C26 22 34 10 38 6 C38 12 30 22 20 32 Z" fill="#3B82F6" />
         <path d="M20 32 C18 16 20 4 24 0 C26 6 24 20 20 32 Z" fill="#60A5FA" />
       </g>
 
       {/* Laptop Structure */}
       <g transform="translate(185, 48)">
-        <rect x="15" y="10" width="160" height="110" rx="8" fill="#0F172A" filter="url(#shadowOffline)" />
-        <rect x="23" y="18" width="144" height="94" rx="4" fill="#FFFFFF" />
-        <circle cx="95" cy="14" r="1.5" fill="#475569" />
+        <rect x="15" y="10" width="160" height="110" rx="8" fill={COLORS.slate900} filter="url(#shadowOffline)" />
+        <rect x="23" y="18" width="144" height="94" rx="4" fill={COLORS.white} />
+        <circle cx="95" cy="14" r="1.5" fill={COLORS.slate600} />
 
         {/* Globe with Disconnected State */}
         <g transform="translate(95, 54)">
-          <circle cx="0" cy="0" r="22" stroke="#64748B" strokeWidth="1.8" fill="#F8FAFC" />
-          <ellipse cx="0" cy="0" rx="10" ry="22" stroke="#94A3B8" strokeWidth="1.2" fill="none" />
-          <line x1="-22" y1="0" x2="22" y2="0" stroke="#94A3B8" strokeWidth="1.2" />
-          <line x1="-19" y1="-10" x2="19" y2="-10" stroke="#CBD5E1" strokeWidth="1" />
-          <line x1="-19" y1="10" x2="19" y2="10" stroke="#CBD5E1" strokeWidth="1" />
+          <circle cx="0" cy="0" r="22" stroke={COLORS.slate500} strokeWidth="1.8" fill={COLORS.slate50} />
+          <ellipse cx="0" cy="0" rx="10" ry="22" stroke={COLORS.slate400} strokeWidth="1.2" fill="none" />
+          <line x1="-22" y1="0" x2="22" y2="0" stroke={COLORS.slate400} strokeWidth="1.2" />
+          <line x1="-19" y1="-10" x2="19" y2="-10" stroke={COLORS.slate300} strokeWidth="1" />
+          <line x1="-19" y1="10" x2="19" y2="10" stroke={COLORS.slate300} strokeWidth="1" />
 
           {/* Red Slash & Red X Badge */}
-          <line x1="-20" y1="-20" x2="20" y2="20" stroke="#EF4444" strokeWidth="2.5" strokeLinecap="round" />
-          <circle cx="16" cy="16" r="6.5" fill="#EF4444" />
-          <path d="M13.5 13.5 L18.5 18.5 M18.5 13.5 L13.5 18.5" stroke="#FFFFFF" strokeWidth="1.5" strokeLinecap="round" />
+          <line x1="-20" y1="-20" x2="20" y2="20" stroke={COLORS.redBright} strokeWidth="2.5" strokeLinecap="round" />
+          <circle cx="16" cy="16" r="6.5" fill={COLORS.redBright} />
+          <path d="M13.5 13.5 L18.5 18.5 M18.5 13.5 L13.5 18.5" stroke={COLORS.white} strokeWidth="1.5" strokeLinecap="round" />
         </g>
 
-        <text x="95" y="98" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#0F172A" fontFamily="system-ui, -apple-system, sans-serif">
+        <text x="95" y="98" textAnchor="middle" fontSize="9.5" fontWeight="700" fill={COLORS.slate900} fontFamily="system-ui, -apple-system, sans-serif">
           No Internet Connection
         </text>
 
         <path d="M0 120 L190 120 L180 130 H10 Z" fill="#1E293B" />
-        <rect x="76" y="120" width="38" height="4" rx="1" fill="#475569" />
+        <rect x="76" y="120" width="38" height="4" rx="1" fill={COLORS.slate600} />
       </g>
 
       {/* Network Bars with Red X Badge */}
       <g transform="translate(390, 85)">
-        <rect x="0" y="24" width="3.5" height="10" rx="1" fill="#94A3B8" />
-        <rect x="5.5" y="18" width="3.5" height="16" rx="1" fill="#94A3B8" />
-        <rect x="11" y="12" width="3.5" height="22" rx="1" fill="#94A3B8" />
-        <rect x="16.5" y="6" width="3.5" height="28" rx="1" fill="#94A3B8" />
-        <circle cx="24" cy="5" r="6" fill="#EF4444" />
-        <path d="M21.5 2.5 L26.5 7.5 M26.5 2.5 L21.5 7.5" stroke="#FFFFFF" strokeWidth="1.4" strokeLinecap="round" />
+        <rect x="0" y="24" width="3.5" height="10" rx="1" fill={COLORS.slate400} />
+        <rect x="5.5" y="18" width="3.5" height="16" rx="1" fill={COLORS.slate400} />
+        <rect x="11" y="12" width="3.5" height="22" rx="1" fill={COLORS.slate400} />
+        <rect x="16.5" y="6" width="3.5" height="28" rx="1" fill={COLORS.slate400} />
+        <circle cx="24" cy="5" r="6" fill={COLORS.redBright} />
+        <path d="M21.5 2.5 L26.5 7.5 M26.5 2.5 L21.5 7.5" stroke={COLORS.white} strokeWidth="1.4" strokeLinecap="round" />
       </g>
 
       {/* Wi-Fi Router with Dual Antennas */}
       <g transform="translate(378, 150)">
-        <rect x="0" y="22" width="56" height="18" rx="4" fill="#0F172A" filter="url(#shadowOffline)" />
-        <line x1="8" y1="22" x2="4" y2="2" stroke="#0F172A" strokeWidth="3" strokeLinecap="round" />
-        <line x1="16" y1="22" x2="16" y2="0" stroke="#0F172A" strokeWidth="3" strokeLinecap="round" />
-        <circle cx="36" cy="31" r="1.8" fill="#10B981" />
-        <circle cx="42" cy="31" r="1.8" fill="#EF4444" />
+        <rect x="0" y="22" width="56" height="18" rx="4" fill={COLORS.slate900} filter="url(#shadowOffline)" />
+        <line x1="8" y1="22" x2="4" y2="2" stroke={COLORS.slate900} strokeWidth="3" strokeLinecap="round" />
+        <line x1="16" y1="22" x2="16" y2="0" stroke={COLORS.slate900} strokeWidth="3" strokeLinecap="round" />
+        <circle cx="36" cy="31" r="1.8" fill={COLORS.emerald} />
+        <circle cx="42" cy="31" r="1.8" fill={COLORS.redBright} />
         <circle cx="48" cy="31" r="1.8" fill="#3B82F6" />
       </g>
     </svg>
@@ -360,54 +361,54 @@ export function IllustrationSessionExpired({ className = "", style = {} }) {
 
       <GroundShadow id="groundGlowSession" />
 
-      <circle cx="260" cy="130" r="88" fill="#F1F5F9" opacity="0.5" />
+      <circle cx="260" cy="130" r="88" fill={COLORS.slate100} opacity="0.5" />
 
       {/* Potted Plant */}
       <g transform="translate(155, 140)">
-        <polygon points="12,54 28,54 32,36 8,36" fill="#FFFFFF" stroke="#E2E8F0" strokeWidth="1.5" />
-        <path d="M20 36 C10 22 4 8 8 2 C15 4 21 16 20 36 Z" fill="#2563EB" />
+        <polygon points="12,54 28,54 32,36 8,36" fill={COLORS.white} stroke={COLORS.slate200} strokeWidth="1.5" />
+        <path d="M20 36 C10 22 4 8 8 2 C15 4 21 16 20 36 Z" fill={COLORS.blue} />
         <path d="M20 36 C27 24 35 12 39 8 C39 14 31 24 20 36 Z" fill="#3B82F6" />
         <path d="M20 36 C18 18 20 6 24 0 C26 6 24 22 20 36 Z" fill="#60A5FA" />
       </g>
 
       {/* Laptop with Padlock Shield */}
       <g transform="translate(192, 58)">
-        <rect x="0" y="0" width="154" height="106" rx="8" fill="#0F172A" filter="url(#shadowSession)" />
-        <rect x="8" y="8" width="138" height="90" rx="4" fill="#FFFFFF" />
-        <circle cx="77" cy="4" r="1.5" fill="#475569" />
+        <rect x="0" y="0" width="154" height="106" rx="8" fill={COLORS.slate900} filter="url(#shadowSession)" />
+        <rect x="8" y="8" width="138" height="90" rx="4" fill={COLORS.white} />
+        <circle cx="77" cy="4" r="1.5" fill={COLORS.slate600} />
 
         <g transform="translate(77, 48)">
           <path d="M-18 -22 C-18 -22 0 -28 0 -28 C0 -28 18 -22 18 -22 V-2 C18 15 0 26 0 26 C0 26 -18 15 -18 -2 Z" fill="url(#shieldGradSession)" />
-          <rect x="-8" y="-4" width="16" height="14" rx="2" fill="#FFFFFF" />
-          <path d="M-5 -4 V-9 C-5 -12.5 -2.5 -15 0 -15 C2.5 -15 5 -12.5 5 -9 V-4" stroke="#FFFFFF" strokeWidth="2.5" fill="none" strokeLinecap="round" />
-          <circle cx="0" cy="2" r="1.8" fill="#1D4ED8" />
-          <line x1="0" y1="3" x2="0" y2="6.5" stroke="#1D4ED8" strokeWidth="1.5" />
+          <rect x="-8" y="-4" width="16" height="14" rx="2" fill={COLORS.white} />
+          <path d="M-5 -4 V-9 C-5 -12.5 -2.5 -15 0 -15 C2.5 -15 5 -12.5 5 -9 V-4" stroke={COLORS.white} strokeWidth="2.5" fill="none" strokeLinecap="round" />
+          <circle cx="0" cy="2" r="1.8" fill={COLORS.blueDark} />
+          <line x1="0" y1="3" x2="0" y2="6.5" stroke={COLORS.blueDark} strokeWidth="1.5" />
         </g>
 
         <path d="M-14 106 L168 106 L158 116 H-4 Z" fill="#1E293B" />
-        <rect x="62" y="106" width="30" height="3" rx="1" fill="#475569" />
+        <rect x="62" y="106" width="30" height="3" rx="1" fill={COLORS.slate600} />
       </g>
 
       {/* Floating Analog Clock */}
       <g transform="translate(350, 40)" filter="url(#shadowSession)">
-        <circle cx="42" cy="42" r="42" fill="#FFFFFF" stroke="#E2E8F0" strokeWidth="2" />
-        <circle cx="42" cy="42" r="38" fill="#F8FAFC" />
+        <circle cx="42" cy="42" r="42" fill={COLORS.white} stroke={COLORS.slate200} strokeWidth="2" />
+        <circle cx="42" cy="42" r="38" fill={COLORS.slate50} />
 
-        <line x1="42" y1="8" x2="42" y2="13" stroke="#94A3B8" strokeWidth="2" strokeLinecap="round" />
-        <line x1="42" y1="71" x2="42" y2="76" stroke="#94A3B8" strokeWidth="2" strokeLinecap="round" />
-        <line x1="8" y1="42" x2="13" y2="42" stroke="#94A3B8" strokeWidth="2" strokeLinecap="round" />
-        <line x1="71" y1="42" x2="76" y2="42" stroke="#94A3B8" strokeWidth="2" strokeLinecap="round" />
+        <line x1="42" y1="8" x2="42" y2="13" stroke={COLORS.slate400} strokeWidth="2" strokeLinecap="round" />
+        <line x1="42" y1="71" x2="42" y2="76" stroke={COLORS.slate400} strokeWidth="2" strokeLinecap="round" />
+        <line x1="8" y1="42" x2="13" y2="42" stroke={COLORS.slate400} strokeWidth="2" strokeLinecap="round" />
+        <line x1="71" y1="42" x2="76" y2="42" stroke={COLORS.slate400} strokeWidth="2" strokeLinecap="round" />
 
         <line x1="42" y1="42" x2="25" y2="25" stroke="#1E293B" strokeWidth="3" strokeLinecap="round" />
-        <line x1="42" y1="42" x2="62" y2="42" stroke="#103CA4" strokeWidth="2.5" strokeLinecap="round" />
-        <circle cx="42" cy="42" r="3" fill="#0F172A" />
+        <line x1="42" y1="42" x2="62" y2="42" stroke={COLORS.brandBlue} strokeWidth="2.5" strokeLinecap="round" />
+        <circle cx="42" cy="42" r="3" fill={COLORS.slate900} />
       </g>
 
       {/* Steaming Coffee Mug */}
       <g transform="translate(385, 160)">
-        <ellipse cx="14" cy="30" rx="14" ry="3" fill="#0F172A" opacity="0.15" />
-        <path d="M4 10 H24 V24 C24 28 20 30 14 30 C8 30 4 28 4 24 Z" fill="#103CA4" />
-        <path d="M24 13 C29 13 29 23 24 23" stroke="#103CA4" strokeWidth="2.5" fill="none" strokeLinecap="round" />
+        <ellipse cx="14" cy="30" rx="14" ry="3" fill={COLORS.slate900} opacity="0.15" />
+        <path d="M4 10 H24 V24 C24 28 20 30 14 30 C8 30 4 28 4 24 Z" fill={COLORS.brandBlue} />
+        <path d="M24 13 C29 13 29 23 24 23" stroke={COLORS.brandBlue} strokeWidth="2.5" fill="none" strokeLinecap="round" />
         <path d="M10 5 C8 3 12 1 10 -2" stroke="#93C5FD" strokeWidth="1.5" strokeLinecap="round" fill="none" opacity="0.7" />
         <path d="M18 6 C16 4 20 2 18 -1" stroke="#93C5FD" strokeWidth="1.5" strokeLinecap="round" fill="none" opacity="0.7" />
       </g>
@@ -441,51 +442,51 @@ export function IllustrationAccessDenied({ className = "", style = {} }) {
 
       <GroundShadow id="groundGlowDenied" />
 
-      <circle cx="260" cy="130" r="90" fill="#F1F5F9" opacity="0.6" />
+      <circle cx="260" cy="130" r="90" fill={COLORS.slate100} opacity="0.6" />
 
       {/* Potted Plant */}
       <g transform="translate(160, 140)">
-        <polygon points="12,54 28,54 32,36 8,36" fill="#FFFFFF" stroke="#E2E8F0" strokeWidth="1.5" />
-        <path d="M20 36 C10 22 4 8 8 2 C15 4 21 16 20 36 Z" fill="#2563EB" />
+        <polygon points="12,54 28,54 32,36 8,36" fill={COLORS.white} stroke={COLORS.slate200} strokeWidth="1.5" />
+        <path d="M20 36 C10 22 4 8 8 2 C15 4 21 16 20 36 Z" fill={COLORS.blue} />
         <path d="M20 36 C27 24 35 12 39 8 C39 14 31 24 20 36 Z" fill="#3B82F6" />
         <path d="M20 36 C18 18 20 6 24 0 C26 6 24 22 20 36 Z" fill="#60A5FA" />
       </g>
 
       {/* Browser Window with Security Shield */}
       <g transform="translate(182, 38)">
-        <rect x="0" y="0" width="176" height="142" rx="8" fill="#FFFFFF" stroke="#E2E8F0" strokeWidth="1.5" filter="url(#shadowDenied)" />
-        <rect x="0" y="0" width="176" height="24" rx="8" fill="#F8FAFC" />
-        <rect x="0" y="16" width="176" height="8" fill="#F8FAFC" />
-        <line x1="0" y1="24" x2="176" y2="24" stroke="#E2E8F0" strokeWidth="1" />
+        <rect x="0" y="0" width="176" height="142" rx="8" fill={COLORS.white} stroke={COLORS.slate200} strokeWidth="1.5" filter="url(#shadowDenied)" />
+        <rect x="0" y="0" width="176" height="24" rx="8" fill={COLORS.slate50} />
+        <rect x="0" y="16" width="176" height="8" fill={COLORS.slate50} />
+        <line x1="0" y1="24" x2="176" y2="24" stroke={COLORS.slate200} strokeWidth="1" />
 
-        <circle cx="14" cy="12" r="3" fill="#CBD5E1" />
-        <circle cx="23" cy="12" r="3" fill="#CBD5E1" />
-        <circle cx="32" cy="12" r="3" fill="#CBD5E1" />
-        <rect x="44" y="6" width="88" height="12" rx="3" fill="#FFFFFF" stroke="#E2E8F0" strokeWidth="0.8" />
+        <circle cx="14" cy="12" r="3" fill={COLORS.slate300} />
+        <circle cx="23" cy="12" r="3" fill={COLORS.slate300} />
+        <circle cx="32" cy="12" r="3" fill={COLORS.slate300} />
+        <rect x="44" y="6" width="88" height="12" rx="3" fill={COLORS.white} stroke={COLORS.slate200} strokeWidth="0.8" />
 
         {/* Security Shield */}
         <g transform="translate(88, 78)">
           <path d="M-28 -34 C-28 -34 0 -44 0 -44 C0 -44 28 -34 28 -34 V-2 C28 26 0 42 0 42 C0 42 -28 26 -28 -2 Z" fill="url(#shieldGradDenied)" filter="url(#shadowDenied)" />
-          <rect x="-11" y="-6" width="22" height="18" rx="3" fill="#FFFFFF" />
-          <path d="M-7 -6 V-14 C-7 -18 -3.5 -21 0 -21 C3.5 -21 7 -18 7 -14 V-6" stroke="#FFFFFF" strokeWidth="3" fill="none" strokeLinecap="round" />
-          <circle cx="0" cy="2" r="2.5" fill="#103CA4" />
-          <line x1="0" y1="3" x2="0" y2="7" stroke="#103CA4" strokeWidth="2" strokeLinecap="round" />
+          <rect x="-11" y="-6" width="22" height="18" rx="3" fill={COLORS.white} />
+          <path d="M-7 -6 V-14 C-7 -18 -3.5 -21 0 -21 C3.5 -21 7 -18 7 -14 V-6" stroke={COLORS.white} strokeWidth="3" fill="none" strokeLinecap="round" />
+          <circle cx="0" cy="2" r="2.5" fill={COLORS.brandBlue} />
+          <line x1="0" y1="3" x2="0" y2="7" stroke={COLORS.brandBlue} strokeWidth="2" strokeLinecap="round" />
         </g>
       </g>
 
       {/* Floating ID Badge Card with Red X */}
       <g transform="translate(325, 68)" filter="url(#shadowDenied)">
-        <rect x="0" y="0" width="56" height="66" rx="6" fill="#FFFFFF" stroke="#E2E8F0" strokeWidth="1.5" />
-        <circle cx="28" cy="22" r="10" fill="#E2E8F0" />
-        <circle cx="28" cy="19" r="4.5" fill="#94A3B8" />
-        <path d="M20 28 C20 25 24 24 28 24 C32 24 36 25 36 28 Z" fill="#94A3B8" />
+        <rect x="0" y="0" width="56" height="66" rx="6" fill={COLORS.white} stroke={COLORS.slate200} strokeWidth="1.5" />
+        <circle cx="28" cy="22" r="10" fill={COLORS.slate200} />
+        <circle cx="28" cy="19" r="4.5" fill={COLORS.slate400} />
+        <path d="M20 28 C20 25 24 24 28 24 C32 24 36 25 36 28 Z" fill={COLORS.slate400} />
 
-        <rect x="10" y="38" width="36" height="3" rx="1.5" fill="#CBD5E1" />
-        <rect x="14" y="45" width="28" height="2.5" rx="1" fill="#E2E8F0" />
-        <rect x="18" y="51" width="20" height="2.5" rx="1" fill="#E2E8F0" />
+        <rect x="10" y="38" width="36" height="3" rx="1.5" fill={COLORS.slate300} />
+        <rect x="14" y="45" width="28" height="2.5" rx="1" fill={COLORS.slate200} />
+        <rect x="18" y="51" width="20" height="2.5" rx="1" fill={COLORS.slate200} />
 
-        <circle cx="52" cy="5" r="8" fill="#EF4444" />
-        <path d="M49 2 L55 8 M55 2 L49 8" stroke="#FFFFFF" strokeWidth="1.8" strokeLinecap="round" />
+        <circle cx="52" cy="5" r="8" fill={COLORS.redBright} />
+        <path d="M49 2 L55 8 M55 2 L49 8" stroke={COLORS.white} strokeWidth="1.8" strokeLinecap="round" />
       </g>
     </svg>
   );
@@ -1079,7 +1080,7 @@ export function ErrorPageHelpSection({
                   <span className="tg-error-shortcut-desc">{item.description}</span>
                 </div>
                 <div className="tg-error-shortcut-arrow">
-                  <ChevronRight size={16} color="#9CA3AF" />
+                  <ChevronRight size={16} color={COLORS.gray400} />
                 </div>
               </Link>
             );
@@ -1368,7 +1369,7 @@ export function ErrorPreviewPage() {
           zIndex: 9999,
           background: "rgba(15, 23, 42, 0.92)",
           backdropFilter: "blur(12px)",
-          color: "#FFFFFF",
+          color: COLORS.white,
           padding: "12px 16px",
           borderRadius: "14px",
           boxShadow: "0 8px 30px rgba(0,0,0,0.35)",
@@ -1388,7 +1389,7 @@ export function ErrorPreviewPage() {
           onChange={(e) => setSelectedType(e.target.value)}
           style={{
             background: "#1E293B",
-            color: "#FFFFFF",
+            color: COLORS.white,
             border: "1px solid #334155",
             borderRadius: "6px",
             padding: "5px 10px",
@@ -1408,7 +1409,7 @@ export function ErrorPreviewPage() {
           onChange={(e) => setSelectedRole(e.target.value)}
           style={{
             background: "#1E293B",
-            color: "#FFFFFF",
+            color: COLORS.white,
             border: "1px solid #334155",
             borderRadius: "6px",
             padding: "5px 10px",

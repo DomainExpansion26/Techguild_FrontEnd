@@ -9,6 +9,7 @@ import Icon from "@/Components/icons/Icon";
 import { showSnackbar } from "@/store/slices/snackbarSlice";
 import { GUIDE_TOPICS } from "./guideTopics";
 import "./GuidesHome.css";
+import { COLORS } from "@/constants";
 
 const POPULAR = [
   {
@@ -84,12 +85,12 @@ export default function GuidesHome() {
             <div className="gh-hero-art" aria-hidden="true">
               <span className="gh-art-dot" />
               <span className="gh-art-chevron">
-                <Icon name="ChevronRight" size={22} color="#2563eb" />
+                <Icon name="ChevronRight" size={22} color={COLORS.blue} />
               </span>
 
               <div className="gh-art-window">
                 <span className="gh-art-user">
-                  <Icon name="User" size={12} color="#ffffff" />
+                  <Icon name="User" size={12} color={COLORS.white} />
                 </span>
                 <span className="gh-art-lines">
                   <i />
@@ -104,7 +105,7 @@ export default function GuidesHome() {
                 <span className="gh-art-player-line" />
                 <span className="gh-art-play">
                   <svg width="11" height="12" viewBox="0 0 11 12" fill="none">
-                    <path d="M10 5.13a1 1 0 0 1 0 1.74l-8 4.62a1 1 0 0 1-1.5-.87V1.38A1 1 0 0 1 2 .51l8 4.62Z" fill="#ffffff" />
+                    <path d="M10 5.13a1 1 0 0 1 0 1.74l-8 4.62a1 1 0 0 1-1.5-.87V1.38A1 1 0 0 1 2 .51l8 4.62Z" fill={COLORS.white} />
                   </svg>
                 </span>
               </div>
@@ -113,8 +114,8 @@ export default function GuidesHome() {
                 <svg width="20" height="24" viewBox="0 0 18 22" fill="none">
                   <path
                     d="M1.4 1.2 16 10.9l-6.2 1.4-3.1 6.2L1.4 1.2Z"
-                    fill="#103CA4"
-                    stroke="#ffffff"
+                    fill={COLORS.brandBlue}
+                    stroke={COLORS.white}
                     strokeWidth="1.2"
                   />
                 </svg>
@@ -139,7 +140,7 @@ export default function GuidesHome() {
                 >
                   <span className="gh-topic-top">
                     <span className="gh-topic-icon">
-                      <Icon name={topic.icon} size={16} color="#2563eb" />
+                      <Icon name={topic.icon} size={16} color={COLORS.blue} />
                     </span>
                     <Icon name="ChevronRight" size={16} color="#9aa8ba" />
                   </span>
@@ -186,14 +187,14 @@ export default function GuidesHome() {
         <div className="gh-wrap">
           <div className="gh-support">
             <span className="gh-support-icon" aria-hidden="true">
-              <Icon name="LifeBuoy" size={20} color="#2563eb" />
+              <Icon name="LifeBuoy" size={20} color={COLORS.blue} />
             </span>
             <div className="gh-support-copy">
               <strong>Can&apos;t find what you&apos;re looking for?</strong>
               <p>Our support team is here to help. Reach out anytime and we&apos;ll get back to you.</p>
             </div>
             <Link to="/contact" className="gh-support-btn">
-              <Icon name="MessageSquareMore" size={13} color="#103CA4" />
+              <Icon name="MessageSquareMore" size={13} color={COLORS.brandBlue} />
               Contact Support
             </Link>
           </div>

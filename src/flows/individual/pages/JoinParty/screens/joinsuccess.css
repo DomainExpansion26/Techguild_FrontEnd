@@ -52,7 +52,7 @@
 .js__disc--inner {
   width: 88px;
   height: 88px;
-  background-color: #dcfce7;
+  background-color: var(--color-green-light);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -85,20 +85,20 @@
   font-size: 26px;
   line-height: 39px;
   font-weight: 700;
-  color: #111827;
+  color: var(--color-black-soft);
 }
 
 .js__body {
   margin: 12px 0 24px;
   font-size: 15px;
   line-height: 26px;
-  color: #6b7280;
+  color: var(--color-gray-500);
 }
 
 /* Figma styles the party-name run semibold inside the otherwise-muted body. */
 .js__body-name {
   font-weight: 600;
-  color: #111827;
+  color: var(--color-black-soft);
 }
 
 .js__status {
@@ -120,7 +120,7 @@
   font-size: 12px;
   line-height: 17px;
   font-weight: 510;
-  color: #6b7280;
+  color: var(--color-gray-500);
 }
 
 .js__status-value {
@@ -128,7 +128,7 @@
   font-size: 16px;
   line-height: 26px;
   font-weight: 700;
-  color: #16a34a;
+  color: var(--color-green);
 }
 
 /* ==========================================================================
@@ -142,7 +142,7 @@
   width: 100%;
   margin-top: 19px;
   padding: 14px 20px;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--color-gray-200);
   border-radius: 12px;
   background-color: #fafafa;
   text-align: left;
@@ -154,7 +154,7 @@
   line-height: 17px;
   font-weight: 600;
   letter-spacing: 0.04em;
-  color: #9ca3af;
+  color: var(--color-gray-400);
 }
 
 .js__id-value {
@@ -164,7 +164,7 @@
   font-size: 15px;
   line-height: 26px;
   font-weight: 700;
-  color: #111827;
+  color: var(--color-black-soft);
 }
 
 .js__copy.secondary-btn {
@@ -173,11 +173,11 @@
   flex-shrink: 0;
   padding: 0 14px;
   border-radius: 8px;
-  border: 1px solid #e5e7eb;
-  background-color: #ffffff;
+  border: 1px solid var(--color-gray-200);
+  background-color: var(--color-white);
   font-size: 13px;
   font-weight: 510;
-  color: #374151;
+  color: var(--color-gray-700);
 }
 
 .js__view.secondary-btn {
@@ -186,11 +186,11 @@
   flex-shrink: 0;
   padding: 0 16px;
   border-radius: 10px;
-  border: 1px solid #e2e8f0;
-  background-color: #ffffff;
+  border: 1px solid var(--color-slate-200);
+  background-color: var(--color-white);
   font-size: 14px;
   font-weight: 510;
-  color: #374151;
+  color: var(--color-gray-700);
 }
 
 /* ==========================================================================
@@ -221,7 +221,7 @@
   padding: 18px 24px;
   border: 1px solid #bfdbfe;
   border-radius: 10px;
-  background-color: #eff6ff;
+  background-color: var(--color-ice-blue);
   text-align: left;
 }
 
@@ -229,7 +229,7 @@
   margin: 0;
   font-size: 14px;
   font-weight: 600;
-  color: #103ca4;
+  color: var(--color-brand-blue);
 }
 
 .js__notice-body {

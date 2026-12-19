@@ -10,6 +10,7 @@ import Icon from "@/Components/icons/Icon";
 import { showSnackbar } from "@/store/slices/snackbarSlice";
 import { getGuideTopic } from "./guideTopics";
 import "./GuideTopic.css";
+import { COLORS } from "@/constants";
 
 export default function GuideTopic() {
   const { topicSlug } = useParams();
@@ -38,7 +39,7 @@ export default function GuideTopic() {
           <div className="gt-wrap">
             <div className="gt-hero-main">
               <span className="gt-hero-icon" aria-hidden="true">
-                <Icon name={topic.icon} size={22} color="#2563eb" />
+                <Icon name={topic.icon} size={22} color={COLORS.blue} />
               </span>
               <div className="gt-hero-copy">
                 <p className="gt-eyebrow">Guide topic</p>
@@ -87,14 +88,14 @@ export default function GuideTopic() {
         <div className="gt-wrap">
           <div className="gt-support">
             <span className="gt-support-icon" aria-hidden="true">
-              <Icon name="LifeBuoy" size={20} color="#2563eb" />
+              <Icon name="LifeBuoy" size={20} color={COLORS.blue} />
             </span>
             <div className="gt-support-copy">
               <strong>Can&apos;t find what you&apos;re looking for?</strong>
               <p>Our support team is here to help. Reach out anytime and we&apos;ll get back to you.</p>
             </div>
             <Link to="/contact" className="gt-support-btn">
-              <Icon name="MessageSquareMore" size={13} color="#103CA4" />
+              <Icon name="MessageSquareMore" size={13} color={COLORS.brandBlue} />
               Contact Support
             </Link>
           </div>

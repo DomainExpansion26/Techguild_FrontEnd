@@ -6,6 +6,7 @@ import Footer from "@/flows/landing/LandingLink/Footer/Footer";
 import Icon from "@/Components/icons/Icon";
 import heroImage from "@/assets/landing-Img/community-hero.jpg";
 import "./community.css";
+import { COLORS } from "@/constants";
 
 const ROLES = [
   {
@@ -78,16 +79,16 @@ function CommunityFeed() {
     <div className="cm-feed">
       <div className="cm-composer">
         <span className="cm-avatar cm-avatar-dark">
-          <Icon name="User" size={14} color="#ffffff" />
+          <Icon name="User" size={14} color={COLORS.white} />
         </span>
         <div className="cm-composer-main">
           <div className="cm-input">What&apos;s on your mind?</div>
           <div className="cm-composer-bar">
             <div className="cm-tools">
-              <span><Icon name="FileText" size={13} color="#64748b" />Text</span>
-              <span><Icon name="Files" size={13} color="#64748b" />Image</span>
-              <span><Icon name="BarChart3" size={13} color="#64748b" />Poll</span>
-              <span><Icon name="CircleQuestionMark" size={13} color="#64748b" />Question</span>
+              <span><Icon name="FileText" size={13} color={COLORS.slate500} />Text</span>
+              <span><Icon name="Files" size={13} color={COLORS.slate500} />Image</span>
+              <span><Icon name="BarChart3" size={13} color={COLORS.slate500} />Poll</span>
+              <span><Icon name="CircleQuestionMark" size={13} color={COLORS.slate500} />Question</span>
             </div>
             <button type="button" className="cm-post-btn">Post</button>
           </div>
@@ -103,7 +104,7 @@ function CommunityFeed() {
             </strong>
             <p>UI/UX Designer</p>
           </div>
-          <Icon name="MoreHorizontal" size={16} color="#94a3b8" />
+          <Icon name="MoreHorizontal" size={16} color={COLORS.slate400} />
         </div>
 
         <p className="cm-post-text">
@@ -112,7 +113,7 @@ function CommunityFeed() {
 
         <div className="cm-post-media">
           <span className="cm-post-media-icon">
-            <Icon name="BarChart3" size={14} color="#ffffff" />
+            <Icon name="BarChart3" size={14} color={COLORS.white} />
           </span>
           Analytics Dashboard Preview
         </div>
@@ -200,7 +201,7 @@ export default function Community() {
                 </p>
                 <Link to="/login" state={{ from: "/community" }} className="cm-guild-btn">
                   Visit Guild Hall
-                  <Icon name="ArrowRight" size={16} color="#ffffff" strokeWidth={2.2} />
+                  <Icon name="ArrowRight" size={16} color={COLORS.white} strokeWidth={2.2} />
                 </Link>
               </div>
 

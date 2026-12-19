@@ -2,6 +2,7 @@
 import React from 'react';
 import BaseCard from './BaseCard';
 import Icon from '@/Components/icons/Icon';
+import { COLORS } from "@/constants";
 
 function renderIcon(icon, defaultSize = 14) {
   if (!icon) return null;
@@ -82,7 +83,7 @@ export default function ChipsCard({
               style={{
                 fontSize: 'clamp(0.82rem, 0.9vw, 1.15rem)',
                 fontWeight: 600,
-                color: '#111827',
+                color: COLORS.blackSoft,
                 margin: 0,
               }}
             >
@@ -108,7 +109,7 @@ export default function ChipsCard({
           <p
             style={{
               fontSize: 'clamp(0.72rem, 0.78vw, 0.98rem)',
-              color: '#6b7280',
+              color: COLORS.gray500,
               margin: 0,
               lineHeight: 1.3,
             }}
@@ -139,7 +140,7 @@ export default function ChipsCard({
                 borderRadius: '50rem',
                 border: '1px solid #E5E7EB',
                 backgroundColor: 'rgba(255, 255, 255, 0.7)',
-                color: '#374151',
+                color: COLORS.gray700,
                 fontSize: '0.75rem',
                 fontWeight: 500,
                 cursor: 'pointer',

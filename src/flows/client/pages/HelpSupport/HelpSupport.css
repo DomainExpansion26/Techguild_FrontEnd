@@ -13,7 +13,7 @@
   min-height: 0;
   overflow-y: auto;
   box-sizing: border-box;
-  color: #111827;
+  color: var(--color-black-soft);
   padding:30px
 }
 
@@ -24,7 +24,7 @@
   font-weight: 700;
   line-height: 28px;
   letter-spacing: -0.2px;
-  color: #111827;
+  color: var(--color-black-soft);
 }
 
 .help-support-subtitle {
@@ -33,7 +33,7 @@
   font-size: 14px;
   font-weight: 400;
   line-height: 21px;
-  color: #6b7280;
+  color: var(--color-gray-500);
 }
 
 /* =========================
@@ -47,9 +47,9 @@
   margin: 0 auto 24px;
   padding: 24px;
   box-sizing: border-box;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--color-gray-200);
   border-radius: 12px;
-  background: #fff;
+  background: var(--color-white);
   box-shadow: 0 1px 2px 0 #0000000a;
 }
 
@@ -65,7 +65,7 @@
   font-weight: 590;
   line-height: 22.5px;
   letter-spacing: -0.23px;
-  color: #111827;
+  color: var(--color-black-soft);
 }
 
 .support-form {
@@ -89,7 +89,7 @@
   font-weight: 510;
   line-height: 19.5px;
   letter-spacing: -0.08px;
-  color: #111827;
+  color: var(--color-black-soft);
 }
 
 .support-form-field {
@@ -103,10 +103,10 @@
   width: 100%;
   box-sizing: border-box;
   padding: 8px 12px;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--color-gray-200);
   border-radius: 8px;
-  background: #fff;
-  color: #111827;
+  background: var(--color-white);
+  color: var(--color-black-soft);
   font-family: "SF Pro", sans-serif;
   font-size: 13px;
   font-weight: 400;
@@ -140,12 +140,12 @@ vertical-align: bottom;
 
 }
 .support-form-control::placeholder {
-  color: #9ca3af;
+  color: var(--color-gray-400);
   opacity: 1;
 }
 
 .support-form-control:focus {
-  border-color: #2563eb;
+  border-color: var(--color-blue);
   box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
 }
 
@@ -179,10 +179,10 @@ vertical-align: bottom;
   min-height: 36px;
   max-width: 280px;
   padding: 0 13px;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--color-gray-200);
   border-radius: 9px;
-  background: #fff;
-  color: #4b5563;
+  background: var(--color-white);
+  color: var(--color-gray-600);
   font-family: "SF Pro", sans-serif;
   font-size: 12px;
   font-weight: 400;
@@ -193,11 +193,11 @@ vertical-align: bottom;
 
 .support-attach-button:hover {
   background: #f9fafb;
-  border-color: #d1d5db;
+  border-color: var(--color-gray-300);
 }
 
 .support-attach-plus {
-  color: #6b7280;
+  color: var(--color-gray-500);
   font-size: 18px;
   font-weight: 300;
   line-height: 1;
@@ -209,7 +209,7 @@ vertical-align: bottom;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  color: #4b5563;
+  color: var(--color-gray-600);
   font-family: "SF Pro", sans-serif;
   font-size: 12px;
 }
@@ -218,7 +218,7 @@ vertical-align: bottom;
   padding: 0;
   border: none;
   background: transparent;
-  color: #6b7280;
+  color: var(--color-gray-500);
   font-family: "SF Pro", sans-serif;
   font-size: 12px;
   font-weight: 400;
@@ -231,7 +231,7 @@ vertical-align: bottom;
 }
 
 .support-remove-button:not(:disabled):hover {
-  color: #dc2626;
+  color: var(--color-red);
 }
 
 /* Send Ticket Button */
@@ -272,7 +272,7 @@ vertical-align: bottom;
 
 .faq-heading {
   margin: 0 0 18px;
-  color: #111827;
+  color: var(--color-black-soft);
   font-family: "SF Pro", sans-serif;
   font-size: 13px;
   font-weight: 600;
@@ -292,7 +292,7 @@ vertical-align: bottom;
   min-height: 38px;
   overflow: hidden;
   box-sizing: border-box;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--color-gray-200);
   border-radius: 8px;
   background: #fafbfc;
 }
@@ -308,7 +308,7 @@ vertical-align: bottom;
   box-sizing: border-box;
   border: none;
   background: transparent;
-  color: #4b5563;
+  color: var(--color-gray-600);
   text-align: left;
   font-family: "SF Pro", sans-serif;
   font-size: 11px;
@@ -322,14 +322,14 @@ vertical-align: bottom;
 }
 
 .faq-question:hover {
-  background: #f3f4f6;
+  background: var(--color-gray-100);
 }
 
 .faq-answer {
   padding: 8px 12px;
-  border-top: 1px solid #e5e7eb;
+  border-top: 1px solid var(--color-gray-200);
   background: #fafbfc;
-  color: #4b5563;
+  color: var(--color-gray-600);
   font-family: "SF Pro", sans-serif;
   font-size: 11px;
   font-weight: 400;
@@ -361,7 +361,7 @@ vertical-align: bottom;
 
 .support-dashboard-title {
   margin: 0 0 20px;
-  color: #111827;
+  color: var(--color-black-soft);
   font-family: "SF Pro", sans-serif;
   font-size: 13px;
   font-weight: 600;
@@ -379,7 +379,7 @@ vertical-align: bottom;
 .support-ticket-table {
   width: 100%;
   border-collapse: collapse;
-  color: #111827;
+  color: var(--color-black-soft);
   font-family: "SF Pro", sans-serif;
   font-size: 11px;
 }
@@ -459,12 +459,12 @@ vertical-align: bottom;
 .support-card-divider {
   padding-bottom: 12px;
   margin-bottom: 12px;
-  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 1px solid var(--color-gray-200);
 }
 
 .support-dashboard-description {
   margin: 0 0 14px;
-  color: #4b5563;
+  color: var(--color-gray-600);
   font-family: "SF Pro", sans-serif;
   font-size: 11px;
   font-weight: 400;
@@ -499,7 +499,7 @@ vertical-align: bottom;
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  color: #111827;
+  color: var(--color-black-soft);
   font-family: "SF Pro", sans-serif;
   font-size: 11px;
   font-weight: 600;
@@ -572,8 +572,8 @@ vertical-align: bottom;
 .feedback-heading {
   margin: 0 0 14px;
   padding-bottom: 12px;
-  border-bottom: 1px solid #e5e7eb;
-  color: #111827;
+  border-bottom: 1px solid var(--color-gray-200);
+  color: var(--color-black-soft);
   font-family: "SF Pro", sans-serif;
   font-size: 13px;
   font-weight: 600;
@@ -592,7 +592,7 @@ vertical-align: bottom;
 }
 
 .feedback-rating-label {
-  color: #4b5563;
+  color: var(--color-gray-600);
   font-family: "SF Pro", sans-serif;
   font-size: 11px;
   font-weight: 400;
@@ -608,18 +608,18 @@ vertical-align: bottom;
   padding: 0;
   border: none;
   background: transparent;
-  color: #d1d5db;
+  color: var(--color-gray-300);
   font-size: 15px;
   line-height: 1;
   cursor: pointer;
 }
 
 .feedback-star.active {
-  color: #f59e0b;
+  color: var(--color-amber);
 }
 
 .feedback-star:focus-visible {
-  outline: 2px solid #2563eb;
+  outline: 2px solid var(--color-blue);
   outline-offset: 2px;
   border-radius: 2px;
 }
@@ -631,10 +631,10 @@ vertical-align: bottom;
   padding: 10px 12px;
   box-sizing: border-box;
   resize: none;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--color-gray-200);
   border-radius: 8px;
   background: transparent;
-  color: #111827;
+  color: var(--color-black-soft);
   font-family: "SF Pro", sans-serif;
   font-size: 11px;
   font-weight: 400;
@@ -643,12 +643,12 @@ vertical-align: bottom;
 }
 
 .feedback-textarea::placeholder {
-  color: #9ca3af;
+  color: var(--color-gray-400);
   opacity: 1;
 }
 
 .feedback-textarea:focus {
-  border-color: #2563eb;
+  border-color: var(--color-blue);
   box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
 }
 

@@ -10,6 +10,7 @@ import Icon from "@/Components/icons/Icon";
 import { showSnackbar } from "@/store/slices/snackbarSlice";
 import heroArt from "@/assets/landing-Img/partnership-hero.jpg";
 import "./partnership.css";
+import { COLORS } from "@/constants";
 
 const PARTNER_CARDS = [
   {
@@ -112,7 +113,7 @@ function ChartVisual() {
           <span />
           <span />
           <span />
-          <Icon name="TrendingUp" size={14} color="#16a34a" />
+          <Icon name="TrendingUp" size={14} color={COLORS.green} />
         </div>
         <div className="pp-chart-bars">
           <span style={{ height: "38%" }} />
@@ -168,7 +169,7 @@ function Partnership() {
             </h1>
             <a href="#partnership-inquiry" className="pp-btn pp-btn-primary">
               Become a Partner
-              <Icon name="ArrowRight" size={16} color="#ffffff" />
+              <Icon name="ArrowRight" size={16} color={COLORS.white} />
             </a>
           </div>
         </section>
@@ -188,13 +189,13 @@ function Partnership() {
               {PARTNER_CARDS.map((card) => (
                 <article key={card.title} className="pp-partner-card">
                   <span className="pp-partner-icon">
-                    <Icon name={card.icon} size={21} color="#103CA4" />
+                    <Icon name={card.icon} size={21} color={COLORS.brandBlue} />
                   </span>
                   <h3>{card.title}</h3>
                   <p>{card.text}</p>
                   <a href="#partnership-inquiry" className="pp-learn">
                     Learn more
-                    <Icon name="ArrowRight" size={14} color="#103CA4" />
+                    <Icon name="ArrowRight" size={14} color={COLORS.brandBlue} />
                   </a>
                 </article>
               ))}
@@ -224,7 +225,7 @@ function Partnership() {
               {BENEFITS.map((benefit) => (
                 <article key={benefit.title} className="pp-benefit">
                   <span className="pp-benefit-icon">
-                    <Icon name={benefit.icon} size={20} color="#103CA4" />
+                    <Icon name={benefit.icon} size={20} color={COLORS.brandBlue} />
                   </span>
                   <h3>{benefit.title}</h3>
                   <p>{benefit.text}</p>
@@ -250,7 +251,7 @@ function Partnership() {
                   <span className="pp-step-num">{index + 1}</span>
                   <div className="pp-step-card">
                     <span className="pp-step-icon">
-                      <Icon name={step.icon} size={18} color="#103CA4" />
+                      <Icon name={step.icon} size={18} color={COLORS.brandBlue} />
                     </span>
                     <h3>{step.title}</h3>
                     <p>{step.text}</p>
@@ -418,7 +419,7 @@ function Partnership() {
 
                 <button type="submit" className="pp-submit">
                   Submit Partnership Inquiry
-                  <Icon name="ArrowRight" size={15} color="#ffffff" />
+                  <Icon name="ArrowRight" size={15} color={COLORS.white} />
                 </button>
               </form>
 
@@ -433,7 +434,7 @@ function Partnership() {
                 <div className="pp-contact-list">
                   <div className="pp-contact-item">
                     <span className="pp-contact-icon">
-                      <Icon name="Mail" size={18} color="#103CA4" />
+                      <Icon name="Mail" size={18} color={COLORS.brandBlue} />
                     </span>
                     <div>
                       <p className="pp-contact-label">Email</p>
@@ -444,7 +445,7 @@ function Partnership() {
 
                   <div className="pp-contact-item">
                     <span className="pp-contact-icon">
-                      <Icon name="Phone" size={18} color="#103CA4" />
+                      <Icon name="Phone" size={18} color={COLORS.brandBlue} />
                     </span>
                     <div>
                       <p className="pp-contact-label">Phone</p>
@@ -455,7 +456,7 @@ function Partnership() {
 
                   <div className="pp-contact-item">
                     <span className="pp-contact-icon">
-                      <Icon name="MapPin" size={18} color="#103CA4" />
+                      <Icon name="MapPin" size={18} color={COLORS.brandBlue} />
                     </span>
                     <div>
                       <p className="pp-contact-label">Our office</p>
@@ -480,7 +481,7 @@ function Partnership() {
               </p>
               <a href="#partnership-inquiry" className="pp-btn pp-btn-primary">
                 Start a Partnership
-                <Icon name="ArrowRight" size={16} color="#ffffff" />
+                <Icon name="ArrowRight" size={16} color={COLORS.white} />
               </a>
 
               <div className="pp-cta-bars" aria-hidden="true">

@@ -1,6 +1,7 @@
 // 9-11-2026
 import React from 'react';
 import BaseCard from './BaseCard';
+import { COLORS } from "@/constants";
 
 export default function StepsCard({
   title = 'How it works',
@@ -25,7 +26,7 @@ export default function StepsCard({
     >
       <div className="steps-card-inner" style={{ display: 'flex', flexDirection: 'column', height: '100%', gap: '12px' }}>
         {title && (
-          <h4 style={{ fontSize: 'clamp(0.82rem, 0.9vw, 1.15rem)', fontWeight: 600, color: '#111827', margin: 0 }}>
+          <h4 style={{ fontSize: 'clamp(0.82rem, 0.9vw, 1.15rem)', fontWeight: 600, color: COLORS.blackSoft, margin: 0 }}>
             {title}
           </h4>
         )}
@@ -37,8 +38,8 @@ export default function StepsCard({
                   width: '22px',
                   height: '22px',
                   borderRadius: '50%',
-                  backgroundColor: '#103CA4',
-                  color: '#ffffff',
+                  backgroundColor: COLORS.brandBlue,
+                  color: COLORS.white,
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -55,7 +56,7 @@ export default function StepsCard({
                   {item.title}
                 </span>
                 {item.desc && (
-                  <span style={{ fontSize: '0.72rem', color: '#6b7280', lineHeight: 1.3 }}>
+                  <span style={{ fontSize: '0.72rem', color: COLORS.gray500, lineHeight: 1.3 }}>
                     {item.desc}
                   </span>
                 )}

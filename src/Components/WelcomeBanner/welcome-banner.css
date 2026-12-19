@@ -51,7 +51,7 @@
 .welcome-banner-title {
   font-size: clamp(1.2rem, 1.4vw, 1.45rem);
   font-weight: 700;
-  color: #ffffff;
+  color: var(--color-white);
   margin: 0;
   letter-spacing: -0.02em;
   line-height: 1.2;
@@ -60,7 +60,7 @@
 .welcome-banner-subtitle {
   font-size: clamp(0.8rem, 0.88vw, 0.9rem);
   font-weight: 600;
-  color: #ffffff;
+  color: var(--color-white);
   margin: 0;
   line-height: 1.25;
 }
@@ -80,8 +80,8 @@
   right: auto !important;
   flex-shrink: 0 !important;
   align-self: flex-start !important;
-  background-color: #ffffff !important;
-  color: #103CA4 !important;
+  background-color: var(--color-white) !important;
+  color: var(--color-brand-blue) !important;
   border: none !important;
   border-radius: 8px !important;
   font-weight: 600 !important;
@@ -96,7 +96,7 @@
 }
 
 .btn-complete-profile:hover {
-  background-color: #f1f5f9 !important;
+  background-color: var(--color-slate-100) !important;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2) !important;
 }
 
@@ -115,14 +115,14 @@
 .progress-bar-container {
   width: 100%;
   height: 4px;
-  background-color: #ffffff !important;
+  background-color: var(--color-white) !important;
   border-radius: 100px;
 }
 
 .progress-text {
   font-size: clamp(0.7rem, 0.75vw, 0.78rem);
   font-weight: 500;
-  color: #ffffff;
+  color: var(--color-white);
   line-height: 1.2;
   margin: 0;
 }
@@ -145,13 +145,13 @@
 .step-icon-circle {
   width: clamp(20px, 1.6vw, 24px);
   height: clamp(20px, 1.6vw, 24px);
-  background-color: #ffffff !important;
-  border: 2px solid #D1D5DB !important;
+  background-color: var(--color-white) !important;
+  border: 2px solid var(--color-gray-300) !important;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #374151 !important;
+  color: var(--color-gray-700) !important;
   flex-shrink: 0;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
 }
@@ -159,7 +159,7 @@
 .step-text {
   font-size: clamp(0.72rem, 0.76vw, 0.8rem);
   font-weight: 500;
-  color: #ffffff;
+  color: var(--color-white);
   white-space: nowrap;
 }
 

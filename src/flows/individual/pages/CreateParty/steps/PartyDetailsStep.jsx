@@ -8,6 +8,7 @@ import { APP_STRINGS } from "@/constants/string";
 import { ICON_SIZES } from "@/constants/sizes";
 import { showSnackbar } from "@/store";
 import "./partydetails.css";
+import { COLORS } from "@/constants";
 
 const { DETAILS, CATEGORIES, LIMITS } = APP_STRINGS.CREATE_PARTY;
 
@@ -211,7 +212,7 @@ export default function PartyDetailsStep({ draft, update, errors }) {
             <ul className="cp-guidelines__list">
               {DETAILS.LOGO_GUIDELINES.map((g) => (
                 <li key={g}>
-                  <Icon name="Check" size={ICON_SIZES.XS} color="#00a63e" stroke="#00a63e" strokeWidth={2.5} />
+                  <Icon name="Check" size={ICON_SIZES.XS} color={COLORS.greenBright} stroke={COLORS.greenBright} strokeWidth={2.5} />
                   {g}
                 </li>
               ))}

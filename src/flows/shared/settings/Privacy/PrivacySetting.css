@@ -29,7 +29,7 @@
   gap: 12px;
   width: 100%;
   padding: 14px 0;
-  border-bottom: 1px solid #f3f4f6;
+  border-bottom: 1px solid var(--color-gray-100);
 }
 
 .privacy-list-item:last-child {
@@ -42,7 +42,7 @@
   font-weight: 500;
   line-height: 19.5px;
   letter-spacing: -0.08px;
-  color: #111827;
+  color: var(--color-black-soft);
 }
 
 .privacy-item-desc {
@@ -68,8 +68,8 @@
   z-index: 30;
   min-width: 240px;
   padding: 6px 0;
-  background: #ffffff;
-  border: 1px solid #e5e7eb;
+  background: var(--color-white);
+  border: 1px solid var(--color-gray-200);
   border-radius: 10px;
   box-shadow: 0 8px 24px rgba(17, 24, 39, 0.1);
   display: flex;
@@ -84,13 +84,13 @@
   text-align: left;
   font-size: 13px;
   font-weight: 400;
-  color: #111827;
+  color: var(--color-black-soft);
   cursor: pointer;
 }
 
 .privacy-visibility-option:hover,
 .privacy-visibility-option.active {
-  background-color: #f3f4f6;
+  background-color: var(--color-gray-100);
   font-weight: 500;
 }
 

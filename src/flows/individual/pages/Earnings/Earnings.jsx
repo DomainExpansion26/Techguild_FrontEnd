@@ -8,6 +8,7 @@ import { INDIVIDUAL_FINANCE_SUBMENU_ITEMS } from "@/constants/navigation";
 import { ICON_SIZES } from "@/constants/sizes";
 import { triggerReceiptDownload } from "@/services/api";
 import "./earnings.css";
+import { COLORS } from "@/constants";
 
 /* Local icon wrapper — finance flow only (shared Components left untouched).
    Bundled SVGs hardcode #6A717D on inner paths, so color props are ignored;
@@ -76,13 +77,13 @@ function EarningsChart() {
               <stop offset="100%" stopColor="#1D4ED8" stopOpacity="0.02" />
             </linearGradient>
           </defs>
-          {[20, 65, 110, 155, 200].map((y) => (<line key={y} x1="10" y1={y} x2="550" y2={y} stroke="#E8EDF5" strokeWidth="1" opacity="0.9" />))}
+          {[20, 65, 110, 155, 200].map((y) => (<line key={y} x1="10" y1={y} x2="550" y2={y} stroke={COLORS.blueGray100} strokeWidth="1" opacity="0.9" />))}
           <path d={area} fill="url(#indEarnFill)" />
           <path d={line} fill="none" stroke="#1E40AF" strokeWidth="2.5" strokeLinecap="round" />
           {dots.map(([cx, cy]) => (
             <g key={`${cx}-${cy}`}>
-              <circle cx={cx} cy={cy} r="9" fill="#DBEAFE" opacity="0.55" />
-              <circle cx={cx} cy={cy} r="4.5" fill="#fff" stroke="#BFDBFE" strokeWidth="3" />
+              <circle cx={cx} cy={cy} r="9" fill={COLORS.lightBlue} opacity="0.55" />
+              <circle cx={cx} cy={cy} r="4.5" fill={COLORS.white} stroke="#BFDBFE" strokeWidth="3" />
             </g>
           ))}
         </svg>
@@ -99,7 +100,7 @@ function OverviewPanel({ onNavigate, onWithdraw, onDownload }) {
       <div className="ind-fin-head">
         <div><h1 className="ind-fin-title">Finance Dashboard</h1><p className="ind-fin-sub">Manage your earnings, withdrawals and transactions.</p></div>
         <button type="button" className="ind-outline-btn ind-outline-btn--blue" onClick={onDownload}>
-          <FinIcon name="Download" size={ICON_SIZES.SM} color="#1D4ED8" stroke="#1D4ED8" fill="none" /> Download Statement
+          <FinIcon name="Download" size={ICON_SIZES.SM} color={COLORS.blueDark} stroke={COLORS.blueDark} fill="none" /> Download Statement
         </button>
       </div>
       <div className="ind-fin-stats">
@@ -110,7 +111,7 @@ function OverviewPanel({ onNavigate, onWithdraw, onDownload }) {
             <div className="ind-stat-sub">{s.sub}</div>
             <div className="ind-growth-pill">↗ {s.growth}</div>
             <button type="button" className="ind-primary-btn" onClick={onWithdraw}>
-              <FinIcon name="Wallet" size={ICON_SIZES.SM} color="#ffffff" stroke="#ffffff" fill="none" /> Withdraw Funds
+              <FinIcon name="Wallet" size={ICON_SIZES.SM} color={COLORS.white} stroke={COLORS.white} fill="none" /> Withdraw Funds
             </button>
           </div>
         ) : (
@@ -130,7 +131,7 @@ function OverviewPanel({ onNavigate, onWithdraw, onDownload }) {
               <select value={range} onChange={(e) => setRange(e.target.value)} aria-label="Select range">
                 <option>Last 6 Months</option><option>Last 3 Months</option><option>Last 12 Months</option>
               </select>
-              <FinIcon name="ChevronDown" size={ICON_SIZES.XS} color="#6B7280" stroke="#6B7280" fill="none" />
+              <FinIcon name="ChevronDown" size={ICON_SIZES.XS} color={COLORS.gray500} stroke={COLORS.gray500} fill="none" />
             </label>
           </div>
           <EarningsChart />
@@ -164,7 +165,7 @@ function OverviewPanel({ onNavigate, onWithdraw, onDownload }) {
           <div className="ind-insight-label">HIGHEST EARNING MONTH</div>
           <div className="ind-insight-month">April</div>
           <div className="ind-insight-value">₹1,00,000</div>
-          <div className="ind-insight-note"><FinIcon name="TrendingUp" size={ICON_SIZES.XS} color="#16A34A" stroke="#16A34A" fill="none" /><span>Great job! Your earnings are growing.</span></div>
+          <div className="ind-insight-note"><FinIcon name="TrendingUp" size={ICON_SIZES.XS} color={COLORS.green} stroke={COLORS.green} fill="none" /><span>Great job! Your earnings are growing.</span></div>
           <div className="ind-insight-div" />
           <div className="ind-card-head"><h4>Pending Releases</h4><button type="button" className="ind-link" onClick={() => onNavigate("escrow")}>View All</button></div>
           <div className="ind-rel-head"><span>MILESTONE</span><span>QUEST</span><span>RELEASE</span><span className="r">AMOUNT</span></div>
@@ -216,7 +217,7 @@ function WithdrawShell({ step, children }) {
         {children}
       </div>
       <div className="wd-bottom-note">
-        <FinIcon name="Info" size={ICON_SIZES.XS} color="#D97706" stroke="#D97706" fill="none" />
+        <FinIcon name="Info" size={ICON_SIZES.XS} color={COLORS.amberDark} stroke={COLORS.amberDark} fill="none" />
         <span>Please ensure your payment details are correct. Withdrawals to incorrect accounts may be delayed.</span>
       </div>
     </div>
@@ -230,7 +231,7 @@ function AmountStep({ amount, setAmount, onCancel, onContinue }) {
   return (
     <WithdrawShell step={1}>
       <div className="wd-info-box">
-        <FinIcon name="Info" size={ICON_SIZES.SM} color="#2563EB" stroke="#2563EB" fill="none" />
+        <FinIcon name="Info" size={ICON_SIZES.SM} color={COLORS.blue} stroke={COLORS.blue} fill="none" />
         <p>Available to withdraw: <strong>{inr2(AVAILABLE_TO_WITHDRAW)}</strong> · This excludes <strong>{inr2(PENDING_EXCLUDED)} pending</strong> and anything held in escrow.</p>
       </div>
       <div className="wd-label-bold">Enter amount</div>
@@ -288,7 +289,7 @@ function MethodStep({ selectedId, setSelectedId, onAddBank, onAddUpi, onContinue
           <button type="button" className="wd-add-btn" onClick={onAddUpi}>+ Add UPI ID</button>
         </div>
         <button type="button" className={`wd-btn-continue ${canGo ? "enabled" : ""}`} disabled={!canGo} onClick={onContinue}>
-          {canGo ? (<>Continue <FinIcon name="ChevronRight" size={ICON_SIZES.XS} color="#fff" stroke="#fff" fill="none" /></>) : "Select a verified method"}
+          {canGo ? (<>Continue <FinIcon name="ChevronRight" size={ICON_SIZES.XS} color={COLORS.white} stroke={COLORS.white} fill="none" /></>) : "Select a verified method"}
         </button>
       </div>
     </WithdrawShell>
@@ -300,7 +301,7 @@ function ReviewStep({ amount, method, confirmed, setConfirmed, onConfirm }) {
   return (
     <WithdrawShell step={3}>
       <div className="wd-info-box">
-        <FinIcon name="Info" size={ICON_SIZES.SM} color="#2563EB" stroke="#2563EB" fill="none" />
+        <FinIcon name="Info" size={ICON_SIZES.SM} color={COLORS.blue} stroke={COLORS.blue} fill="none" />
         <p><strong>Check everything carefully. Once confirmed, the money leaves your Available Balance immediately.</strong></p>
       </div>
       <div className="wd-review">
@@ -311,12 +312,12 @@ function ReviewStep({ amount, method, confirmed, setConfirmed, onConfirm }) {
         <div className="wd-review-row"><span>Expected arrival</span><strong>1–3 business days</strong></div>
       </div>
       <button type="button" className="wd-confirm-line" onClick={() => setConfirmed(!confirmed)}>
-        <span className={`wd-check ${confirmed ? "on" : ""}`}>{confirmed && <FinIcon name="Check" size={ICON_SIZES["2XS"]} color="#fff" stroke="#fff" fill="none" />}</span>
+        <span className={`wd-check ${confirmed ? "on" : ""}`}>{confirmed && <FinIcon name="Check" size={ICON_SIZES["2XS"]} color={COLORS.white} stroke={COLORS.white} fill="none" />}</span>
       </button>
       <div className="wd-confirm-text">I confirm the destination details above are correct.</div>
       <div className="wd-actions wd-actions--right">
         <button type="button" className={`wd-btn-confirm ${confirmed ? "enabled" : ""}`} disabled={!confirmed} onClick={onConfirm}>
-          <FinIcon name="Send" size={ICON_SIZES.XS} color="#fff" stroke="#fff" fill="none" /> Confirm Withdrawal
+          <FinIcon name="Send" size={ICON_SIZES.XS} color={COLORS.white} stroke={COLORS.white} fill="none" /> Confirm Withdrawal
         </button>
       </div>
     </WithdrawShell>
@@ -330,7 +331,7 @@ function SuccessStep({ amount, method, refCode, onViewStatus, onBackOverview }) 
       <h1 className="ind-fin-title">Withdraw Funds</h1>
       <p className="ind-fin-sub">Withdraw your funds into your bank account.</p>
       <div className="wd-card wd-success">
-        <div className="wd-success-ico"><FinIcon name="Send" size={ICON_SIZES["3XL"]} color="#16A34A" stroke="#16A34A" fill="none" /></div>
+        <div className="wd-success-ico"><FinIcon name="Send" size={ICON_SIZES["3XL"]} color={COLORS.green} stroke={COLORS.green} fill="none" /></div>
         <h2>Withdrawal submitted</h2>
         <p className="wd-success-line"><strong>{inr2(num)}</strong> is on its way to <strong>{method ? method.destLine : ""}</strong>.</p>
         <span className="wd-ref">Ref {refCode}</span>
@@ -341,7 +342,7 @@ function SuccessStep({ amount, method, refCode, onViewStatus, onBackOverview }) 
         </div>
       </div>
       <div className="wd-bottom-note">
-        <FinIcon name="Info" size={ICON_SIZES.XS} color="#D97706" stroke="#D97706" fill="none" />
+        <FinIcon name="Info" size={ICON_SIZES.XS} color={COLORS.amberDark} stroke={COLORS.amberDark} fill="none" />
         <span>Please ensure your payment details are correct. Withdrawals to incorrect accounts may be delayed.</span>
       </div>
     </div>
@@ -407,16 +408,16 @@ function WithdrawalHistoryPanel({ flash }) {
       <div className="ind-fin-head">
         <div><h1 className="ind-fin-title">Withdrawal History</h1><p className="ind-fin-sub">Track all your withdrawal requests and their current processing status.</p></div>
         <div className="ind-head-btns">
-          <button type="button" className="ind-outline-btn" onClick={() => flash("Statement export started.")}><FinIcon name="Download" size={ICON_SIZES.XS} color="#334155" stroke="#334155" fill="none" /> Export Statement</button>
-          <button type="button" className="ind-outline-btn" onClick={() => flash("CSV download started.")}><FinIcon name="Download" size={ICON_SIZES.XS} color="#334155" stroke="#334155" fill="none" /> Download CSV</button>
+          <button type="button" className="ind-outline-btn" onClick={() => flash("Statement export started.")}><FinIcon name="Download" size={ICON_SIZES.XS} color={COLORS.slate700} stroke={COLORS.slate700} fill="none" /> Export Statement</button>
+          <button type="button" className="ind-outline-btn" onClick={() => flash("CSV download started.")}><FinIcon name="Download" size={ICON_SIZES.XS} color={COLORS.slate700} stroke={COLORS.slate700} fill="none" /> Download CSV</button>
         </div>
       </div>
       <div className="ind-card wd-filter-bar">
         <label className="wd-search"><FinIcon name="Search" size={ICON_SIZES.SM} color="#9AA3B5" stroke="#9AA3B5" fill="none" /><input placeholder="Search withdrawal ID" value={q} onChange={(e) => setQ(e.target.value)} /></label>
-        <button type="button" className="wd-pill-select"><FinIcon name="Calendar" size={ICON_SIZES.XS} color="#64748B" stroke="#64748B" fill="none" /> 01 May 2025 – 31 May 2025 <FinIcon name="ChevronDown" size={ICON_SIZES["2XS"]} color="#64748B" stroke="#64748B" fill="none" /></button>
-        <label className="wd-select-wrap"><select value={status} onChange={(e) => setStatus(e.target.value)}><option>All Status</option><option>Completed</option><option>Processing</option><option>Failed</option></select><FinIcon name="ChevronDown" size={ICON_SIZES["2XS"]} color="#64748B" stroke="#64748B" fill="none" /></label>
-        <label className="wd-select-wrap"><select value={method} onChange={(e) => setMethod(e.target.value)}><option>All Payment Methods</option><option>HDFC Bank</option><option>ICICI Bank</option><option>Axis Bank</option></select><FinIcon name="ChevronDown" size={ICON_SIZES["2XS"]} color="#64748B" stroke="#64748B" fill="none" /></label>
-        <button type="button" className="wd-clear" onClick={clearAll}><FinIcon name="History" size={ICON_SIZES.XS} color="#1D4ED8" stroke="#1D4ED8" fill="none" /> Clear Filters</button>
+        <button type="button" className="wd-pill-select"><FinIcon name="Calendar" size={ICON_SIZES.XS} color={COLORS.slate500} stroke={COLORS.slate500} fill="none" /> 01 May 2025 – 31 May 2025 <FinIcon name="ChevronDown" size={ICON_SIZES["2XS"]} color={COLORS.slate500} stroke={COLORS.slate500} fill="none" /></button>
+        <label className="wd-select-wrap"><select value={status} onChange={(e) => setStatus(e.target.value)}><option>All Status</option><option>Completed</option><option>Processing</option><option>Failed</option></select><FinIcon name="ChevronDown" size={ICON_SIZES["2XS"]} color={COLORS.slate500} stroke={COLORS.slate500} fill="none" /></label>
+        <label className="wd-select-wrap"><select value={method} onChange={(e) => setMethod(e.target.value)}><option>All Payment Methods</option><option>HDFC Bank</option><option>ICICI Bank</option><option>Axis Bank</option></select><FinIcon name="ChevronDown" size={ICON_SIZES["2XS"]} color={COLORS.slate500} stroke={COLORS.slate500} fill="none" /></label>
+        <button type="button" className="wd-clear" onClick={clearAll}><FinIcon name="History" size={ICON_SIZES.XS} color={COLORS.blueDark} stroke={COLORS.blueDark} fill="none" /> Clear Filters</button>
       </div>
       <div className="wd-stats">
         {WD_STATS.map((s) => (
@@ -544,12 +545,12 @@ function TransactionsPanel({ onOpen, flash }) {
     <div className="ind-finance-inner txn-page">
       <div className="ind-fin-head">
         <div><h1 className="ind-fin-title">Transaction History</h1><p className="ind-fin-sub">View and track all your financial transactions.</p></div>
-        <button type="button" className="ind-outline-btn" onClick={() => flash("Statement export started.")}><FinIcon name="Download" size={ICON_SIZES.XS} color="#334155" stroke="#334155" fill="none" /> Export Statement</button>
+        <button type="button" className="ind-outline-btn" onClick={() => flash("Statement export started.")}><FinIcon name="Download" size={ICON_SIZES.XS} color={COLORS.slate700} stroke={COLORS.slate700} fill="none" /> Export Statement</button>
       </div>
       <div className="txn-filter-row">
         <label className="txn-search"><FinIcon name="Search" size={ICON_SIZES.SM} color="#9AA3B5" stroke="#9AA3B5" fill="none" /><input placeholder="Search by quest name, transaction ID..." value={q} onChange={(e) => setQ(e.target.value)} /></label>
-        <button type="button" className="txn-filter-btn" onClick={() => flash("Filters — coming soon.")}><FinIcon name="Funnel" size={ICON_SIZES.XS} color="#475569" stroke="#475569" fill="none" /> Filters</button>
-        <button type="button" className="wd-pill-select txn-date"><FinIcon name="Calendar" size={ICON_SIZES.XS} color="#64748B" stroke="#64748B" fill="none" /> 24 May 2025 – 30 May 2025</button>
+        <button type="button" className="txn-filter-btn" onClick={() => flash("Filters — coming soon.")}><FinIcon name="Funnel" size={ICON_SIZES.XS} color={COLORS.slate600} stroke={COLORS.slate600} fill="none" /> Filters</button>
+        <button type="button" className="wd-pill-select txn-date"><FinIcon name="Calendar" size={ICON_SIZES.XS} color={COLORS.slate500} stroke={COLORS.slate500} fill="none" /> 24 May 2025 – 30 May 2025</button>
       </div>
       <div className="txn-cats">{TXN_CATS.map((c) => (<button key={c.id} type="button" className={`txn-cat ${cat === c.id ? "active" : ""}`} onClick={() => setCat(c.id)}>{c.label}</button>))}</div>
       <div className="ind-card txn-summary">
@@ -568,13 +569,13 @@ function TransactionsPanel({ onOpen, flash }) {
             <span className="txn-tquest">{t.quest}</span>
             <span className="txn-tdate">{t.date}{t.time ? <small>{t.time}</small> : null}</span>
             <span className="txn-tamt r">{t.amount}</span>
-            <span><span className="ind-pill success"><FinIcon name="Check" size={ICON_SIZES["2XS"]} color="#15803D" stroke="#15803D" fill="none" /> {t.status}</span></span>
+            <span><span className="ind-pill success"><FinIcon name="Check" size={ICON_SIZES["2XS"]} color={COLORS.greenDark} stroke={COLORS.greenDark} fill="none" /> {t.status}</span></span>
             <span className="r"><span className="txn-go"><FinIcon name="ChevronRight" size={ICON_SIZES.XS} color="#9AA3B5" stroke="#9AA3B5" fill="none" /></span></span>
           </div>
         ))}
         {visible.length === 0 && <div className="ind-empty">No transactions found.</div>}
       </div>
-      <div className="txn-foot"><FinIcon name="Info" size={ICON_SIZES.XS} color="#2563EB" stroke="#2563EB" fill="none" /><p>Transactions are updated in real-time. If you don&apos;t see your recent transaction, please refresh the page.</p></div>
+      <div className="txn-foot"><FinIcon name="Info" size={ICON_SIZES.XS} color={COLORS.blue} stroke={COLORS.blue} fill="none" /><p>Transactions are updated in real-time. If you don&apos;t see your recent transaction, please refresh the page.</p></div>
     </div>
   );
 }
@@ -598,16 +599,16 @@ function TxnDetailPanel({ txnId, onBack, flash }) {
     <div className="ind-finance-inner txn-detail-page">
       <div className="ind-fin-head">
         <div><h1 className="ind-fin-title">Transaction Details</h1><p className="ind-fin-sub">View complete information about this transaction.</p></div>
-        <button type="button" className="ind-outline-btn" onClick={handleDownloadReceipt}><FinIcon name="Download" size={ICON_SIZES.XS} color="#1D4ED8" stroke="#1D4ED8" fill="none" /> Download Receipt</button>
+        <button type="button" className="ind-outline-btn" onClick={handleDownloadReceipt}><FinIcon name="Download" size={ICON_SIZES.XS} color={COLORS.blueDark} stroke={COLORS.blueDark} fill="none" /> Download Receipt</button>
       </div>
       <div className="txn-detail-grid">
         <div className="ind-card txn-info">
           <h3>Transaction Information</h3>
           <div className="txn-info-row"><span>Transaction ID</span><strong className="mono">{d.id} <FinIcon name="Copy" size={ICON_SIZES["2XS"]} color="#9AA3B5" stroke="#9AA3B5" fill="none" /></strong></div>
-          <div className="txn-info-row"><span>Quest / Project</span><strong className="link">{d.quest} <FinIcon name="ExternalLink" size={ICON_SIZES["2XS"]} color="#2563EB" stroke="#2563EB" fill="none" /></strong></div>
+          <div className="txn-info-row"><span>Quest / Project</span><strong className="link">{d.quest} <FinIcon name="ExternalLink" size={ICON_SIZES["2XS"]} color={COLORS.blue} stroke={COLORS.blue} fill="none" /></strong></div>
           <div className="txn-info-row"><span>Milestone</span><strong>{d.milestone}</strong></div>
-          <div className="txn-info-row"><span>From</span><strong className="link">{d.from} <FinIcon name="ExternalLink" size={ICON_SIZES["2XS"]} color="#2563EB" stroke="#2563EB" fill="none" /></strong></div>
-          <div className="txn-info-row"><span>To</span><strong className="link">{d.to} <FinIcon name="ExternalLink" size={ICON_SIZES["2XS"]} color="#2563EB" stroke="#2563EB" fill="none" /></strong></div>
+          <div className="txn-info-row"><span>From</span><strong className="link">{d.from} <FinIcon name="ExternalLink" size={ICON_SIZES["2XS"]} color={COLORS.blue} stroke={COLORS.blue} fill="none" /></strong></div>
+          <div className="txn-info-row"><span>To</span><strong className="link">{d.to} <FinIcon name="ExternalLink" size={ICON_SIZES["2XS"]} color={COLORS.blue} stroke={COLORS.blue} fill="none" /></strong></div>
           <div className="txn-info-row"><span>Amount</span><strong className="green">{d.amount}</strong></div>
           <div className="txn-info-row"><span>Platform Fee</span><strong>{d.fee}</strong></div>
           <div className="txn-info-row highlight"><span>You Receive</span><strong className="green">{d.receive}</strong></div>
@@ -617,28 +618,28 @@ function TxnDetailPanel({ txnId, onBack, flash }) {
           <div className="txn-steps">
             {d.steps.map((s) => (
               <div key={s.l} className="txn-step">
-                <span className="txn-step-dot"><FinIcon name="Check" size={ICON_SIZES["2XS"]} color="#fff" stroke="#fff" fill="none" /></span>
+                <span className="txn-step-dot"><FinIcon name="Check" size={ICON_SIZES["2XS"]} color={COLORS.white} stroke={COLORS.white} fill="none" /></span>
                 <div><div className="txn-step-l">{s.l}</div><div className="txn-step-t">{s.t}</div></div>
               </div>
             ))}
           </div>
-          <div className="txn-success-box"><FinIcon name="CheckCircle2" size={ICON_SIZES.SM} color="#16A34A" stroke="#16A34A" fill="none" /><span>The amount has been successfully added to your available balance.</span></div>
+          <div className="txn-success-box"><FinIcon name="CheckCircle2" size={ICON_SIZES.SM} color={COLORS.green} stroke={COLORS.green} fill="none" /><span>The amount has been successfully added to your available balance.</span></div>
         </div>
       </div>
-      <div className="txn-note-box"><FinIcon name="Info" size={ICON_SIZES.XS} color="#2563EB" stroke="#2563EB" fill="none" /><div><strong>Important Note</strong><p>This amount has been added to your available balance. You can withdraw it anytime to your bank account or UPI.</p></div></div>
+      <div className="txn-note-box"><FinIcon name="Info" size={ICON_SIZES.XS} color={COLORS.blue} stroke={COLORS.blue} fill="none" /><div><strong>Important Note</strong><p>This amount has been added to your available balance. You can withdraw it anytime to your bank account or UPI.</p></div></div>
       <div className="txn-bottom-grid">
         <div className="ind-card txn-bottom-card">
-          <span className="txn-bottom-ico purple"><FinIcon name="FileText" size={ICON_SIZES.SM} color="#9333EA" stroke="#9333EA" fill="none" /></span>
+          <span className="txn-bottom-ico purple"><FinIcon name="FileText" size={ICON_SIZES.SM} color={COLORS.purple} stroke={COLORS.purple} fill="none" /></span>
           <h4>Related Milestone</h4><strong>Milestone 2 – UI/UX Design</strong><small>Completed on 30 May 2025</small>
           <button type="button" className="txn-white-btn" onClick={() => flash("Opening milestone...")}>View Milestone</button>
         </div>
         <div className="ind-card txn-bottom-card">
-          <span className="txn-bottom-ico blue"><FinIcon name="Headphones" size={ICON_SIZES.SM} color="#1D4ED8" stroke="#1D4ED8" fill="none" /></span>
+          <span className="txn-bottom-ico blue"><FinIcon name="Headphones" size={ICON_SIZES.SM} color={COLORS.blueDark} stroke={COLORS.blueDark} fill="none" /></span>
           <h4>Need Help?</h4><small>If you have any questions about this transaction, our support team is here.</small>
           <button type="button" className="txn-white-btn" onClick={() => flash("Opening support...")}>Contact Support <FinIcon name="ExternalLink" size={ICON_SIZES["2XS"]} color="#111F3A" stroke="#111F3A" fill="none" /></button>
         </div>
       </div>
-      <button type="button" className="txn-back" onClick={onBack}><FinIcon name="ArrowLeft" size={ICON_SIZES.XS} color="#475569" stroke="#475569" fill="none" /> Back to Transactions</button>
+      <button type="button" className="txn-back" onClick={onBack}><FinIcon name="ArrowLeft" size={ICON_SIZES.XS} color={COLORS.slate600} stroke={COLORS.slate600} fill="none" /> Back to Transactions</button>
     </div>
   );
 }
@@ -654,11 +655,11 @@ function PaymentMethodsPanel({ flash }) {
   return (
     <div className="ind-finance-inner pm-page">
       <h1 className="ind-fin-title">Payment Methods</h1>
-      <div className="pm-info-box"><FinIcon name="ShieldCheck" size={ICON_SIZES.MD} color="#2563EB" stroke="#2563EB" fill="none" /><p>Bank accounts are verified with a <strong>₹1 test deposit</strong> before they can be used for withdrawals. Your details are encrypted and never shared with clients.</p></div>
+      <div className="pm-info-box"><FinIcon name="ShieldCheck" size={ICON_SIZES.MD} color={COLORS.blue} stroke={COLORS.blue} fill="none" /><p>Bank accounts are verified with a <strong>₹1 test deposit</strong> before they can be used for withdrawals. Your details are encrypted and never shared with clients.</p></div>
       <div className="pm-sec-head"><h3>Bank Accounts</h3><button type="button" className="pm-add-top" onClick={() => flash("Add bank account — form opening.")}>+ Add Bank Account</button></div>
       {banks.map((b) => (
         <div key={b.id} className="ind-card pm-row">
-          <span className="pm-bank-ico"><FinIcon name="Landmark" size={ICON_SIZES.DEFAULT} color="#2563EB" stroke="#2563EB" fill="none" /></span>
+          <span className="pm-bank-ico"><FinIcon name="Landmark" size={ICON_SIZES.DEFAULT} color={COLORS.blue} stroke={COLORS.blue} fill="none" /></span>
           <span className="pm-text"><strong>{b.name}</strong><small>{b.sub}</small></span>
           <span className="pm-right">
             {b.primary && <span className="ind-pill primary">Primary</span>}
@@ -669,7 +670,7 @@ function PaymentMethodsPanel({ flash }) {
       ))}
       <div className="pm-sec-head"><h3>UPI IDs</h3><button type="button" className="pm-add-top" onClick={() => flash("Add UPI ID — form opening.")}>+ Add UPI ID</button></div>
       <div className="ind-card pm-row">
-        <span className="pm-upi-ico"><FinIcon name="Smartphone" size={ICON_SIZES.DEFAULT} color="#9333EA" stroke="#9333EA" fill="none" /></span>
+        <span className="pm-upi-ico"><FinIcon name="Smartphone" size={ICON_SIZES.DEFAULT} color={COLORS.purple} stroke={COLORS.purple} fill="none" /></span>
         <span className="pm-text"><strong>arjun@okhdfc</strong><small>UPI · arjun@okhdfc</small></span>
         <span className="pm-right"><span className="ind-pill success">Verified</span><button type="button" className="pm-remove" onClick={() => flash("UPI removed.")}>Remove</button></span>
       </div>
@@ -685,7 +686,7 @@ function TaxDocumentsPanel({ flash }) {
       <div className="ind-card ind-pad">
         {[{ t: "Form 16A — FY 2025-26", d: "TDS certificates for all payouts" }, { t: "GST Invoices — FY 2025-26", d: "Platform fee invoices" }, { t: "Annual Earning Statement", d: "April 2025 – March 2026 summary" }].map((r) => (
           <div key={r.t} className="ind-pm-row">
-            <span className="ind-qa-ico" style={{ backgroundColor: "#FEF3C7", color: "#D97706" }}><FinIcon name="FileText" size={ICON_SIZES.MD} color="#D97706" stroke="#D97706" fill="none" /></span>
+            <span className="ind-qa-ico" style={{ backgroundColor: COLORS.amberLight, color: COLORS.amberDark }}><FinIcon name="FileText" size={ICON_SIZES.MD} color={COLORS.amberDark} stroke={COLORS.amberDark} fill="none" /></span>
             <span className="ind-qa-text"><strong>{r.t}</strong><small>{r.d}</small></span>
             <button type="button" className="ind-link" onClick={() => flash("Document download started.")}>Download</button>
           </div>
@@ -704,7 +705,7 @@ function FinanceBackButton({ onBack }) {
         onClick={onBack}
         aria-label="Go back to overview"
       >
-        <FinIcon name="ArrowLeft" size={ICON_SIZES["2XL"]} color="#0b38a8" stroke="#0b38a8" fill="none" />
+        <FinIcon name="ArrowLeft" size={ICON_SIZES["2XL"]} color={COLORS.navyBlue} stroke={COLORS.navyBlue} fill="none" />
       </button>
     </div>
   );

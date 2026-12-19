@@ -27,7 +27,7 @@
   display: grid;
   grid-template-columns: 1.06fr 0.94fr;
   min-height: 300px;
-  background: #ffffff;
+  background: var(--color-white);
   border-radius: 14px;
   overflow: hidden;
   box-shadow: 0 14px 34px rgba(15, 23, 42, 0.06);
@@ -45,7 +45,7 @@
   padding: 7px 12px;
   border-radius: 999px;
   background: #eef2ff;
-  color: #103CA4;
+  color: var(--color-brand-blue);
   font-size: 10.5px;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -54,7 +54,7 @@
 .qb-welcome-copy h2 {
   max-width: 300px;
   margin: 0 0 14px;
-  color: #0b1220;
+  color: var(--color-midnight);
   font-size: 26px;
   font-weight: 800;
   line-height: 1.25;
@@ -64,7 +64,7 @@
 .qb-welcome-copy p {
   max-width: 430px;
   margin: 0;
-  color: #475569;
+  color: var(--color-slate-600);
   font-size: 14.5px;
   line-height: 1.65;
 }
@@ -80,7 +80,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: #103CA4;
+  color: var(--color-brand-blue);
   font-size: 12px;
   font-weight: 600;
 }
@@ -102,7 +102,7 @@
 
 .qb-subtitle {
   margin: 30px 0 16px;
-  color: #0b1220;
+  color: var(--color-midnight);
   font-size: 20px;
   font-weight: 800;
   letter-spacing: -0.01em;
@@ -130,7 +130,7 @@
   height: 46px;
   margin-bottom: 18px;
   border-radius: 10px;
-  color: #ffffff;
+  color: var(--color-white);
 }
 
 .qb-process-icon.teal {
@@ -138,7 +138,7 @@
 }
 
 .qb-process-icon.blue {
-  background: #103CA4;
+  background: var(--color-brand-blue);
 }
 
 .qb-process-icon.pink {
@@ -146,12 +146,12 @@
 }
 
 .qb-process-icon.orange {
-  background: #f59e0b;
+  background: var(--color-amber);
 }
 
 .qb-process-card h3 {
   margin: 0 0 9px;
-  color: #0b1220;
+  color: var(--color-midnight);
   font-size: 16px;
   font-weight: 700;
 }
@@ -159,7 +159,7 @@
 .qb-process-card p {
   max-width: 200px;
   margin: 0;
-  color: #64748b;
+  color: var(--color-slate-500);
   font-size: 13px;
   line-height: 1.55;
 }
@@ -183,7 +183,7 @@
 
 .qb-why-head h2 {
   margin: 0;
-  color: #0b1220;
+  color: var(--color-midnight);
   font-size: 20px;
   font-weight: 800;
   letter-spacing: -0.01em;
@@ -208,14 +208,14 @@
 
 .qb-why-item h3 {
   margin: 0 0 5px;
-  color: #0b1220;
+  color: var(--color-midnight);
   font-size: 15px;
   font-weight: 700;
 }
 
 .qb-why-item p {
   margin: 0;
-  color: #64748b;
+  color: var(--color-slate-500);
   font-size: 13px;
   line-height: 1.5;
 }
@@ -228,7 +228,7 @@
 
 .qb-side-card {
   padding: 22px;
-  background: #ffffff;
+  background: var(--color-white);
   border-radius: 12px;
   box-shadow: 0 12px 30px rgba(15, 23, 42, 0.05);
 }
@@ -240,7 +240,7 @@
 
 .qb-side-label {
   margin: 0 0 10px;
-  color: #64748b;
+  color: var(--color-slate-500);
   font-size: 10.5px;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -249,7 +249,7 @@
 .qb-setup strong {
   display: block;
   margin-bottom: 4px;
-  color: #0b1220;
+  color: var(--color-midnight);
   font-size: 20px;
   font-weight: 800;
 }
@@ -257,7 +257,7 @@
 .qb-setup>p:last-child {
   max-width: 210px;
   margin: 0;
-  color: #94a3b8;
+  color: var(--color-slate-400);
   font-size: 12.5px;
   line-height: 1.45;
 }
@@ -276,7 +276,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  color: #334155;
+  color: var(--color-slate-700);
   font-size: 13.5px;
   cursor: pointer;
 }
@@ -288,16 +288,16 @@
   height: 18px;
   margin: 0;
   appearance: none;
-  border: 1.5px solid #cbd5e1;
+  border: 1.5px solid var(--color-slate-300);
   border-radius: 4px;
-  background: #ffffff;
+  background: var(--color-white);
   cursor: pointer;
   transition: background 0.15s ease, border-color 0.15s ease;
 }
 
 .qb-check-row input:checked {
-  background: #103CA4;
-  border-color: #103CA4;
+  background: var(--color-brand-blue);
+  border-color: var(--color-brand-blue);
 }
 
 .qb-check-row input:checked::after {
@@ -307,7 +307,7 @@
   left: 5px;
   width: 4px;
   height: 9px;
-  border: solid #ffffff;
+  border: solid var(--color-white);
   border-width: 0 2px 2px 0;
   transform: rotate(45deg);
 }
@@ -321,14 +321,14 @@
 
 .qb-help h2 {
   margin: 10px 0 8px;
-  color: #0b1220;
+  color: var(--color-midnight);
   font-size: 18px;
   font-weight: 700;
 }
 
 .qb-help p {
   margin: 0 0 14px;
-  color: #475569;
+  color: var(--color-slate-600);
   font-size: 13px;
   line-height: 1.55;
 }
@@ -339,7 +339,7 @@
   padding: 0;
   border: 0;
   background: none;
-  color: #103CA4;
+  color: var(--color-brand-blue);
   font: inherit;
   font-size: 13px;
   font-weight: 700;

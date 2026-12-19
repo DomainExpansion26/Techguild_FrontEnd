@@ -3,6 +3,7 @@ import { Popup, PrimaryButton, SecondaryButton } from "@/Components";
 import Icon from "@/Components/icons/Icon";
 import { APP_STRINGS } from "@/constants/string";
 import "./createpost.css";
+import { COLORS } from "@/constants";
 
 const C = APP_STRINGS.GUILD_HALL.CREATE_MODAL;
 
@@ -325,7 +326,7 @@ export default function CreatePostModal({ open = false, onClose = () => {}, onPu
                 handleFiles(field, event.dataTransfer.files);
               }}
             >
-              <Icon name="Image" size={26} color="#103ca4" strokeWidth={1.7} />
+              <Icon name="Image" size={26} color={COLORS.brandBlue} strokeWidth={1.7} />
               <span className="cp-upload-cta">{field.placeholder}</span>
               <span className="cp-upload-meta">{field.meta}</span>
             </button>

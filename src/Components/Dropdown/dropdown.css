@@ -10,13 +10,13 @@
   display: block;
   font-size: 16px;
   font-weight: 500;
-  color: #111827;
+  color: var(--color-black-soft);
   margin-bottom: 2px;
   line-height: 1.2;
 }
 
 .dropdown-label .required-star {
-  color: #dc2626;
+  color: var(--color-red);
   margin-left: 2px;
 }
 
@@ -25,8 +25,8 @@
   display: flex;
   align-items: center;
   width: 100%;
-  background: #ffffff;
-  border: 1.2px solid #e5e7eb;
+  background: var(--color-white);
+  border: 1.2px solid var(--color-gray-200);
   border-radius: 10px;
   height: 50px;
   box-sizing: border-box;
@@ -34,16 +34,16 @@
 }
 
 .dropdown-wrapper:focus-within {
-  border-color: #0b38a8;
-  box-shadow: 0 0 0 3px rgba(11, 56, 168, 0.1);
+  border-color: var(--color-navy-blue);
+  box-shadow: var(--shadow-focus);
 }
 
 .dropdown-wrapper.has-error {
-  border-color: #dc2626 !important;
+  border-color: var(--color-red) !important;
 }
 
 .dropdown-wrapper.is-disabled {
-  background-color: #f3f4f6;
+  background-color: var(--color-gray-100);
   cursor: not-allowed;
   opacity: 0.7;
 }
@@ -52,7 +52,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #9ca3af;
+  color: var(--color-gray-400);
   flex-shrink: 0;
   user-select: none;
   pointer-events: none;
@@ -77,7 +77,7 @@
   padding: 0 16px;
   font-size: 14px;
   font-weight: 400;
-  color: #111827;
+  color: var(--color-black-soft);
   font-family: inherit;
   box-sizing: border-box;
   border-radius: inherit;
@@ -88,7 +88,7 @@
 
 .dropdown-select:disabled {
   cursor: not-allowed;
-  color: #6b7280;
+  color: var(--color-gray-500);
 }
 
 .dropdown-wrapper.has-left-icon .dropdown-select {
@@ -100,18 +100,18 @@
 }
 
 .dropdown-select.is-placeholder {
-  color: #9ca3af;
+  color: var(--color-gray-400);
   font-weight: 400;
 }
 
 .dropdown-select option {
-  color: #111827;
-  background: #ffffff;
+  color: var(--color-black-soft);
+  background: var(--color-white);
 }
 
 .dropdown-error-msg {
   font-size: 12px;
-  color: #dc2626;
+  color: var(--color-red);
   margin-top: 2px;
   font-weight: 400;
   line-height: 1.2;

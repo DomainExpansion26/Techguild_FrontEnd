@@ -5,13 +5,13 @@
    ========================================================= */
 
 .signup-page {
-  --auth-ink: #111827;
+  --auth-ink: var(--color-black-soft);
   --auth-muted: #59595d;
-  --auth-placeholder: #6b7280;
-  --auth-border: #d1d5db;
+  --auth-placeholder: var(--color-gray-500);
+  --auth-border: var(--color-gray-300);
   --auth-icon: #6a717d;
-  --auth-primary: #103CA4;
-  --auth-primary-hover: #0c3188;
+  --auth-primary: var(--color-brand-blue);
+  --auth-primary-hover: var(--color-brand-blue-dark);
   --auth-radius: 8px;
   --auth-card-bg: rgba(255, 255, 255, 0.72);
 
@@ -115,7 +115,7 @@
   height: 40px;
   min-height: 40px;
   margin: 0;
-  background: #ffffff;
+  background: var(--color-white);
   border: 1px solid var(--auth-border);
   border-radius: var(--auth-radius);
   box-shadow: none;
@@ -125,7 +125,7 @@
 }
 
 .signup-page .secondary-btn.signup-oauth:hover:not(:disabled) {
-  background: #ffffff;
+  background: var(--color-white);
   border-color: var(--auth-border);
   color: var(--auth-ink);
   box-shadow: none;
@@ -176,7 +176,7 @@
   min-height: 40px;
   margin-bottom: 12px;
   flex-shrink: 0;
-  background: #ffffff;
+  background: var(--color-white);
   border: 1px solid var(--auth-border);
   border-radius: var(--auth-radius);
   box-shadow: none;
@@ -189,7 +189,7 @@
 
 .signup-page .text-input-wrapper:focus-within {
   border-color: var(--auth-primary);
-  box-shadow: 0 0 0 3px rgba(16, 60, 164, 0.12);
+  box-shadow: var(--shadow-focus-soft);
 }
 
 .signup-page .text-input-icon.left-icon,
@@ -283,7 +283,7 @@
 }
 
 .signup-page .primary-btn.signup-submit:active:not(:disabled) {
-  background: #092363;
+  background: var(--color-deep-navy);
 }
 
 .signup-page .primary-btn.signup-submit:disabled {
@@ -316,8 +316,8 @@
 .signup-card input:-webkit-autofill,
 .signup-card input:-webkit-autofill:hover,
 .signup-card input:-webkit-autofill:focus {
-  -webkit-box-shadow: 0 0 0 1000px #ffffff inset !important;
-  box-shadow: 0 0 0 1000px #ffffff inset !important;
+  -webkit-box-shadow: 0 0 0 1000px var(--color-white) inset !important;
+  box-shadow: 0 0 0 1000px var(--color-white) inset !important;
   -webkit-text-fill-color: #212529 !important;
 }
 

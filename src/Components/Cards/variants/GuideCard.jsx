@@ -2,6 +2,7 @@ import React from 'react';
 import BaseCard from './BaseCard';
 import Icon from '@/Components/icons/Icon';
 import { ICON_SIZES } from '@/constants/sizes';
+import { COLORS } from "@/constants";
 
 function renderIcon(icon, defaultSize = ICON_SIZES.MD) {
   if (!icon) return null;
@@ -42,10 +43,10 @@ export default function GuideCard({
       <div className="guide-card-inner" style={{ display: 'flex', flexDirection: 'column', height: '100%', justifyContent: 'space-between', gap: '8px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
           {icon && renderIcon(icon, ICON_SIZES.DEFAULT)}
-          {title && <h4 style={{ fontSize: 'clamp(0.82rem, 0.9vw, 1.15rem)', fontWeight: 600, color: '#111827', margin: 0 }}>{title}</h4>}
+          {title && <h4 style={{ fontSize: 'clamp(0.82rem, 0.9vw, 1.15rem)', fontWeight: 600, color: COLORS.blackSoft, margin: 0 }}>{title}</h4>}
         </div>
         {description && (
-          <p style={{ fontSize: 'clamp(0.72rem, 0.78vw, 0.98rem)', color: '#6b7280', margin: 0, lineHeight: 1.4 }}>
+          <p style={{ fontSize: 'clamp(0.72rem, 0.78vw, 0.98rem)', color: COLORS.gray500, margin: 0, lineHeight: 1.4 }}>
             {description}
           </p>
         )}

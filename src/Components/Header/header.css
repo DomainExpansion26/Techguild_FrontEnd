@@ -20,7 +20,7 @@
 .icon-btn {
   background: none;
   border: none;
-  color: #4b5563;
+  color: var(--color-gray-600);
   cursor: pointer;
   padding: 6px;
   border-radius: 50%;
@@ -31,16 +31,16 @@
 }
 
 .icon-btn:hover {
-  background: #e5e7eb;
-  color: #111827;
+  background: var(--color-gray-200);
+  color: var(--color-black-soft);
 }
 
 .header-avatar {
   width: clamp(30px, 2.6vw, 44px);
   height: clamp(30px, 2.6vw, 44px);
   border-radius: 50%;
-  background: #103CA4;
-  color: #fff;
+  background: var(--color-brand-blue);
+  color: var(--color-white);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -74,9 +74,9 @@
   right: 0;
   width: 220px;
   max-width: calc(100vw - 24px);
-  background: #ffffff;
+  background: var(--color-white);
   border-radius: 10px;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--color-gray-200);
   padding: 8px 0;
   z-index: 1050;
   animation: tgDropdownFadeIn 0.18s ease-out forwards;
@@ -100,7 +100,7 @@
 .dropdown-user-name {
   font-size: 13.5px;
   font-weight: 600;
-  color: #111827;
+  color: var(--color-black-soft);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -108,7 +108,7 @@
 
 .dropdown-user-email {
   font-size: 11.5px;
-  color: #6b7280;
+  color: var(--color-gray-500);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -117,7 +117,7 @@
 
 .dropdown-divider {
   height: 1px;
-  background: #e5e7eb;
+  background: var(--color-gray-200);
   margin: 4px 0;
 }
 
@@ -131,22 +131,22 @@
   background: transparent;
   font-size: 13px;
   font-weight: 500;
-  color: #374151;
+  color: var(--color-gray-700);
   cursor: pointer;
   text-align: left;
   transition: background 0.15s ease, color 0.15s ease;
 }
 
 .dropdown-item:hover {
-  background: #f3f4f6;
-  color: #111827;
+  background: var(--color-gray-100);
+  color: var(--color-black-soft);
 }
 
 .dropdown-item.text-danger {
-  color: #ef4444;
+  color: var(--color-red-bright);
 }
 
 .dropdown-item.text-danger:hover {
-  background: #fee2e2;
-  color: #dc2626;
+  background: var(--color-red-light);
+  color: var(--color-red);
 }

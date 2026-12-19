@@ -17,7 +17,7 @@
 }
 
 .vp-eyebrow {
-  color: #103CA4;
+  color: var(--color-brand-blue);
   font-size: 10.5px;
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -25,7 +25,7 @@
 
 .vp-hero h2 {
   margin: 16px 0 12px;
-  color: #0b1220;
+  color: var(--color-midnight);
   font-size: 30px;
   font-weight: 800;
   letter-spacing: -0.02em;
@@ -34,7 +34,7 @@
 .vp-hero-copy>p {
   max-width: 520px;
   margin: 0 0 24px;
-  color: #475569;
+  color: var(--color-slate-600);
   font-size: 15px;
   line-height: 1.65;
 }
@@ -68,7 +68,7 @@
   z-index: 1;
   width: min(260px, 80%);
   padding: 22px 22px 18px;
-  background: #ffffff;
+  background: var(--color-white);
   border-radius: 10px;
   box-shadow: 0 22px 55px rgba(15, 23, 42, 0.18);
 }
@@ -80,7 +80,7 @@
   height: 38px;
   margin-bottom: 14px;
   border-radius: 10px;
-  background: #1d4ed8;
+  background: var(--color-blue-dark);
 }
 
 .vp-seal {
@@ -93,21 +93,21 @@
   height: 64px;
   border: 6px solid #e8eefb;
   border-radius: 50%;
-  background: #1d4ed8;
+  background: var(--color-blue-dark);
   box-shadow: 0 12px 24px rgba(29, 78, 216, 0.3);
 }
 
 .vp-id-card strong {
   display: block;
   margin-bottom: 2px;
-  color: #0b1220;
+  color: var(--color-midnight);
   font-size: 15px;
   font-weight: 700;
 }
 
 .vp-id-sub {
   display: block;
-  color: #94a3b8;
+  color: var(--color-slate-400);
   font-size: 11px;
 }
 
@@ -151,7 +151,7 @@
 
 .vp-verify-card>h2 {
   margin: 0 0 22px;
-  color: #0b1220;
+  color: var(--color-midnight);
   font-size: 24px;
   font-weight: 800;
   letter-spacing: -0.02em;
@@ -183,8 +183,8 @@
 }
 
 .vp-verify-icon.blue {
-  background: #EFF6FF;
-  color: #103CA4;
+  background: var(--color-ice-blue);
+  color: var(--color-brand-blue);
 }
 
 .vp-verify-icon.teal {
@@ -194,17 +194,17 @@
 
 .vp-verify-icon.purple {
   background: #f1ebff;
-  color: #7c3aed;
+  color: var(--color-violet);
 }
 
 .vp-verify-icon.indigo {
   background: #e9eefb;
-  color: #103CA4;
+  color: var(--color-brand-blue);
 }
 
 .vp-verify-item h3 {
   margin: 0 0 7px;
-  color: #0b1220;
+  color: var(--color-midnight);
   font-size: 16px;
   font-weight: 700;
   line-height: 1.3;
@@ -212,7 +212,7 @@
 
 .vp-verify-item p {
   margin: 0;
-  color: #64748b;
+  color: var(--color-slate-500);
   font-size: 13px;
   line-height: 1.5;
 }
@@ -229,7 +229,7 @@
 
 .vp-note p {
   margin: 0;
-  color: #334155;
+  color: var(--color-slate-700);
   font-size: 13px;
   line-height: 1.5;
 }
@@ -250,12 +250,12 @@
   height: 56px;
   margin: 0 auto 16px;
   border-radius: 50%;
-  background: #f1f5f9;
+  background: var(--color-slate-100);
 }
 
 .vp-status-card h2 {
   margin: 0 0 12px;
-  color: #0b1220;
+  color: var(--color-midnight);
   font-size: 16px;
   font-weight: 700;
 }
@@ -267,14 +267,14 @@
   padding: 7px 13px;
   border-radius: 999px;
   background: #e8eefb;
-  color: #334155;
+  color: var(--color-slate-700);
   font-size: 11.5px;
   font-weight: 600;
 }
 
 .vp-status-card p {
   margin: 16px 0 0;
-  color: #64748b;
+  color: var(--color-slate-500);
   font-size: 12.5px;
   line-height: 1.55;
 }
@@ -289,7 +289,7 @@
 
 .vp-why h2 {
   margin: 0 0 18px;
-  color: #0b1220;
+  color: var(--color-midnight);
   font-size: 18px;
   font-weight: 800;
 }
@@ -299,7 +299,7 @@
   align-items: center;
   gap: 11px;
   margin-bottom: 14px;
-  color: #334155;
+  color: var(--color-slate-700);
   font-size: 13.5px;
 }
 
@@ -317,7 +317,7 @@
 
 .vp-process>h2 {
   margin: 0 0 30px;
-  color: #0b1220;
+  color: var(--color-midnight);
   font-size: 24px;
   font-weight: 800;
   letter-spacing: -0.02em;
@@ -357,14 +357,14 @@
   border: 1px solid #c7d2e3;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.92);
-  color: #64748b;
+  color: var(--color-slate-500);
   font-size: 11px;
   font-weight: 700;
 }
 
 .vp-step h3 {
   margin: 0 0 7px;
-  color: #0b1220;
+  color: var(--color-midnight);
   font-size: 16px;
   font-weight: 700;
 }
@@ -372,7 +372,7 @@
 .vp-step p {
   max-width: 290px;
   margin: 0 auto;
-  color: #64748b;
+  color: var(--color-slate-500);
   font-size: 13px;
   line-height: 1.5;
 }
@@ -384,7 +384,7 @@
 
 .vp-cta h2 {
   margin: 0 0 12px;
-  color: #0b1220;
+  color: var(--color-midnight);
   font-size: 30px;
   font-weight: 800;
   letter-spacing: -0.02em;
@@ -392,7 +392,7 @@
 
 .vp-cta p {
   margin: 0 0 22px;
-  color: #475569;
+  color: var(--color-slate-600);
   font-size: 14.5px;
 }
 

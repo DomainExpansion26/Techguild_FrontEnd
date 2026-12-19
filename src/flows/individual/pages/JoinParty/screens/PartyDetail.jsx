@@ -10,6 +10,7 @@ import { showSnackbar } from "@/store";
 import { APP_STRINGS } from "@/constants/string";
 import { ICON_SIZES } from "@/constants/sizes";
 import "./partydetail.css";
+import { COLORS } from "@/constants";
 
 const { DETAIL } = APP_STRINGS.JOIN_PARTY;
 
@@ -49,7 +50,7 @@ export default function PartyDetail({ party, onRequest }) {
               handle: m.handle ?? "",
               role: m.role ?? "",
               lead: m.role === "lead" || m.role === "team_lead",
-              color: "#103ca4",
+              color: COLORS.brandBlue,
             })),
           );
         }
@@ -100,7 +101,7 @@ export default function PartyDetail({ party, onRequest }) {
               <h1 className="jd-hero__name">{party.name}</h1>
               {party.verified && (
                 <span className="jd-hero__verified" aria-label="Verified">
-                  <Icon name="CircleCheck" size={ICON_SIZES["2XL"]} color="#103ca4" stroke="#103ca4" />
+                  <Icon name="CircleCheck" size={ICON_SIZES["2XL"]} color={COLORS.brandBlue} stroke={COLORS.brandBlue} />
                 </span>
               )}
               <span className="jd-hero__rank" style={{ backgroundColor: tone.bg, color: tone.fg }}>
@@ -123,15 +124,15 @@ export default function PartyDetail({ party, onRequest }) {
                 <span className="jd-hero__muted">({party.reviewCount} reviews)</span>
               </span>
               <span>
-                <Icon name="Users" size={ICON_SIZES.XS} color="#94a3b8" stroke="#94a3b8" />
+                <Icon name="Users" size={ICON_SIZES.XS} color={COLORS.slate400} stroke={COLORS.slate400} />
                 {party.members} Members
               </span>
               <span>
-                <Icon name="Files" size={ICON_SIZES.XS} color="#94a3b8" stroke="#94a3b8" />
+                <Icon name="Files" size={ICON_SIZES.XS} color={COLORS.slate400} stroke={COLORS.slate400} />
                 {party.projects} Projects
               </span>
               <span>
-                <Icon name="TrendingUp" size={ICON_SIZES.XS} color="#94a3b8" stroke="#94a3b8" />
+                <Icon name="TrendingUp" size={ICON_SIZES.XS} color={COLORS.slate400} stroke={COLORS.slate400} />
                 {party.success}% Success
               </span>
             </div>
@@ -140,10 +141,10 @@ export default function PartyDetail({ party, onRequest }) {
 
         <div className="jd-hero__actions">
           <button type="button" className="jd-iconbtn" aria-label="Bookmark">
-            <Icon name="Bookmark" size={ICON_SIZES.LG} color="#334155" stroke="#334155" />
+            <Icon name="Bookmark" size={ICON_SIZES.LG} color={COLORS.slate700} stroke={COLORS.slate700} />
           </button>
           <button type="button" className="jd-iconbtn" aria-label="Share">
-            <Icon name="ExternalLink" size={ICON_SIZES.LG} color="#334155" stroke="#334155" />
+            <Icon name="ExternalLink" size={ICON_SIZES.LG} color={COLORS.slate700} stroke={COLORS.slate700} />
           </button>
           <PrimaryButton className="jd-hero__cta" text={DETAIL.REQUEST_TITLE} onClick={onRequest} />
         </div>
@@ -216,7 +217,7 @@ export default function PartyDetail({ party, onRequest }) {
                 </p>
               </div>
               <button type="button" className="jd-iconbtn jd-iconbtn--sm" aria-label={`Message ${m.name}`}>
-                <Icon name="Mail" size={ICON_SIZES.MD} color="#64748b" stroke="#64748b" />
+                <Icon name="Mail" size={ICON_SIZES.MD} color={COLORS.slate500} stroke={COLORS.slate500} />
               </button>
             </div>
           ))}
@@ -267,7 +268,7 @@ function Stat({ icon, value, label }) {
   return (
     <div className="jd-stat">
       <span className="jd-stat__icon">
-        <Icon name={icon} size={ICON_SIZES.MD} color="#103ca4" stroke="#103ca4" />
+        <Icon name={icon} size={ICON_SIZES.MD} color={COLORS.brandBlue} stroke={COLORS.brandBlue} />
       </span>
       <div>
         <p className="jd-stat__value">{value}</p>
@@ -281,7 +282,7 @@ function Fact({ icon, label, value }) {
   return (
     <div className="jd__fact">
       <dt>
-        <Icon name={icon} size={ICON_SIZES.SM} color="#94a3b8" stroke="#94a3b8" />
+        <Icon name={icon} size={ICON_SIZES.SM} color={COLORS.slate400} stroke={COLORS.slate400} />
         {label}
       </dt>
       <dd>{value}</dd>

@@ -29,7 +29,7 @@
 .cp-title {
   font-size: 24px;
   font-weight: 700;
-  color: #103ca4;
+  color: var(--color-brand-blue);
   text-align: left;
   letter-spacing: -0.01em;
 }
@@ -37,7 +37,7 @@
 .cp-subtitle {
   font-size: 14px;
   font-weight: 500;
-  color: #71809f;
+  color: var(--color-blue-gray-500);
   text-align: left;
 }
 
@@ -83,13 +83,13 @@
   border: none;
   border-radius: 8px;
   background: none;
-  color: #64748b;
+  color: var(--color-slate-500);
   cursor: pointer;
 }
 
 .cp-x:hover {
-  background: #f1f5f9;
-  color: #103ca4;
+  background: var(--color-slate-100);
+  color: var(--color-brand-blue);
 }
 
 /* ---------- Step 1: format picker ---------- */
@@ -105,7 +105,7 @@
   align-items: center;
   gap: 14px;
   padding: 18px;
-  background: #ffffff;
+  background: var(--color-white);
   border: 1px solid #e4e8f0;
   border-radius: 10px;
   cursor: pointer;
@@ -119,8 +119,8 @@
 }
 
 .cp-option.is-selected {
-  border-color: #103ca4;
-  box-shadow: 0 0 0 1px #103ca4;
+  border-color: var(--color-brand-blue);
+  box-shadow: 0 0 0 1px var(--color-brand-blue);
   background: #eaf1ff;
 }
 
@@ -144,13 +144,13 @@
 .cp-option-title {
   font-size: 16px;
   font-weight: 700;
-  color: #103ca4;
+  color: var(--color-brand-blue);
 }
 
 .cp-option-desc {
   font-size: 14px;
   font-weight: 400;
-  color: #71809f;
+  color: var(--color-blue-gray-500);
 }
 
 /* ---------- Step 2: format chip ---------- */
@@ -160,7 +160,7 @@
   align-items: center;
   gap: 12px;
   padding: 12px 16px;
-  background: #eff6ff;
+  background: var(--color-ice-blue);
   border-radius: 12px;
 }
 
@@ -185,12 +185,12 @@
 .cp-chip-name {
   font-size: 15px;
   font-weight: 700;
-  color: #103ca4;
+  color: var(--color-brand-blue);
 }
 
 .cp-chip-desc {
   font-size: 13px;
-  color: #71809f;
+  color: var(--color-blue-gray-500);
 }
 
 .cp-change {
@@ -200,7 +200,7 @@
   background: none;
   font-size: 14px;
   font-weight: 600;
-  color: #103ca4;
+  color: var(--color-brand-blue);
   cursor: pointer;
 }
 
@@ -225,13 +225,13 @@
 .cp-label {
   font-size: 14px;
   font-weight: 700;
-  color: #103ca4;
+  color: var(--color-brand-blue);
 }
 
 .cp-note {
   margin-left: 5px;
   font-weight: 500;
-  color: #71809f;
+  color: var(--color-blue-gray-500);
 }
 
 .cp-input,
@@ -241,7 +241,7 @@
   padding: 10px 14px;
   border: 1px solid #dfe4ec;
   border-radius: 10px;
-  background: #ffffff;
+  background: var(--color-white);
   font-family: inherit;
   font-size: 14px;
   color: #1f2937;
@@ -251,8 +251,8 @@
 
 .cp-input:focus,
 .cp-area:focus {
-  border-color: #103ca4;
-  box-shadow: 0 0 0 3px rgba(16, 60, 164, 0.12);
+  border-color: var(--color-brand-blue);
+  box-shadow: var(--shadow-focus-soft);
 }
 
 .cp-input::placeholder,
@@ -270,7 +270,7 @@
   align-self: flex-end;
   margin-top: -2px;
   font-size: 13px;
-  color: #94a3b8;
+  color: var(--color-slate-400);
 }
 
 /* Tags */
@@ -288,7 +288,7 @@
   padding: 4px 8px;
   border-radius: 6px;
   background: #eaf1ff;
-  color: #103ca4;
+  color: var(--color-brand-blue);
   font-size: 13px;
   font-weight: 600;
 }
@@ -298,12 +298,12 @@
   padding: 0;
   border: none;
   background: none;
-  color: #103ca4;
+  color: var(--color-brand-blue);
   cursor: pointer;
 }
 
 .cp-tag-x:hover {
-  color: #0c3188;
+  color: var(--color-brand-blue-dark);
 }
 
 /* Quick facts */
@@ -332,7 +332,7 @@
   border: 1px dashed #9db7f3;
   border-radius: 10px;
   background: #f8faff;
-  color: #103ca4;
+  color: var(--color-brand-blue);
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
@@ -340,8 +340,8 @@
 }
 
 .cp-add:hover {
-  background: #eff6ff;
-  border-color: #103ca4;
+  background: var(--color-ice-blue);
+  border-color: var(--color-brand-blue);
 }
 
 /* Poll duration */
@@ -353,7 +353,7 @@
   padding: 4px;
   border: 1px solid #dfe4ec;
   border-radius: 10px;
-  background: #ffffff;
+  background: var(--color-white);
 }
 
 .cp-seg {
@@ -363,18 +363,18 @@
   background: none;
   font-size: 14px;
   font-weight: 600;
-  color: #64748b;
+  color: var(--color-slate-500);
   cursor: pointer;
   transition: background-color 150ms ease, color 150ms ease;
 }
 
 .cp-seg:hover:not(.is-active) {
-  background: #f1f5f9;
+  background: var(--color-slate-100);
 }
 
 .cp-seg.is-active {
-  background: #103ca4;
-  color: #ffffff;
+  background: var(--color-brand-blue);
+  color: var(--color-white);
 }
 
 /* Upload */
@@ -394,19 +394,19 @@
 }
 
 .cp-upload:hover {
-  background: #eff6ff;
-  border-color: #103ca4;
+  background: var(--color-ice-blue);
+  border-color: var(--color-brand-blue);
 }
 
 .cp-upload-cta {
   font-size: 14px;
   font-weight: 700;
-  color: #103ca4;
+  color: var(--color-brand-blue);
 }
 
 .cp-upload-meta {
   font-size: 13px;
-  color: #71809f;
+  color: var(--color-blue-gray-500);
 }
 
 /* ---------- Footer ---------- */
@@ -423,7 +423,7 @@
 
 .cp-hint {
   font-size: 14px;
-  color: #71809f;
+  color: var(--color-blue-gray-500);
 }
 
 .cp-actions {
@@ -438,16 +438,16 @@
   padding: 0 26px;
   border-radius: 8px;
   font-size: 15px;
-  background: #103ca4;
+  background: var(--color-brand-blue);
 }
 
 .cp-btn:hover:not(:disabled) {
-  background: #0c3188;
+  background: var(--color-brand-blue-dark);
 }
 
 .cp-btn:disabled {
   background: #c4d4f7;
-  color: #ffffff;
+  color: var(--color-white);
   cursor: not-allowed;
 }
 
@@ -456,15 +456,15 @@
 }
 
 .cp-btn-back {
-  background: #ffffff;
+  background: var(--color-white);
   border: 1px solid #dde3ed;
-  color: #103ca4;
+  color: var(--color-brand-blue);
 }
 
 .cp-btn-back:hover:not(:disabled) {
   background: #f5f8ff;
-  border-color: #103ca4;
-  color: #103ca4;
+  border-color: var(--color-brand-blue);
+  color: var(--color-brand-blue);
 }
 
 /* ---------- Responsive ---------- */

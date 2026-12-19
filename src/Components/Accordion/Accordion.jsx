@@ -1,6 +1,7 @@
 import React, { useId, useState } from "react";
 import Icon from "@/Components/icons/Icon";
 import "./Accordion.css";
+import { COLORS } from "@/constants";
 
 /**
  * Reusable Accordion / FAQ item component.
@@ -34,7 +35,7 @@ export function AccordionItem({
       >
         <span className="tg-accordion-question">{label}</span>
         <span className="tg-accordion-chevron" aria-hidden="true">
-          <Icon name="ChevronDown" size={18} color="#64748b" strokeWidth={2} />
+          <Icon name="ChevronDown" size={18} color={COLORS.slate500} strokeWidth={2} />
         </span>
       </button>
 

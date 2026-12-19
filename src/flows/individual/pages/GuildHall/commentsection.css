@@ -6,7 +6,7 @@
 .cm-card {
   padding: 20px 26px 26px;
   gap: 0;
-  background: #ffffff;
+  background: var(--color-white);
 }
 
 /* --------------------------------------------------------------------------
@@ -65,7 +65,7 @@
   padding: 2px;
   border: 1px solid #eef2f9;
   border-radius: 10px;
-  background-color: #ffffff;
+  background-color: var(--color-white);
   flex-shrink: 0;
 }
 
@@ -84,7 +84,7 @@
 
 .cm-sort-btn.is-active {
   border-color: #dde5f4;
-  background-color: #ffffff;
+  background-color: var(--color-white);
   font-weight: 600;
   color: #1f3255;
   box-shadow: 0 1px 2px rgba(33, 97, 234, 0.06);
@@ -119,7 +119,7 @@
   padding: 0 14px;
   border: 1px solid #dde5f4;
   border-radius: 10px;
-  background-color: #ffffff;
+  background-color: var(--color-white);
   font-family: inherit;
   font-size: 14px;
   color: #10244a;
@@ -173,7 +173,7 @@
 .cm-btn--primary {
   background-color: #2161ea !important;
   border: 1px solid #2161ea !important;
-  color: #ffffff !important;
+  color: var(--color-white) !important;
 }
 
 .cm-btn--primary:disabled {
@@ -184,21 +184,21 @@
 }
 
 .cm-btn--ghost {
-  background-color: #ffffff !important;
+  background-color: var(--color-white) !important;
   border: 1px solid #dde5f4 !important;
   color: #6b7a99 !important;
 }
 
 .cm-btn--ghost:hover:not(:disabled) {
-  background-color: #f8fafc !important;
-  border-color: #cbd5e1 !important;
+  background-color: var(--color-slate-50) !important;
+  border-color: var(--color-slate-300) !important;
 }
 
 .cm-btn--outline {
   height: 41px;
   padding: 0 20px;
   border: 1px solid #dde5f4 !important;
-  background-color: #ffffff !important;
+  background-color: var(--color-white) !important;
   border-radius: 10px;
   font-size: 14px;
   color: #2161ea !important;

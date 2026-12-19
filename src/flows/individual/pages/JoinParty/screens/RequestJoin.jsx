@@ -8,6 +8,7 @@ import { ICON_SIZES } from "@/constants/sizes";
 import { showSnackbar } from "@/store";
 import { useDispatch } from "react-redux";
 import "./requestjoin.css";
+import { COLORS } from "@/constants";
 
 const { REQUEST, MOCK } = APP_STRINGS.JOIN_PARTY;
 const INTRO_MAX = 500;
@@ -69,7 +70,7 @@ export default function RequestJoin({ form, update, errors, onBack, onSubmit }) 
           })}
         </div>
         <p className="jq__legend">
-          <Icon name="CircleQuestionMark" size={ICON_SIZES.MD} color="#64748b" stroke="#64748b" />
+          <Icon name="CircleQuestionMark" size={ICON_SIZES.MD} color={COLORS.slate500} stroke={COLORS.slate500} />
           {REQUEST.CHIP_LEGEND}
         </p>
         {errors.role && <span className="text-input-error-msg">{errors.role}</span>}
@@ -91,7 +92,7 @@ export default function RequestJoin({ form, update, errors, onBack, onSubmit }) 
         <div className="jq__suggestions">
           {REQUEST.SUGGESTED.map((s) => (
             <button key={s} type="button" className="jq__suggestion" onClick={() => applySuggestion(s)}>
-              <Icon name="Plus" size={ICON_SIZES.XS} color="#103ca4" stroke="#103ca4" strokeWidth={2.4} />
+              <Icon name="Plus" size={ICON_SIZES.XS} color={COLORS.brandBlue} stroke={COLORS.brandBlue} strokeWidth={2.4} />
               {s}
             </button>
           ))}
@@ -153,14 +154,14 @@ export default function RequestJoin({ form, update, errors, onBack, onSubmit }) 
 
       <Cards variant="base" className="jq jq--footer" radius="md" bg="rgba(255,255,255,0.6)" border="1px solid #e7edf8" padding="22px">
         <div className="jq__warn">
-          <Icon name="CircleQuestionMark" size={ICON_SIZES.LG} color="#b45309" stroke="#b45309" />
+          <Icon name="CircleQuestionMark" size={ICON_SIZES.LG} color={COLORS.orangeBrown} stroke={COLORS.orangeBrown} />
           <p>{REQUEST.SUBMIT_WARNING}</p>
         </div>
         <div className="jq__actions">
           <SecondaryButton
             className="jq__back"
             text={REQUEST.BACK}
-            icon={<Icon name="ArrowLeft" size={ICON_SIZES.SM} color="#334155" stroke="#334155" />}
+            icon={<Icon name="ArrowLeft" size={ICON_SIZES.SM} color={COLORS.slate700} stroke={COLORS.slate700} />}
             iconPosition="left"
             onClick={onBack}
           />
@@ -168,12 +169,12 @@ export default function RequestJoin({ form, update, errors, onBack, onSubmit }) 
             <PrimaryButton
               className="jq__submit"
               text={REQUEST.SUBMIT}
-              icon={<Icon name="ArrowRight" size={ICON_SIZES.SM} color="#ffffff" stroke="#ffffff" />}
+              icon={<Icon name="ArrowRight" size={ICON_SIZES.SM} color={COLORS.white} stroke={COLORS.white} />}
               iconPosition="right"
               onClick={onSubmit}
             />
             <span className="jq__locked">
-              <Icon name="Lock" size={ICON_SIZES["2XS"]} color="#94a3b8" stroke="#94a3b8" />
+              <Icon name="Lock" size={ICON_SIZES["2XS"]} color={COLORS.slate400} stroke={COLORS.slate400} />
               {REQUEST.LOCKED_NOTE}
             </span>
           </div>

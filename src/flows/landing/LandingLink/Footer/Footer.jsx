@@ -5,6 +5,7 @@ import { Link, useLocation } from "react-router-dom";
 import Icon from "@/Components/icons/Icon";
 import logoMark from "@/assets/landing-Img/ttttttt 1@2x.png";
 import "./Footer.css";
+import { COLORS } from "@/constants";
 
 function Footer({ active = "" }) {
   const { pathname } = useLocation();
@@ -34,7 +35,7 @@ function Footer({ active = "" }) {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <Icon name="Linkedin" size={18} color="#ffffff" />
+                <Icon name="Linkedin" size={18} color={COLORS.white} />
               </a>
             </div>
           </div>

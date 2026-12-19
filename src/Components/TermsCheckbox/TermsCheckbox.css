@@ -13,16 +13,16 @@
   cursor: pointer;
   width: 14px;
   height: 14px;
-  accent-color: #2563EB;
+  accent-color: var(--color-blue);
 }
 
 .terms-text {
   line-height: 1.4;
-  color: #6B7280;
+  color: var(--color-gray-500);
 }
 
 .terms-link {
-  color: #2563EB;
+  color: var(--color-blue);
   text-decoration: none;
   font-weight: 500;
 }

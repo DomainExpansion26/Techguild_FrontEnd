@@ -1,6 +1,7 @@
 // 9-11-2026
 import Icon from "@/Components/icons/Icon";
 import "./FeatureHelp.css";
+import { COLORS } from "@/constants";
 
 export default function FeatureHelp({ items, variant = "inline" }) {
   return (
@@ -18,7 +19,7 @@ export default function FeatureHelp({ items, variant = "inline" }) {
             {points.map((point) => (
               <li key={point}>
                 <span className="fh-check">
-                  <Icon name="Check" size={10} color="#ffffff" strokeWidth={3} />
+                  <Icon name="Check" size={10} color={COLORS.white} strokeWidth={3} />
                 </span>
                 {point}
               </li>

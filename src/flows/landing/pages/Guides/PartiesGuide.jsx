@@ -10,6 +10,7 @@ import {
   StepsFlow,
   TipsPanel,
 } from "./guideArticleParts";
+import { COLORS } from "@/constants";
 
 const TOC = [
   { id: 1, label: "Overview" },
@@ -178,7 +179,7 @@ function FindPartyMock() {
     <MockCard>
       <div className="fg-mock-title">Find a Party</div>
       <div className="fg-mock-search">
-        <Icon name="Search" size={9} color="#94a3b8" />
+        <Icon name="Search" size={9} color={COLORS.slate400} />
         Search parties...
       </div>
       <div className="fg-chips">
@@ -189,7 +190,7 @@ function FindPartyMock() {
       </div>
       <div className="fg-party-result">
         <span className="fg-party-avatar">
-          <Icon name="Users" size={11} color="#2563eb" />
+          <Icon name="Users" size={11} color={COLORS.blue} />
         </span>
         <div className="fg-party-info">
           <strong>Pixel Crew</strong>
@@ -214,9 +215,9 @@ function PartySettingsMock() {
       <strong className="fg-settings-title">Party Settings</strong>
       {SETTINGS_ROWS.map((row) => (
         <div className="fg-settings-row" key={row.label}>
-          <Icon name={row.icon} size={10} color="#64748b" />
+          <Icon name={row.icon} size={10} color={COLORS.slate500} />
           <span>{row.label}</span>
-          <Icon name="ChevronRight" size={9} color="#94a3b8" />
+          <Icon name="ChevronRight" size={9} color={COLORS.slate400} />
         </div>
       ))}
     </div>

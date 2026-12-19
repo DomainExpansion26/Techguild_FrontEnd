@@ -23,7 +23,7 @@
 
   background: rgba(255, 255, 255, 0.6) !important;
   background-color: rgba(255, 255, 255, 0.6) !important;
-  border: 1px solid #e5e7eb !important;
+  border: 1px solid var(--color-gray-200) !important;
   border-radius: 10px !important;
   box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.04) !important;
 }
@@ -65,7 +65,7 @@
   line-height: 16.5px;
   letter-spacing: 0.61px;
   text-transform: uppercase;
-  color: #9ca3af;
+  color: var(--color-gray-400);
 }
 
 /* ===========================================================
@@ -78,7 +78,7 @@
   gap: 8px;
   width: 100%;
   padding: 11px 0;
-  border-bottom: 1px solid #f3f4f6;
+  border-bottom: 1px solid var(--color-gray-100);
 }
 
 .notifications-list-item:last-child {
@@ -92,7 +92,7 @@
   font-weight: 500;
   line-height: 19.5px;
   letter-spacing: -0.08px;
-  color: #111827;
+  color: var(--color-black-soft);
 }
 
 /* Item description: 12px / 400 / #999ca4 */

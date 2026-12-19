@@ -6,9 +6,9 @@
    is untouched. */
 
 .twofa-page {
-  --twofa-ink: #111827;
+  --twofa-ink: var(--color-black-soft);
   --twofa-muted: #6a717d;
-  --twofa-accent: #103CA4;
+  --twofa-accent: var(--color-brand-blue);
   min-height: 100vh;
   background-size: cover;
   background-position: center;
@@ -97,7 +97,7 @@
 
 /* Figma renders the "-" separator inside its own narrow white box. */
 .twofa-otp .otp-sep {
-  background: #ffffff;
+  background: var(--color-white);
   border: 1px solid rgba(17, 24, 39, 0.15);
   border-radius: 8px;
 }
@@ -134,8 +134,8 @@
   width: 20px;
   height: 20px;
   flex: 0 0 20px;
-  color: #ffffff;
-  background: #ffffff;
+  color: var(--color-white);
+  background: var(--color-white);
   border: 1.5px solid #9aa0aa;
   border-radius: 6px;
   transition:

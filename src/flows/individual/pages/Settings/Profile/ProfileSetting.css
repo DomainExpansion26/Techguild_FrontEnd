@@ -80,14 +80,14 @@
   line-height: 1.5;
   border: 0;
   border-radius: 10px;
-  background-color: #103CA4;
-  color: #ffffff;
+  background-color: var(--color-brand-blue);
+  color: var(--color-white);
   white-space: nowrap;
 }
 
 .profile-settings-section .primary-btn:hover:not(:disabled) {
   background-color: #0c2b7a;
-  color: #ffffff;
+  color: var(--color-white);
 }
 
 .profile-settings-section .primary-btn:active:not(:disabled) {
@@ -107,23 +107,23 @@
   padding: 0 14px;
   color: #273449;
   background: rgba(255, 255, 255, 0.82);
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--color-gray-200);
 }
 
 .profile-remove-button {
   padding: 0;
-  color: #9ca3af;
+  color: var(--color-gray-400);
   background: transparent;
   border: 0;
 }
 
 .profile-upload-button:hover {
-  border-color: #cbd5e1;
-  background: #ffffff;
+  border-color: var(--color-slate-300);
+  background: var(--color-white);
 }
 
 .profile-remove-button:hover {
-  color: #6b7280;
+  color: var(--color-gray-500);
 }
 
 .availability-section {

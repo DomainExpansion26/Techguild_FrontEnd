@@ -8,6 +8,7 @@ import { APP_STRINGS } from "@/constants/string";
 import { ICON_SIZES } from "@/constants/sizes";
 import { showSnackbar } from "@/store";
 import "./partysummary.css";
+import { COLORS } from "@/constants";
 
 const { REVIEW, LIMITS } = APP_STRINGS.CREATE_PARTY;
 
@@ -83,7 +84,7 @@ export default function PartySummary({ step, draft, leadName = "You (Arjun Mehta
                 style={{ width: "100%", height: "100%", objectFit: "cover", borderRadius: "inherit" }}
               />
             ) : (
-              <Icon name="Users" size={ICON_SIZES.LG} color="#9ca3af" stroke="#9ca3af" />
+              <Icon name="Users" size={ICON_SIZES.LG} color={COLORS.gray400} stroke={COLORS.gray400} />
             )}
           </span>
           <div>
@@ -104,7 +105,7 @@ export default function PartySummary({ step, draft, leadName = "You (Arjun Mehta
                     alignItems: "center",
                   }}
                 >
-                  <Icon name="Files" size={ICON_SIZES["2XS"]} color="#9ca3af" stroke="#9ca3af" />
+                  <Icon name="Files" size={ICON_SIZES["2XS"]} color={COLORS.gray400} stroke={COLORS.gray400} />
                 </button>
               )}
             </div>
@@ -130,7 +131,7 @@ export default function PartySummary({ step, draft, leadName = "You (Arjun Mehta
             label={REVIEW.LABEL_LEAD}
             value={
               <span className="cp-summary__lead">
-                <MemberAvatar name="You" size={22} color="#103ca4" />
+                <MemberAvatar name="You" size={22} color={COLORS.brandBlue} />
                 You
               </span>
             }
@@ -139,7 +140,7 @@ export default function PartySummary({ step, draft, leadName = "You (Arjun Mehta
         </dl>
 
         <div className="cp-summary__note">
-          <Icon name="Shield" size={ICON_SIZES.MD} color="#103ca4" stroke="#103ca4" />
+          <Icon name="Shield" size={ICON_SIZES.MD} color={COLORS.brandBlue} stroke={COLORS.brandBlue} />
           <span>
             To create a party, you need at least {LIMITS.MEMBERS_MIN} members including you.
           </span>
@@ -171,7 +172,7 @@ export default function PartySummary({ step, draft, leadName = "You (Arjun Mehta
                   style={{ width: "100%", height: "100%", objectFit: "cover", borderRadius: "inherit" }}
                 />
               ) : (
-                <Icon name="Shield" size={ICON_SIZES.LG} color="#ffffff" stroke="#ffffff" />
+                <Icon name="Shield" size={ICON_SIZES.LG} color={COLORS.white} stroke={COLORS.white} />
               )}
             </span>
             <div>
@@ -179,7 +180,7 @@ export default function PartySummary({ step, draft, leadName = "You (Arjun Mehta
               <div className="cp-summary__meta">
                 <span className="cp-summary__pill">Draft</span>
                 <span className="cp-summary__muted-inline">
-                  <Icon name="FolderOpen" size={ICON_SIZES["2XS"]} color="#9ca3af" stroke="#9ca3af" />
+                  <Icon name="FolderOpen" size={ICON_SIZES["2XS"]} color={COLORS.gray400} stroke={COLORS.gray400} />
                   {categoryText || "—"}
                 </span>
               </div>
@@ -263,7 +264,7 @@ export default function PartySummary({ step, draft, leadName = "You (Arjun Mehta
               style={{ width: "100%", height: "100%", objectFit: "cover", borderRadius: "inherit" }}
             />
           ) : (
-            <Icon name="Shield" size={ICON_SIZES.LG} color="#ffffff" stroke="#ffffff" />
+            <Icon name="Shield" size={ICON_SIZES.LG} color={COLORS.white} stroke={COLORS.white} />
           )}
         </span>
         <div>
@@ -271,7 +272,7 @@ export default function PartySummary({ step, draft, leadName = "You (Arjun Mehta
           <div className="cp-summary__meta">
             <span className="cp-summary__pill">Draft</span>
             <span className="cp-summary__muted-inline">
-              <Icon name="FolderOpen" size={ICON_SIZES["2XS"]} color="#9ca3af" stroke="#9ca3af" />
+              <Icon name="FolderOpen" size={ICON_SIZES["2XS"]} color={COLORS.gray400} stroke={COLORS.gray400} />
               {categoryText || "—"}
             </span>
           </div>
@@ -325,7 +326,7 @@ export default function PartySummary({ step, draft, leadName = "You (Arjun Mehta
               className={`cp-check__dot ${c.done ? "is-done" : c.current && i === incomplete ? "is-current" : ""}`}
             >
               {c.done && (
-                <Icon name="Check" size={10} color="#ffffff" stroke="#ffffff" strokeWidth={3} />
+                <Icon name="Check" size={10} color={COLORS.white} stroke={COLORS.white} strokeWidth={3} />
               )}
               {!c.done && !c.current && <span className="cp-check__hollow" />}
             </span>
@@ -347,7 +348,7 @@ export default function PartySummary({ step, draft, leadName = "You (Arjun Mehta
 
       {step === 4 && !metMinimum && (
         <div className="cp-summary__alert cp-summary__alert--warn">
-          <Icon name="TriangleAlert" size={ICON_SIZES.MD} color="#b45309" stroke="#b45309" />
+          <Icon name="TriangleAlert" size={ICON_SIZES.MD} color={COLORS.orangeBrown} stroke={COLORS.orangeBrown} />
           <div>
             <p className="cp-summary__alert-title">Minimum requirement not met</p>
             <p className="cp-summary__alert-body">

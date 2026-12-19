@@ -2,11 +2,12 @@
 // Reusable content blocks (sections, steps, tips, checklists) used by guide articles.
 import { useState } from "react";
 import Icon from "@/Components/icons/Icon";
+import { COLORS } from "@/constants";
 
 export function CheckBadge() {
   return (
     <span className="fg-check-badge" aria-hidden="true">
-      <Icon name="Check" size={8} color="#ffffff" strokeWidth={3.5} />
+      <Icon name="Check" size={8} color={COLORS.white} strokeWidth={3.5} />
     </span>
   );
 }
@@ -14,7 +15,7 @@ export function CheckBadge() {
 function CheckLine({ children }) {
   return (
     <li className="fg-check-line">
-      <Icon name="Check" size={12} color="#2563eb" strokeWidth={2.6} />
+      <Icon name="Check" size={12} color={COLORS.blue} strokeWidth={2.6} />
       <span>{children}</span>
     </li>
   );
@@ -39,7 +40,7 @@ export function GuideSection({ id, title, subtitle, boxed = false, children }) {
             aria-expanded={open}
             aria-label={open ? "Collapse section" : "Expand section"}
           >
-            <Icon name="ChevronDown" size={15} color="#94a3b8" />
+            <Icon name="ChevronDown" size={15} color={COLORS.slate400} />
           </button>
         )}
       </div>

@@ -93,14 +93,14 @@
   line-height: 1.5;
   border: 0;
   border-radius: 10px;
-  background-color: #103CA4;
-  color: #ffffff;
+  background-color: var(--color-brand-blue);
+  color: var(--color-white);
   white-space: nowrap;
 }
 
 .profile-settings-section .primary-btn:hover:not(:disabled) {
   background-color: #0c2b7a;
-  color: #ffffff;
+  color: var(--color-white);
 }
 
 .profile-settings-section .primary-btn:active:not(:disabled) {
@@ -130,19 +130,19 @@
   padding: 0 14px;
   color: #273449;
   background: rgba(255, 255, 255, 0.82);
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--color-gray-200);
 }
 
 .profile-remove-button {
   padding: 0 4px;
-  color: #9ca3af;
+  color: var(--color-gray-400);
   background: transparent;
   border: 0;
 }
 
 .profile-upload-button:hover:not(:disabled) {
-  border-color: #cbd5e1;
-  background: #ffffff;
+  border-color: var(--color-slate-300);
+  background: var(--color-white);
 }
 
 .profile-upload-button:disabled {
@@ -151,7 +151,7 @@
 }
 
 .profile-remove-button:hover {
-  color: #6b7280;
+  color: var(--color-gray-500);
 }
 
 /* ===========================================================
@@ -176,21 +176,21 @@
   max-width: 320px;
   height: 5px;
   border-radius: 999px;
-  background-color: #e5e7eb;
+  background-color: var(--color-gray-200);
   overflow: hidden;
 }
 
 .profile-progress-fill {
   height: 100%;
   border-radius: 999px;
-  background-color: #103CA4;
+  background-color: var(--color-brand-blue);
   transition: width 0.3s ease;
 }
 
 .profile-progress-label {
   font-size: 12px;
   font-weight: 500;
-  color: #374151;
+  color: var(--color-gray-700);
   white-space: nowrap;
 }
 
@@ -208,17 +208,17 @@
   white-space: nowrap;
   gap: 6px;
   font-size: 13px;
-  color: #111827;
+  color: var(--color-black-soft);
 }
 
 .profile-verify-icon.verified {
   fill: #12b76a;
-  color: #ffffff;
+  color: var(--color-white);
 }
 
 .profile-verify-icon.pending {
   fill: #f79009;
-  color: #ffffff;
+  color: var(--color-white);
 }
 
 .profile-verify-label {
@@ -229,7 +229,7 @@
   flex: none;
   width: 32px;
   height: 1px;
-  background-color: #e5e7eb;
+  background-color: var(--color-gray-200);
 }
 
 .profile-verify-not {
@@ -247,9 +247,9 @@
   height: 32px;
   padding: 0 14px;
   border-radius: 8px;
-  border: 1px solid #103CA4;
-  background-color: #ffffff;
-  color: #103CA4;
+  border: 1px solid var(--color-brand-blue);
+  background-color: var(--color-white);
+  color: var(--color-brand-blue);
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
@@ -257,7 +257,7 @@
 }
 
 .profile-verify-now:hover {
-  background-color: #eff6ff;
+  background-color: var(--color-ice-blue);
 }
 
 .profile-verification-banner {
@@ -290,14 +290,14 @@
 }
 
 .profile-trust-toggle.is-on {
-  background-color: #2563eb;
+  background-color: var(--color-blue);
 }
 
 .profile-trust-toggle .profile-trust-knob {
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background-color: #ffffff;
+  background-color: var(--color-white);
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
   transform: translateX(0);
   transition: transform 0.2s ease;
@@ -333,9 +333,9 @@
 }
 
 .profile-footer-actions .settings-btn-secondary {
-  background-color: #ffffff;
-  color: #374151;
-  border: 1px solid #e5e7eb;
+  background-color: var(--color-white);
+  color: var(--color-gray-700);
+  border: 1px solid var(--color-gray-200);
 }
 
 .profile-footer-actions .settings-btn-secondary:hover:not(:disabled) {
@@ -343,8 +343,8 @@
 }
 
 .profile-footer-actions .settings-btn-primary {
-  background-color: #103CA4;
-  color: #ffffff;
+  background-color: var(--color-brand-blue);
+  color: var(--color-white);
   border: 0;
 }
 

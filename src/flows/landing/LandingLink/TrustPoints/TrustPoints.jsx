@@ -5,6 +5,7 @@ import PublicHeader from "@/flows/landing/LandingLink/PublicHeader/PublicHeader"
 import Footer from "@/flows/landing/LandingLink/Footer/Footer";
 import Icon from "@/Components/icons/Icon";
 import "./TrustPoints.css";
+import { COLORS } from "@/constants";
 
 const STEPS = [
   {
@@ -78,7 +79,7 @@ export default function TrustPoints() {
             <div className="tp-progress-card">
               <div className="tp-progress-head">
                 <span className="tp-check">
-                  <Icon name="Check" size={24} color="#ffffff" strokeWidth={2.5} />
+                  <Icon name="Check" size={24} color={COLORS.white} strokeWidth={2.5} />
                 </span>
                 <p className="tp-score">
                   <strong>70</strong>
@@ -94,7 +95,7 @@ export default function TrustPoints() {
             </div>
 
             <span className="tp-star">
-              <Icon name="Star" size={24} color="#ffffff" fill="#ffffff" />
+              <Icon name="Star" size={24} color={COLORS.white} fill={COLORS.white} />
             </span>
           </div>
         </section>
@@ -122,7 +123,7 @@ export default function TrustPoints() {
             <article className="tp-total">
               <div className="tp-total-head">
                 <span className="tp-total-icon">
-                  <Icon name="Flag" size={22} color="#ffffff" fill="#ffffff" />
+                  <Icon name="Flag" size={22} color={COLORS.white} fill={COLORS.white} />
                 </span>
                 <div className="tp-total-copy">
                   <span>Total</span>
@@ -132,7 +133,7 @@ export default function TrustPoints() {
                 </div>
               </div>
               <span className="tp-total-arrow">
-                <Icon name="ArrowDown" size={18} color="#103CA4" />
+                <Icon name="ArrowDown" size={18} color={COLORS.brandBlue} />
               </span>
               <div className="tp-unlock">
                 <span className="tp-unlock-rank">F</span>

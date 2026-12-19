@@ -8,6 +8,7 @@ import FeatureHelp from "@/flows/landing/LandingLink/FeatureHelp/FeatureHelp";
 import PrimaryButton from "@/Components/Button/Primarybutton";
 import Icon from "@/Components/icons/Icon";
 import "./Party.css";
+import { COLORS } from "@/constants";
 
 const HELP = [
   {
@@ -45,12 +46,12 @@ function PartyDashboard() {
       <div className="pt-dash-top">
         <span className="pt-dash-brand">TechGuild</span>
         <span className="pt-dash-search">
-          <Icon name="Search" size={10} color="#94a3b8" />
+          <Icon name="Search" size={10} color={COLORS.slate400} />
           Search parties, skills or keywords...
         </span>
         <span className="pt-dash-tools">
-          <Icon name="Bell" size={12} color="#64748b" />
-          <Icon name="MessageSquareMore" size={12} color="#64748b" />
+          <Icon name="Bell" size={12} color={COLORS.slate500} />
+          <Icon name="MessageSquareMore" size={12} color={COLORS.slate500} />
           <span className="pt-dash-avatar">AM</span>
         </span>
       </div>
@@ -72,7 +73,7 @@ function PartyDashboard() {
             <div className="pt-dash-title">
               <strong>
                 PixelForge
-                <Icon name="BadgeCheck" size={10} color="#103CA4" fill="#103CA4" />
+                <Icon name="BadgeCheck" size={10} color={COLORS.brandBlue} fill={COLORS.brandBlue} />
               </strong>
               <span>Product Design + Development + AI Solutions</span>
               <p>A team of passionate builders creating digital products.</p>

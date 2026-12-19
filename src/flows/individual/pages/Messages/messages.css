@@ -59,7 +59,7 @@
   align-items: center;
   justify-content: center;
   border-radius: 8px;
-  background: #103ca4;
+  background: var(--color-brand-blue);
 }
 
 .communication-search {
@@ -68,7 +68,7 @@
   align-items: center;
   gap: 8px;
   padding: 0 10px;
-  border: 1px solid #e8edf5;
+  border: 1px solid var(--color-blue-gray-100);
   border-radius: 8px;
   background: rgba(255, 255, 255, 0.8);
   color: #8994a5;
@@ -98,7 +98,7 @@
   max-height: 240px;
   margin-top: 12px;
   overflow-y: auto;
-  border-bottom: 1px solid #e8edf5;
+  border-bottom: 1px solid var(--color-blue-gray-100);
 }
 
 .communication-search-result {
@@ -211,7 +211,7 @@
   justify-content: center;
   border-radius: 9px;
   background: #13a45a;
-  color: #fff;
+  color: var(--color-white);
   font-size: 13px;
   font-weight: 700;
   flex: 0 0 auto;
@@ -307,7 +307,7 @@
   min-width: 0;
   flex: 1;
   padding: 6px 7px;
-  border: 1px solid #e8edf5;
+  border: 1px solid var(--color-blue-gray-100);
   border-radius: 7px;
   background: rgba(255, 255, 255, 0.8);
   color: #243047;
@@ -319,8 +319,8 @@
   padding: 0 8px;
   border: 0;
   border-radius: 7px;
-  background: #103ca4;
-  color: #fff;
+  background: var(--color-brand-blue);
+  color: var(--color-white);
   font: inherit;
   font-size: 9px;
   font-weight: 600;
@@ -699,7 +699,7 @@
 
 .communication-message {
   padding: 9px 11px;
-  border: 1px solid #e8edf5;
+  border: 1px solid var(--color-blue-gray-100);
   border-radius: 9px;
   background: rgba(255, 255, 255, 0.78);
 }
@@ -806,7 +806,7 @@
   padding: 3px 6px;
   border: 1px solid #e3eaf4;
   border-radius: 12px;
-  background: #fff;
+  background: var(--color-white);
   color: #526078;
   font: inherit;
   font-size: 9px;
@@ -930,7 +930,7 @@
 
 .communication-message {
   padding: 9px 11px;
-  border: 1px solid #e8edf5;
+  border: 1px solid var(--color-blue-gray-100);
   border-radius: 9px;
   background: rgba(255, 255, 255, 0.78);
 }
@@ -1045,7 +1045,7 @@
   padding: 3px 6px;
   border: 1px solid #e3eaf4;
   border-radius: 12px;
-  background: #fff;
+  background: var(--color-white);
   color: #526078;
   font: inherit;
   font-size: 9px;
@@ -1331,7 +1331,7 @@
 
 .communication-app--individual .communication-conversation,
 .communication-app--client .communication-conversation {
-  background: #ffffff;
+  background: var(--color-white);
 }
 
 .communication-browser-heading {
@@ -1339,7 +1339,7 @@
 }
 
 .communication-browser-heading h1 {
-  color: #0f172a;
+  color: var(--color-slate-900);
   font-size: 16px;
   font-weight: 700;
   letter-spacing: -0.015em;
@@ -1349,7 +1349,7 @@
   width: 28px;
   height: 28px;
   border-radius: 7px;
-  background: #103ca4;
+  background: var(--color-brand-blue);
   box-shadow: 0 3px 8px rgba(16, 60, 164, 0.2);
 }
 
@@ -1365,7 +1365,7 @@
   border: 1px solid #e6ebf3;
   border-radius: 8px;
   background: #f8fafd;
-  color: #94a3b8;
+  color: var(--color-slate-400);
 }
 
 .communication-search input {
@@ -1374,7 +1374,7 @@
 }
 
 .communication-search input::placeholder {
-  color: #94a3b8;
+  color: var(--color-slate-400);
 }
 
 .communication-channel-section {
@@ -1394,7 +1394,7 @@
   padding: 1px 5px;
   border-radius: 999px;
   background: #edf3fd;
-  color: #103ca4;
+  color: var(--color-brand-blue);
   font-size: 9.5px;
   font-weight: 600;
 }
@@ -1421,14 +1421,14 @@
 .communication-quest-row.is-active::before {
   inset: 7px auto 7px 0;
   width: 3px;
-  background: #103ca4;
+  background: var(--color-brand-blue);
 }
 
 .communication-quest-avatar {
   width: 28px;
   height: 28px;
   border-radius: 7px;
-  background: #16a34a;
+  background: var(--color-green);
   font-size: 12px;
   font-weight: 700;
 }
@@ -1438,13 +1438,13 @@
 }
 
 .communication-quest-copy strong {
-  color: #0f172a;
+  color: var(--color-slate-900);
   font-size: 11.5px;
   font-weight: 600;
 }
 
 .communication-quest-copy small {
-  color: #64748b;
+  color: var(--color-slate-500);
   font-size: 10px;
 }
 
@@ -1453,7 +1453,7 @@
   padding: 2px 6px;
   border-radius: 999px;
   background: #e8effd;
-  color: #103ca4;
+  color: var(--color-brand-blue);
   font-size: 9px;
   font-weight: 600;
 }
@@ -1478,7 +1478,7 @@
 .communication-create-channel button {
   padding: 0 8px;
   border-radius: 7px;
-  background: #103ca4;
+  background: var(--color-brand-blue);
   font-size: 10px;
 }
 
@@ -1492,14 +1492,14 @@
 }
 
 .communication-placeholder-card strong {
-  color: #475569;
+  color: var(--color-slate-600);
   font-size: 10.5px;
   font-weight: 600;
 }
 
 .communication-placeholder-card p {
   margin-top: 3px;
-  color: #94a3b8;
+  color: var(--color-slate-400);
   font-size: 9.5px;
   line-height: 1.4;
 }
@@ -1511,20 +1511,20 @@
   gap: 10px;
   padding: 10px 16px;
   border-bottom: 1px solid #edf1f7;
-  background: #ffffff;
+  background: var(--color-white);
 }
 
 .communication-quest-avatar-large {
   width: 32px;
   height: 32px;
   border-radius: 8px;
-  background: #16a34a;
+  background: var(--color-green);
   font-size: 13px;
 }
 
 .communication-app--individual .communication-title-line h2,
 .communication-app--client .communication-title-line h2 {
-  color: #0f172a;
+  color: var(--color-slate-900);
   font-size: 13.5px;
   font-weight: 700;
 }
@@ -1533,7 +1533,7 @@
   padding: 2px 7px;
   border-radius: 999px;
   background: #e8f0fe;
-  color: #1d4ed8;
+  color: var(--color-blue-dark);
   font-size: 9.5px;
   font-weight: 600;
 }
@@ -1541,7 +1541,7 @@
 .communication-app--individual .communication-conversation-title p,
 .communication-app--client .communication-conversation-title p {
   margin-top: 1px;
-  color: #64748b;
+  color: var(--color-slate-500);
   font-size: 10.5px;
 }
 
@@ -1551,8 +1551,8 @@
   height: 30px;
   border: 1px solid #edf1f7;
   border-radius: 7px;
-  background: #ffffff;
-  color: #475569;
+  background: var(--color-white);
+  color: var(--color-slate-600);
   box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
 }
 
@@ -1567,7 +1567,7 @@
 .communication-app--client .communication-date-divider {
   margin: 10px 18px 4px;
   gap: 10px;
-  color: #94a3b8;
+  color: var(--color-slate-400);
   font-size: 10px;
 }
 
@@ -1576,7 +1576,7 @@
   padding: 2px 10px;
   border: 1px solid #edf2f7;
   border-radius: 999px;
-  background: #f8fafc;
+  background: var(--color-slate-50);
 }
 
 .communication-app--individual .communication-date-divider::before,
@@ -1589,7 +1589,7 @@
 /* Conversation Body */
 .communication-app--individual .communication-conversation-content,
 .communication-app--client .communication-conversation-content {
-  background: #ffffff;
+  background: var(--color-white);
   padding: 8px 20px 14px;
 }
 
@@ -1616,14 +1616,14 @@
 .communication-app--individual .communication-system-event strong,
 .communication-app--client .communication-system-event strong {
   margin: 0 0 2px;
-  color: #103ca4;
+  color: var(--color-brand-blue);
   font-size: 11px;
   font-weight: 700;
 }
 
 .communication-app--individual .communication-system-event p,
 .communication-app--client .communication-system-event p {
-  color: #475569;
+  color: var(--color-slate-600);
   font-size: 10.5px;
   line-height: 1.4;
 }
@@ -1643,7 +1643,7 @@
 
 .communication-quest-details h3 {
   margin: 0 0 5px;
-  color: #0f172a;
+  color: var(--color-slate-900);
   font-size: 11.5px;
   font-weight: 700;
 }
@@ -1662,13 +1662,13 @@
 }
 
 .communication-detail-grid span {
-  color: #64748b;
+  color: var(--color-slate-500);
   font-size: 9px;
 }
 
 .communication-detail-grid strong {
   overflow: hidden;
-  color: #0f172a;
+  color: var(--color-slate-900);
   font-size: 10.5px;
   font-weight: 600;
   text-overflow: ellipsis;
@@ -1711,7 +1711,7 @@
 .communication-message-history-heading {
   margin-bottom: 6px;
   font-size: 10.5px;
-  color: #475569;
+  color: var(--color-slate-600);
 }
 
 .communication-message-history-heading button {
@@ -1719,7 +1719,7 @@
 }
 
 .communication-message-empty {
-  color: #94a3b8;
+  color: var(--color-slate-400);
   font-size: 11px;
 }
 
@@ -1758,8 +1758,8 @@
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: #0f172a;
-  color: #ffffff;
+  background: var(--color-slate-900);
+  color: var(--color-white);
   font-size: 11px;
   font-weight: 700;
 }
@@ -1767,7 +1767,7 @@
 .communication-app--individual .communication-message.is-own .communication-message-avatar,
 .communication-app--client .communication-message.is-own .communication-message-avatar {
   grid-column: 2;
-  background: #103ca4;
+  background: var(--color-brand-blue);
 }
 
 .communication-message-meta,
@@ -1799,14 +1799,14 @@
 
 .communication-app--individual .communication-message-meta strong,
 .communication-app--client .communication-message-meta strong {
-  color: #0f172a;
+  color: var(--color-slate-900);
   font-size: 11px;
   font-weight: 700;
 }
 
 .communication-app--individual .communication-message-meta time,
 .communication-app--client .communication-message-meta time {
-  color: #94a3b8;
+  color: var(--color-slate-400);
   font-size: 9.5px;
 }
 
@@ -1839,7 +1839,7 @@
   border: 0;
   border-radius: 50%;
   background: transparent;
-  color: #94a3b8;
+  color: var(--color-slate-400);
   opacity: 0;
   cursor: pointer;
   transition: opacity 120ms ease, background 120ms ease;
@@ -1852,7 +1852,7 @@
 
 .communication-message-more:hover {
   background: #eef3fa;
-  color: #475569;
+  color: var(--color-slate-600);
 }
 
 .communication-message-menu-popover {
@@ -1862,9 +1862,9 @@
   z-index: 20;
   min-width: 150px;
   padding: 6px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--color-slate-200);
   border-radius: 10px;
-  background: #fff;
+  background: var(--color-white);
   box-shadow: 0 10px 28px rgba(15, 23, 42, 0.16);
 }
 
@@ -1883,7 +1883,7 @@
   border: 0;
   border-radius: 7px;
   background: transparent;
-  color: #334155;
+  color: var(--color-slate-700);
   font: inherit;
   font-size: 10.5px;
   text-align: left;
@@ -1895,7 +1895,7 @@
 }
 
 .communication-message-menu-popover button.is-danger {
-  color: #dc2626;
+  color: var(--color-red);
 }
 
 .communication-message-menu-popover button:disabled {
@@ -1906,8 +1906,8 @@
 .communication-app--individual .communication-message.is-deleted > p,
 .communication-app--client .communication-message.is-deleted > p {
   border-style: dashed;
-  background: #f8fafc;
-  color: #94a3b8;
+  background: var(--color-slate-50);
+  color: var(--color-slate-400);
   font-style: italic;
   box-shadow: none;
 }
@@ -1915,7 +1915,7 @@
 .communication-app--individual .communication-message.is-own.is-deleted > p,
 .communication-app--client .communication-message.is-own.is-deleted > p {
   background: #eff4fb;
-  color: #94a3b8;
+  color: var(--color-slate-400);
 }
 
 .communication-message-pinned-badge {
@@ -1925,7 +1925,7 @@
   align-items: center;
   gap: 4px;
   margin-top: 4px;
-  color: #64748b;
+  color: var(--color-slate-500);
   font-size: 8.5px;
   line-height: 1;
 }
@@ -1964,7 +1964,7 @@
   height: 40px;
   border: 1px solid #dfe6f0;
   box-shadow: 0 3px 8px rgba(15, 23, 42, 0.12);
-  color: #64748b;
+  color: var(--color-slate-500);
   transform: translate(-50%, -50%);
 }
 
@@ -1978,7 +1978,7 @@
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: #103ca4;
+  background: var(--color-brand-blue);
   box-shadow: 0 5px 14px rgba(16, 60, 164, 0.16);
 }
 
@@ -1988,7 +1988,7 @@
 }
 
 .communication-delete-popup-icon svg path {
-  stroke: #fff;
+  stroke: var(--color-white);
   stroke-width: 1.8;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -1996,7 +1996,7 @@
 
 .communication-delete-popup-copy {
   margin: 0;
-  color: #475569;
+  color: var(--color-slate-600);
   font-size: 10.5px;
   line-height: 1.4;
   text-align: center;
@@ -2035,12 +2035,12 @@
 
 .communication-delete-popup-cancel {
   background: #edf3ff;
-  color: #103ca4;
+  color: var(--color-brand-blue);
 }
 
 .communication-delete-popup-confirm {
-  background: #103ca4;
-  color: #fff;
+  background: var(--color-brand-blue);
+  color: var(--color-white);
 }
 
 .communication-delete-popup-confirm:disabled {
@@ -2056,8 +2056,8 @@
   padding: 6px 10px;
   border: 1px solid #edf2f7;
   border-radius: 4px 10px 10px 10px;
-  background: #f8fafc;
-  color: #334155;
+  background: var(--color-slate-50);
+  color: var(--color-slate-700);
   font-size: 11.5px;
   line-height: 1.45;
   text-align: left;
@@ -2068,8 +2068,8 @@
 .communication-app--client .communication-message.is-own > p {
   border: 0;
   border-radius: 10px 4px 10px 10px;
-  background: #103ca4;
-  color: #ffffff;
+  background: var(--color-brand-blue);
+  color: var(--color-white);
   text-align: left;
   box-shadow: 0 3px 10px rgba(16, 60, 164, 0.14);
 }
@@ -2120,9 +2120,9 @@
   gap: 8px;
   margin-top: 4px;
   padding: 7px 10px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--color-slate-200);
   border-radius: 8px;
-  background: #ffffff;
+  background: var(--color-white);
   box-shadow: 0 2px 6px rgba(15, 23, 42, 0.035);
 }
 
@@ -2138,8 +2138,8 @@
   display: grid;
   place-items: center;
   border-radius: 7px;
-  background: #fef2f2;
-  color: #ef4444;
+  background: var(--color-red-pale);
+  color: var(--color-red-bright);
 }
 
 .communication-message-attachment div {
@@ -2153,7 +2153,7 @@
 .communication-message-attachment a,
 .communication-message-attachment strong {
   overflow: hidden;
-  color: #0f172a;
+  color: var(--color-slate-900);
   font-size: 11px;
   font-weight: 600;
   text-decoration: none;
@@ -2162,7 +2162,7 @@
 }
 
 .communication-message-attachment small {
-  color: #64748b;
+  color: var(--color-slate-500);
   font-size: 9.5px;
 }
 
@@ -2172,12 +2172,12 @@
   display: grid;
   place-items: center;
   border-radius: 6px;
-  color: #64748b;
+  color: var(--color-slate-500);
 }
 
 .communication-message-attachment-download:hover {
-  background: #f1f5f9;
-  color: #0f172a;
+  background: var(--color-slate-100);
+  color: var(--color-slate-900);
 }
 
 /* Composer */
@@ -2187,9 +2187,9 @@
   margin: 0 14px 12px;
   padding: 4px 8px 4px 12px;
   gap: 8px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--color-slate-200);
   border-radius: 10px;
-  background: #ffffff;
+  background: var(--color-white);
   box-shadow: 0 2px 8px rgba(15, 23, 42, 0.035);
 }
 
@@ -2201,7 +2201,7 @@
 
 .communication-app--individual .communication-composer input::placeholder,
 .communication-app--client .communication-composer input::placeholder {
-  color: #94a3b8;
+  color: var(--color-slate-400);
 }
 
 .communication-app--individual .communication-composer button[type="button"],
@@ -2209,16 +2209,16 @@
   width: 28px;
   height: 28px;
   border-radius: 7px;
-  background: #f1f5f9;
-  color: #475569;
+  background: var(--color-slate-100);
+  color: var(--color-slate-600);
 }
 
 .communication-app--individual .communication-composer button[type="button"] svg,
 .communication-app--client .communication-composer button[type="button"] svg {
   width: 14px;
   height: 14px;
-  color: #475569 !important;
-  stroke: #475569 !important;
+  color: var(--color-slate-600) !important;
+  stroke: var(--color-slate-600) !important;
 }
 
 .communication-app--individual .communication-composer button[type="submit"],
@@ -2226,7 +2226,7 @@
   width: 30px;
   height: 30px;
   border-radius: 50%;
-  background: #103ca4;
+  background: var(--color-brand-blue);
 }
 
 .communication-app--individual .communication-composer button[type="submit"] svg,
@@ -2245,12 +2245,12 @@
 
 .communication-no-selection h2 {
   font-size: 15px;
-  color: #0f172a;
+  color: var(--color-slate-900);
 }
 
 .communication-no-selection p {
   font-size: 11.5px;
-  color: #64748b;
+  color: var(--color-slate-500);
 }
 
 @media (min-width: 1200px) {
@@ -2410,7 +2410,7 @@
   padding: 7px 10px 6px;
   border: 0;
   border-radius: 0 8px 8px 8px;
-  background: #ffffff;
+  background: var(--color-white);
   color: #20272f;
   box-shadow: 0 1px 2px rgba(11, 20, 26, 0.12);
 }
@@ -2445,7 +2445,7 @@
 .communication-conversation--dm .communication-composer input,
 .communication-conversation--party .communication-composer input,
 .communication-conversation--quest .communication-composer input {
-  background: #ffffff;
+  background: var(--color-white);
   border-radius: 8px;
   padding: 9px 12px;
   font-size: 12px;

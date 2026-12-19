@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import { DashboardLayout, Cards } from "@/Components";
 import Icon from "@/Components/icons/Icon";
 import "./reviews.css";
+import { COLORS } from "@/constants";
 
 export default function Reviews() {
   const navigate = useNavigate();
@@ -15,16 +16,16 @@ export default function Reviews() {
           <div className="mb-3 d-inline-flex p-3 rounded-circle bg-warning-subtle text-warning">
             <Icon name="Star" size={32} />
           </div>
-          <h2 style={{ fontSize: "20px", color: "#111827", fontWeight: "700", marginBottom: "8px" }}>
+          <h2 style={{ fontSize: "20px", color: COLORS.blackSoft, fontWeight: "700", marginBottom: "8px" }}>
             Client Reviews & Ratings
           </h2>
-          <p style={{ fontSize: "14px", color: "#6b7280", lineHeight: "1.6", marginBottom: "24px" }}>
+          <p style={{ fontSize: "14px", color: COLORS.gray500, lineHeight: "1.6", marginBottom: "24px" }}>
             You have not received any client feedback yet. Deliver milestones on your active contracts to start collecting reviews and building your guild reputation.
           </p>
           <button
             type="button"
             className="btn btn-primary px-4 py-2 rounded-3 fw-medium"
-            style={{ backgroundColor: "#103CA4", border: "none" }}
+            style={{ backgroundColor: COLORS.brandBlue, border: "none" }}
             onClick={() => navigate("/quest-board")}
           >
             Explore Quests & Projects →

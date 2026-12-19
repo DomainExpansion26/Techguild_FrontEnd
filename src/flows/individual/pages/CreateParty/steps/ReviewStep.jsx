@@ -6,6 +6,7 @@ import { MemberAvatar, Token } from "@/flows/shared/party/PartyUi";
 import { APP_STRINGS } from "@/constants/string";
 import { ICON_SIZES } from "@/constants/sizes";
 import "./review.css";
+import { COLORS } from "@/constants";
 
 const { REVIEW, LIMITS } = APP_STRINGS.CREATE_PARTY;
 
@@ -58,7 +59,7 @@ export default function ReviewStep({ draft, goToStep }) {
                 <span className="cp-review__cats">
                   {categories.map((c) => (
                     <span key={c.id} className="cp-review__cat">
-                      <Icon name="FolderOpen" size={ICON_SIZES.SM} color="#103ca4" stroke="#103ca4" />
+                      <Icon name="FolderOpen" size={ICON_SIZES.SM} color={COLORS.brandBlue} stroke={COLORS.brandBlue} />
                       {c.label}
                     </span>
                   ))}
@@ -80,7 +81,7 @@ export default function ReviewStep({ draft, goToStep }) {
                     style={{ width: "100%", height: "100%", objectFit: "cover", borderRadius: "inherit" }}
                   />
                 ) : (
-                  <Icon name="Shield" size={ICON_SIZES.LG} color="#ffffff" stroke="#ffffff" />
+                  <Icon name="Shield" size={ICON_SIZES.LG} color={COLORS.white} stroke={COLORS.white} />
                 )}
               </span>
             }
@@ -120,7 +121,7 @@ export default function ReviewStep({ draft, goToStep }) {
         {members.length > 5 && (
           <button type="button" className="cp-linkbtn cp-linkbtn--left">
             {REVIEW.VIEW_ALL_MEMBERS}
-            <Icon name="ChevronDown" size={ICON_SIZES.SM} color="#103ca4" stroke="#103ca4" />
+            <Icon name="ChevronDown" size={ICON_SIZES.SM} color={COLORS.brandBlue} stroke={COLORS.brandBlue} />
           </button>
         )}
       </ReviewSection>
@@ -151,7 +152,7 @@ export default function ReviewStep({ draft, goToStep }) {
             label={REVIEW.LABEL_VISIBILITY}
             valueNode={
               <span className="cp-review__link">
-                <Icon name="Globe" size={ICON_SIZES.SM} color="#103ca4" stroke="#103ca4" />
+                <Icon name="Globe" size={ICON_SIZES.SM} color={COLORS.brandBlue} stroke={COLORS.brandBlue} />
                 {REVIEW.VALUE_PUBLIC}
               </span>
             }
@@ -160,7 +161,7 @@ export default function ReviewStep({ draft, goToStep }) {
             label={REVIEW.LABEL_COMMUNICATION}
             valueNode={
               <span className="cp-review__link">
-                <Icon name="MessageSquareMore" size={ICON_SIZES.SM} color="#103ca4" stroke="#103ca4" />
+                <Icon name="MessageSquareMore" size={ICON_SIZES.SM} color={COLORS.brandBlue} stroke={COLORS.brandBlue} />
                 {REVIEW.VALUE_CHAT}
               </span>
             }
@@ -169,7 +170,7 @@ export default function ReviewStep({ draft, goToStep }) {
             label={REVIEW.LABEL_AVAILABILITY}
             valueNode={
               <span className="cp-review__link">
-                <Icon name="Calendar" size={ICON_SIZES.SM} color="#00a63e" stroke="#00a63e" />
+                <Icon name="Calendar" size={ICON_SIZES.SM} color={COLORS.greenBright} stroke={COLORS.greenBright} />
                 {REVIEW.VALUE_OPEN}
               </span>
             }
@@ -179,7 +180,7 @@ export default function ReviewStep({ draft, goToStep }) {
 
       {/* ---------------- What happens next ---------------- */}
       <div className="cp-why">
-        <Icon name="Shield" size={ICON_SIZES.MD} color="#103ca4" stroke="#103ca4" />
+        <Icon name="Shield" size={ICON_SIZES.MD} color={COLORS.brandBlue} stroke={COLORS.brandBlue} />
         <div>
           <p className="cp-why__title">{REVIEW.NEXT_TITLE}</p>
           <p className="cp-why__body">{REVIEW.NEXT_BODY_1}</p>
@@ -217,7 +218,7 @@ function ReviewSection({ index, title, meta, onEdit, children }) {
           <SecondaryButton
             className="cp-edit-btn"
             text={REVIEW.EDIT}
-            icon={<Icon name="Pencil" size={ICON_SIZES.SM} color="#374151" stroke="#374151" />}
+            icon={<Icon name="Pencil" size={ICON_SIZES.SM} color={COLORS.gray700} stroke={COLORS.gray700} />}
             iconPosition="left"
             onClick={onEdit}
           />

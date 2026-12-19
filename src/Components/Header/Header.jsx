@@ -7,11 +7,12 @@ import SearchBar from "@/Components/SearchBar/SearchBar";
 import AvatarContent from "@/Components/Common/AvatarContent";
 import { useAuth } from "@/context/AuthContext";
 import { showSnackbar } from "@/store";
+import { COLORS, SIZES, STRINGS } from "@/constants";
 // [Solved 15-10-2026] Removed unused authApi import (lint no-unused-vars).
 import "./header.css";
 
 export default function Header({
-  searchPlaceholder = "Search for Clients, projects or freelancers..",
+  searchPlaceholder = STRINGS.common.globalSearchPlaceholder,
   searchValue,
   onSearchChange,
   onSearchSubmit,
@@ -50,7 +51,7 @@ export default function Header({
     : isClientFlow
     ? "/client-notifications"
     : "/notifications";
-  const displayName = user?.name || (user?.first_name ? `${user.first_name} ${user.last_name || ""}`.trim() : null) || user?.email?.split("@")[0] || "My Account";
+  const displayName = user?.name || (user?.first_name ? `${user.first_name} ${user.last_name || ""}`.trim() : null) || user?.email?.split("@")[0] || STRINGS.nav.myAccount;
   const displayAvatar = avatarInitial || user?.avatar || displayName.charAt(0).toUpperCase();
 
   useEffect(() => {
@@ -85,7 +86,7 @@ export default function Header({
       await logout();
     } finally {
       dispatch(showSnackbar({
-        message: "You have been signed out.",
+        message: STRINGS.auth.signedOut,
         type: "info",
       }));
       navigate("/login");
@@ -111,11 +112,11 @@ export default function Header({
             customActions
           ) : (
             <>
-              <button type="button" className="icon-btn" onClick={handleBellClick} aria-label="Notifications">
-                <Icon name="Bell" size={18} />
+              <button type="button" className="icon-btn" onClick={handleBellClick} aria-label={STRINGS.aria.notifications}>
+                <Icon name="Bell" size={SIZES.icon.default} />
               </button>
-              <button className="icon-btn" onClick={onMailClick} aria-label="Messages">
-                <Icon name="Mail" size={18} />
+              <button className="icon-btn" onClick={onMailClick} aria-label={STRINGS.aria.messages}>
+                <Icon name="Mail" size={SIZES.icon.default} />
               </button>
               
               <div className="position-relative" ref={dropdownRef}>
@@ -131,7 +132,7 @@ export default function Header({
                   <div className="header-dropdown-menu shadow-lg">
                     <div className="dropdown-user-info">
                       <div className="dropdown-user-name">{displayName}</div>
-                      <div className="dropdown-user-email">{user?.email || "Signed in"}</div>
+                      <div className="dropdown-user-email">{user?.email || STRINGS.nav.signedIn}</div>
                     </div>
                     <div className="dropdown-divider"></div>
                     <button
@@ -142,8 +143,8 @@ export default function Header({
                         navigate(`${settingsBase}/profile`);
                       }}
                     >
-                      <Icon name="User" size={16} />
-                      <span>Profile & Settings</span>
+                      <Icon name="User" size={SIZES.icon.sm} />
+                      <span>{STRINGS.nav.profileSettings}</span>
                     </button>
                     <button
                       type="button"
@@ -153,8 +154,8 @@ export default function Header({
                         navigate(`${settingsBase}/account-security`);
                       }}
                     >
-                      <Icon name="ShieldCheck" size={16} />
-                      <span>Account Security</span>
+                      <Icon name="ShieldCheck" size={SIZES.icon.sm} />
+                      <span>{STRINGS.nav.accountSecurity}</span>
                     </button>
                     <div className="dropdown-divider"></div>
                     <button
@@ -162,8 +163,8 @@ export default function Header({
                       className="dropdown-item text-danger"
                       onClick={handleSignOut}
                     >
-                      <Icon name="LogOut" size={16} color="#ef4444" />
-                      <span>Sign Out</span>
+                      <Icon name="LogOut" size={SIZES.icon.sm} color={COLORS.redBright} />
+                      <span>{STRINGS.nav.signOut}</span>
                     </button>
                   </div>
                 )}

@@ -3,6 +3,7 @@ import React from "react";
 import Navbar from "@/Components/Navbar/Navbar";
 import Header from "@/Components/Header/Header";
 import { useAuth } from "@/context/AuthContext";
+import { COLORS } from "@/constants";
 import "./dashboard-layout.css";
 
 export default function DashboardLayout({
@@ -48,7 +49,7 @@ export default function DashboardLayout({
       className={`dashboard-layout ${containerClass}`}
       style={{
         ...style,
-        backgroundColor: "#F4F7FF",
+        backgroundColor: COLORS.blueWhite,
         backgroundImage: "none",
       }}
     >

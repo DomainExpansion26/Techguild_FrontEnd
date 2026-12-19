@@ -2,8 +2,8 @@
 /* billingpayments.css */
 
 .bank-badge-sbi {
-  background-color: #103CA4;
-  color: #ffffff;
+  background-color: var(--color-brand-blue);
+  color: var(--color-white);
   font-weight: 700;
   font-size: 10px;
   padding: 4px 8px;
@@ -21,8 +21,8 @@
   align-items: center;
   gap: 12px;
   min-height: 40px;
-  background-color: #ffffff;
-  border: 1px solid #e5e7eb;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-gray-200);
   border-radius: 10px;
   padding: 8px 12px;
 }
@@ -91,10 +91,10 @@
   justify-content: space-between;
   gap: 10px;
   padding: 0 12px 0 10px;
-  background-color: #ffffff;
-  border: 1px solid #e5e7eb;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-gray-200);
   border-radius: 10px;
-  color: #111827;
+  color: var(--color-black-soft);
   cursor: pointer;
   text-align: left;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
@@ -102,13 +102,13 @@
 
 .payout-method-trigger:hover:not(:disabled),
 .payout-method-trigger.is-open:not(:disabled) {
-  border-color: #cbd5e1;
+  border-color: var(--color-slate-300);
 }
 
 .payout-method-trigger:focus-visible {
   outline: none;
-  border-color: #103ca4;
-  box-shadow: 0 0 0 3px rgba(16, 60, 164, 0.12);
+  border-color: var(--color-brand-blue);
+  box-shadow: var(--shadow-focus-soft);
 }
 
 .payout-method-trigger:disabled {
@@ -137,7 +137,7 @@
 .payout-method-trigger-label {
   font-size: 14px;
   font-weight: 700;
-  color: #111827;
+  color: var(--color-black-soft);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -145,7 +145,7 @@
 
 .payout-method-trigger.is-empty .payout-method-trigger-label {
   font-weight: 400;
-  color: #6b7280;
+  color: var(--color-gray-500);
 }
 
 .payout-method-trigger-right {
@@ -156,7 +156,7 @@
 }
 
 .payout-method-chevron {
-  color: #6b7280;
+  color: var(--color-gray-500);
   transition: transform 0.15s ease;
 }
 
@@ -170,8 +170,8 @@
   left: 0;
   right: 0;
   z-index: 50;
-  background-color: #ffffff;
-  border: 1px solid #e5e7eb;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-gray-200);
   border-radius: 10px;
   box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
   padding: 6px;
@@ -216,7 +216,7 @@
 .payout-method-option-label {
   font-size: 13px;
   font-weight: 600;
-  color: #111827;
+  color: var(--color-black-soft);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -235,15 +235,15 @@
   border: none;
   border-radius: 6px;
   background: transparent;
-  color: #6b7280;
+  color: var(--color-gray-500);
   cursor: pointer;
   flex-shrink: 0;
   transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 .payout-method-delete-btn:hover:not(:disabled) {
-  background-color: #fee2e2;
-  color: #dc2626;
+  background-color: var(--color-red-light);
+  color: var(--color-red);
 }
 
 .payout-method-delete-btn:disabled {
@@ -254,7 +254,7 @@
 .payout-method-error {
   margin: 6px 0 0;
   font-size: 12px;
-  color: #dc2626;
+  color: var(--color-red);
   max-width: 420px;
   margin-left: auto;
 }
@@ -312,7 +312,7 @@
 
 .billing-schedule-dropdown.dropdown-wrapper {
   height: 40px;
-  border-color: #e5e7eb;
+  border-color: var(--color-gray-200);
 }
 
 .cpm-brand-badge {
@@ -320,14 +320,14 @@
   align-items: center;
   justify-content: center;
   padding: 2px 6px;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--color-gray-200);
   border-radius: 5px;
   background-color: #f9fafb;
   height: 24px;
 }
 
 .cpm-ifsc-bank-info {
-  color: #4b5563;
+  color: var(--color-gray-600);
   font-weight: 500;
 }
 

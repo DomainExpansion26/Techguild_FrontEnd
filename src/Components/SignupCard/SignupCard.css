@@ -42,7 +42,7 @@
 }
 
 .auth-footer-text a {
-  color: #103CA4;
+  color: var(--color-brand-blue);
   text-decoration: none;
   font-weight: 600;
 }

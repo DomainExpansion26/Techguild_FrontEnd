@@ -41,7 +41,7 @@
   font-weight: 700;
   line-height: 42px;
   letter-spacing: -0.117px;
-  color: #103ca4;
+  color: var(--color-brand-blue);
 }
 
 .gh-subtitle {
@@ -50,7 +50,7 @@
   font-weight: 400;
   line-height: 19.5px;
   letter-spacing: -0.076px;
-  color: #71809f;
+  color: var(--color-blue-gray-500);
 }
 
 .gh-btn-create {
@@ -85,12 +85,12 @@
   font-weight: 700;
   line-height: 1;
   letter-spacing: -0.073px;
-  color: #ffffff;
+  color: var(--color-white);
   user-select: none;
 }
 
 .gh-avatar--me {
-  background-color: #103ca4;
+  background-color: var(--color-brand-blue);
 }
 
 .gh-avatar--sm {
@@ -113,7 +113,7 @@
   align-items: center;
   justify-content: center;
   border-radius: 4px;
-  background-color: #103ca4;
+  background-color: var(--color-brand-blue);
 }
 
 .gh-pill {
@@ -126,7 +126,7 @@
   font-size: 12px;
   font-weight: 600;
   line-height: 18px;
-  color: #103ca4;
+  color: var(--color-brand-blue);
   white-space: nowrap;
 }
 
@@ -136,8 +136,8 @@
 }
 
 .gh-pill--top {
-  background-color: #fef3c7;
-  color: #b45309;
+  background-color: var(--color-amber-light);
+  color: var(--color-orange-brown);
 }
 
 .gh-stack {
@@ -150,7 +150,7 @@
   height: 24px;
   box-sizing: border-box;
   display: inline-block;
-  border: 2px solid #ffffff;
+  border: 2px solid var(--color-white);
   border-radius: 50%;
 }
 
@@ -174,7 +174,7 @@
   font-size: 12px;
   font-weight: 600;
   line-height: 18px;
-  color: #103ca4;
+  color: var(--color-brand-blue);
   cursor: pointer;
   white-space: nowrap;
 }
@@ -220,7 +220,7 @@
   font-size: 14px;
   line-height: 21px;
   letter-spacing: -0.15px;
-  color: #374151;
+  color: var(--color-gray-700);
 }
 
 .gh-composer-input .text-input-field::placeholder {
@@ -251,7 +251,7 @@
   font-weight: 500;
   line-height: 19.5px;
   letter-spacing: -0.076px;
-  color: #71809f;
+  color: var(--color-blue-gray-500);
   cursor: pointer;
 }
 
@@ -272,10 +272,10 @@
   padding: 6px 18px;
   border: none;
   border-radius: 8px;
-  background-color: #dbeafe;
+  background-color: var(--color-light-blue);
   font-size: 13px;
   font-weight: 700;
-  color: #103ca4;
+  color: var(--color-brand-blue);
 }
 
 .gh-btn-post:hover:not(:disabled) {
@@ -312,19 +312,19 @@
   font-weight: 500;
   line-height: 19.5px;
   letter-spacing: -0.076px;
-  color: #71809f;
+  color: var(--color-blue-gray-500);
   white-space: nowrap;
   cursor: pointer;
 }
 
 .gh-tab:hover:not(.is-active) {
-  color: #103ca4;
+  color: var(--color-brand-blue);
 }
 
 .gh-tab.is-active {
-  border-color: #103ca4;
+  border-color: var(--color-brand-blue);
   font-weight: 700;
-  color: #103ca4;
+  color: var(--color-brand-blue);
 }
 
 /* --------------------------------------------------------------------------
@@ -394,14 +394,14 @@
   font-weight: 700;
   line-height: 21px;
   letter-spacing: -0.15px;
-  color: #103ca4;
+  color: var(--color-brand-blue);
 }
 
 .gh-post-role {
   font-size: 12px;
   font-weight: 400;
   line-height: 18px;
-  color: #71809f;
+  color: var(--color-blue-gray-500);
 }
 
 .gh-post-head-right {
@@ -427,7 +427,7 @@
   font-weight: 700;
   line-height: 22.5px;
   letter-spacing: -0.234px;
-  color: #103ca4;
+  color: var(--color-brand-blue);
 }
 
 .gh-post-body {
@@ -436,7 +436,7 @@
   font-weight: 400;
   line-height: 20.8px;
   letter-spacing: -0.076px;
-  color: #71809f;
+  color: var(--color-blue-gray-500);
 }
 
 .gh-see-more {
@@ -447,7 +447,7 @@
   font-size: 13px;
   font-weight: 600;
   line-height: 20.8px;
-  color: #103ca4;
+  color: var(--color-brand-blue);
   cursor: pointer;
 }
 
@@ -472,7 +472,7 @@
   font-weight: 600;
   line-height: 16.5px;
   letter-spacing: 0.064px;
-  color: #103ca4;
+  color: var(--color-brand-blue);
 }
 
 /* Poll */
@@ -497,7 +497,7 @@
   padding: 7.16px 14.32px;
   border: 1.342px solid #dde5f4;
   border-radius: 8.95px;
-  background-color: #ffffff;
+  background-color: var(--color-white);
   font-family: inherit;
   text-align: left;
   cursor: pointer;
@@ -505,7 +505,7 @@
 
 .gh-poll-option.is-selected {
   background-color: #f0f5ff;
-  border: 1.5px solid #103ca4;
+  border: 1.5px solid var(--color-brand-blue);
 }
 
 .gh-poll-radio {
@@ -517,12 +517,12 @@
   justify-content: center;
   border: 1.79px solid #c5d2e8;
   border-radius: 50%;
-  background-color: #ffffff;
+  background-color: var(--color-white);
 }
 
 .gh-poll-option.is-selected .gh-poll-radio {
-  border-color: #103ca4;
-  background-color: #103ca4;
+  border-color: var(--color-brand-blue);
+  background-color: var(--color-brand-blue);
 }
 
 .gh-poll-option.is-selected .gh-poll-radio::after {
@@ -530,7 +530,7 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background-color: #ffffff;
+  background-color: var(--color-white);
 }
 
 .gh-poll-opt-label {
@@ -567,12 +567,12 @@
   font-weight: 700;
   line-height: 22.5px;
   letter-spacing: -0.234px;
-  color: #ffffff;
+  color: var(--color-white);
   cursor: pointer;
 }
 
 .gh-poll-cast:not(:disabled) {
-  background-color: #103ca4;
+  background-color: var(--color-brand-blue);
   font-size: 15px;
 }
 
@@ -657,7 +657,7 @@
   padding: 10.4px 16px 10.4px 17px;
   border: 1.5px solid #dde5f4;
   border-radius: 10px;
-  background-color: #ffffff;
+  background-color: var(--color-white);
   font-family: inherit;
   text-align: left;
   cursor: pointer;
@@ -694,12 +694,12 @@
   align-items: center;
   padding: 2px 8px;
   border-radius: 20px;
-  background-color: #dcfce7;
+  background-color: var(--color-green-light);
   font-size: 11.5px;
   font-weight: 700;
   line-height: 17.25px;
   letter-spacing: 0.034px;
-  color: #16a34a;
+  color: var(--color-green);
 }
 
 .gh-poll-result-votes {
@@ -752,11 +752,11 @@
   margin-right: 8px;
   padding: 3px 10px;
   border-radius: 20px;
-  background-color: #dcfce7;
+  background-color: var(--color-green-light);
   font-size: 12.5px;
   font-weight: 700;
   line-height: 18.75px;
-  color: #16a34a;
+  color: var(--color-green);
 }
 
 .gh-poll-hint {
@@ -795,7 +795,7 @@
   font-size: 13px;
   font-weight: 700;
   line-height: 19.5px;
-  color: #103ca4;
+  color: var(--color-brand-blue);
 }
 
 .gh-reply-quote {
@@ -804,7 +804,7 @@
   font-weight: 400;
   line-height: 20.15px;
   letter-spacing: -0.076px;
-  color: #71809f;
+  color: var(--color-blue-gray-500);
 }
 
 .gh-reply-link {
@@ -817,7 +817,7 @@
   font-size: 12px;
   font-weight: 600;
   line-height: 18px;
-  color: #103ca4;
+  color: var(--color-brand-blue);
   cursor: pointer;
 }
 
@@ -842,7 +842,7 @@
   align-items: center;
   padding: 8px 14px;
   border-radius: 10px;
-  background-color: #103ca4;
+  background-color: var(--color-brand-blue);
 }
 
 .gh-event-month {
@@ -850,7 +850,7 @@
   font-weight: 700;
   line-height: 15px;
   letter-spacing: 0.917px;
-  color: #ffffff;
+  color: var(--color-white);
   opacity: 0.85;
 }
 
@@ -859,7 +859,7 @@
   font-weight: 700;
   line-height: 24.2px;
   letter-spacing: -0.258px;
-  color: #ffffff;
+  color: var(--color-white);
 }
 
 .gh-event-meta {
@@ -875,7 +875,7 @@
   font-size: 13px;
   font-weight: 400;
   line-height: 20px;
-  color: #71809f;
+  color: var(--color-blue-gray-500);
 }
 
 .gh-event-meta-line + .gh-event-meta-line {
@@ -893,7 +893,7 @@
   font-size: 13px;
   font-weight: 400;
   line-height: 19.5px;
-  color: #71809f;
+  color: var(--color-blue-gray-500);
 }
 
 .gh-btn-rsvp {
@@ -936,20 +936,20 @@
   font-size: 13px;
   font-weight: 500;
   line-height: 19.5px;
-  color: #71809f;
+  color: var(--color-blue-gray-500);
   cursor: pointer;
 }
 
 .gh-action:hover {
-  color: #103ca4;
+  color: var(--color-brand-blue);
 }
 
 .gh-action:hover svg {
-  stroke: #103ca4;
+  stroke: var(--color-brand-blue);
 }
 
 .gh-action.is-active {
-  color: #103ca4;
+  color: var(--color-brand-blue);
 }
 
 .gh-btn-join-conv {
@@ -963,7 +963,7 @@
   background-color: #eaf1ff;
   font-size: 13px;
   font-weight: 600;
-  color: #103ca4;
+  color: var(--color-brand-blue);
   white-space: nowrap;
 }
 
@@ -975,7 +975,7 @@
 /* Poll post frame overrides (head, title, pill, footer) */
 
 .gh-post--poll {
-  --gh-accent: #103ca4;
+  --gh-accent: var(--color-brand-blue);
   gap: 0;
   padding: 16.5px 26.5px 18px 28px;
 }
@@ -1059,11 +1059,11 @@
 .gh-pill--poll {
   gap: 5px;
   padding: 5px 12px;
-  background-color: #fef3c7;
+  background-color: var(--color-amber-light);
   font-size: 12px;
   line-height: 19.5px;
   letter-spacing: -0.076px;
-  color: #d97706;
+  color: var(--color-amber-dark);
 }
 
 .gh-post--poll .gh-post-title {
@@ -1171,7 +1171,7 @@
   font-size: 13px;
   font-weight: 600;
   line-height: 19.5px;
-  color: #103ca4;
+  color: var(--color-brand-blue);
   white-space: nowrap;
 }
 
@@ -1192,7 +1192,7 @@
   font-weight: 700;
   line-height: 21px;
   letter-spacing: -0.15px;
-  color: #103ca4;
+  color: var(--color-brand-blue);
 }
 
 /* People to connect with */
@@ -1219,7 +1219,7 @@
   font-size: 13px;
   font-weight: 700;
   line-height: 19.5px;
-  color: #103ca4;
+  color: var(--color-brand-blue);
 }
 
 .gh-person-role {
@@ -1227,7 +1227,7 @@
   font-weight: 400;
   line-height: 16.5px;
   letter-spacing: 0.064px;
-  color: #71809f;
+  color: var(--color-blue-gray-500);
 }
 
 .gh-person-skills {
@@ -1247,7 +1247,7 @@
   font-weight: 500;
   line-height: 16.5px;
   letter-spacing: 0.064px;
-  color: #71809f;
+  color: var(--color-blue-gray-500);
 }
 
 .gh-btn-connect {
@@ -1289,7 +1289,7 @@
   font-weight: 700;
   line-height: 16.5px;
   letter-spacing: 0.064px;
-  color: #71809f;
+  color: var(--color-blue-gray-500);
 }
 
 .gh-trend-text {
@@ -1303,14 +1303,14 @@
   font-size: 13px;
   font-weight: 700;
   line-height: 19.5px;
-  color: #103ca4;
+  color: var(--color-brand-blue);
 }
 
 .gh-trend-meta {
   font-size: 11px;
   font-weight: 400;
   line-height: 16.5px;
-  color: #71809f;
+  color: var(--color-blue-gray-500);
 }
 
 .gh-trend-delta {
@@ -1357,7 +1357,7 @@
   font-weight: 700;
   line-height: 13.5px;
   letter-spacing: 0.707px;
-  color: #103ca4;
+  color: var(--color-brand-blue);
 }
 
 .gh-upcoming-day {
@@ -1365,7 +1365,7 @@
   font-weight: 700;
   line-height: 18px;
   letter-spacing: -0.439px;
-  color: #103ca4;
+  color: var(--color-brand-blue);
 }
 
 .gh-upcoming-text {
@@ -1379,14 +1379,14 @@
   font-size: 13px;
   font-weight: 700;
   line-height: 19.5px;
-  color: #103ca4;
+  color: var(--color-brand-blue);
 }
 
 .gh-upcoming-meta {
   font-size: 11px;
   font-weight: 400;
   line-height: 16.5px;
-  color: #71809f;
+  color: var(--color-blue-gray-500);
 }
 
 .gh-upcoming-going {
@@ -1400,7 +1400,7 @@
   font-size: 11px;
   font-weight: 400;
   line-height: 16.5px;
-  color: #71809f;
+  color: var(--color-blue-gray-500);
 }
 
 .gh-btn-rsvp-outline {
@@ -1410,15 +1410,15 @@
   padding: 5px 12px;
   border: 1.5px solid #e2e8f3;
   border-radius: 8px;
-  background-color: #ffffff;
+  background-color: var(--color-white);
   font-size: 12px;
   font-weight: 700;
-  color: #103ca4;
+  color: var(--color-brand-blue);
 }
 
 .gh-btn-rsvp-outline:hover:not(:disabled) {
   background-color: #f5f8ff;
-  border-color: #cbd5e1;
+  border-color: var(--color-slate-300);
 }
 
 /* Featured resources */
@@ -1454,7 +1454,7 @@
 }
 
 .gh-resource-icon.is-amber {
-  background-color: #fef3c7;
+  background-color: var(--color-amber-light);
 }
 
 .gh-resource-text {
@@ -1468,14 +1468,14 @@
   font-size: 13px;
   font-weight: 700;
   line-height: 19.5px;
-  color: #103ca4;
+  color: var(--color-brand-blue);
 }
 
 .gh-resource-meta {
   font-size: 11px;
   font-weight: 400;
   line-height: 16.5px;
-  color: #71809f;
+  color: var(--color-blue-gray-500);
 }
 
 /* --------------------------------------------------------------------------
@@ -1505,7 +1505,7 @@
   font-weight: 700;
   line-height: 27px;
   letter-spacing: -0.739px;
-  color: #103ca4;
+  color: var(--color-brand-blue);
 }
 
 .gh-section-subtitle {
@@ -1514,7 +1514,7 @@
   font-weight: 400;
   line-height: 19.5px;
   letter-spacing: -0.076px;
-  color: #71809f;
+  color: var(--color-blue-gray-500);
 }
 
 .gh-communities {
@@ -1544,14 +1544,14 @@
   font-size: 13px;
   font-weight: 700;
   line-height: 19.5px;
-  color: #103ca4;
+  color: var(--color-brand-blue);
 }
 
 .gh-community-meta {
   font-size: 11px;
   font-weight: 400;
   line-height: 16.5px;
-  color: #71809f;
+  color: var(--color-blue-gray-500);
 }
 
 .gh-btn-join {
@@ -1561,15 +1561,15 @@
   padding: 6px;
   border: 1.5px solid #e2e8f3;
   border-radius: 8px;
-  background-color: #ffffff;
+  background-color: var(--color-white);
   font-size: 12px;
   font-weight: 700;
-  color: #103ca4;
+  color: var(--color-brand-blue);
 }
 
 .gh-btn-join:hover:not(:disabled) {
   background-color: #f5f8ff;
-  border-color: #cbd5e1;
+  border-color: var(--color-slate-300);
 }
 
 /* --------------------------------------------------------------------------
@@ -1607,7 +1607,7 @@
   font-weight: 700;
   line-height: 24px;
   letter-spacing: -0.3125px;
-  color: #ffffff;
+  color: var(--color-white);
 }
 
 .gh-cta-subtitle {
@@ -1627,10 +1627,10 @@
   padding: 10px 20px;
   border: none;
   border-radius: 10px;
-  background-color: #ffffff;
+  background-color: var(--color-white);
   font-size: 13px;
   font-weight: 700;
-  color: #103ca4;
+  color: var(--color-brand-blue);
 }
 
 .gh-btn-cta:hover:not(:disabled) {

@@ -14,16 +14,16 @@
  *   centered 297x48 button. Vertical list replaced to match.
  */
 .account-page {
-  --acct-ink: #111827;
+  --acct-ink: var(--color-black-soft);
   --acct-body: #596579;
-  --acct-muted: #6b7280;
-  --acct-primary: #103CA4;
-  --acct-primary-hover: #0c3188;
+  --acct-muted: var(--color-gray-500);
+  --acct-primary: var(--color-brand-blue);
+  --acct-primary-hover: var(--color-brand-blue-dark);
   --acct-card-border: #e7ebf2;
   --acct-icon-bg: #e1ebff;
   /* Figma icon badge (77px circle), distinct from hairlines */
-  --acct-error-bg: #fee2e2;
-  --acct-error-ink: #b91c1c;
+  --acct-error-bg: var(--color-red-light);
+  --acct-error-ink: var(--color-red-dark);
   --acct-radius-card: 12px;
   --acct-radius-btn: 8px;
 }
@@ -68,7 +68,7 @@
 }
 
 .logo-tech {
-  color: #111827;
+  color: var(--color-black-soft);
 }
 
 .logo-guild {
@@ -93,7 +93,7 @@
 
 .auth-header-profile:hover {
   background: rgba(255, 255, 255, 0.25);
-  color: #FFFFFF;
+  color: var(--color-white);
 }
 
 .header-profile-icon {
@@ -192,7 +192,7 @@
   border: 1px solid var(--acct-card-border);
   border-radius: var(--acct-radius-card);
 
-  background: #ffffff;
+  background: var(--color-white);
 
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
   box-sizing: border-box;
@@ -315,9 +315,9 @@
   width: 18px;
   height: 18px;
 
-  border: 2px solid #9ca3af;
+  border: 2px solid var(--color-gray-400);
   border-radius: 50%;
-  background: #ffffff;
+  background: var(--color-white);
 
   display: flex;
   justify-content: center;
@@ -341,7 +341,7 @@
 }
 
 .dot.selected {
-  background: #ffffff;
+  background: var(--color-white);
 }
 
 /* Button: centered fixed width (Figma 297x48, radius 8) */
@@ -364,7 +364,7 @@
 
 .continue-btn:not(:disabled) {
   background: var(--acct-primary);
-  color: #fff;
+  color: var(--color-white);
   border: none;
   box-shadow: 0 4px 14px rgba(16, 60, 164, 0.25);
 }

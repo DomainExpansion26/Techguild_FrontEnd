@@ -5,6 +5,7 @@ import { Cards, DashboardLayout, Dropdown, Popup, PrimaryButton, SecondaryButton
 import Icon from "@/Components/icons/Icon";
 import { taskManagementApi, submissionsApi } from "@/services/api";
 import "./activeQuests.css";
+import { COLORS } from "@/constants";
 
 const getMilestoneSelectionKey = (milestone, index) =>
   String(milestone.id || milestone._id || milestone.title || index + 1);
@@ -1870,7 +1871,7 @@ export default function ActiveQuests() {
                   <button
                     type="submit"
                     className="btn btn-primary"
-                    style={{ backgroundColor: "#103CA4", borderColor: "#103CA4" }}
+                    style={{ backgroundColor: COLORS.brandBlue, borderColor: COLORS.brandBlue }}
                     disabled={submitting}
                   >
                     {submitting ? "Submitting Work..." : "Submit to Client"}

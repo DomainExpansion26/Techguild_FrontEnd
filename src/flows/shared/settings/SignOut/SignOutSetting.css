@@ -3,7 +3,7 @@
 
 .signout-card {
   padding: 16px 28px 38px !important;
-  background-color: #ffffff !important;
+  background-color: var(--color-white) !important;
   border-radius: 16px !important;
   border: 1px solid rgba(15, 23, 42, 0.1) !important;
   text-align: center !important;
@@ -48,7 +48,7 @@
   display: inline-block;
   width: 164px;
   height: 164px;
-  background-color: #eff6ff;
+  background-color: var(--color-ice-blue);
   border-radius: 50%;
 }
 
@@ -68,7 +68,7 @@
   top: 53px;
   width: 57px;
   height: 57px;
-  background-color: #103CA4;
+  background-color: var(--color-brand-blue);
   border-radius: 50%;
   overflow: hidden;
 }
@@ -132,13 +132,13 @@
   font-size: 16px !important;
   line-height: 20px !important;
   background-color: #e1ebff !important;
-  color: #103CA4 !important;
+  color: var(--color-brand-blue) !important;
   flex: none !important;
 }
 
 .signout-actions .cancel-btn:hover {
   background-color: #c7d2fe !important;
-  color: #103CA4 !important;
+  color: var(--color-brand-blue) !important;
 }
 
 .signout-actions .btn-custom-confirm {
@@ -150,7 +150,7 @@
   font-weight: 600 !important;
   font-size: 16px !important;
   line-height: 20px !important;
-  background-color: #103CA4 !important;
+  background-color: var(--color-brand-blue) !important;
   color: white !important;
   display: inline-flex !important;
   align-items: center !important;

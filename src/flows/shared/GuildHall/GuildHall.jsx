@@ -13,6 +13,7 @@ import CreatePostModal from "./CreatePostModal";
 import HallsModal from "./HallsModal";
 import CommentSection from "./CommentSection";
 import TechGuildLoader from "./TechGuildLoader";
+import { COLORS } from "@/constants";
 
 const G = APP_STRINGS.GUILD_HALL;
 
@@ -315,7 +316,7 @@ function AvatarStack({ colors = STACK_4 }) {
 function VerifiedBadge() {
   return (
     <span className="gh-verified" role="img" aria-label={G.POST.VERIFIED}>
-      <Icon name="Check" size={8} color="#ffffff" strokeWidth={3} />
+      <Icon name="Check" size={8} color={COLORS.white} strokeWidth={3} />
     </span>
   );
 }
@@ -473,7 +474,7 @@ function PollBlock({ poll, postId, isFromApi = false }) {
               <>
                 <span className="gh-poll-sep gh-poll-sep--wide">{G.POLL.SEP}</span>
                 <span className="gh-poll-youvoted">
-                  <Icon name="Check" size={12} color="#16a34a" strokeWidth={1.8} />
+                  <Icon name="Check" size={12} color={COLORS.green} strokeWidth={1.8} />
                   {G.POLL.YOU_VOTED}
                 </span>
                 <span className="gh-poll-hint">{G.POLL.TAP_TO_CHANGE}</span>
@@ -667,7 +668,7 @@ function PostFooter({ stats, postId, liked, onToggleLike, commentsOpen, onToggle
       </div>
       <SecondaryButton
         text={G.POST.JOIN_CONVERSATION}
-        icon={<Icon name="ArrowRight" size={13} color="#103ca4" strokeWidth={1.8} />}
+        icon={<Icon name="ArrowRight" size={13} color={COLORS.brandBlue} strokeWidth={1.8} />}
         iconPosition="right"
         className="gh-btn-join-conv"
         onClick={() => onOpenComments(postId)}
@@ -721,7 +722,7 @@ function PostCard({
         </div>
         <div className="gh-post-head-right">
           <span className={`gh-pill ${post.type === "event" ? "gh-pill--event" : isPoll ? "gh-pill--poll" : ""}`}>
-            {isPoll && <Icon name="BarChart3" size={14} color="#d97706" strokeWidth={1.7} />}
+            {isPoll && <Icon name="BarChart3" size={14} color={COLORS.amberDark} strokeWidth={1.7} />}
             {typeLabel}
           </span>
           <div className="gh-dots-wrap">
@@ -753,7 +754,7 @@ function PostCard({
                   }}
                 >
                   <span className="cm-menu-icon-box" aria-hidden="true">
-                    <Pencil size={14} color="#103ca4" strokeWidth={1.9} />
+                    <Pencil size={14} color={COLORS.brandBlue} strokeWidth={1.9} />
                   </span>
                   <span>Edit Post</span>
                 </button>
@@ -837,7 +838,7 @@ function PostCard({
 
       {post.media && (
         <span className="gh-post-media">
-          <Icon name="Image" size={13} color="#103ca4" strokeWidth={1.7} />
+          <Icon name="Image" size={13} color={COLORS.brandBlue} strokeWidth={1.7} />
           {post.media}
         </span>
       )}
@@ -1210,7 +1211,7 @@ export default function GuildHall() {
           </div>
           <PrimaryButton
             text={G.CREATE_POST}
-            icon={<Icon name="Plus" size={16} color="#ffffff" strokeWidth={2.2} />}
+            icon={<Icon name="Plus" size={16} color={COLORS.white} strokeWidth={2.2} />}
             iconPosition="left"
             className="gh-btn-create"
             onClick={() => openCreate()}
@@ -1380,7 +1381,7 @@ export default function GuildHall() {
                 <h2 className="gh-rail-title">{G.RAIL.PEOPLE_HEADING}</h2>
                 <button type="button" className="gh-link-btn">
                   {G.RAIL.VIEW_ALL}
-                  <Icon name="ChevronRight" size={13} color="#103ca4" strokeWidth={1.8} />
+                  <Icon name="ChevronRight" size={13} color={COLORS.brandBlue} strokeWidth={1.8} />
                 </button>
               </div>
               {PEOPLE.map((person, index) => (
@@ -1409,7 +1410,7 @@ export default function GuildHall() {
                 <h2 className="gh-rail-title">{G.RAIL.TRENDING_HEADING}</h2>
                 <button type="button" className="gh-link-btn">
                   {G.RAIL.VIEW_ALL}
-                  <Icon name="ChevronRight" size={13} color="#103ca4" strokeWidth={1.8} />
+                  <Icon name="ChevronRight" size={13} color={COLORS.brandBlue} strokeWidth={1.8} />
                 </button>
               </div>
               {TRENDING.map((topic, index) => (
@@ -1432,7 +1433,7 @@ export default function GuildHall() {
                 <h2 className="gh-rail-title">{G.RAIL.EVENTS_HEADING}</h2>
                 <button type="button" className="gh-link-btn">
                   {G.RAIL.VIEW_ALL}
-                  <Icon name="ChevronRight" size={13} color="#103ca4" strokeWidth={1.8} />
+                  <Icon name="ChevronRight" size={13} color={COLORS.brandBlue} strokeWidth={1.8} />
                 </button>
               </div>
               {UPCOMING_EVENTS.map((event, index) => (
@@ -1462,7 +1463,7 @@ export default function GuildHall() {
                 <h2 className="gh-rail-title">{G.RAIL.RESOURCES_HEADING}</h2>
                 <button type="button" className="gh-link-btn">
                   {G.RAIL.VIEW_ALL}
-                  <Icon name="ChevronRight" size={13} color="#103ca4" strokeWidth={1.8} />
+                  <Icon name="ChevronRight" size={13} color={COLORS.brandBlue} strokeWidth={1.8} />
                 </button>
               </div>
               {FEATURED_RESOURCES.map((resource, index) => (
@@ -1507,14 +1508,14 @@ export default function GuildHall() {
               }}
             >
               {G.COMMUNITIES.BROWSE_ALL}
-              <Icon name="ChevronRight" size={13} color="#103ca4" strokeWidth={1.8} />
+              <Icon name="ChevronRight" size={13} color={COLORS.brandBlue} strokeWidth={1.8} />
             </button>
           </div>
           <div className="gh-communities">
             {COMMUNITIES.map((community) => (
               <GhCard className="gh-community" key={community.id}>
                 <span className="gh-community-icon" aria-hidden="true">
-                  <Icon name="Users" size={18} color="#103ca4" strokeWidth={1.6} />
+                  <Icon name="Users" size={18} color={COLORS.brandBlue} strokeWidth={1.6} />
                 </span>
                 <span className="gh-community-name">{community.name}</span>
                 <span className="gh-community-meta">{community.meta}</span>
@@ -1527,7 +1528,7 @@ export default function GuildHall() {
 
         <GhCard className="gh-cta" bg="#103ca4" border={false} shadow="none">
           <span className="gh-cta-icon" aria-hidden="true">
-            <Icon name="Users" size={18} color="#ffffff" strokeWidth={1.6} />
+            <Icon name="Users" size={18} color={COLORS.white} strokeWidth={1.6} />
           </span>
           <div className="gh-cta-text">
             <span className="gh-cta-title">{G.CTA.TITLE}</span>
@@ -1535,7 +1536,7 @@ export default function GuildHall() {
           </div>
           <SecondaryButton
             text={G.CTA.BUTTON}
-            icon={<Icon name="ArrowRight" size={13} color="#103ca4" strokeWidth={1.8} />}
+            icon={<Icon name="ArrowRight" size={13} color={COLORS.brandBlue} strokeWidth={1.8} />}
             iconPosition="right"
             className="gh-btn-cta"
             onClick={() => openCreate()}

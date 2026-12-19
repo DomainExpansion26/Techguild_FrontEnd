@@ -24,6 +24,7 @@ import {
   RANK_GOALS,
 } from "./memberData";
 import "./memberparty.css";
+import { COLORS } from "@/constants";
 
 const { HEADER, HERO, TABS, QUESTS: Q, MEMBERS: M, ACTIVITY: A, PROFILE, RANK_PROGRESS, LEAD, INFO, QUICK_ACTIONS } =
   APP_STRINGS.PARTY_MEMBER;
@@ -45,7 +46,7 @@ const QA = [
   { key: "chat", label: "Open Party Chat", icon: "MessageSquareMore", color: "#075bff" },
   { key: "quests", label: "Browse Quests", icon: "Bookmark", color: "#8028df" },
   { key: "leaderboard", label: "View Leaderboard", icon: "Star", color: "#ef8c00" },
-  { key: "leave", label: "Leave Party", icon: "LogOut", color: "#ef4444" },
+  { key: "leave", label: "Leave Party", icon: "LogOut", color: COLORS.redBright },
 ];
 
 export default function MemberParty() {
@@ -115,7 +116,7 @@ export default function MemberParty() {
           <div className="pmb-panel__head">
             <h3 className="pmb-panel__title">{Q.TITLE}</h3>
             <button type="button" className="pmb-solid" onClick={noop}>
-              <Icon name="Plus" size={ICON_SIZES.SM} color="#ffffff" stroke="#ffffff" strokeWidth={2.2} />
+              <Icon name="Plus" size={ICON_SIZES.SM} color={COLORS.white} stroke={COLORS.white} strokeWidth={2.2} />
               {Q.NEW}
             </button>
           </div>
@@ -140,7 +141,7 @@ export default function MemberParty() {
                       {q.statusKey === "progress" ? Q.STATUS_PROGRESS : Q.STATUS_STARTED}
                     </span>
                     <span className="pmb-quest__due">
-                      <Icon name="Clock" size={ICON_SIZES["2XS"]} color="#94a3b8" stroke="#94a3b8" />
+                      <Icon name="Clock" size={ICON_SIZES["2XS"]} color={COLORS.slate400} stroke={COLORS.slate400} />
                       {Q.DUE.replace("{date}", q.due)}
                     </span>
                   </div>
@@ -182,7 +183,7 @@ export default function MemberParty() {
             <h3 className="pmb-panel__title">{M.TITLE}</h3>
             <button type="button" className="pmb-viewall" onClick={noop}>
               {M.VIEW_ALL}
-              <Icon name="ArrowRight" size={ICON_SIZES.SM} color="#103ca4" stroke="#103ca4" />
+              <Icon name="ArrowRight" size={ICON_SIZES.SM} color={COLORS.brandBlue} stroke={COLORS.brandBlue} />
             </button>
           </div>
 
@@ -215,7 +216,7 @@ export default function MemberParty() {
                   aria-label={m.name}
                   onClick={noop}
                 >
-                  <Icon name="ExternalLink" size={ICON_SIZES.XS} color="#94a3b8" stroke="#94a3b8" />
+                  <Icon name="ExternalLink" size={ICON_SIZES.XS} color={COLORS.slate400} stroke={COLORS.slate400} />
                 </button>
               </li>
             ))}
@@ -271,7 +272,7 @@ export default function MemberParty() {
                 aria-label="Refresh"
                 onClick={noop}
               >
-                <Icon name="Settings" size={ICON_SIZES.SM} color="#0f172a" stroke="#0f172a" />
+                <Icon name="Settings" size={ICON_SIZES.SM} color={COLORS.slate900} stroke={COLORS.slate900} />
               </button>
               <button type="button" className="pmb-how" onClick={noop}>
                 <span className="pmb-how__dot" aria-hidden="true" />
@@ -299,7 +300,7 @@ export default function MemberParty() {
                     {PARTY.name}
                     <span className="pmb-chip pmb-chip--rank">Rank {PARTY.rank}</span>
                     <span className="pmb-chip pmb-chip--live">
-                      <Icon name="CircleCheck" size={ICON_SIZES["2XS"]} color="#16a34a" stroke="#16a34a" />
+                      <Icon name="CircleCheck" size={ICON_SIZES["2XS"]} color={COLORS.green} stroke={COLORS.green} />
                       {HERO.ACTIVE}
                     </span>
                   </div>
@@ -411,7 +412,7 @@ export default function MemberParty() {
                 <ul className="pmb-goals">
                   {RANK_GOALS.map((g) => (
                     <li key={g.text} className="pmb-goal">
-                      <Icon name="CircleCheck" size={ICON_SIZES.SM} color="#16a34a" stroke="#16a34a" />
+                      <Icon name="CircleCheck" size={ICON_SIZES.SM} color={COLORS.green} stroke={COLORS.green} />
                       <span>{g.text}</span>
                       {g.value && <b>{g.value}</b>}
                     </li>
@@ -439,7 +440,7 @@ export default function MemberParty() {
                   </div>
                 </div>
                 <button type="button" className="pmb-message" onClick={noop}>
-                  <Icon name="Mail" size={ICON_SIZES.SM} color="#103ca4" stroke="#103ca4" />
+                  <Icon name="Mail" size={ICON_SIZES.SM} color={COLORS.brandBlue} stroke={COLORS.brandBlue} />
                   {LEAD.MESSAGE}
                 </button>
               </Cards>
@@ -471,7 +472,7 @@ export default function MemberParty() {
                           dispatch(showSnackbar({ message: INFO.COPIED }));
                         }}
                       >
-                        <Icon name="Copy" size={ICON_SIZES.XS} color="#64748b" stroke="#64748b" />
+                        <Icon name="Copy" size={ICON_SIZES.XS} color={COLORS.slate500} stroke={COLORS.slate500} />
                       </button>
                     </dd>
                   </div>
@@ -506,8 +507,8 @@ export default function MemberParty() {
                         <Icon
                           name="ChevronRight"
                           size={ICON_SIZES["2XS"]}
-                          color="#94a3b8"
-                          stroke="#94a3b8"
+                          color={COLORS.slate400}
+                          stroke={COLORS.slate400}
                         />
                       </button>
                     </li>

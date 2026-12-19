@@ -7,8 +7,8 @@
   height: 100vh;
   overflow-x: hidden;
   overflow-y: auto;
-  background: #ffffff;
-  color: #0b1220;
+  background: var(--color-white);
+  color: var(--color-midnight);
   font-family: 'SF Pro Display', 'SF Pro Text', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   scrollbar-width: none;
   -ms-overflow-style: none;
@@ -23,7 +23,7 @@
 }
 
 .gt-page .pub-cta {
-  background: #103CA4;
+  background: var(--color-brand-blue);
 }
 
 .gt-page .pub-cta:hover {
@@ -41,7 +41,7 @@
 .gt-hero {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(180deg, #edf4ff 0%, #f6faff 62%, #ffffff 100%);
+  background: linear-gradient(180deg, #edf4ff 0%, #f6faff 62%, var(--color-white) 100%);
   border-bottom: 1px solid #eef3fa;
 }
 
@@ -55,18 +55,18 @@
   align-items: center;
   gap: 8px;
   margin-bottom: 30px;
-  color: #94a3b8;
+  color: var(--color-slate-400);
   font-size: 13px;
   font-weight: 600;
 }
 
 .gt-breadcrumb a {
-  color: #2563eb;
+  color: var(--color-blue);
   text-decoration: none;
 }
 
 .gt-breadcrumb a:hover {
-  color: #103CA4;
+  color: var(--color-brand-blue);
 }
 
 .gt-hero-main {
@@ -97,7 +97,7 @@
 
 .gt-hero h1 {
   margin: 0;
-  color: #0b1220;
+  color: var(--color-midnight);
   font-size: 40px;
   font-weight: 800;
   letter-spacing: -0.03em;
@@ -121,7 +121,7 @@
   padding: 0 12px;
   border: 1px solid #d6e4fa;
   border-radius: 999px;
-  background: #ffffff;
+  background: var(--color-white);
   color: #3b6fd4;
   font-size: 12px;
   font-weight: 600;
@@ -135,7 +135,7 @@
 
 .gt-section-head h2 {
   margin: 0;
-  color: #0b1220;
+  color: var(--color-midnight);
   font-size: 22px;
   font-weight: 700;
   letter-spacing: -0.02em;
@@ -144,7 +144,7 @@
 
 .gt-section-head p {
   margin: 7px 0 0;
-  color: #64748b;
+  color: var(--color-slate-500);
   font-size: 14.5px;
   line-height: 1.55;
 }
@@ -163,7 +163,7 @@
   padding: 20px 22px;
   border: 1px solid #e7edf5;
   border-radius: 11px;
-  background: #ffffff;
+  background: var(--color-white);
   color: inherit;
   font-family: inherit;
   text-align: left;
@@ -190,8 +190,8 @@
   width: 38px;
   height: 38px;
   border-radius: 10px;
-  background: #eef4ff;
-  color: #103CA4;
+  background: var(--color-pale-blue);
+  color: var(--color-brand-blue);
   font-size: 12.5px;
   font-weight: 700;
   flex-shrink: 0;
@@ -205,7 +205,7 @@
 }
 
 .gt-card-title {
-  color: #0b1220;
+  color: var(--color-midnight);
   font-size: 15.5px;
   font-weight: 700;
   letter-spacing: -0.01em;
@@ -214,7 +214,7 @@
 
 .gt-card-text {
   margin-top: 6px;
-  color: #64748b;
+  color: var(--color-slate-500);
   font-size: 13px;
   line-height: 1.55;
 }
@@ -249,7 +249,7 @@
 
 .gt-support-copy strong {
   display: block;
-  color: #0b1220;
+  color: var(--color-midnight);
   font-size: 15.5px;
   font-weight: 700;
 }
@@ -267,10 +267,10 @@
   gap: 9px;
   height: 44px;
   padding: 0 18px;
-  border: 1px solid #103CA4;
+  border: 1px solid var(--color-brand-blue);
   border-radius: 8px;
-  background: #ffffff;
-  color: #103CA4;
+  background: var(--color-white);
+  color: var(--color-brand-blue);
   font-size: 13.5px;
   font-weight: 600;
   text-decoration: none;
@@ -279,12 +279,12 @@
 }
 
 .gt-support-btn:hover {
-  background: #103CA4;
-  color: #ffffff;
+  background: var(--color-brand-blue);
+  color: var(--color-white);
 }
 
 .gt-support-btn:hover svg {
-  color: #ffffff;
+  color: var(--color-white);
 }
 
 /* ---------- responsive ---------- */

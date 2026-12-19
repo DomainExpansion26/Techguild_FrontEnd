@@ -35,7 +35,7 @@
   font-size: 36px;
   line-height: 1.4667; /* 52.8px */
   font-weight: 700;
-  color: #111827;
+  color: var(--color-black-soft);
 }
 
 .pf-page__subtitle {
@@ -55,12 +55,12 @@
   font-size: 15px;
   line-height: 22.5px;
   font-weight: 600;
-  color: #103ca4;
+  color: var(--color-brand-blue);
   transition: color 0.2s ease;
 }
 
 .pf-page__link:hover {
-  color: #0c3188;
+  color: var(--color-brand-blue-dark);
   text-decoration: underline;
 }
 
@@ -123,7 +123,7 @@
   font-size: 30px;
   line-height: 1.52; /* 45.6px */
   font-weight: 700;
-  color: #ffffff;
+  color: var(--color-white);
 }
 
 .pf-hero__desc {
@@ -140,7 +140,7 @@
   font-size: 15px;
   line-height: 22.5px;
   font-weight: 600;
-  color: #ffffff;
+  color: var(--color-white);
 }
 
 /* Action tiles: same 453px column as the copy, 28px below it (Figma .container-11) */
@@ -203,16 +203,16 @@
 }
 
 .pf-hero__btn--primary {
-  background: #103ca4;
-  color: #ffffff;
+  background: var(--color-brand-blue);
+  color: var(--color-white);
 }
 
 .pf-hero__btn--primary:hover:not(:disabled) {
-  background: #0c3188;
+  background: var(--color-brand-blue-dark);
 }
 
 .pf-hero__btn--primary .pf-hero__btn-title {
-  color: #ffffff;
+  color: var(--color-white);
 }
 
 .pf-hero__btn--primary .pf-hero__btn-desc {
@@ -220,18 +220,18 @@
 }
 
 .pf-hero__btn--secondary {
-  background: #ffffff;
+  background: var(--color-white);
   border: 1.5px solid #a1b9ed;
-  color: #111827;
+  color: var(--color-black-soft);
 }
 
 .pf-hero__btn--secondary:hover:not(:disabled) {
   background: #f5f8ff;
-  border-color: #103ca4;
+  border-color: var(--color-brand-blue);
 }
 
 .pf-hero__btn--secondary .pf-hero__btn-title {
-  color: #111827;
+  color: var(--color-black-soft);
 }
 
 .pf-hero__btn--secondary .pf-hero__btn-desc {
@@ -251,7 +251,7 @@
   font-size: 18px;
   line-height: 30px;
   font-weight: 700;
-  color: #111827;
+  color: var(--color-black-soft);
 }
 
 /* ==========================================================================
@@ -289,7 +289,7 @@
   font-size: 16px;
   line-height: 22.5px;
   font-weight: 600;
-  color: #103ca4;
+  color: var(--color-brand-blue);
 }
 
 .pf-callout__title--sm {
@@ -302,7 +302,7 @@
   font-size: 12px;
   line-height: 19.5px;
   font-weight: 400;
-  color: #103ca4;
+  color: var(--color-brand-blue);
 }
 
 /* ==========================================================================
@@ -348,7 +348,7 @@
   font-size: 13px;
   line-height: 19.5px;
   font-weight: 700;
-  color: #111827;
+  color: var(--color-black-soft);
   text-align: center;
   white-space: nowrap;
 }
@@ -400,7 +400,7 @@
   font-size: 24px;
   line-height: 33px;
   font-weight: 700;
-  color: #111827;
+  color: var(--color-black-soft);
 }
 
 .pf-benefits {
@@ -436,7 +436,7 @@
   font-size: 16px;
   line-height: 24px;
   font-weight: 700;
-  color: #111827;
+  color: var(--color-black-soft);
 }
 
 .pf-benefit__desc {
@@ -484,11 +484,11 @@
 }
 
 .pf-step__icon--blue {
-  background-color: #dbeafe;
+  background-color: var(--color-light-blue);
 }
 
 .pf-step__icon--green {
-  background-color: #dcfce7;
+  background-color: var(--color-green-light);
 }
 
 .pf-step__icon--orange {
@@ -502,9 +502,9 @@
   width: 20px;
   height: 20px;
   border-radius: 10px;
-  border: 2px solid #ffffff;
-  background-color: #103ca4;
-  color: #ffffff;
+  border: 2px solid var(--color-white);
+  background-color: var(--color-brand-blue);
+  color: var(--color-white);
   font-size: 11px;
   line-height: 16.5px;
   font-weight: 700;
@@ -519,7 +519,7 @@
   font-size: 14px;
   line-height: 19.5px;
   font-weight: 700;
-  color: #111827;
+  color: var(--color-black-soft);
   text-align: center;
 }
 
@@ -554,7 +554,7 @@
   margin-top: 28px;
   padding: 40px 48px;
   border-radius: 10px;
-  background-color: #103ca4;
+  background-color: var(--color-brand-blue);
   box-shadow: 4px 4px 8px 0px rgba(16, 60, 164, 0.35);
   box-sizing: border-box;
   display: flex;
@@ -600,7 +600,7 @@
   font-size: 24px;
   line-height: 33px;
   font-weight: 700;
-  color: #ffffff;
+  color: var(--color-white);
 }
 
 .pf-cta__desc {
@@ -608,7 +608,7 @@
   font-size: 14px;
   line-height: 22.5px;
   font-weight: 400;
-  color: #ffffff;
+  color: var(--color-white);
 }
 
 .pf-cta__btn.primary-btn {
@@ -617,15 +617,15 @@
   flex-shrink: 0;
   padding: 0 28px;
   border-radius: 14px;
-  background: #ffffff;
-  color: #103ca4;
+  background: var(--color-white);
+  color: var(--color-brand-blue);
   font-size: 14px;
   font-weight: 700;
 }
 
 .pf-cta__btn.primary-btn:hover:not(:disabled) {
   background: #e8eeff;
-  color: #0c3188;
+  color: var(--color-brand-blue-dark);
 }
 
 /* ==========================================================================

@@ -17,6 +17,7 @@ import {
 } from "@/Components/icons";
 import { paymentMethodApi, payoutMethodApi } from "@/services/api";
 import "./ChangePaymentMethodModal.css";
+import { COLORS } from "@/constants";
 
 const OTP_LENGTH = 6;
 const NAME_REGEX = /^[A-Za-z ]+$/;
@@ -92,7 +93,7 @@ function CardBrandBadge({ brand }) {
             x="19"
             y="12.5"
             textAnchor="middle"
-            fill="#FFFFFF"
+            fill={COLORS.white}
             fontSize="9"
             fontWeight="800"
             fontFamily="system-ui, sans-serif"
@@ -131,13 +132,13 @@ function CardBrandBadge({ brand }) {
     return (
       <span className="cpm-brand-badge cpm-brand-badge--discover" aria-label="Discover">
         <svg width="48" height="18" viewBox="0 0 48 18" fill="none" aria-hidden="true">
-          <rect x="0.5" y="0.5" width="47" height="17" rx="3" fill="#FFFFFF" stroke="#E5E7EB" />
+          <rect x="0.5" y="0.5" width="47" height="17" rx="3" fill={COLORS.white} stroke={COLORS.gray200} />
           <circle cx="39" cy="9" r="4" fill="#F97316" />
           <text
             x="18"
             y="12"
             textAnchor="middle"
-            fill="#111827"
+            fill={COLORS.blackSoft}
             fontSize="7.5"
             fontWeight="800"
             fontFamily="system-ui, sans-serif"
