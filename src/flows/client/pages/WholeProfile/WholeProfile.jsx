@@ -1042,7 +1042,7 @@ export default function WholeProfile() {
         )}
 
         {loading ? (
-          <div style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", background: "#ffffff", borderRadius: "16px", border: "1px solid #e2e8f0", minHeight: "calc(100vh - 120px)", width: "100%" }}>
+          <div className="tg-s-1kh754">
             <Loader />
           </div>
         ) : (
@@ -1075,7 +1075,7 @@ export default function WholeProfile() {
                 <input
                   type="file"
                   ref={bannerInputRef}
-                  style={{ display: "none" }}
+                  className="tg-s-16jzel"
                   accept="image/*"
                   onChange={handleBannerUpload}
                 />
@@ -1106,7 +1106,7 @@ export default function WholeProfile() {
                     <input
                       type="file"
                       ref={logoInputRef}
-                      style={{ display: "none" }}
+                      className="tg-s-16jzel"
                       accept="image/*"
                       onChange={handleLogoUpload}
                     />
@@ -1290,7 +1290,7 @@ export default function WholeProfile() {
                         <Icon name="Pencil" size={ICON_SIZES.XS} /> Edit
                       </button>
                     </div>
-                    <p className="wp-about-text" style={{ whiteSpace: "pre-line" }}>
+                    <p className="wp-about-text tg-s-1v2tkm">
                       {about}
                     </p>
                   </div>
@@ -1811,7 +1811,7 @@ export default function WholeProfile() {
               </div>
             )}
 
-            <form onSubmit={handleSaveProfile} className="d-flex flex-column grow" style={{ minHeight: 0 }}>
+            <form onSubmit={handleSaveProfile} className="d-flex flex-column grow tg-s-jupmn9">
               <div className="wp-modal-body">
                 {editScope === "about" && (
                   <div className="wp-form-group">
@@ -2236,7 +2236,7 @@ export default function WholeProfile() {
       {/* ========================================================= */}
       {isSlugModalOpen && (
         <div className="wp-modal-overlay" onClick={() => setIsSlugModalOpen(false)}>
-          <div className="wp-modal-card" style={{ maxWidth: 540 }} onClick={(e) => e.stopPropagation()}>
+          <div className="wp-modal-card tg-s-ys2zjd" onClick={(e) => e.stopPropagation()}>
             <div className="wp-modal-header">
               <div className="wp-modal-title-wrap">
                 <div className="wp-modal-icon-badge">
@@ -2283,7 +2283,7 @@ export default function WholeProfile() {
                   <PrimaryButton
                     type="button"
                     loading={checkingSlug}
-                    style={{ whiteSpace: "nowrap" }}
+                    className="tg-s-24hxcs"
                     disabled={checkingSlug || !slugInput}
                     text="Check"
                     onClick={handleCheckSlug}
@@ -2298,7 +2298,7 @@ export default function WholeProfile() {
                     <div>{slugStatus.message}</div>
                     {slugStatus.alternatives && slugStatus.alternatives.length > 0 && (
                       <div className="wp-slug-alternatives">
-                        <span style={{ fontSize: "0.78rem" }}>Suggestions:</span>
+                        <span className="tg-s-n6c6xn">Suggestions:</span>
                         {slugStatus.alternatives.map((alt) => (
                           <span
                             key={alt}

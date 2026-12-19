@@ -16,7 +16,6 @@ import {
 } from "@/services/api";
 import { showSnackbar } from "@/store";
 import "./Payment.css";
-import { COLORS } from "@/constants";
 
 const INITIAL_LEDGER_RECORDS = [
   {
@@ -328,7 +327,7 @@ export default function Payment() {
 
         {(activeTab === "payments" || activeTab === "disputes") && (
           <Cards variant="base" padding="20px">
-            <div className="admin-pay-search-bar" style={{ marginBottom: 14 }}>
+            <div className="admin-pay-search-bar tg-s-whwy6m">
               <input
                 type="text"
                 className="admin-pay-search-input"
@@ -364,13 +363,13 @@ export default function Payment() {
                       </td>
                       <td>
                         <div>{r.customer}</div>
-                        <div style={{ color: COLORS.slate500 }}>
+                        <div className="tg-s-1ynoub">
                           {r.seller} ({r.linkedAccountId})
                         </div>
                       </td>
                       <td>
                         <div><strong>{inr(r.grossAmount)}</strong></div>
-                        <div style={{ color: COLORS.slate500 }}>
+                        <div className="tg-s-1ynoub">
                           Fee {inr(r.platformFee)} · Seller {inr(r.sellerAmount)}
                         </div>
                       </td>
@@ -514,7 +513,7 @@ export default function Payment() {
         }
         footer={
           modalAction ? (
-            <div style={{ display: "flex", gap: 10, justifyContent: "flex-end", width: "100%" }}>
+            <div className="tg-s-h2olr3">
               <SecondaryButton
                 text="Cancel"
                 onClick={() => setModalAction(null)}

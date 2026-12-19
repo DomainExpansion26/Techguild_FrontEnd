@@ -7,6 +7,7 @@ import { BrowserRouter } from 'react-router-dom'
 import "bootstrap/dist/css/bootstrap.min.css";
 import './styles/tokens.css'
 import './index.css'
+import './styles/extracted.css'
 import { applyDesignTokens } from '@/constants'
 import App from './App.jsx'
 

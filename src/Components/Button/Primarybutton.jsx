@@ -9,7 +9,6 @@ const PrimaryButton = ({
   type = "button",
   disabled = false,
   className = "",
-  style = {},
   icon,
   iconPosition = "right",
   loading = false,
@@ -24,33 +23,15 @@ const PrimaryButton = ({
       type={type}
       onClick={onClick}
       disabled={disabled || loading}
-      style={{ position: "relative", ...style }}
       {...props}
     >
-      <span
-        style={{
-          display: "inline-flex",
-          alignItems: "center",
-          justifyContent: "center",
-          gap: "inherit",
-          visibility: loading ? "hidden" : "visible",
-        }}
-      >
+      <span className={`tg-btn-content ${loading ? "tg-btn-content--hidden" : ""}`.trim()}>
         {icon && iconPosition === "left" && <span className="btn-icon left-icon">{icon}</span>}
         {content}
         {icon && iconPosition === "right" && <span className="btn-icon right-icon">{icon}</span>}
       </span>
       {loading && (
-        <span
-          style={{
-            position: "absolute",
-            inset: 0,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            pointerEvents: "none",
-          }}
-        >
+        <span className="tg-btn-loader-overlay">
           <Loader size={loaderSize} />
         </span>
       )}

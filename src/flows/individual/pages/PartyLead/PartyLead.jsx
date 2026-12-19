@@ -473,17 +473,7 @@ export default function PartyLead() {
         <ScrollArea>
           <div className="pl-page">
             <div
-              style={{
-                width: "100%",
-                minHeight: "calc(100vh - 140px)",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                backgroundColor: COLORS.white,
-                borderRadius: "16px",
-                border: "1px solid #E5E7EB",
-                boxSizing: "border-box",
-              }}
+              className="tg-s-1kti60"
             >
               <Loader size={68} />
             </div>

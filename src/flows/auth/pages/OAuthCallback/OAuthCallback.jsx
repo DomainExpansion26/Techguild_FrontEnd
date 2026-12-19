@@ -322,13 +322,13 @@ export default function OAuthCallback() {
 
   if (error) {
     return (
-      <div style={{ padding: "40px", textAlign: "center" }}>
-        <h3 style={{ color: COLORS.red }}>{STRINGS.ERROR_TITLE}</h3>
-        <p style={{ color: COLORS.gray600 }}>{error}</p>
+      <div className="tg-s-1wayub">
+        <h3 className="tg-s-47glv">{STRINGS.ERROR_TITLE}</h3>
+        <p className="tg-s-12wvbv">{error}</p>
         <button
           onClick={() => navigate("/login")}
-          className="btn btn-primary"
-          style={{ marginTop: "16px" }}
+          className="btn btn-primary tg-s-ekxan8"
+
         >
           {STRINGS.RETURN_TO_LOGIN}
         </button>
@@ -337,7 +337,7 @@ export default function OAuthCallback() {
   }
 
   return (
-    <div style={{ display: "flex", alignItems: "center", justifyContent: "center", minHeight: "100vh", width: "100%" }}>
+    <div className="tg-s-1q24ta">
       <Loader />
     </div>
   );

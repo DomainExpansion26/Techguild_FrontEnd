@@ -40,6 +40,7 @@
   overflow: hidden;
 
   background-color: var(--page-background);
+  background-image: none;
 }
 
 /* =========================================

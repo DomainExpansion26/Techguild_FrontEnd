@@ -744,8 +744,8 @@ const handleFinalSubmit = async (e) => {
         <div className="upload-btn-wrapper d-flex align-items-center gap-3">
           <label
             htmlFor="profile-photo-input"
-            className="upload-photo-btn d-inline-flex align-items-center justify-content-center text-white gap-2"
-            style={{ cursor: "pointer" }}
+            className="upload-photo-btn d-inline-flex align-items-center justify-content-center text-white gap-2 tg-s-1tjqb7"
+
           >
             <span>
               {formData.profilePhoto
@@ -762,7 +762,7 @@ const handleFinalSubmit = async (e) => {
             id="profile-photo-input"
             type="file"
             accept="image/*"
-            style={{ display: "none" }}
+            className="tg-s-16jzel"
             onChange={handlePhotoUpload}
           />
         </div>
@@ -1048,8 +1048,8 @@ const handleFinalSubmit = async (e) => {
         <label className="field-label">{WIZARD_STRINGS.LABELS.RESUME}</label>
         <label
           htmlFor="resume-file-input"
-          className={`profile-file-upload-box d-flex align-items-center justify-content-between w-100 ${errors.resumeFile ? "input-error" : ""}`}
-          style={{ cursor: "pointer" }}
+          className={`profile-file-upload-box d-flex align-items-center justify-content-between w-100 ${errors.resumeFile ? "input-error" : ""} tg-s-1tjqb7`}
+
         >
           <span className={`file-upload-text ${(formData.resumeFile || formData.resumeFileName) ? "text-dark" : "text-placeholder"}`}>
             {formData.resumeFile
@@ -1062,7 +1062,7 @@ const handleFinalSubmit = async (e) => {
           id="resume-file-input"
           type="file"
           accept=".pdf,application/pdf"
-          style={{ display: "none" }}
+          className="tg-s-16jzel"
           onChange={handleResumeUpload}
         />
         {errors.resumeFile && <span className="field-error">{errors.resumeFile}</span>}
@@ -1110,15 +1110,8 @@ const handleFinalSubmit = async (e) => {
       {submitError && (
         <div
           role="alert"
-          className="mb-3"
-          style={{
-            background: "#fef2f2",
-            border: "1px solid #fecaca",
-            color: "#991b1b",
-            borderRadius: "10px",
-            padding: "10px 14px",
-            fontSize: "0.85rem",
-          }}
+          className="mb-3 tg-s-1hgho9"
+
         >
           {submitError}
         </div>
@@ -1172,8 +1165,8 @@ const handleFinalSubmit = async (e) => {
             variant="base"
             radius="md"
             bg="#E9F0FF"
-            className="completion-reward-banner text-start mb-4 w-100"
-            style={{ backgroundColor: '#E9F0FF', background: '#E9F0FF', border: 'none', boxShadow: 'none' }}
+            className="completion-reward-banner text-start mb-4 w-100 tg-s-1ken7h"
+
           >
             <h3 className="reward-banner-title fw-bold mb-1">{WIZARD_STRINGS.COMPLETION.BANNER_TITLE}</h3>
             <p className="reward-banner-subtitle mb-0">{WIZARD_STRINGS.COMPLETION.BANNER_SUBTITLE}</p>

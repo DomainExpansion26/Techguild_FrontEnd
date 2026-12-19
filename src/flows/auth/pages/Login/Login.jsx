@@ -647,22 +647,14 @@ export default function Login() {
                 <div>{errorMessage}</div>
 
                 <div
-                  style={{
-                    marginTop: "6px",
-                    fontSize: "13px",
-                    opacity: 0.95,
-                  }}
+                  className="tg-s-rti7k5"
                 >
                   Signed up with Google or need to set a password?{" "}
 
                   <Link
                     to="/forgot-password"
                     state={{ email }}
-                    style={{
-                      color: "inherit",
-                      fontWeight: 600,
-                      textDecoration: "underline",
-                    }}
+                    className="tg-s-ngi823"
                   >
                     Set or reset password
                   </Link>
@@ -672,11 +664,7 @@ export default function Login() {
                   <Link
                     to="/verify-email"
                     state={{ email }}
-                    style={{
-                      color: "inherit",
-                      fontWeight: 600,
-                      textDecoration: "underline",
-                    }}
+                    className="tg-s-ngi823"
                   >
                     Resend verification email
                   </Link>

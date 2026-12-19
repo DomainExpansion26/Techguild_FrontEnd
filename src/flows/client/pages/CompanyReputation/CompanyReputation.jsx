@@ -9,11 +9,11 @@ export default function CompanyReputation() {
 
   return (
     <DashboardLayout>
-      <div className="p-4" style={{ maxWidth: "1000px", margin: "0 auto", width: "100%", flex: 1, minHeight: 0, overflowY: "auto" }}>
-        <h1 style={{ fontSize: "22px", fontWeight: "700", color: COLORS.blackSoft, marginBottom: "4px" }}>
+      <div className="p-4 tg-s-pg116y">
+        <h1 className="tg-s-18puzg">
           Company Reputation & Trust Score
         </h1>
-        <p style={{ fontSize: "14px", color: COLORS.gray500, marginBottom: "24px" }}>
+        <p className="tg-s-14i8w1">
           Build employer trust with top agencies and freelancers by completing company verification and maintaining prompt escrow milestones.
         </p>
 

@@ -13,11 +13,11 @@ export default function HelpSupport() {
 
   return (
     <DashboardLayout>
-      <div className="dashboard-content p-4" style={{ maxWidth: "1000px", margin: "0 auto", width: "100%", flex: 1, minHeight: 0, overflowY: "auto" }}>
-        <h1 style={{ fontSize: "22px", fontWeight: "700", color: COLORS.blackSoft, marginBottom: "4px" }}>
+      <div className="dashboard-content p-4 tg-s-pg116y">
+        <h1 className="tg-s-18puzg">
           Help Center & Community Support
         </h1>
-        <p style={{ fontSize: "14px", color: COLORS.gray500, marginBottom: "24px" }}>
+        <p className="tg-s-14i8w1">
           Find answers to common questions, platform guidelines, and connect with the TechGuild team.
         </p>
 
@@ -68,7 +68,7 @@ export default function HelpSupport() {
             {faqs.map((faq, idx) => (
               <div key={idx} className="p-3 rounded-3 bg-light">
                 <div className="fw-semibold text-dark small mb-1">{faq.q}</div>
-                <div className="text-muted small" style={{ lineHeight: "1.6" }}>{faq.a}</div>
+                <div className="text-muted small tg-s-ysbtpy">{faq.a}</div>
               </div>
             ))}
           </div>

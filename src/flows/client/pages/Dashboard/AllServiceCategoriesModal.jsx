@@ -95,7 +95,7 @@ export default function AllServiceCategoriesModal({
                 <Icon
                   name={category.icon}
                   size={17}
-                  style={{ flexShrink: 0 }}
+                  className="tg-s-11guzd"
                 />
 
                 <span>{category.name}</span>

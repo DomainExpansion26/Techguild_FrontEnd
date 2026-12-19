@@ -1361,15 +1361,15 @@ export function ActiveQuest_TM({
 							<table className="ctm-milestone-table ctm-quest-table">
 								<thead>
 									<tr>
-										<th scope="col" style={{ width: "60px", textAlign: "center" }}>Sr No.</th>
-										<th scope="col" style={{ width: "60px", textAlign: "center" }}>Sr No.</th>
-										<th scope="col" style={{ width: "205px" }}>Quest Name</th>
-										<th scope="col" style={{ width: "133px" }}>Priority</th>
-										<th scope="col" style={{ width: "114px" }}>Start Date</th>
-										<th scope="col" style={{ width: "124px" }}>End Date</th>
-										<th scope="col" style={{ width: "116px" }}>Progress</th>
-										<th scope="col" style={{ width: "150px" }}>Status</th>
-										<th scope="col" style={{ width: "150px" }}>Assignee</th>
+										<th scope="col" className="tg-s-1g784m">Sr No.</th>
+										<th scope="col" className="tg-s-1g784m">Sr No.</th>
+										<th scope="col" className="tg-s-1bwplc">Quest Name</th>
+										<th scope="col" className="tg-s-1wk0o0">Priority</th>
+										<th scope="col" className="tg-s-1gi54h">Start Date</th>
+										<th scope="col" className="tg-s-1brray">End Date</th>
+										<th scope="col" className="tg-s-1q8z6q">Progress</th>
+										<th scope="col" className="tg-s-12aev6">Status</th>
+										<th scope="col" className="tg-s-12aev6">Assignee</th>
 										<th scope="col">Milestones</th>
 									</tr>
 								</thead>
@@ -1384,7 +1384,7 @@ export function ActiveQuest_TM({
 						</tr>
 					) : visibleQuests.map((quest, index) => (
 										<tr key={quest.id}>
-											<td style={{ textAlign: "center" }}>
+											<td className="tg-s-1enn0l">
 												<input
 													type="checkbox"
 													aria-label={`Select ${quest.title}`}
@@ -1392,7 +1392,7 @@ export function ActiveQuest_TM({
 													onChange={() => toggleQuestSelection(quest.id)}
 												/>
 											</td>
-											<td style={{ textAlign: "center" }}>{index + 1}</td>
+											<td className="tg-s-1enn0l">{index + 1}</td>
 							<td className="ctm-milestone-name">
 								<div className="ctm-quest-name-cell" title={quest.description || undefined}>
 									<strong>{quest.title}</strong>
@@ -1488,7 +1488,7 @@ export function ActiveQuest_TM({
 								<button
 									type="button"
 									onClick={handleOpenAllActivities}
-									style={{ marginLeft: "auto", background: "none", border: 0, padding: 0, cursor: "pointer", display: "inline-flex", alignItems: "center", gap: "2px", font: "inherit", fontSize: "12px", fontWeight: 600, color: COLORS.brandBlue }}
+									className="tg-s-33dwj6"
 								>
 									View All <ChevronRight size={13} />
 								</button>
@@ -1543,7 +1543,7 @@ export function ActiveQuest_TM({
 								onClick={handleApprovedTableRefresh}
 								disabled={isRefreshing}
 							>
-								<span style={{ position: "relative", display: "inline-flex", alignItems: "center" }}><span style={{ visibility: isRefreshing ? "hidden" : "visible", display: "inline-flex", alignItems: "center", gap: "4px" }}><RefreshCw size={12} /> Refresh</span>{isRefreshing && <span style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", pointerEvents: "none" }}><Loader size={14} /></span>}</span>
+								<span className="tg-s-1o6z39"><span style={{ visibility: isRefreshing ? "hidden" : "visible", display: "inline-flex", alignItems: "center", gap: "4px" }}><RefreshCw size={12} /> Refresh</span>{isRefreshing && <span className="tg-s-1bt4a5"><Loader size={14} /></span>}</span>
 							</button>
 						</div>
 						<div className="ctm-table-scroll ctm-approved-milestone-scroll" role="region" aria-label="Approved milestones table" tabIndex="0">
@@ -1648,13 +1648,13 @@ export function ActiveQuest_TM({
 									<div className="vs-header-icon-box"><FileText size={20} strokeWidth={2.2} aria-hidden="true" /></div>
 									<div className="vs-header-copy"><h2 id="ctm-no-milestones-title">Review Milestones ({milestoneTotal || currentMilestones.length})</h2></div>
 									<button
-										className={`ctm-refresh-button${isRefreshing ? " is-refreshing" : ""}`}
+										className={`ctm-refresh-button${isRefreshing ? " is-refreshing" : ""} tg-s-14f1sv`}
 										type="button"
 										onClick={handleReviewMilestonesRefresh}
 										disabled={isRefreshing}
-										style={{ marginLeft: "auto" }}
+
 									>
-										<span style={{ position: "relative", display: "inline-flex", alignItems: "center" }}><span style={{ visibility: isRefreshing ? "hidden" : "visible", display: "inline-flex", alignItems: "center", gap: "4px" }}><RefreshCw size={12} /> Refresh</span>{isRefreshing && <span style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", pointerEvents: "none" }}><Loader size={14} /></span>}</span>
+										<span className="tg-s-1o6z39"><span style={{ visibility: isRefreshing ? "hidden" : "visible", display: "inline-flex", alignItems: "center", gap: "4px" }}><RefreshCw size={12} /> Refresh</span>{isRefreshing && <span className="tg-s-1bt4a5"><Loader size={14} /></span>}</span>
 									</button>
 								</div>
 								{isReviewLoading && <TechGuildLoader size={140} className="tg-loader-wrap--overlay" />}
@@ -1783,8 +1783,8 @@ export function ActiveQuest_TM({
 						>
 							<X size={20} strokeWidth={2.5} />
 						</button>
-						<section className="vtm-card" role="dialog" aria-modal="true" aria-label="All Quest Activities" style={{ padding: "24px", maxHeight: "70vh", overflowY: "auto" }}>
-							<h2 style={{ margin: "0 0 14px", fontSize: "18px", fontWeight: 700, color: COLORS.blackSoft }}>All Quest Activity</h2>
+						<section className="vtm-card tg-s-gzf6b2" role="dialog" aria-modal="true" aria-label="All Quest Activities">
+							<h2 className="tg-s-1lf09c">All Quest Activity</h2>
 							{isLoadingAllActivities ? (
 								<TechGuildLoader size={140} className="tg-loader-wrap--overlay" />
 							) : allActivitiesError ? (
@@ -2340,7 +2340,7 @@ export function RequestForRevisionModal({
 										onChange={(e) => {
 											if (e.target.value) setStartDate(formatRevisionDate(e.target.value));
 										}}
-										style={{ position: "absolute", right: 0, top: 0, bottom: 0, width: "32px", opacity: 0, cursor: "pointer" }}
+										className="tg-s-7vllc8"
 									/>
 									<CalendarDays size={18} className="rfr-cal-icon" aria-hidden="true" />
 								</div>
@@ -2363,7 +2363,7 @@ export function RequestForRevisionModal({
 										onChange={(e) => {
 											if (e.target.value) setEndDate(formatRevisionDate(e.target.value));
 										}}
-										style={{ position: "absolute", right: 0, top: 0, bottom: 0, width: "32px", opacity: 0, cursor: "pointer" }}
+										className="tg-s-7vllc8"
 									/>
 									<CalendarDays size={18} className="rfr-cal-icon" aria-hidden="true" />
 								</div>
@@ -2438,7 +2438,7 @@ export function RequestForRevisionModal({
 								<input
 									ref={fileInputRef}
 									type="file"
-									style={{ display: "none" }}
+									className="tg-s-16jzel"
 									accept=".svg,.png,.jpg,.jpeg"
 									onChange={handleFileChange}
 								/>

@@ -222,7 +222,7 @@ export default function DeactivateAccount() {
               }
               onClick={handleConfirmAction}
               disabled={submitting}
-              style={{ backgroundColor: COLORS.red, borderColor: COLORS.red }}
+              className="tg-s-1b2w28"
             />
           </div>
         }

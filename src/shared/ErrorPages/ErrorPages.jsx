@@ -112,7 +112,7 @@ export function Illustration505({ className = "", style = {} }) {
       <circle cx="322" cy="71" r="2" fill={COLORS.slate300} />
 
       {/* "505" Digits with middle 0 in vibrant blue */}
-      <g style={{ fontFamily: "Inter, system-ui, -apple-system, sans-serif", fontWeight: 800 }}>
+      <g className="tg-s-11ncs3">
         <text x="202" y="132" fontSize="42" fill={COLORS.slate900} letterSpacing="-1">5</text>
         <text x="231" y="132" fontSize="42" fill={COLORS.blueDark} letterSpacing="-1">0</text>
         <text x="264" y="132" fontSize="42" fill={COLORS.slate900} letterSpacing="-1">5</text>
@@ -218,7 +218,7 @@ export function Illustration404({ className = "", style = {} }) {
       <circle cx="204" cy="71" r="2" fill={COLORS.slate300} />
 
       {/* "404" Digits with middle 0 in vibrant blue */}
-      <g style={{ fontFamily: "Inter, system-ui, -apple-system, sans-serif", fontWeight: 800 }}>
+      <g className="tg-s-11ncs3">
         <text x="202" y="132" fontSize="42" fill={COLORS.slate900} letterSpacing="-1">4</text>
         <text x="231" y="132" fontSize="42" fill={COLORS.blueDark} letterSpacing="-1">0</text>
         <text x="264" y="132" fontSize="42" fill={COLORS.slate900} letterSpacing="-1">4</text>
@@ -1362,40 +1362,16 @@ export function ErrorPreviewPage() {
   return (
     <div>
       <div
-        style={{
-          position: "fixed",
-          bottom: "16px",
-          right: "16px",
-          zIndex: 9999,
-          background: "rgba(15, 23, 42, 0.92)",
-          backdropFilter: "blur(12px)",
-          color: COLORS.white,
-          padding: "12px 16px",
-          borderRadius: "14px",
-          boxShadow: "0 8px 30px rgba(0,0,0,0.35)",
-          display: "flex",
-          flexWrap: "wrap",
-          alignItems: "center",
-          gap: "10px",
-          fontSize: "13px",
-        }}
+        className="tg-s-g4gw8y"
       >
-        <span style={{ fontWeight: 700, color: "#93C5FD", marginRight: "4px" }}>
+        <span className="tg-s-c793yf">
           Error Preview:
         </span>
 
         <select
           value={selectedType}
           onChange={(e) => setSelectedType(e.target.value)}
-          style={{
-            background: "#1E293B",
-            color: COLORS.white,
-            border: "1px solid #334155",
-            borderRadius: "6px",
-            padding: "5px 10px",
-            fontSize: "13px",
-            cursor: "pointer",
-          }}
+          className="tg-s-coy14x"
         >
           {screens.map((s) => (
             <option key={s.id} value={s.id}>
@@ -1407,15 +1383,7 @@ export function ErrorPreviewPage() {
         <select
           value={selectedRole}
           onChange={(e) => setSelectedRole(e.target.value)}
-          style={{
-            background: "#1E293B",
-            color: COLORS.white,
-            border: "1px solid #334155",
-            borderRadius: "6px",
-            padding: "5px 10px",
-            fontSize: "13px",
-            cursor: "pointer",
-          }}
+          className="tg-s-coy14x"
         >
           {roles.map((r) => (
             <option key={r.id} value={r.id}>
@@ -1425,14 +1393,7 @@ export function ErrorPreviewPage() {
         </select>
 
         <label
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: "6px",
-            cursor: "pointer",
-            fontSize: "12px",
-            marginLeft: "6px",
-          }}
+          className="tg-s-j0tqn7"
         >
           <input
             type="checkbox"

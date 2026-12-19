@@ -115,9 +115,9 @@ export default function ReputationRank() {
 
                 {/* Right Details */}
                 <div className="rank-progress-details">
-                  <BaseCard.Header style={{ padding: 0, border: "none", marginBottom: "14px" }}>
+                  <BaseCard.Header className="tg-s-d0kni3">
                     <BaseCard.Title className="rank-card-title">Progress to Rank E</BaseCard.Title>
-                    <BaseCard.Subtitle className="rank-card-subtitle" style={{ margin: 0 }}>
+                    <BaseCard.Subtitle className="rank-card-subtitle tg-s-7rttq3">
                       You&apos;re on your way! Complete the requirements below to unlock Rank E.
                     </BaseCard.Subtitle>
                   </BaseCard.Header>
@@ -186,9 +186,9 @@ export default function ReputationRank() {
 
                     <div className="rank-summary-divider" />
 
-                    <div className="rank-summary-col" style={{ textAlign: "right" }}>
+                    <div className="rank-summary-col tg-s-126zcu">
                       <span className="rank-summary-label">Your Progress</span>
-                      <span className="rank-summary-value" style={{ justifyContent: "flex-end" }}>50%</span>
+                      <span className="rank-summary-value tg-s-1w47r0">50%</span>
                     </div>
                   </BaseCard>
                 </div>
@@ -202,8 +202,8 @@ export default function ReputationRank() {
             className="rank-card"
             padding="24px"
           >
-            <BaseCard.Header style={{ padding: 0, border: "none", marginBottom: "14px" }}>
-              <BaseCard.Subtitle className="rank-summary-label" style={{ margin: 0, fontWeight: 600 }}>
+            <BaseCard.Header className="tg-s-d0kni3">
+              <BaseCard.Subtitle className="rank-summary-label tg-s-1ec7ey">
                 Next Rank Preview
               </BaseCard.Subtitle>
             </BaseCard.Header>
@@ -267,9 +267,9 @@ export default function ReputationRank() {
             className="rank-card"
             padding="24px"
           >
-            <BaseCard.Header style={{ padding: 0, border: "none", marginBottom: "16px" }}>
+            <BaseCard.Header className="tg-s-1scusl">
               <BaseCard.Title className="rank-card-title">Rank E Requirements</BaseCard.Title>
-              <BaseCard.Subtitle className="rank-card-subtitle" style={{ margin: 0 }}>
+              <BaseCard.Subtitle className="rank-card-subtitle tg-s-7rttq3">
                 Complete all the requirements below to reach Rank E.
               </BaseCard.Subtitle>
             </BaseCard.Header>
@@ -426,8 +426,8 @@ export default function ReputationRank() {
             className="rank-card"
             padding="24px"
           >
-            <BaseCard.Header style={{ padding: 0, border: "none", marginBottom: "22px" }}>
-              <BaseCard.Title className="rank-card-title" style={{ margin: 0 }}>
+            <BaseCard.Header className="tg-s-131gwe">
+              <BaseCard.Title className="rank-card-title tg-s-7rttq3">
                 Why Rank Up?
               </BaseCard.Title>
             </BaseCard.Header>
@@ -470,9 +470,9 @@ export default function ReputationRank() {
             className="rank-card"
             padding="24px"
           >
-            <BaseCard.Header style={{ padding: 0, border: "none", marginBottom: "18px" }}>
+            <BaseCard.Header className="tg-s-14gcd5">
               <BaseCard.Title className="rank-card-title">Your Rank Journey</BaseCard.Title>
-              <BaseCard.Subtitle className="rank-card-subtitle" style={{ margin: 0 }}>
+              <BaseCard.Subtitle className="rank-card-subtitle tg-s-7rttq3">
                 Here&apos;s the complete TechGuild rank ladder. Keep going!
               </BaseCard.Subtitle>
             </BaseCard.Header>
@@ -531,10 +531,10 @@ export default function ReputationRank() {
             className="rank-card"
             padding="24px"
           >
-            <BaseCard.Header style={{ padding: 0, border: "none", marginBottom: "18px" }}>
-              <div className="rank-tips-header" style={{ margin: 0 }}>
+            <BaseCard.Header className="tg-s-14gcd5">
+              <div className="rank-tips-header tg-s-7rttq3">
                 <Lightbulb size={20} className="rank-tips-icon" />
-                <BaseCard.Title className="rank-card-title" style={{ margin: 0, fontSize: "16px" }}>
+                <BaseCard.Title className="rank-card-title tg-s-sdsum4">
                   Tips to Rank Up Faster
                 </BaseCard.Title>
               </div>

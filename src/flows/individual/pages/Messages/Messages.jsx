@@ -1555,7 +1555,7 @@ export default function Messages({ role = "individual" } = {}) {
             </div>
 
             {loading && quests.length === 0 && (
-              <div className="communication-list-state" role="status" style={{ display: "flex", justifyContent: "center", padding: "16px 0" }}>
+              <div className="communication-list-state tg-s-zca9k7" role="status">
                 <Loader />
               </div>
             )}
@@ -1605,7 +1605,7 @@ export default function Messages({ role = "individual" } = {}) {
           <div className="communication-channel-section communication-empty-section">
             <div className="communication-section-heading"><span>Party Channels</span><span className="communication-count">{channels.party.length}</span></div>
             {channelsLoading && (
-              <div className="communication-list-state" role="status" style={{ display: "flex", justifyContent: "center", padding: "12px 0" }}>
+              <div className="communication-list-state tg-s-1dxcb8" role="status">
                 <Loader />
               </div>
             )}
@@ -1646,10 +1646,10 @@ export default function Messages({ role = "individual" } = {}) {
                 aria-label="Recipient user ID"
                 disabled={creatingChannel}
               />
-              <button type="submit" disabled={creatingChannel || !recipientId.trim()} style={{ position: "relative" }}>
+              <button type="submit" disabled={creatingChannel || !recipientId.trim()} className="tg-s-1lxtkw">
                 <span style={{ visibility: creatingChannel ? "hidden" : "visible" }}>New DM</span>
                 {creatingChannel && (
-                  <span style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", pointerEvents: "none" }}>
+                  <span className="tg-s-1bt4a5">
                     <Loader />
                   </span>
                 )}
@@ -1657,7 +1657,7 @@ export default function Messages({ role = "individual" } = {}) {
             </form>
             {createChannelError && <p className="communication-inline-error" role="alert">{createChannelError}</p>}
             {channelsLoading && (
-              <div className="communication-list-state" role="status" style={{ display: "flex", justifyContent: "center", padding: "12px 0" }}>
+              <div className="communication-list-state tg-s-1dxcb8" role="status">
                 <Loader />
               </div>
             )}
@@ -1874,11 +1874,11 @@ export default function Messages({ role = "individual" } = {}) {
                         type="button"
                         onClick={loadOlderMessages}
                         disabled={loadingOlderMessages}
-                        style={{ position: "relative" }}
+                        className="tg-s-1lxtkw"
                       >
                         <span style={{ visibility: loadingOlderMessages ? "hidden" : "visible" }}>Load older</span>
                         {loadingOlderMessages && (
-                          <span style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", pointerEvents: "none" }}>
+                          <span className="tg-s-1bt4a5">
                             <Loader />
                           </span>
                         )}
@@ -1886,7 +1886,7 @@ export default function Messages({ role = "individual" } = {}) {
                     )}
                   </div>
                   {channelMessagesLoading && (
-                    <div className="communication-detail-status" role="status" style={{ display: "flex", justifyContent: "center", padding: "16px 0" }}>
+                    <div className="communication-detail-status tg-s-zca9k7" role="status">
                       <Loader />
                     </div>
                   )}
@@ -2152,7 +2152,7 @@ export default function Messages({ role = "individual" } = {}) {
               )}
             </>
           ) : loading ? (
-            <div className="communication-no-selection" role="status" style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", minHeight: "420px" }}>
+            <div className="communication-no-selection tg-s-vln3w8" role="status">
               <Loader />
             </div>
           ) : (

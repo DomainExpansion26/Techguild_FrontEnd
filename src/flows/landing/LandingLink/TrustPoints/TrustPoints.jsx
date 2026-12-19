@@ -87,7 +87,7 @@ export default function TrustPoints() {
                 </p>
               </div>
               <div className="tp-progress-track">
-                <i style={{ width: "70%" }} />
+                <i className="tg-s-1g970v" />
               </div>
               <p className="tp-progress-note">
                 Complete the remaining steps to reach 100 TP and unlock Rank F.

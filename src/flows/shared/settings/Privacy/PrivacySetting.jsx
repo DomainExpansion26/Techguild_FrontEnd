@@ -362,9 +362,9 @@ export default function Privacy({ role: roleProp }) {
   if (loading) {
     return (
       <DashboardLayout containerClass="settings-layout-collapsed-nav privacy-layout">
-        <div className="settings-scroll-area" style={{ display: "flex", flexDirection: "column" }}>
-          <div className="settings-container privacy-settings-container" style={{ flex: 1, display: "flex", flexDirection: "column", width: "100%" }}>
-            <Cards variant="base" className="settings-section privacy-settings-section" style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center" }}>
+        <div className="settings-scroll-area tg-s-1chkb4">
+          <div className="settings-container privacy-settings-container tg-s-1lyuy2">
+            <Cards variant="base" className="settings-section privacy-settings-section tg-s-cq77zr">
               <Loader />
             </Cards>
           </div>

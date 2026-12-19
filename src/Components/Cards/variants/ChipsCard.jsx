@@ -1,8 +1,7 @@
-
 import React from 'react';
 import BaseCard from './BaseCard';
 import Icon from '@/Components/icons/Icon';
-import { COLORS } from "@/constants";
+import './CardVariants.css';
 
 function renderIcon(icon, defaultSize = 14) {
   if (!icon) return null;
@@ -16,7 +15,7 @@ function renderIcon(icon, defaultSize = 14) {
       <Icon
         name={icon}
         size={defaultSize}
-        style={{ flexShrink: 0 }}
+        className="tg-card-icon-fixed"
       />
     );
   }
@@ -57,47 +56,21 @@ export default function ChipsCard({
   return (
     <BaseCard
       className={`db-card-fill chips-card-element animate-fade-in ${className}`}
-      style={combinedStyle}
+      style={Object.keys(combinedStyle).length ? combinedStyle : undefined}
       padding={padding}
       {...props}
     >
-      <div
-        className="chips-card-inner"
-        style={{
-          display: 'flex',
-          flexDirection: 'column',
-          height: '100%',
-          gap: '10px',
-        }}
-      >
+      <div className="chips-card-inner">
         {/* CARD HEADER */}
-        <div
-          style={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-          }}
-        >
-          {title && (
-            <h4
-              style={{
-                fontSize: 'clamp(0.82rem, 0.9vw, 1.15rem)',
-                fontWeight: 600,
-                color: COLORS.blackSoft,
-                margin: 0,
-              }}
-            >
-              {title}
-            </h4>
-          )}
+        <div className="chips-card-header">
+          {title && <h4 className="chips-card-title">{title}</h4>}
 
           {/* BROWSE ALL CATEGORIES */}
           {actionLinkText && (
             <a
               href={actionLinkHref || '#'}
               onClick={handleActionLinkClick}
-              className="trust-card-link"
-              style={{ fontSize: '0.75rem' }}
+              className="trust-card-link chips-card-link"
             >
               {actionLinkText}
             </a>
@@ -105,57 +78,16 @@ export default function ChipsCard({
         </div>
 
         {/* DESCRIPTION */}
-        {description && (
-          <p
-            style={{
-              fontSize: 'clamp(0.72rem, 0.78vw, 0.98rem)',
-              color: COLORS.gray500,
-              margin: 0,
-              lineHeight: 1.3,
-            }}
-          >
-            {description}
-          </p>
-        )}
+        {description && <p className="chips-card-desc">{description}</p>}
 
         {/* CATEGORY CHIPS */}
-        <div
-          style={{
-            display: 'flex',
-            flexWrap: 'wrap',
-            gap: '8px',
-            marginTop: '4px',
-          }}
-        >
+        <div className="chips-card-list">
           {chipList.map((chip, idx) => (
             <button
               key={idx}
               type="button"
+              className="chips-card-chip"
               onClick={() => onItemClick?.(chip)}
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '6px',
-                padding: '6px 12px',
-                borderRadius: '50rem',
-                border: '1px solid #E5E7EB',
-                backgroundColor: 'rgba(255, 255, 255, 0.7)',
-                color: COLORS.gray700,
-                fontSize: '0.75rem',
-                fontWeight: 500,
-                cursor: 'pointer',
-                transition: 'all 0.15s ease',
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.backgroundColor = '#103CA4';
-                e.currentTarget.style.color = '#ffffff';
-                e.currentTarget.style.borderColor = '#103CA4';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 0.7)';
-                e.currentTarget.style.color = '#374151';
-                e.currentTarget.style.borderColor = '#E5E7EB';
-              }}
             >
               {chip.icon && renderIcon(chip.icon, 13)}
 

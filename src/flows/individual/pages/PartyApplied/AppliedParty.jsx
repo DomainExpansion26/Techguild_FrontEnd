@@ -103,9 +103,9 @@ export default function AppliedParty() {
                 <span className="pa-hero__tile">
                   <Icon name="Send" size={26} color="#075bff" stroke="#075bff" />
                   <span className="pa-hero__chat">
-                    <span style={{ backgroundColor: COLORS.blue }} />
-                    <span style={{ backgroundColor: "#a855f7" }} />
-                    <span style={{ backgroundColor: "#22c55e" }} />
+                    <span className="tg-s-1mpdnf" />
+                    <span className="tg-s-fhzcl6" />
+                    <span className="tg-s-7rjmng" />
                   </span>
                 </span>
                 <span className="pa-hero__bell">

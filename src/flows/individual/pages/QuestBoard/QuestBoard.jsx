@@ -732,7 +732,7 @@ export default function QuestBoard() {
               </div>
             </div>
             {loadingQuests && quests.length === 0 && (
-              <div role="status" style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", background: "#ffffff", borderRadius: "16px", border: "1px solid #e2e8f0", minHeight: "calc(100vh - 220px)", width: "100%" }}>
+              <div role="status" className="tg-s-zm1ll5">
                 <Loader />
               </div>
             )}

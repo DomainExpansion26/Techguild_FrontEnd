@@ -125,10 +125,10 @@ export default function ResetPass() {
                   <div className="reset-error" role="alert">
                     <div>{showError}</div>
                     {!hasToken && (
-                      <div style={{ marginTop: "6px" }}>
+                      <div className="tg-s-1dq1x8">
                         <Link
                           to="/forgot-password"
-                          style={{ color: "inherit", fontWeight: 600, textDecoration: "underline" }}
+                          className="tg-s-ngi823"
                         >
                           Request a new reset link
                         </Link>

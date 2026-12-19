@@ -222,9 +222,9 @@ export default function Notifications() {
   if (loading) {
     return (
       <DashboardLayout containerClass="settings-layout-collapsed-nav notifications-layout">
-        <div className="settings-scroll-area" style={{ display: "flex", flexDirection: "column" }}>
-          <div className="settings-container notifications-settings-container" style={{ flex: 1, display: "flex", flexDirection: "column", width: "100%" }}>
-            <Cards variant="base" className="settings-section notifications-settings-section" style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center" }}>
+        <div className="settings-scroll-area tg-s-1chkb4">
+          <div className="settings-container notifications-settings-container tg-s-1lyuy2">
+            <Cards variant="base" className="settings-section notifications-settings-section tg-s-cq77zr">
               <Loader />
             </Cards>
           </div>

@@ -436,7 +436,7 @@ export default function ClientProfile() {
         mainWorkspaceClass="d-flex flex-column h-100"
       >
         <div className="profile-page-wrapper">
-          <Cards variant="base" radius="md" className="profile-main-card" padding="0" style={{ display: "flex", alignItems: "center", justifyContent: "center" }}>
+          <Cards variant="base" radius="md" className="profile-main-card tg-s-t7hcis" padding="0">
             <Loader />
           </Cards>
         </div>
@@ -457,7 +457,7 @@ export default function ClientProfile() {
         mainWorkspaceClass="d-flex flex-column h-100"
       >
         <div className="profile-page-wrapper">
-          <Cards variant="base" radius="md" className="profile-main-card" padding="0" style={{ display: "flex", alignItems: "center", justifyContent: "center" }}>
+          <Cards variant="base" radius="md" className="profile-main-card tg-s-t7hcis" padding="0">
             <Loader />
           </Cards>
         </div>
@@ -617,7 +617,7 @@ export default function ClientProfile() {
         mainWorkspaceClass="d-flex flex-column h-100"
       >
         <div className="profile-page-wrapper">
-          <Cards variant="base" radius="md" className="profile-main-card" padding="0" style={{ display: "flex", alignItems: "center", justifyContent: "center" }}>
+          <Cards variant="base" radius="md" className="profile-main-card tg-s-t7hcis" padding="0">
             <Loader />
           </Cards>
         </div>
@@ -768,7 +768,7 @@ import { COLORS } from "@/constants";
       </div>
 
       <div className="client-info-row mb-4">
-        <div className="client-name-group" style={{ flex: 1 }}>
+        <div className="client-name-group tg-s-hs4zkr">
           <TextInput
             id="cp-client-name"
             label="Client Name"
@@ -907,7 +907,7 @@ import { COLORS } from "@/constants";
       </div>
 
       <div className="client-info-row mb-4">
-        <div style={{ flex: "1 1 0", minWidth: 0 }}>
+        <div className="tg-s-1s3twp">
           <div className="custom-dropdown-container">
             <label className="field-label">Country <span className="required-star">*</span></label>
             <div className={`custom-dropdown-box ${step1Errors.country ? "dropdown-error" : ""}`}>
@@ -931,7 +931,7 @@ import { COLORS } from "@/constants";
           </div>
         </div>
 
-        <div style={{ flex: "1 1 0", minWidth: 0 }}>
+        <div className="tg-s-1s3twp">
           <TextInput
             id="cp-city"
             label="City"
@@ -1122,12 +1122,12 @@ import { COLORS } from "@/constants";
         - Purpose: Preview cards displaying completed Company Info & Hiring Preferences sections with Edit shortcuts
       */}
       <div className="d-flex flex-column gap-3 mb-4">
-        <Cards variant="base" radius="md" shadow="none" className="review-summary-card" style={{ '--tg-card-shadow': 'none', boxShadow: 'none' }}>
+        <Cards variant="base" radius="md" shadow="none" className="review-summary-card tg-s-p0uqn1">
           <span className="review-summary-title">Company Information</span>
           <span className="review-edit-btn" onClick={() => { setIsEditMode(true); goToStep(1); }} role="button">Edit</span>
         </Cards>
 
-        <Cards variant="base" radius="md" shadow="none" className="review-summary-card" style={{ '--tg-card-shadow': 'none', boxShadow: 'none' }}>
+        <Cards variant="base" radius="md" shadow="none" className="review-summary-card tg-s-p0uqn1">
           <span className="review-summary-title">Hiring Preferences</span>
           <span className="review-edit-btn" onClick={() => { setIsEditMode(true); goToStep(2); }} role="button">Edit</span>
         </Cards>
@@ -1147,15 +1147,8 @@ import { COLORS } from "@/constants";
       {submitError && (
         <div
           role="alert"
-          className="mt-3"
-          style={{
-            background: "#fef2f2",
-            border: "1px solid #fecaca",
-            color: "#991b1b",
-            borderRadius: "10px",
-            padding: "10px 14px",
-            fontSize: "0.85rem",
-          }}
+          className="mt-3 tg-s-1hgho9"
+
         >
           {submitError}
         </div>
@@ -1188,8 +1181,8 @@ import { COLORS } from "@/constants";
           variant="base"
           radius="md"
           bg="#E9F0FF"
-          className="completion-reward-banner text-start mb-4"
-          style={{ backgroundColor: '#E9F0FF', background: '#E9F0FF', border: 'none', boxShadow: 'none' }}
+          className="completion-reward-banner text-start mb-4 tg-s-1ken7h"
+
         >
           <h3 className="reward-banner-title fw-bold mb-0">Profile Completed</h3>
           <p className="reward-banner-subtitle mb-0">You have earned +20 trust points!</p>
@@ -1198,7 +1191,7 @@ import { COLORS } from "@/constants";
         <div className="completion-stepper-container position-relative w-100 mb-5 mt-3">
           <div className="completion-stepper position-relative d-flex align-items-start justify-content-between w-100">
             <div className="completion-track-line position-absolute">
-              <div className="completion-active-line" style={{ width: "33.33%" }}></div>
+              <div className="completion-active-line tg-s-a31ar4"></div>
             </div>
 
             <div className="completion-step-item d-flex flex-column align-items-center">
@@ -1253,7 +1246,7 @@ import { COLORS } from "@/constants";
         mainWorkspaceClass="d-flex flex-column h-100"
       >
         <div className="profile-page-wrapper">
-          <Cards variant="base" radius="md" className="profile-main-card" padding="0" style={{ display: "flex", alignItems: "center", justifyContent: "center" }}>
+          <Cards variant="base" radius="md" className="profile-main-card tg-s-t7hcis" padding="0">
             <Loader />
           </Cards>
         </div>

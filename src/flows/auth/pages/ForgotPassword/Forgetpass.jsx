@@ -127,7 +127,7 @@ export default function ForgetPass() {
                   </button>
 
                   {loading && (
-                    <p style={{ textAlign: "center", fontSize: "13px", color: "#6A717D", marginTop: "8px", marginBottom: "0" }}>
+                    <p className="tg-s-juo8ba">
                       Sending reset link to your email, please wait...
                     </p>
                   )}

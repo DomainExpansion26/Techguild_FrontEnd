@@ -97,7 +97,7 @@ export default function PartyDetailsStep({ draft, update, errors }) {
             onChange={(e) => update("name", e.target.value)}
             maxLength={LIMITS.NAME_MAX}
             error={nameError}
-            style={{ paddingRight: "48px" }}
+            className="tg-s-hfglrz"
             rightIcon={charCounter(draft.name, LIMITS.NAME_MAX)}
           />
           <FieldHint>{DETAILS.NAME_HINT}</FieldHint>

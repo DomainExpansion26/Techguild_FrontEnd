@@ -116,10 +116,10 @@ function ChartVisual() {
           <Icon name="TrendingUp" size={14} color={COLORS.green} />
         </div>
         <div className="pp-chart-bars">
-          <span style={{ height: "38%" }} />
-          <span style={{ height: "56%" }} />
-          <span style={{ height: "46%" }} />
-          <span style={{ height: "84%" }} />
+          <span className="tg-s-9fmh1m" />
+          <span className="tg-s-3eqdpe" />
+          <span className="tg-s-8szgtl" />
+          <span className="tg-s-141yjk" />
         </div>
       </div>
       <span className="pp-tg-badge">TG</span>
@@ -485,10 +485,10 @@ function Partnership() {
               </a>
 
               <div className="pp-cta-bars" aria-hidden="true">
-                <span style={{ height: "28%" }} />
-                <span style={{ height: "48%" }} />
-                <span style={{ height: "70%" }} />
-                <span style={{ height: "96%" }} />
+                <span className="tg-s-javggl" />
+                <span className="tg-s-178jxf" />
+                <span className="tg-s-1rootn" />
+                <span className="tg-s-9b91q" />
               </div>
               <Icon
                 name="TrendingUp"

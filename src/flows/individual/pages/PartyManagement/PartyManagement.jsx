@@ -93,7 +93,7 @@ export default function PartyManagement() {
 
   return (
     <DashboardLayout>
-      <div style={{ padding: "32px 40px", maxWidth: "1380px", margin: "0 auto", width: "100%", flex: 1, minHeight: 0, overflowY: "auto" }}>
+      <div className="tg-s-1fza4i">
         <header className="d-flex justify-content-between align-items-center mb-4">
           <div>
             <h1 className="fs-3 fw-bold mb-1">Guild Parties &amp; Teams</h1>
@@ -101,8 +101,8 @@ export default function PartyManagement() {
           </div>
           <button
             type="button"
-            className="btn btn-primary"
-            style={{ backgroundColor: COLORS.brandBlue, borderColor: COLORS.brandBlue }}
+            className="btn btn-primary tg-s-ktnxua"
+
             onClick={() => setShowCreateModal(true)}
           >
             + Create New Party
@@ -112,7 +112,7 @@ export default function PartyManagement() {
         {error && <div className="alert alert-danger mb-4">{error}</div>}
 
         {loading ? (
-          <div role="status" style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", background: "#ffffff", borderRadius: "16px", border: "1px solid #e2e8f0", minHeight: "calc(100vh - 200px)", width: "100%" }}>
+          <div role="status" className="tg-s-123hzg">
             <Loader />
           </div>
         ) : teams.length === 0 ? (
@@ -181,7 +181,7 @@ export default function PartyManagement() {
 
         {/* Create Party Modal */}
         {showCreateModal && (
-          <div className="modal show d-block" style={{ backgroundColor: "rgba(0,0,0,0.5)" }}>
+          <div className="modal show d-block tg-s-16916c">
             <div className="modal-dialog modal-dialog-centered">
               <div className="modal-content p-3">
                 <div className="modal-header border-0">
@@ -216,10 +216,10 @@ export default function PartyManagement() {
                     <button type="button" className="btn btn-secondary" onClick={() => setShowCreateModal(false)}>
                       Cancel
                     </button>
-                    <button type="submit" className="btn btn-primary" style={{ backgroundColor: COLORS.brandBlue, position: "relative" }} disabled={creating}>
+                    <button type="submit" className="btn btn-primary tg-s-1ch824" disabled={creating}>
                       <span style={{ visibility: creating ? "hidden" : "visible" }}>Create Party</span>
                       {creating && (
-                        <span style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", pointerEvents: "none" }}>
+                        <span className="tg-s-1bt4a5">
                           <Loader size={18} />
                         </span>
                       )}
@@ -233,7 +233,7 @@ export default function PartyManagement() {
 
         {/* Invite Member Modal */}
         {selectedTeam && (
-          <div className="modal show d-block" style={{ backgroundColor: "rgba(0,0,0,0.5)" }}>
+          <div className="modal show d-block tg-s-16916c">
             <div className="modal-dialog modal-dialog-centered">
               <div className="modal-content p-3">
                 <div className="modal-header border-0">
@@ -275,10 +275,10 @@ export default function PartyManagement() {
                     <button type="button" className="btn btn-secondary" onClick={() => setSelectedTeam(null)}>
                       Close
                     </button>
-                    <button type="submit" className="btn btn-primary" style={{ backgroundColor: COLORS.brandBlue, position: "relative" }} disabled={inviting}>
+                    <button type="submit" className="btn btn-primary tg-s-1ch824" disabled={inviting}>
                       <span style={{ visibility: inviting ? "hidden" : "visible" }}>Send Invitation</span>
                       {inviting && (
-                        <span style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", pointerEvents: "none" }}>
+                        <span className="tg-s-1bt4a5">
                           <Loader size={18} />
                         </span>
                       )}

@@ -58,14 +58,14 @@ export default function Proposals() {
           </div>
           <button
             type="button"
-            className="btn btn-outline-primary btn-sm"
+            className="btn btn-outline-primary btn-sm tg-s-1lxtkw"
             onClick={fetchProposals}
             disabled={loading}
-            style={{ position: "relative" }}
+
           >
             <span style={{ visibility: loading ? "hidden" : "visible" }}>Refresh</span>
             {loading && (
-              <span style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", pointerEvents: "none" }}>
+              <span className="tg-s-1bt4a5">
                 <Loader size={16} />
               </span>
             )}
@@ -107,7 +107,7 @@ export default function Proposals() {
         )}
 
         {loading ? (
-          <div role="status" style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", background: "#ffffff", borderRadius: "16px", border: "1px solid #e2e8f0", minHeight: "calc(100vh - 260px)", width: "100%" }}>
+          <div role="status" className="tg-s-tdmjjp">
             <Loader />
           </div>
         ) : filteredProposals.length === 0 ? (
@@ -137,7 +137,7 @@ export default function Proposals() {
                       <span>Submitted: {submittedDate}</span>
                     </div>
                     {item.cover_letter && (
-                      <p className="mt-2 text-secondary fs-6 mb-0" style={{ maxWidth: "700px" }}>
+                      <p className="mt-2 text-secondary fs-6 mb-0 tg-s-1d83q5">
                         "{item.cover_letter}"
                       </p>
                     )}

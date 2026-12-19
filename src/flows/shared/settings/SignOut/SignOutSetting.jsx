@@ -35,13 +35,8 @@ export default function SignOutSetting() {
   return (
     <DashboardLayout containerClass="settings-layout-collapsed-nav signout-container" activeSettingsTab="sign-out">
       <div
-        className="dashboard-content"
-        style={{
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          height: "calc(100% - 70px)"
-        }}
+        className="dashboard-content tg-s-1ye3nv"
+
       >
         <div className="signout-card">
           {/* Header Section */}

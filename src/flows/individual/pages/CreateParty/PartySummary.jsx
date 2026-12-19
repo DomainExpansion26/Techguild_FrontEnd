@@ -76,12 +76,12 @@ export default function PartySummary({ step, draft, leadName = "You (Arjun Mehta
         <p className="cp-summary__sub">Your party overview (will update as you progress).</p>
 
         <div className="cp-summary__identity">
-          <span className="cp-summary__avatar" style={{ overflow: "hidden" }}>
+          <span className="cp-summary__avatar tg-s-58v48t">
             {logoUrl ? (
               <img
                 src={logoUrl}
                 alt="Party logo"
-                style={{ width: "100%", height: "100%", objectFit: "cover", borderRadius: "inherit" }}
+                className="tg-s-b6ey1h"
               />
             ) : (
               <Icon name="Users" size={ICON_SIZES.LG} color={COLORS.gray400} stroke={COLORS.gray400} />
@@ -96,14 +96,7 @@ export default function PartySummary({ step, draft, leadName = "You (Arjun Mehta
                   type="button"
                   onClick={handleCopyTag}
                   aria-label="Copy party tag"
-                  style={{
-                    background: "none",
-                    border: 0,
-                    padding: 0,
-                    cursor: "pointer",
-                    display: "inline-flex",
-                    alignItems: "center",
-                  }}
+                  className="tg-s-1lcqrq"
                 >
                   <Icon name="Files" size={ICON_SIZES["2XS"]} color={COLORS.gray400} stroke={COLORS.gray400} />
                 </button>
@@ -164,12 +157,12 @@ export default function PartySummary({ step, draft, leadName = "You (Arjun Mehta
           <h3 className="cp-summary__title">Party Summary</h3>
 
           <div className="cp-summary__identity cp-summary__identity--compact">
-            <span className="cp-summary__logo" style={{ overflow: "hidden" }}>
+            <span className="cp-summary__logo tg-s-58v48t">
               {logoUrl ? (
                 <img
                   src={logoUrl}
                   alt="Party logo"
-                  style={{ width: "100%", height: "100%", objectFit: "cover", borderRadius: "inherit" }}
+                  className="tg-s-b6ey1h"
                 />
               ) : (
                 <Icon name="Shield" size={ICON_SIZES.LG} color={COLORS.white} stroke={COLORS.white} />
@@ -256,12 +249,12 @@ export default function PartySummary({ step, draft, leadName = "You (Arjun Mehta
       <p className="cp-summary__sub">This will update as you progress.</p>
 
       <div className="cp-summary__identity cp-summary__identity--compact">
-        <span className="cp-summary__logo" style={{ overflow: "hidden" }}>
+        <span className="cp-summary__logo tg-s-58v48t">
           {logoUrl ? (
             <img
               src={logoUrl}
               alt="Party logo"
-              style={{ width: "100%", height: "100%", objectFit: "cover", borderRadius: "inherit" }}
+              className="tg-s-b6ey1h"
             />
           ) : (
             <Icon name="Shield" size={ICON_SIZES.LG} color={COLORS.white} stroke={COLORS.white} />
@@ -385,7 +378,7 @@ function AvatarStack({ names }) {
         />
       ))}
       {names.length > shown.length && (
-        <span className="cp-avatar-stack__more" style={{ width: 26, height: 26 }}>
+        <span className="cp-avatar-stack__more tg-s-1g7sx2">
           +{names.length - shown.length}
         </span>
       )}

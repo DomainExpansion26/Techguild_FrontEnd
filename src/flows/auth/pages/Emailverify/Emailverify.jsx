@@ -160,7 +160,7 @@ export default function EmailVerified() {
                 <Link to="/verify-email" className="btn btn-sm btn-outline-secondary">
                   Resend Verification Email
                 </Link>
-                <Link to="/login" className="btn btn-sm text-white" style={{ backgroundColor: COLORS.brandBlue }}>
+                <Link to="/login" className="btn btn-sm text-white tg-s-6u6c89">
                   Sign In
                 </Link>
               </div>

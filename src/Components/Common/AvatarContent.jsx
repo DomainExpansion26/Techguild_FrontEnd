@@ -23,13 +23,7 @@ export default function AvatarContent({ value, fallbackName = "User" }) {
       <img
         src={str}
         alt={fallbackName || "User avatar"}
-        style={{
-          width: "100%",
-          height: "100%",
-          objectFit: "cover",
-          borderRadius: "50%",
-          display: "block",
-        }}
+        className="tg-avatar-img"
         onError={() => setImgFailed(true)}
       />
     );

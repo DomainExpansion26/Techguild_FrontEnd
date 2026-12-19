@@ -59,16 +59,8 @@ export default function ActiveQuests() {
   return (
     <DashboardLayout>
       <div
-        className="client-contracts-page"
-        style={{
-          padding: "32px 40px",
-          maxWidth: "1380px",
-          margin: "0 auto",
-          width: "100%",
-          flex: 1,
-          minHeight: 0,
-          overflowY: "auto",
-        }}
+        className="client-contracts-page tg-s-1fza4i"
+
       >
         <header className="d-flex justify-content-between align-items-center mb-4">
           <div>
@@ -79,14 +71,14 @@ export default function ActiveQuests() {
           </div>
           <button
             type="button"
-            className="btn btn-outline-primary btn-sm"
+            className="btn btn-outline-primary btn-sm tg-s-1lxtkw"
             onClick={fetchActiveQuests}
             disabled={loading}
-            style={{ position: "relative" }}
+
           >
             <span style={{ visibility: loading ? "hidden" : "visible" }}>Refresh</span>
             {loading && (
-              <span style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", pointerEvents: "none" }}>
+              <span className="tg-s-1bt4a5">
                 <Loader size={16} />
               </span>
             )}
@@ -100,7 +92,7 @@ export default function ActiveQuests() {
         )}
 
         {loading ? (
-          <div role="status" style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", background: "#ffffff", borderRadius: "16px", border: "1px solid #e2e8f0", minHeight: "calc(100vh - 200px)", width: "100%" }}>
+          <div role="status" className="tg-s-123hzg">
             <Loader />
           </div>
         ) : quests.length === 0 ? (

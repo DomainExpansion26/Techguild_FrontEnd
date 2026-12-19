@@ -516,9 +516,9 @@ export default function AccountSecurity() {
   if (initialLoading) {
     return (
       <DashboardLayout containerClass="settings-layout-collapsed-nav account-security-layout">
-        <div className="settings-scroll-area" style={{ display: "flex", flexDirection: "column" }}>
-          <main className="settings-container account-security-container" style={{ flex: 1, display: "flex", flexDirection: "column", width: "100%" }}>
-            <Cards variant="base" className="settings-section account-security-section" style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center" }}>
+        <div className="settings-scroll-area tg-s-1chkb4">
+          <main className="settings-container account-security-container tg-s-1lyuy2">
+            <Cards variant="base" className="settings-section account-security-section tg-s-cq77zr">
               <Loader />
             </Cards>
           </main>
@@ -867,14 +867,14 @@ export default function AccountSecurity() {
             </div>
             <button
               type="button"
-              className="account-security-revoke account-security-signout-others"
+              className="account-security-revoke account-security-signout-others tg-s-1lxtkw"
               disabled={revokingOthers || !sessions.some((s) => !s.current)}
               onClick={handleSignOutOtherSessions}
-              style={{ position: "relative" }}
+
             >
               <span style={{ visibility: revokingOthers ? "hidden" : "visible" }}>Sign out of all other sessions</span>
               {revokingOthers && (
-                <span style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", pointerEvents: "none" }}>
+                <span className="tg-s-1bt4a5">
                   <Loader size={16} />
                 </span>
               )}

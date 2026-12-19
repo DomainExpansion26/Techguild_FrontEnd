@@ -686,7 +686,7 @@ function TaxDocumentsPanel({ flash }) {
       <div className="ind-card ind-pad">
         {[{ t: "Form 16A — FY 2025-26", d: "TDS certificates for all payouts" }, { t: "GST Invoices — FY 2025-26", d: "Platform fee invoices" }, { t: "Annual Earning Statement", d: "April 2025 – March 2026 summary" }].map((r) => (
           <div key={r.t} className="ind-pm-row">
-            <span className="ind-qa-ico" style={{ backgroundColor: COLORS.amberLight, color: COLORS.amberDark }}><FinIcon name="FileText" size={ICON_SIZES.MD} color={COLORS.amberDark} stroke={COLORS.amberDark} fill="none" /></span>
+            <span className="ind-qa-ico tg-s-y4npmj"><FinIcon name="FileText" size={ICON_SIZES.MD} color={COLORS.amberDark} stroke={COLORS.amberDark} fill="none" /></span>
             <span className="ind-qa-text"><strong>{r.t}</strong><small>{r.d}</small></span>
             <button type="button" className="ind-link" onClick={() => flash("Document download started.")}>Download</button>
           </div>

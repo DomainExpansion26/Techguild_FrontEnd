@@ -212,28 +212,13 @@ export default function BrowseParties({ onView, onRequest }) {
         <div className={`jb-grid ${listView ? "is-list" : ""}`}>
           {loading ? (
             <div
-              style={{
-                gridColumn: "1 / -1",
-                width: "100%",
-                minHeight: "320px",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                backgroundColor: COLORS.white,
-                borderRadius: "16px",
-                border: "1px solid #E5E7EB",
-              }}
+              className="tg-s-18o2k5"
             >
               <Loader size={68} />
             </div>
           ) : visible.length === 0 ? (
             <div
-              style={{
-                gridColumn: "1 / -1",
-                padding: "48px 24px",
-                textAlign: "center",
-                color: "#667085",
-              }}
+              className="tg-s-js2cg4"
             >
               No open parties available right now.
             </div>
@@ -254,7 +239,7 @@ export default function BrowseParties({ onView, onRequest }) {
             disabled={page === 1}
             onClick={() => setPage((p) => Math.max(1, p - 1))}
           >
-            <Icon name="ChevronRight" size={ICON_SIZES.SM} color={COLORS.slate700} stroke={COLORS.slate700} style={{ transform: "rotate(180deg)" }} />
+            <Icon name="ChevronRight" size={ICON_SIZES.SM} color={COLORS.slate700} stroke={COLORS.slate700} className="tg-s-1deyef" />
             {BROWSE.PREVIOUS}
           </button>
           {Array.from({ length: pages }, (_, i) => i + 1).map((n) => (

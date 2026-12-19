@@ -256,7 +256,6 @@ export default function Navbar({
 
           <div
             className="header-avatar"
-            style={{ cursor: "pointer" }}
             onClick={() => navigate(settingsProfilePath)}
           >
             <AvatarContent
@@ -310,7 +309,6 @@ export default function Navbar({
 
               <div
                 className="sidebar-footer"
-                style={{ cursor: "pointer" }}
                 title="View Profile & Settings"
                 onClick={() => navigate(settingsProfilePath)}
               >
@@ -504,7 +502,6 @@ export default function Navbar({
 
               <div
                 className="header-avatar ms-auto"
-                style={{ cursor: "pointer" }}
                 onClick={() => {
                   setIsMobileOpen(false);
                   navigate(settingsProfilePath);
@@ -623,7 +620,6 @@ export default function Navbar({
           {/* Drawer Footer User Card */}
           <div
             className="mobile-drawer-footer d-flex align-items-center justify-content-between shrink-0"
-            style={{ cursor: "pointer" }}
             onClick={() => {
               setIsMobileOpen(false);
               navigate(settingsProfilePath);

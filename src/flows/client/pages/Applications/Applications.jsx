@@ -449,7 +449,7 @@ export default function Applications() {
 
           {/* Main Content Body */}
           {loading ? (
-            <Cards shadow="none" role="status" style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", minHeight: "calc(100vh - 220px)", width: "100%", background: "#ffffff", borderRadius: "16px", border: "1px solid #e2e8f0" }}>
+            <Cards shadow="none" role="status" className="tg-s-zm1ll5">
               <Loader />
             </Cards>
           ) : error ? (
@@ -734,32 +734,32 @@ export default function Applications() {
                                             <>
                                               <button
                                                 type="button"
-                                                className="qa-btn-accept"
+                                                className="qa-btn-accept tg-s-1lxtkw"
                                                 disabled={actionLoadingId === app.id}
-                                                style={{ position: "relative" }}
+
                                                 onClick={(e) =>
                                                   openConfirmModal("accept", quest, app, e.currentTarget)
                                                 }
                                               >
                                                 <span style={{ visibility: actionLoadingId === app.id ? "hidden" : "visible" }}>Accept</span>
                                                 {actionLoadingId === app.id && (
-                                                  <span style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", pointerEvents: "none" }}>
+                                                  <span className="tg-s-1bt4a5">
                                                     <Loader size={14} />
                                                   </span>
                                                 )}
                                               </button>
                                               <button
                                                 type="button"
-                                                className="qa-btn-reject"
+                                                className="qa-btn-reject tg-s-1lxtkw"
                                                 disabled={actionLoadingId === app.id}
-                                                style={{ position: "relative" }}
+
                                                 onClick={(e) =>
                                                   openConfirmModal("reject", quest, app, e.currentTarget)
                                                 }
                                               >
                                                 <span style={{ visibility: actionLoadingId === app.id ? "hidden" : "visible" }}>Reject</span>
                                                 {actionLoadingId === app.id && (
-                                                  <span style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", pointerEvents: "none" }}>
+                                                  <span className="tg-s-1bt4a5">
                                                     <Loader size={14} />
                                                   </span>
                                                 )}
@@ -861,14 +861,14 @@ export default function Applications() {
                           </div>
                           <button
                             type="button"
-                            className="qa-retry-btn"
+                            className="qa-retry-btn tg-s-1lxtkw"
                             disabled={retryingQuestId === quest.id}
-                            style={{ position: "relative" }}
+
                             onClick={() => handleRetryQuestApplications(quest)}
                           >
                             <span style={{ visibility: retryingQuestId === quest.id ? "hidden" : "visible" }}>Retry</span>
                             {retryingQuestId === quest.id && (
-                              <span style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", pointerEvents: "none" }}>
+                              <span className="tg-s-1bt4a5">
                                 <Loader size={16} />
                               </span>
                             )}
@@ -1020,16 +1020,16 @@ export default function Applications() {
                   type="button"
                   className={`qa-modal-btn ${
                     confirmState.type === "reject" ? "danger" : "primary"
-                  }`}
+                  } tg-s-1lxtkw`}
                   disabled={Boolean(actionLoadingId)}
-                  style={{ position: "relative" }}
+
                   onClick={handleConfirmAction}
                 >
                   <span style={{ visibility: Boolean(actionLoadingId) ? "hidden" : "visible" }}>
                     {confirmState.type === "accept" ? "Confirm Accept" : "Confirm Reject"}
                   </span>
                   {Boolean(actionLoadingId) && (
-                    <span style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", pointerEvents: "none" }}>
+                    <span className="tg-s-1bt4a5">
                       <Loader size={16} />
                     </span>
                   )}

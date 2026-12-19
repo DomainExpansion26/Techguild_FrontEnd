@@ -73,12 +73,12 @@ export default function ReviewStep({ draft, goToStep }) {
           <Field
             label={REVIEW.LABEL_LOGO}
             valueNode={
-              <span className="cp-review__logo" style={{ overflow: "hidden" }}>
+              <span className="cp-review__logo tg-s-58v48t">
                 {logoUrl ? (
                   <img
                     src={logoUrl}
                     alt="Party logo"
-                    style={{ width: "100%", height: "100%", objectFit: "cover", borderRadius: "inherit" }}
+                    className="tg-s-b6ey1h"
                   />
                 ) : (
                   <Icon name="Shield" size={ICON_SIZES.LG} color={COLORS.white} stroke={COLORS.white} />

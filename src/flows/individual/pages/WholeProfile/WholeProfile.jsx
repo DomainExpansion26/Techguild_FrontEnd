@@ -375,7 +375,7 @@ export default function WholeProfile() {
     <DashboardLayout containerClass="ind-wp-root" mainWorkspaceClass="ind-wp-workspace">
       <div className="ind-wp-scroll">
         {loading ? (
-          <div style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", background: "#ffffff", borderRadius: "16px", border: "1px solid #e2e8f0", minHeight: "calc(100vh - 120px)", width: "100%" }}>
+          <div className="tg-s-1kh754">
             <Loader />
           </div>
         ) : (
@@ -499,7 +499,7 @@ export default function WholeProfile() {
                     verifiedText="VERIFIED MEMBER"
                     starRating={5}
                     width="100%"
-                    style={{ maxWidth: "430px", width: "100%", margin: "0 auto" }}
+                    className="tg-s-kd44lu"
                   />
                 </div>
               </div>
@@ -535,7 +535,7 @@ export default function WholeProfile() {
                       />
                     </div>
                   ) : (
-                    <p className="ind-wp-about-text" style={{ whiteSpace: "pre-line" }}>{bio}</p>
+                    <p className="ind-wp-about-text tg-s-1v2tkm">{bio}</p>
                   )}
                 </div>
               </Cards>
@@ -852,7 +852,7 @@ export default function WholeProfile() {
               </div>
             )}
 
-            <form onSubmit={handleSaveProfile} className="d-flex flex-column grow" style={{ minHeight: 0 }}>
+            <form onSubmit={handleSaveProfile} className="d-flex flex-column grow tg-s-jupmn9">
               <div className="ind-wp-modal-body">
                 {(editScope === "about" || (editScope === "all" && modalTab === "general")) && (
                   <>

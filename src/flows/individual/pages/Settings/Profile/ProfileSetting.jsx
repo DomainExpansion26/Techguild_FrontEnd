@@ -397,9 +397,9 @@ export default function ProfileSetting() {
   if (loading) {
     return (
       <DashboardLayout containerClass="settings-layout-collapsed-nav profile-settings-layout">
-        <div className="settings-scroll-area" style={{ display: "flex", flexDirection: "column" }}>
-          <div className="settings-container profile-settings-container" style={{ flex: 1, display: "flex", flexDirection: "column", width: "100%" }}>
-            <Cards variant="base" className="settings-section profile-settings-section" style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center" }}>
+        <div className="settings-scroll-area tg-s-1chkb4">
+          <div className="settings-container profile-settings-container tg-s-1lyuy2">
+            <Cards variant="base" className="settings-section profile-settings-section tg-s-cq77zr">
               <Loader />
             </Cards>
           </div>
@@ -484,7 +484,7 @@ export default function ProfileSetting() {
                   <input
                     type="file"
                     ref={fileInputRef}
-                    style={{ display: "none" }}
+                    className="tg-s-16jzel"
                     accept="image/*"
                     onChange={handlePhotoUpload}
                   />

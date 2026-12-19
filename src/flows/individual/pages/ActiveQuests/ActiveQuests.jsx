@@ -1351,7 +1351,7 @@ export default function ActiveQuests() {
             </div>}
           </>
         ) : loading ? (
-          <div role="status" style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", background: "#ffffff", borderRadius: "16px", border: "1px solid #e2e8f0", minHeight: "calc(100vh - 120px)", width: "100%" }}>
+          <div role="status" className="tg-s-1kh754">
             <Loader />
           </div>
         ) : (
@@ -1870,8 +1870,8 @@ export default function ActiveQuests() {
                   </button>
                   <button
                     type="submit"
-                    className="btn btn-primary"
-                    style={{ backgroundColor: COLORS.brandBlue, borderColor: COLORS.brandBlue }}
+                    className="btn btn-primary tg-s-ktnxua"
+
                     disabled={submitting}
                   >
                     {submitting ? "Submitting Work..." : "Submit to Client"}

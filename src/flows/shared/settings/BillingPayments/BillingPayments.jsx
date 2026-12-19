@@ -433,9 +433,9 @@ export default function BillingPayments() {
   if (loading) {
     return (
       <DashboardLayout containerClass="settings-layout-collapsed-nav billing-payments-layout">
-        <div className="settings-scroll-area" style={{ display: "flex", flexDirection: "column" }}>
-          <div className="settings-container billing-settings-container" style={{ flex: 1, display: "flex", flexDirection: "column", width: "100%" }}>
-            <Cards variant="base" className="settings-section billing-settings-section" style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center" }}>
+        <div className="settings-scroll-area tg-s-1chkb4">
+          <div className="settings-container billing-settings-container tg-s-1lyuy2">
+            <Cards variant="base" className="settings-section billing-settings-section tg-s-cq77zr">
               <Loader />
             </Cards>
           </div>
@@ -572,8 +572,8 @@ export default function BillingPayments() {
                               </div>
                               <button
                                 type="button"
-                                className="payout-method-delete-btn"
-                                style={{ position: "relative" }}
+                                className="payout-method-delete-btn tg-s-1lxtkw"
+
                                 aria-label={`Delete ${
                                   method.displayValue ||
                                   method.title ||
@@ -589,7 +589,7 @@ export default function BillingPayments() {
                                   <Trash width={15} height={15} />
                                 </span>
                                 {isDeleting && (
-                                  <span style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", pointerEvents: "none" }}>
+                                  <span className="tg-s-1bt4a5">
                                     <Loader size={14} />
                                   </span>
                                 )}
@@ -689,7 +689,7 @@ export default function BillingPayments() {
                   >
                     <div>
                       <div className="fw-medium small">{item.title}</div>
-                      <div className="text-muted" style={{ fontSize: "12px" }}>
+                      <div className="text-muted tg-s-1atkwb">
                         {item.createdAt
                           ? new Date(item.createdAt).toLocaleDateString()
                           : item.reference || "Completed"}

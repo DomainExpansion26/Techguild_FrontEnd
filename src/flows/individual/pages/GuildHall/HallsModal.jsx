@@ -167,7 +167,7 @@ function ListView({ onExplore }) {
             color="#0d9488"
             fill="#0d9488"
             strokeWidth={0}
-            style={{ opacity: 0.85 }}
+            className="tg-s-1oe4nd"
           />
         </span>
         <div className="hm-banner-mid">
@@ -233,7 +233,7 @@ function ListView({ onExplore }) {
               <StatusPill status={hall.status} />
             </div>
             <div className="hm-strip">
-              <span className="hm-dot" style={{ backgroundColor: "#22c55e" }} />
+              <span className="hm-dot tg-s-7rjmng" />
               <strong className="hm-strip-count">{hall.inside}</strong>
               <span className="hm-strip-label">{H.INSIDE_NOW}</span>
               <span className="hm-strip-sep">·</span>
@@ -287,7 +287,7 @@ function DetailView({ hall, onBack }) {
           </span>
           <span className="hm-hero-pill">{hall.members}</span>
           <span className="hm-hero-pill">
-            <span className="hm-dot" style={{ backgroundColor: "#22c55e" }} />
+            <span className="hm-dot tg-s-7rjmng" />
             {hall.inside} {H.INSIDE_SUFFIX}
           </span>
         </span>
@@ -295,7 +295,7 @@ function DetailView({ hall, onBack }) {
 
       <div className="hm-inside">
         <div className="hm-inside-label">
-          <span className="hm-dot" style={{ backgroundColor: "#22c55e" }} />
+          <span className="hm-dot tg-s-7rjmng" />
           {H.INSIDE_LABEL}
         </div>
         <div className="hm-inside-people">
@@ -381,7 +381,7 @@ export default function HallsModal({
       onClose={onClose}
       title={H.TITLE}
       subtitle={
-        <span className="hm-stats">
+        <span className="hm-stats tg-s-oj2jy3">
           <strong>{H.COUNT}</strong>
           <span>·</span>
           <span>{H.MEMBERS}</span>
@@ -395,7 +395,7 @@ export default function HallsModal({
       titleClassName="hm-title"
       subtitleClassName="hm-statsline"
       bodyClassName={`hm-body${view === "detail" ? " hm-body--detail" : ""}`}
-      style={{ "--popup-width": "900px" }}
+
     >
       <button type="button" className="hm-close" aria-label="Close" onClick={onClose}>
         <Icon name="X" size={18} color="#7d8eaa" strokeWidth={1.8} />

@@ -220,7 +220,7 @@ export default function VerifyEmail() {
             {STRINGS.INFO_INSTRUCTIONS}
           </p>
 
-          <div className="alert alert-info py-2 px-3 text-start mb-3" style={{ fontSize: "12px", borderRadius: "8px" }}>
+          <div className="alert alert-info py-2 px-3 text-start mb-3 tg-s-15u2u0">
             💡 <strong>Tip:</strong> If you don't see the email within 1-2 minutes, please check your <strong>Spam / Junk</strong> or <strong>Promotions</strong> folder.
           </div>
 
@@ -249,8 +249,8 @@ export default function VerifyEmail() {
           <div className="mt-3 text-center">
             <button
               type="button"
-              className="btn btn-sm btn-link text-decoration-none"
-              style={{ color: COLORS.brandBlue, fontWeight: 600, fontSize: "13px" }}
+              className="btn btn-sm btn-link text-decoration-none tg-s-1gzdjm"
+
               disabled={checking}
               onClick={() => checkVerifiedStatus(true)}
             >

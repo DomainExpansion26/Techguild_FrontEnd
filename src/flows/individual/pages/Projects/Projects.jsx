@@ -204,14 +204,14 @@ export default function Projects() {
           </div>
           <button
             type="button"
-            className="btn btn-outline-primary btn-sm px-3 py-2 fw-semibold"
+            className="btn btn-outline-primary btn-sm px-3 py-2 fw-semibold tg-s-1lxtkw"
             onClick={fetchProjects}
             disabled={loading}
-            style={{ position: "relative" }}
+
           >
             <span style={{ visibility: loading ? "hidden" : "visible" }}>🔄 Refresh Quests</span>
             {loading && (
-              <span style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", pointerEvents: "none" }}>
+              <span className="tg-s-1bt4a5">
                 <Loader size={16} />
               </span>
             )}
@@ -267,7 +267,7 @@ export default function Projects() {
 
         {/* Project Grid */}
         {loading ? (
-          <div role="status" style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", background: "#ffffff", borderRadius: "16px", border: "1px solid #e2e8f0", minHeight: "calc(100vh - 260px)", width: "100%" }}>
+          <div role="status" className="tg-s-tdmjjp">
             <Loader />
           </div>
         ) : filteredProjects.length === 0 ? (
@@ -531,13 +531,13 @@ export default function Projects() {
                   </button>
                   <button
                     type="submit"
-                    className="btn btn-primary px-4 fw-semibold"
-                    style={{ backgroundColor: COLORS.brandBlue, borderColor: COLORS.brandBlue, position: "relative" }}
+                    className="btn btn-primary px-4 fw-semibold tg-s-15b9om"
+
                     disabled={submitting}
                   >
                     <span style={{ visibility: submitting ? "hidden" : "visible" }}>Send Proposal</span>
                     {submitting && (
-                      <span style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", pointerEvents: "none" }}>
+                      <span className="tg-s-1bt4a5">
                         <Loader size={18} />
                       </span>
                     )}

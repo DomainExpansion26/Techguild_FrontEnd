@@ -352,9 +352,9 @@ export default function ClientProfileSetting() {
   if (loading) {
     return (
       <DashboardLayout containerClass="settings-layout-collapsed-nav profile-settings-layout">
-        <div className="settings-scroll-area" style={{ display: "flex", flexDirection: "column" }}>
-          <div className="settings-container profile-settings-container" style={{ flex: 1, display: "flex", flexDirection: "column", width: "100%" }}>
-            <Cards variant="base" className="settings-section profile-settings-section" style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center" }}>
+        <div className="settings-scroll-area tg-s-1chkb4">
+          <div className="settings-container profile-settings-container tg-s-1lyuy2">
+            <Cards variant="base" className="settings-section profile-settings-section tg-s-cq77zr">
               <Loader />
             </Cards>
           </div>
@@ -394,16 +394,16 @@ export default function ClientProfileSetting() {
                   <input
                     type="file"
                     ref={fileInputRef}
-                    style={{ display: "none" }}
+                    className="tg-s-16jzel"
                     accept="image/*"
                     onChange={handleLogoUpload}
                   />
                   <div className="settings-photo-actions">
                     <button
                       type="button"
-                      className="profile-upload-button"
+                      className="profile-upload-button tg-s-1lxtkw"
                       disabled={uploadingLogo || loading}
-                      style={{ position: "relative" }}
+
                       onClick={() => fileInputRef.current?.click()}
                     >
                       <span style={{ display: "inline-flex", alignItems: "center", gap: "6px", visibility: uploadingLogo ? "hidden" : "visible" }}>
@@ -411,7 +411,7 @@ export default function ClientProfileSetting() {
                         Upload Logo
                       </span>
                       {uploadingLogo && (
-                        <span style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", pointerEvents: "none" }}>
+                        <span className="tg-s-1bt4a5">
                           <Loader size={16} />
                         </span>
                       )}
@@ -535,14 +535,14 @@ export default function ClientProfileSetting() {
             </button>
             <button
               type="button"
-              className="settings-btn-primary"
+              className="settings-btn-primary tg-s-1lxtkw"
               onClick={handleSaveChanges}
               disabled={saving || loading}
-              style={{ position: "relative" }}
+
             >
               <span style={{ visibility: saving ? "hidden" : "visible" }}>Save Changes</span>
               {saving && (
-                <span style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", pointerEvents: "none" }}>
+                <span className="tg-s-1bt4a5">
                   <Loader size={18} />
                 </span>
               )}

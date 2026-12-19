@@ -1125,7 +1125,7 @@ export default function QuestBoard() {
              ========================================== */
           <div className="vq-container">
             {isLoadingQuest ? (
-              <div style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", background: "#ffffff", borderRadius: "16px", border: "1px solid #e2e8f0", minHeight: "calc(100vh - 120px)", width: "100%" }}>
+              <div className="tg-s-1kh754">
                 <Loader />
               </div>
             ) : questLoadError ? (
@@ -1339,11 +1339,11 @@ export default function QuestBoard() {
 
                       {/* Card 3: Recent Activity (GET /v1/client/task-management/quests/{quest_id}/activities) */}
                       <Cards shadow="none" className="vq-card">
-                        <h3 className="vq-card-title" style={{ marginBottom: "16px" }}>
+                        <h3 className="vq-card-title tg-s-165n2f">
                           {viewQuestStrings.RECENT_ACTIVITY_CARD.TITLE}
                         </h3>
                         {isLoadingActivities ? (
-                          <div className="vq-activity-state" role="status" style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+                          <div className="vq-activity-state tg-s-e6dsdb" role="status">
                             <Loader size={36} />
                             <span>Loading recent activity...</span>
                           </div>
@@ -1404,7 +1404,7 @@ export default function QuestBoard() {
                           <span>{escrowStatusText}</span>
                         </div>
                         <div className="vq-escrow-callout">
-                          <Icon name="CircleAlert" size={ICON_SIZES.SM} color="#3b82f6" style={{ flexShrink: 0, marginTop: "2px" }} />
+                          <Icon name="CircleAlert" size={ICON_SIZES.SM} color="#3b82f6" className="tg-s-j29rbz" />
                           <p className="vq-escrow-callout-text">{viewQuestStrings.ESCROW_CARD.INFO_TEXT}</p>
                         </div>
                         <button
@@ -1419,7 +1419,7 @@ export default function QuestBoard() {
 
                       {/* Card 2: Status Checklist (static — no API source) */}
                       <Cards shadow="none" className="vq-card">
-                        <h3 className="vq-card-title" style={{ marginBottom: "16px" }}>
+                        <h3 className="vq-card-title tg-s-165n2f">
                           {viewQuestStrings.STATUS_CHECKLIST_CARD.TITLE}
                         </h3>
                         <div className="vq-checklist">
@@ -1530,8 +1530,8 @@ export default function QuestBoard() {
 
               if (isInitialLoading && !myQuestsError) {
                 return (
-                  <div className="vq-container" style={{ flex: 1, display: "flex", flexDirection: "column" }}>
-                    <div role="status" style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", background: "#ffffff", borderRadius: "16px", border: "1px solid #e2e8f0", minHeight: "calc(100vh - 120px)", width: "100%" }}>
+                  <div className="vq-container tg-s-5hza41">
+                    <div role="status" className="tg-s-1kh754">
                       <Loader />
                     </div>
                   </div>
@@ -2182,14 +2182,14 @@ export default function QuestBoard() {
                                       <div className="qb-ov-quest-actions">
                                         <button
                                           type="button"
-                                          className="qb-ov-outline-btn"
+                                          className="qb-ov-outline-btn tg-s-1lxtkw"
                                           disabled={Boolean(loadingDraftId)}
-                                          style={{ position: "relative" }}
+
                                           onClick={() => handleContinueEditingDraft(draftEditError.draft)}
                                         >
                                           <span style={{ visibility: loadingDraftId === draftEditError.draftId ? "hidden" : "visible" }}>Retry</span>
                                           {loadingDraftId === draftEditError.draftId && (
-                                            <span style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", pointerEvents: "none" }}>
+                                            <span className="tg-s-1bt4a5">
                                               <Loader size={16} />
                                             </span>
                                           )}
@@ -2750,14 +2750,14 @@ export default function QuestBoard() {
                     </button>
                     <button
                       type="button"
-                      className="qb-modal-btn danger"
+                      className="qb-modal-btn danger tg-s-1lxtkw"
                       disabled={isCancellingQuest}
-                      style={{ position: "relative" }}
+
                       onClick={handleConfirmCancelQuest}
                     >
                       <span style={{ visibility: isCancellingQuest ? "hidden" : "visible" }}>Confirm Cancel</span>
                       {isCancellingQuest && (
-                        <span style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", pointerEvents: "none" }}>
+                        <span className="tg-s-1bt4a5">
                           <Loader size={16} />
                         </span>
                       )}
@@ -2907,8 +2907,8 @@ export default function QuestBoard() {
                   </div>
 
                   {/* Field 3: Category */}
-                  <div ref={categoryContainerRef} className="qc-field-group" style={{ position: "relative" }}>
-                    <label id="qc-category-label" className="qc-label" style={{ display: "block", marginBottom: "6px" }}>
+                  <div ref={categoryContainerRef} className="qc-field-group tg-s-1lxtkw">
+                    <label id="qc-category-label" className="qc-label tg-s-va9umd">
                       {createStrings.ESSENTIALS_CARD.CATEGORY_LABEL}
                     </label>
                     <button
@@ -2939,20 +2939,7 @@ export default function QuestBoard() {
                         id="qc-category-listbox"
                         role="listbox"
                         aria-labelledby="qc-category-label"
-                        style={{
-                          position: "absolute",
-                          top: "100%",
-                          left: 0,
-                          right: 0,
-                          backgroundColor: COLORS.white,
-                          border: "1px solid #cbd5e1",
-                          borderRadius: "10px",
-                          boxShadow: "0 8px 24px rgba(0,0,0,0.08)",
-                          marginTop: "4px",
-                          zIndex: 20,
-                          maxHeight: "220px",
-                          overflowY: "auto",
-                        }}
+                        className="tg-s-1p88f1"
                       >
                         {createStrings.ESSENTIALS_CARD.CATEGORY_OPTIONS.map((cat, idx) => {
                           const isCatSelected = selectedCategory === cat;
@@ -2985,8 +2972,8 @@ export default function QuestBoard() {
                   </div>
 
                   {/* Field 4: Project Complexity */}
-                  <div className="qc-field-group" style={{ marginTop: "20px" }}>
-                    <label id="qc-complexity-label" className="qc-label" style={{ display: "block", marginBottom: "12px" }}>
+                  <div className="qc-field-group tg-s-1pypdc">
+                    <label id="qc-complexity-label" className="qc-label tg-s-1dp52t">
                       {createStrings.ESSENTIALS_CARD.COMPLEXITY_LABEL}
                     </label>
                     <div
@@ -3054,7 +3041,7 @@ export default function QuestBoard() {
                       </span>
                     </div>
                     <div className="qc-progress-track">
-                      <div className="qc-progress-bar" style={{ width: "0%" }} />
+                      <div className="qc-progress-bar tg-s-8mihqe" />
                     </div>
                     <p className="qc-step-info">{createStrings.COMPLETION_CARD.STEP_TEXT}</p>
                   </Cards>
@@ -3134,7 +3121,7 @@ export default function QuestBoard() {
                       {step2Strings.BUDGET_SECTION.TITLE}
                     </h3>
 
-                    <label className="qc-label" style={{ display: "block", marginBottom: "6px" }}>
+                    <label className="qc-label tg-s-va9umd">
                       {step2Strings.BUDGET_SECTION.LABEL}
                     </label>
 
@@ -3207,7 +3194,7 @@ export default function QuestBoard() {
                       {step2Strings.TIMELINE_SECTION.TITLE}
                     </h3>
 
-                    <label className="qc-label" style={{ display: "block", marginBottom: "6px" }}>
+                    <label className="qc-label tg-s-va9umd">
                       {step2Strings.TIMELINE_SECTION.LABEL}
                     </label>
 
@@ -3280,7 +3267,7 @@ export default function QuestBoard() {
                     <div className="qc-completion-date-row">
                       <Icon name="Calendar" size={ICON_SIZES.SM} color={COLORS.slate600} />
                       <span>{step2Strings.TIMELINE_SECTION.COMPLETION_LABEL}</span>
-                      <span style={{ fontWeight: 700, color: COLORS.blackSoft }}>
+                      <span className="tg-s-uug1my">
                         {estimatedCompletionDate}
                       </span>
                     </div>
@@ -3370,7 +3357,7 @@ export default function QuestBoard() {
                       </span>
                     </div>
                     <div className="qc-progress-track">
-                      <div className="qc-progress-bar" style={{ width: "12%" }} />
+                      <div className="qc-progress-bar tg-s-1g62yd" />
                     </div>
                     <p className="qc-step-info">{step2Strings.COMPLETION_CARD.STEP_TEXT}</p>
                   </Cards>
@@ -3383,7 +3370,7 @@ export default function QuestBoard() {
                       <div className="qc-summary-label">
                         {step2Strings.SUMMARY_CARD.FIELDS.PROJECT_TITLE}
                       </div>
-                      <div style={{ fontSize: "12.5px", fontWeight: 700, color: COLORS.blackSoft }}>
+                      <div className="tg-s-smkzkm">
                         {questTitle.trim() || step2Strings.SUMMARY_CARD.FIELDS.PENDING}
                       </div>
                     </div>
@@ -3393,7 +3380,7 @@ export default function QuestBoard() {
                         <div className="qc-summary-label">
                           {step2Strings.SUMMARY_CARD.FIELDS.CATEGORY}
                         </div>
-                        <div style={{ fontSize: "12px", fontWeight: 700, color: COLORS.blackSoft }}>
+                        <div className="tg-s-so3kmb">
                           {selectedCategory || step2Strings.SUMMARY_CARD.FIELDS.PENDING}
                         </div>
                       </div>
@@ -3428,15 +3415,15 @@ export default function QuestBoard() {
 
                   {/* Card 3: Helpful Tips */}
                   <Cards shadow="none" className="qc-helpful-tips-card">
-                    <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "12px" }}>
+                    <div className="tg-s-186300">
                       <Icon name="Lightbulb" size={ICON_SIZES.MID} color={COLORS.brandBlue} />
-                      <h4 style={{ fontSize: "12px", fontWeight: 700, color: COLORS.brandBlue, margin: 0, letterSpacing: "0.5px" }}>
+                      <h4 className="tg-s-1a6b2u">
                         {step2Strings.HELPFUL_TIPS_CARD.TITLE}
                       </h4>
                     </div>
-                    <ul style={{ listStyle: "disc", paddingLeft: "18px", margin: 0 }}>
+                    <ul className="tg-s-ryts5y">
                       {step2Strings.HELPFUL_TIPS_CARD.TIPS.map((tip, idx) => (
-                        <li key={idx} style={{ fontSize: "11.5px", color: COLORS.slate700, lineHeight: 1.45, marginBottom: "8px" }}>
+                        <li key={idx} className="tg-s-u9mgv0">
                           {tip}
                         </li>
                       ))}
@@ -3591,7 +3578,7 @@ export default function QuestBoard() {
                       <span className="qc-completion-percent">{step3Strings.COMPLETION_CARD.PERCENT}</span>
                     </div>
                     <div className="qc-progress-track">
-                      <div className="qc-progress-bar" style={{ width: "75%" }} />
+                      <div className="qc-progress-bar tg-s-2ax3ik" />
                     </div>
                     <p className="qc-step-info">{step3Strings.COMPLETION_CARD.STEP_TEXT}</p>
                   </Cards>
@@ -3622,7 +3609,7 @@ export default function QuestBoard() {
                       <div className="qc-summary-label">
                         {step3Strings.SUMMARY_CARD.FIELDS.PROJECT_TITLE}
                       </div>
-                      <div style={{ fontSize: "12.5px", fontWeight: 700, color: COLORS.blackSoft }}>
+                      <div className="tg-s-smkzkm">
                         {questTitle.trim() || createStrings.SUMMARY_CARD.FIELDS.PENDING}
                       </div>
                     </div>
@@ -3632,7 +3619,7 @@ export default function QuestBoard() {
                         <div className="qc-summary-label">
                           {step3Strings.SUMMARY_CARD.FIELDS.CATEGORY}
                         </div>
-                        <div style={{ fontSize: "12px", fontWeight: 700, color: COLORS.blackSoft }}>
+                        <div className="tg-s-so3kmb">
                           {selectedCategory || createStrings.SUMMARY_CARD.FIELDS.PENDING}
                         </div>
                       </div>
@@ -3640,7 +3627,7 @@ export default function QuestBoard() {
                         <div className="qc-summary-label">
                           {step3Strings.SUMMARY_CARD.FIELDS.BUDGET}
                         </div>
-                        <div style={{ fontSize: "12px", fontWeight: 700, color: COLORS.blackSoft }}>
+                        <div className="tg-s-so3kmb">
                           {formattedBudget || createStrings.SUMMARY_CARD.FIELDS.PENDING}
                         </div>
                       </div>
@@ -3648,7 +3635,7 @@ export default function QuestBoard() {
                         <div className="qc-summary-label">
                           {step3Strings.SUMMARY_CARD.FIELDS.TIMELINE}
                         </div>
-                        <div style={{ fontSize: "12px", fontWeight: 700, color: COLORS.blackSoft }}>
+                        <div className="tg-s-so3kmb">
                           {formattedTimeline || createStrings.SUMMARY_CARD.FIELDS.PENDING}
                         </div>
                       </div>
@@ -3737,7 +3724,7 @@ export default function QuestBoard() {
                       <span className="qc-completion-percent">{step4Strings.COMPLETION_CARD.PERCENT}</span>
                     </div>
                     <div className="qc-progress-track">
-                      <div className="qc-progress-bar" style={{ width: "100%" }} />
+                      <div className="qc-progress-bar tg-s-d8ijib" />
                     </div>
                     <p className="qc-step-info">{step4Strings.COMPLETION_CARD.STEP_TEXT}</p>
                   </Cards>
@@ -3876,23 +3863,23 @@ export default function QuestBoard() {
                   )}
                   <button
                     type="button"
-                    className="qc-draft-btn"
+                    className="qc-draft-btn tg-s-1lxtkw"
                     disabled={isSubmitting}
-                    style={{ position: "relative" }}
+
                     onClick={handleSaveDraft}
                   >
                     <span style={{ visibility: isSubmitting ? "hidden" : "visible" }}>{createStrings.ACTIONS.SAVE_DRAFT}</span>
                     {isSubmitting && (
-                      <span style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", pointerEvents: "none" }}>
+                      <span className="tg-s-1bt4a5">
                         <Loader size={18} />
                       </span>
                     )}
                   </button>
                   <button
                     type="button"
-                    className="qc-next-btn"
+                    className="qc-next-btn tg-s-1lxtkw"
                     disabled={isSubmitting}
-                    style={{ position: "relative" }}
+
                     onClick={currentStep === 3 ? handlePublish : handleNextStep}
                   >
                     <span style={{ display: "inline-flex", alignItems: "center", gap: "8px", visibility: currentStep === 3 && isSubmitting ? "hidden" : "visible" }}>
@@ -3904,7 +3891,7 @@ export default function QuestBoard() {
                       <Icon name="ArrowRight" size={ICON_SIZES.MD} />
                     </span>
                     {currentStep === 3 && isSubmitting && (
-                      <span style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", pointerEvents: "none" }}>
+                      <span className="tg-s-1bt4a5">
                         <Loader size={18} />
                       </span>
                     )}

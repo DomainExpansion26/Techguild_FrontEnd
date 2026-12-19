@@ -3,7 +3,6 @@ import React from "react";
 import Navbar from "@/Components/Navbar/Navbar";
 import Header from "@/Components/Header/Header";
 import { useAuth } from "@/context/AuthContext";
-import { COLORS } from "@/constants";
 import "./dashboard-layout.css";
 
 export default function DashboardLayout({
@@ -25,7 +24,6 @@ export default function DashboardLayout({
   onSelectSettingsTab,
   mainWorkspaceClass = "",
   containerClass = "",
-  style = {},
 }) {
   const { user, role } = useAuth();
 
@@ -45,14 +43,7 @@ export default function DashboardLayout({
   const resolvedUserRole = userRole || role;
 
   return (
-    <div
-      className={`dashboard-layout ${containerClass}`}
-      style={{
-        ...style,
-        backgroundColor: COLORS.blueWhite,
-        backgroundImage: "none",
-      }}
-    >
+    <div className={`dashboard-layout ${containerClass}`}>
       {!hideNavbar && (
         <Navbar
           items={navbarItems}
