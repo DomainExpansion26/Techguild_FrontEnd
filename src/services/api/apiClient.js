@@ -30,6 +30,7 @@ export class ApiError extends Error {
 const axiosInstance = axios.create({
   baseURL: BASE_URL,
   withCredentials: true, // For cookies like refresh_token, oauth_state
+  timeout: 15000, // Fail after 15s instead of hanging at (pending)
 });
 
 // Storage keys
