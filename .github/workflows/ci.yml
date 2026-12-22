@@ -3,16 +3,10 @@ name: CI Quality & Tests
 on:
   push:
     branches:
-      - development
-      - qa
       - preprod
-      - main
   pull_request:
     branches:
-      - development
-      - qa
       - preprod
-      - main
 
 permissions:
   contents: read

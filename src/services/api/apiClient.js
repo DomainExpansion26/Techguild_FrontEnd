@@ -9,14 +9,18 @@ import { extractTextFromHtml, isHtmlResponse } from "@/utils/formatApiError";
 
 // Use Vite's same-origin proxy in development; direct browser calls to the API
 // can be blocked by CORS when the backend does not allow the local dev origin.
-const configuredBaseUrl =
+const DEFAULT_API_BASE_URL = "https://api-preprod.techguild.in";
+const configuredBaseUrl = (
   import.meta.env.VITE_API_BASE_URL ||
   import.meta.env.VITE_API_URL ||
-  import.meta.env.NEXT_PUBLIC_API_URL;
-export const BASE_URL =
-  import.meta.env.DEV
-    ? ""
-    : configuredBaseUrl || "https://techguild-backend.onrender.com";
+  import.meta.env.NEXT_PUBLIC_API_URL ||
+  ""
+)
+  .trim()
+  .replace(/\/+$/, "");
+export const BASE_URL = import.meta.env.DEV
+  ? ""
+  : configuredBaseUrl || DEFAULT_API_BASE_URL;
 
 export class ApiError extends Error {
   constructor(message, status, data) {

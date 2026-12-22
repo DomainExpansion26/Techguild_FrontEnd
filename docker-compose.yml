@@ -4,7 +4,7 @@ services:
       context: .
       dockerfile: Dockerfile
       args:
-        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-https://techguild-backend.onrender.com}
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-https://api-preprod.techguild.in}
     image: techguild-frontend:latest
     container_name: techguild_frontend
     restart: unless-stopped
