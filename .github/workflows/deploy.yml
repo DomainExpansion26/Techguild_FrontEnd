@@ -38,5 +38,36 @@ jobs:
           role-to-assume: arn:aws:iam::285829734686:role/TechGuild-Frontend-GitHubActions-Role
           aws-region: ap-south-1
 
-      - name: Deploy frontend to S3
-        run: aws s3 sync dist/ s3://techguild-frontend --delete
+      - name: Deploy hashed assets to S3
+        run: |
+          aws s3 sync dist/assets/ s3://techguild-frontend/assets/ \
+            --cache-control "public, max-age=31536000, immutable"
+
+      - name: Deploy public static files to S3
+        run: |
+          aws s3 sync dist/ s3://techguild-frontend/ \
+            --exclude "assets/*" \
+            --exclude "index.html" \
+            --exclude "404.html" \
+            --cache-control "public, max-age=3600"
+
+      - name: Deploy HTML entrypoints without stale caching
+        run: |
+          aws s3 cp dist/index.html s3://techguild-frontend/index.html \
+            --cache-control "no-cache, no-store, must-revalidate" \
+            --content-type "text/html"
+          aws s3 cp dist/404.html s3://techguild-frontend/404.html \
+            --cache-control "no-cache, no-store, must-revalidate" \
+            --content-type "text/html"
+
+      - name: Invalidate CloudFront cache
+        env:
+          CLOUDFRONT_DISTRIBUTION_ID: ${{ secrets.CLOUDFRONT_DISTRIBUTION_ID || vars.CLOUDFRONT_DISTRIBUTION_ID }}
+        run: |
+          if [ -n "$CLOUDFRONT_DISTRIBUTION_ID" ]; then
+            aws cloudfront create-invalidation \
+              --distribution-id "$CLOUDFRONT_DISTRIBUTION_ID" \
+              --paths "/*"
+          else
+            echo "Skipping CloudFront invalidation (CLOUDFRONT_DISTRIBUTION_ID not set)."
+          fi
