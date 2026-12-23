@@ -16,7 +16,7 @@ const configuredBaseUrl =
 export const BASE_URL =
   import.meta.env.DEV
     ? ""
-    : configuredBaseUrl || "https://techguild-backend.onrender.com";
+    : configuredBaseUrl || "https://api-preprod.techguild.in";
 
 export class ApiError extends Error {
   constructor(message, status, data) {
