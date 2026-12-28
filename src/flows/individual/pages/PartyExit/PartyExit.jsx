@@ -1,32 +1,36 @@
-// [TechGuild Update: 14-10-2026] Leave Party — member + lead confirmation screens.
-// Figma "Leave Party(Member)" 207:1389 and "Leave Party(Lead)" 207:1632.
-// One component serves both; /party-formation/leave-lead selects the lead variant.
-import React, { useState } from "react";
-import { useLocation } from "react-router-dom";
+// [TechGuild Update: 14-10-2026] Leave Party — member + lead confirmation screens aligned to /v1/parties/* APIs.
+import React, { useEffect, useState } from "react";
+import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { useDispatch } from "react-redux";
-import { DashboardLayout, Cards, PrimaryButton, SecondaryButton } from "@/Components";
+import { DashboardLayout, Cards, PrimaryButton, SecondaryButton, Loader } from "@/Components";
 import Icon from "@/Components/icons/Icon";
+import { useAuth } from "@/context/AuthContext";
 import { ScrollArea } from "@/flows/shared/party/PartyUi";
+import {
+  extractSelfIdentity,
+  getInitials,
+  normalizePartyRecord,
+  resolvePartyMembers,
+} from "@/flows/individual/pages/JoinParty/partyData";
 import { showSnackbar } from "@/store";
-import { partyApi, getPartyApiError } from "@/services/api/modules/partyApi";
+import { partyApi, getPartyApiError, isPartyUuid } from "@/services/api/modules/partyApi";
+import { profileApi } from "@/services/api/modules/profileApi";
 import { APP_STRINGS } from "@/constants/string";
 import { ICON_SIZES } from "@/constants/sizes";
 import {
-  LEAVE_PARTY,
   MEMBER_WARNINGS,
   LEAD_WARNINGS,
   REASONS,
-  TRANSFER_CANDIDATES,
 } from "./partyExitData";
 import "./partypexit.css";
 import { COLORS } from "@/constants";
 
 const X = APP_STRINGS.PARTY_EXIT;
+const CANDIDATE_COLORS = ["#7c3aed", "#0284c7", "#ea580c", "#16a34a"];
 
 /**
  * Party identity strip (logo, name, badges, member/quest/created counts).
- * Shared with PartyDelete — the Delete screen shows the same card for its own
- * party, so it is exported rather than duplicated.
+ * Shared with PartyDelete.
  */
 export function PartyIdentityCard({ party, showLeadBadge = false, leadLabel }) {
   return (
@@ -39,46 +43,51 @@ export function PartyIdentityCard({ party, showLeadBadge = false, leadLabel }) {
       padding="24px 28px"
     >
       <div className="px-party__row">
-        <span className="px-party__logo" style={{ backgroundColor: party.color }}>
+        <span className="px-party__logo" style={{ backgroundColor: party.color || COLORS.brandBlue }}>
           {party.initials}
         </span>
 
         <div className="px-party__body">
           <div className="px-party__nameline">
             <h2 className="px-party__name">{party.name}</h2>
-            <Icon name="Verified" size={ICON_SIZES.SM} color={COLORS.blue} stroke={COLORS.blue} />
-            {showLeadBadge && <span className="px-chip px-chip--lead">{leadLabel}</span>}
+            {party.verified && <Icon name="Verified" size={ICON_SIZES.SM} color={COLORS.blue} stroke={COLORS.blue} />}
+            {showLeadBadge && (
+              <span className="px-chip px-chip--lead">
+                <Icon name="Crown" size={ICON_SIZES["2XS"]} color={COLORS.amberDark} stroke={COLORS.amberDark} />
+                {leadLabel}
+              </span>
+            )}
           </div>
 
           <span className="px-chip px-chip--active">
             <span className="px-dot" />
-            Active Party
+            {party.active ? "Active Party" : "Inactive Party"}
           </span>
-        </div>
 
-        <ul className="px-party__meta">
-          <li>
-            <Icon name="Users" size={ICON_SIZES.XS} color={COLORS.slate500} stroke={COLORS.slate500} />
-            {party.members} Members
-          </li>
-          <li>
-            <Icon name="Briefcase" size={ICON_SIZES.XS} color={COLORS.slate500} stroke={COLORS.slate500} />
-            {party.activeQuests} Active Quests
-          </li>
-          <li>
-            <Icon name="Calendar" size={ICON_SIZES.XS} color={COLORS.slate500} stroke={COLORS.slate500} />
-            Created on {party.created}
-          </li>
-        </ul>
+          <ul className="px-party__meta">
+            <li>
+              <Icon name="Users" size={ICON_SIZES.XS} color={COLORS.slate500} stroke={COLORS.slate500} />
+              {party.members ?? 0} Members
+            </li>
+            <li>
+              <Icon name="Briefcase" size={ICON_SIZES.XS} color={COLORS.slate500} stroke={COLORS.slate500} />
+              {party.activeQuests ?? 0} Active Quests
+            </li>
+            {party.created && (
+              <li>
+                <Icon name="Calendar" size={ICON_SIZES.XS} color={COLORS.slate500} stroke={COLORS.slate500} />
+                Created on {party.created}
+              </li>
+            )}
+          </ul>
+        </div>
       </div>
     </Cards>
   );
 }
 
 /**
- * Optional exit-reason picker. Rendered as a 2-column grid of radio cards;
- * the final "Other" row spans the full width (matching Figma).
- * Exported so the Delete screen could reuse it if it ever needs an exit survey.
+ * Optional exit-reason picker.
  */
 export function ReasonPicker({ value, onChange, title, hint }) {
   return (
@@ -118,20 +127,51 @@ export function ReasonPicker({ value, onChange, title, hint }) {
 }
 
 /**
- * Sticky footer bar: a lock note on the left, Cancel + the primary action on
- * the right. Shared with PartyDelete.
+ * Sticky footer bar: a lock note on the left, Cancel + the primary action on the right.
  */
-export function ActionFooter({ note, noteTone = "muted", cancelText, actionText, disabled, onCancel, onAction }) {
+export function ActionFooter({
+  note,
+  noteTone = "muted",
+  noteIcon = "Lock",
+  cancelText,
+  cancelClassName = "",
+  actionText,
+  actionClassName = "px-btn--danger",
+  actionIcon = null,
+  disabled,
+  loading = false,
+  onCancel,
+  onAction,
+}) {
   return (
     <div className="px-footer">
       <p className={`px-footer__note px-footer__note--${noteTone}`}>
-        <Icon name="Lock" size={ICON_SIZES.XS} color={COLORS.slate400} stroke={COLORS.slate400} />
+        {noteIcon && (
+          <Icon
+            name={noteIcon}
+            size={ICON_SIZES.XS}
+            color={noteTone === "danger" ? COLORS.red : COLORS.slate400}
+            stroke={noteTone === "danger" ? COLORS.red : COLORS.slate400}
+          />
+        )}
         {note}
       </p>
 
       <div className="px-footer__actions">
-        <SecondaryButton className="px-btn" text={cancelText} onClick={onCancel} />
-        <PrimaryButton className="px-btn px-btn--danger" text={actionText} disabled={disabled} onClick={onAction} />
+        <SecondaryButton
+          className={`px-btn ${cancelClassName}`.trim()}
+          text={cancelText}
+          onClick={onCancel}
+        />
+        <PrimaryButton
+          className={`px-btn ${actionClassName}`.trim()}
+          text={actionText}
+          icon={actionIcon}
+          iconPosition="left"
+          disabled={disabled}
+          loading={loading}
+          onClick={onAction}
+        />
       </div>
     </div>
   );
@@ -156,49 +196,208 @@ function WarnBanner({ title, items }) {
 
 export default function PartyExit({ onDone }) {
   const dispatch = useDispatch();
+  const navigate = useNavigate();
+  const { user, token } = useAuth();
   const { pathname } = useLocation();
+  const [searchParams] = useSearchParams();
+  const queryPartyId = searchParams.get("partyId") || "";
   const isLead = pathname.endsWith("/leave-lead");
 
   const cfg = isLead ? X.LEAD : X.MEMBER;
   const warnings = isLead ? LEAD_WARNINGS : MEMBER_WARNINGS;
 
+  const [loading, setLoading] = useState(true);
+  const [party, setParty] = useState(null);
+  const [candidates, setCandidates] = useState([]);
   const [reason, setReason] = useState(isLead ? null : REASONS[0].key);
   const [feedback, setFeedback] = useState("");
   const [successor, setSuccessor] = useState(null);
-
   const [submitting, setSubmitting] = useState(false);
 
-  // The lead cannot leave until a successor is chosen — that is the whole point
-  // of the extra section, and it gates the footer note + button.
-  const blocked = isLead && !successor;
+  useEffect(() => {
+    let active = true;
+    setLoading(true);
+
+    async function load() {
+      try {
+        let targetId = isPartyUuid(queryPartyId) ? queryPartyId : "";
+        let initialRecord = null;
+        if (!targetId) {
+          const myRes = await partyApi.getMyParties();
+          const myList = myRes?.data?.parties ?? myRes?.parties ?? myRes?.data ?? [];
+          if (Array.isArray(myList) && myList.length > 0) {
+            initialRecord = myList[0];
+            targetId = initialRecord?.id || initialRecord?._id || "";
+          }
+        }
+        if (!active) return;
+
+        if (!isPartyUuid(targetId)) {
+          setParty(null);
+          setCandidates([]);
+          setLoading(false);
+          return;
+        }
+
+        const [detailRes, membersRes, questsRes, profileRes] = await Promise.allSettled([
+          partyApi.getPartyById(targetId),
+          partyApi.getPartyMembers(targetId),
+          partyApi.getActiveQuests(),
+          profileApi.getProfile(),
+        ]);
+        if (!active) return;
+
+        const selfIdentity = extractSelfIdentity({
+          user,
+          token,
+          profileResponse: profileRes.status === "fulfilled" ? profileRes.value : null,
+        });
+
+        const rawParty = detailRes.status === "fulfilled" ? detailRes.value : initialRecord;
+        const normalized = normalizePartyRecord(rawParty);
+        if (!normalized) {
+          setParty(null);
+          setLoading(false);
+          return;
+        }
+
+        const qList =
+          questsRes.status === "fulfilled"
+            ? (questsRes.value?.data?.quests ?? questsRes.value?.quests ?? questsRes.value?.data ?? [])
+            : [];
+        const activeQuestsCount = Array.isArray(qList) ? qList.length : normalized.activeQuests || 0;
+
+        const mList =
+          membersRes.status === "fulfilled"
+            ? (membersRes.value?.data?.members ?? membersRes.value?.members ?? membersRes.value?.data ?? [])
+            : [];
+        const rawMembers = Array.isArray(mList) && mList.length > 0 ? mList : normalized.roster;
+
+        setParty({
+          id: normalized.id,
+          name: normalized.name,
+          initials: normalized.initials,
+          color: normalized.avatarColor,
+          verified: normalized.verified,
+          active: normalized.active,
+          members: normalized.members || rawMembers.length,
+          activeQuests: activeQuestsCount,
+          created: normalized.createdDate || normalized.since,
+        });
+
+        const resolvedMembers = await resolvePartyMembers({
+          rawMembers,
+          selfIdentity,
+          fetchPublicProfile: (slug) => profileApi.getPublicProfile(slug),
+        });
+        if (!active) return;
+
+        setCandidates(
+          resolvedMembers
+            .filter((m) => !m.isYou && !m.isLead)
+            .map((m, idx) => ({
+              id: m.user_id || m.id || m.name,
+              name: m.name,
+              initials: getInitials(m.name, "PM"),
+              color: CANDIDATE_COLORS[idx % CANDIDATE_COLORS.length],
+              avatarUrl: m.avatarUrl || "",
+              role: m.position || m.role,
+              questsCount: m.questsCount ?? null,
+              joined: m.joined_at
+                ? new Date(m.joined_at).toLocaleDateString("en-GB", {
+                    day: "numeric",
+                    month: "short",
+                    year: "numeric",
+                  })
+                : "",
+            })),
+        );
+      } catch (err) {
+        if (active) {
+          dispatch(showSnackbar({ message: getPartyApiError(err, "Failed to load party."), type: "error" }));
+        }
+      } finally {
+        if (active) setLoading(false);
+      }
+    }
+
+    load();
+    return () => {
+      active = false;
+    };
+  }, [queryPartyId, user, token, dispatch]);
+
+  const backTarget = party?.id
+    ? isLead
+      ? `/party-formation/lead?partyId=${encodeURIComponent(party.id)}`
+      : `/party-formation/member?partyId=${encodeURIComponent(party.id)}`
+    : "/party-formation";
+
+  const blocked = isLead
+    ? !successor || !party?.id || !isPartyUuid(party.id)
+    : !party?.id || !isPartyUuid(party.id);
 
   const submit = async () => {
     if (isLead) {
-      // TODO: wire when backend API is ready (Lead Transfer Leadership & Leave)
-      const picked = TRANSFER_CANDIDATES.find((c) => c.id === successor);
-      const msg = X.MESSAGES.TRANSFERRED.replace("{party}", LEAVE_PARTY.name).replace("{name}", picked?.name ?? "");
-      dispatch(showSnackbar({ message: msg, type: "success" }));
-      if (onDone) onDone();
+      dispatch(
+        showSnackbar({
+          message: "Leadership transfer is not available yet — backend API is not integrated.",
+          type: "warning",
+        }),
+      );
       return;
     }
 
-    const partyId = LEAVE_PARTY.id;
-    const reasonText = [reason, feedback].filter(Boolean).join(" — ") || "Leaving party";
-    if (partyId && /^[0-9a-f-]{36}$/i.test(partyId)) {
-      setSubmitting(true);
-      try {
-        await partyApi.leaveParty(partyId, reasonText);
-      } catch (err) {
-        dispatch(showSnackbar({ message: getPartyApiError(err), type: "error" }));
-        setSubmitting(false);
-        return;
-      }
-      setSubmitting(false);
+    if (!party?.id || !isPartyUuid(party.id)) {
+      dispatch(showSnackbar({ message: "Valid party ID is required to leave.", type: "error" }));
+      return;
     }
 
-    dispatch(showSnackbar({ message: X.MESSAGES.LEFT.replace("{party}", LEAVE_PARTY.name), type: "success" }));
-    if (onDone) onDone();
+    const reasonText = [reason, feedback].filter(Boolean).join(" — ") || "Leaving party";
+    setSubmitting(true);
+    try {
+      await partyApi.leaveParty(party.id, reasonText);
+      dispatch(showSnackbar({ message: X.MESSAGES.LEFT.replace("{party}", party.name), type: "success" }));
+      if (onDone) onDone();
+      else navigate("/party-formation");
+    } catch (err) {
+      dispatch(showSnackbar({ message: getPartyApiError(err, "Failed to leave party."), type: "error" }));
+    } finally {
+      setSubmitting(false);
+    }
   };
+
+  if (loading) {
+    return (
+      <DashboardLayout searchPlaceholder={APP_STRINGS.PARTY.PAGE.SEARCH_PLACEHOLDER}>
+        <ScrollArea>
+          <div className="px-page">
+            <div className="tg-s-1kti60">
+              <Loader size={68} />
+            </div>
+          </div>
+        </ScrollArea>
+      </DashboardLayout>
+    );
+  }
+
+  if (!party) {
+    return (
+      <DashboardLayout searchPlaceholder={APP_STRINGS.PARTY.PAGE.SEARCH_PLACEHOLDER}>
+        <ScrollArea>
+          <div className="px-page">
+            <Cards variant="base" className="px-card" radius="md" bg="#ffffff" border="1px solid #e7edf6" padding="28px">
+              <h2 className="px-head__title">No party found</h2>
+              <p className="px-head__sub">You do not belong to an active party.</p>
+              <div style={{ marginTop: "16px" }}>
+                <SecondaryButton text="Back to Party Formation" onClick={() => navigate("/party-formation")} />
+              </div>
+            </Cards>
+          </div>
+        </ScrollArea>
+      </DashboardLayout>
+    );
+  }
 
   return (
     <DashboardLayout searchPlaceholder={APP_STRINGS.PARTY.PAGE.SEARCH_PLACEHOLDER}>
@@ -209,20 +408,27 @@ export default function PartyExit({ onDone }) {
             <div>
               <h1 className="px-head__title">{X.MEMBER.TITLE}</h1>
               <p className="px-head__sub">
-                {isLead
-                  ? X.LEAD.SUBTITLE.replace("{role}", X.LEAD.ROLE)
-                  : X.MEMBER.SUBTITLE}
+                {isLead ? (
+                  <>
+                    {X.LEAD.SUBTITLE.split("{role}")[0]}
+                    <span className="px-head__role">{X.LEAD.ROLE}</span>
+                    {X.LEAD.SUBTITLE.split("{role}")[1]}
+                  </>
+                ) : (
+                  X.MEMBER.SUBTITLE
+                )}
               </p>
             </div>
             <SecondaryButton
-              className="px-btn"
+              className="px-btn px-btn--cancel"
               text={X.BACK}
               icon={<Icon name="ArrowLeft" size={ICON_SIZES.XS} color={COLORS.brandBlue} stroke={COLORS.brandBlue} />}
               iconPosition="left"
+              onClick={() => navigate(backTarget)}
             />
           </header>
 
-          <PartyIdentityCard party={LEAVE_PARTY} showLeadBadge={isLead} leadLabel={X.LEAD.ROLE} />
+          <PartyIdentityCard party={party} showLeadBadge={isLead} leadLabel={X.LEAD.ROLE} />
 
           <WarnBanner
             title={isLead ? X.LEAD.WARN_TITLE.replace("{role}", X.LEAD.ROLE) : X.MEMBER.WARN_TITLE}
@@ -233,39 +439,65 @@ export default function PartyExit({ onDone }) {
           {isLead && (
             <section className="px-section">
               <h3 className="px-section__title">
-                <Icon name="BadgeCheck" size={ICON_SIZES.MD} color={COLORS.amberDark} stroke={COLORS.amberDark} />
+                <Icon name="Crown" size={ICON_SIZES.MD} color={COLORS.amberDark} stroke={COLORS.amberDark} />
                 {X.LEAD.TRANSFER_TITLE}
                 <span className="px-chip px-chip--required">{X.LEAD.REQUIRED}</span>
               </h3>
               <p className="px-section__hint">{X.LEAD.TRANSFER_HINT}</p>
 
-              <div className="px-successors" role="radiogroup" aria-label={X.LEAD.TRANSFER_TITLE}>
-                {TRANSFER_CANDIDATES.map((c) => {
-                  const on = successor === c.id;
-                  return (
-                    <button
-                      key={c.id}
-                      type="button"
-                      role="radio"
-                      aria-checked={on}
-                      className={`px-successor ${on ? "is-on" : ""}`}
-                      onClick={() => setSuccessor(c.id)}
-                    >
-                      <span className="px-avatar" style={{ backgroundColor: c.color }}>
-                        {c.initials}
-                      </span>
-                      <span className="px-successor__body">
-                        <span className="px-successor__name">{c.name}</span>
-                        <span className="px-successor__role">{c.role}</span>
-                        <span className="px-successor__meta">
-                          {X.QUEST.replace("{n}", c.quests)} &middot; {X.JOINED.replace("{date}", c.joined)}
+              {candidates.length === 0 ? (
+                <p className="px-section__hint" style={{ marginTop: "10px" }}>
+                  No other members available to transfer leadership to.
+                </p>
+              ) : (
+                <div className="px-successors" role="radiogroup" aria-label={X.LEAD.TRANSFER_TITLE}>
+                  {candidates.map((c) => {
+                    const on = successor === c.id;
+                    return (
+                      <button
+                        key={c.id}
+                        type="button"
+                        role="radio"
+                        aria-checked={on}
+                        className={`px-successor ${on ? "is-on" : ""}`}
+                        onClick={() => setSuccessor(c.id)}
+                      >
+                        <span
+                          className="px-avatar"
+                          style={{ backgroundColor: c.avatarUrl ? "transparent" : c.color }}
+                        >
+                          {c.avatarUrl ? (
+                            <img src={c.avatarUrl} alt={c.name} className="tg-s-b6ey1h" />
+                          ) : (
+                            c.initials
+                          )}
                         </span>
-                      </span>
-                      <span className={`px-radio px-radio--end ${on ? "is-on" : ""}`} />
-                    </button>
-                  );
-                })}
-              </div>
+                        <span className="px-successor__body">
+                          <span className="px-successor__name">{c.name}</span>
+                          <span className="px-successor__role">{c.role}</span>
+                          {(c.questsCount !== null || c.joined) && (
+                            <span className="px-successor__meta">
+                              {c.questsCount !== null && (
+                                <span className="px-successor__meta-item">
+                                  <Icon name="Briefcase" size={ICON_SIZES["2XS"]} color={COLORS.slate400} stroke={COLORS.slate400} />
+                                  {X.QUEST.replace("{n}", String(c.questsCount))}
+                                </span>
+                              )}
+                              {c.joined && (
+                                <span className="px-successor__meta-item">
+                                  <Icon name="Calendar" size={ICON_SIZES["2XS"]} color={COLORS.slate400} stroke={COLORS.slate400} />
+                                  {X.JOINED.replace("{date}", c.joined)}
+                                </span>
+                              )}
+                            </span>
+                          )}
+                        </span>
+                        <span className={`px-radio px-radio--end ${on ? "is-on" : ""}`} />
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
             </section>
           )}
 
@@ -291,18 +523,33 @@ export default function PartyExit({ onDone }) {
                 onChange={(e) => setFeedback(e.target.value)}
               />
               <span className="px-textarea__count">
-                {feedback.length}/300
+                {feedback.length} / 300
               </span>
             </div>
           </section>
 
           <ActionFooter
-            note={isLead ? X.LEAD.FOOTER_NOTE : X.MEMBER.FOOTER_NOTE}
-            noteTone={blocked ? "muted" : "muted"}
+            note={
+              isLead
+                ? X.LEAD.FOOTER_NOTE
+                : X.MEMBER.FOOTER_NOTE
+            }
+            noteTone="muted"
             cancelText={X.CANCEL}
+            cancelClassName="px-btn--cancel"
             actionText={cfg.ACTION}
-            disabled={blocked || submitting}
-            onCancel={() => window.history.back()}
+            actionClassName={isLead && blocked ? "px-btn--danger-muted" : "px-btn--danger"}
+            actionIcon={
+              <Icon
+                name="LogOut"
+                size={ICON_SIZES.XS}
+                color={COLORS.white}
+                stroke={COLORS.white}
+              />
+            }
+            disabled={blocked}
+            loading={submitting}
+            onCancel={() => navigate(backTarget)}
             onAction={submit}
           />
         </div>

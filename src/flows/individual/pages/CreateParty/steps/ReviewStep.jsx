@@ -30,13 +30,13 @@ function useLogoUrl(logo) {
   return url;
 }
 
-export default function ReviewStep({ draft, goToStep }) {
+export default function ReviewStep({ draft, goToStep, leadName = "You", leadHandle = "" }) {
   const logoUrl = useLogoUrl(draft.logo);
   const categories = APP_STRINGS.CREATE_PARTY.CATEGORIES.filter((c) =>
     draft.categories.includes(c.id),
   );
   const members = [
-    { id: "lead", name: "You", handle: "@arjun.mehta", role: "Lead" },
+    { id: "lead", name: leadName, handle: leadHandle, role: "Lead" },
     ...draft.invited,
   ];
   const memberCount = members.length;
@@ -136,18 +136,23 @@ export default function ReviewStep({ draft, goToStep }) {
         {draft.positions.length === 0 ? (
           <p className="cp-review__empty">{REVIEW.EMPTY}</p>
         ) : (
-          <div className="cp-review__tokens">
-            {draft.positions.map((p) => (
-              <Token key={p.id}>{p.name}</Token>
-            ))}
-          </div>
+          <>
+            <span className="cp-review__label">
+              {`SELECTED POSITIONS (${draft.positions.length})`}
+            </span>
+            <div className="cp-review__tokens">
+              {draft.positions.map((p) => (
+                <Token key={p.id}>{p.name}</Token>
+              ))}
+            </div>
+          </>
         )}
       </ReviewSection>
 
       {/* ---------------- 4. Additional information ---------------- */}
       <ReviewSection index={4} title={REVIEW.SEC_EXTRA}>
         <div className="cp-review__grid cp-review__grid--4">
-          <Field label={REVIEW.LABEL_LEAD} value="You (Arjun Mehta)" />
+          <Field label={REVIEW.LABEL_LEAD} value={leadName === "You" ? "You" : `You (${leadName})`} />
           <Field
             label={REVIEW.LABEL_VISIBILITY}
             valueNode={

@@ -5,14 +5,16 @@ import Icon from "@/Components/icons/Icon";
 import { Stars } from "@/flows/shared/party/PartyUi";
 import { APP_STRINGS } from "@/constants/string";
 import { ICON_SIZES } from "@/constants/sizes";
-import { RANK_TONES } from "./partyData";
+import { RANK_TONES, getInitials } from "./partyData";
 import "./partycard.css";
 import { COLORS } from "@/constants";
 
 const { BROWSE } = APP_STRINGS.JOIN_PARTY;
 
 export default function PartyCard({ party, onView, onRequest }) {
-  const tone = RANK_TONES[party.rank] || RANK_TONES.F;
+  const tone = party.rank ? (RANK_TONES[party.rank] || RANK_TONES.F) : null;
+  const skills = Array.isArray(party.skills) ? party.skills : [];
+  const lookingFor = Array.isArray(party.lookingFor) ? party.lookingFor : [];
 
   return (
     <Cards
@@ -24,13 +26,12 @@ export default function PartyCard({ party, onView, onRequest }) {
       padding="22px"
     >
       <div className="jc__head">
-        <span className="jc__avatar" style={{ backgroundColor: party.avatarColor }}>
-          {party.name
-            .split(" ")
-            .map((n) => n[0])
-            .join("")
-            .slice(0, 2)
-            .toUpperCase()}
+        <span className="jc__avatar" style={{ backgroundColor: party.avatarColor || COLORS.brandBlue }}>
+          {party.logoUrl ? (
+            <img src={party.logoUrl} alt={party.name} className="tg-s-b6ey1h" />
+          ) : (
+            getInitials(party.name)
+          )}
         </span>
         <div className="jc__ident">
           <div className="jc__name">
@@ -42,32 +43,36 @@ export default function PartyCard({ party, onView, onRequest }) {
             )}
           </div>
           <div className="jc__meta">
-            {party.category}
+            {party.category || party.tag || "Party"}
             <span className="jc__sep">·</span>
             <Icon name="Users" size={ICON_SIZES["2XS"]} color={COLORS.slate400} stroke={COLORS.slate400} />
-            {party.members} Members
+            {party.members ?? 0} Members
           </div>
         </div>
-        <span
-          className="jc__rank"
-          style={{ backgroundColor: tone.bg, color: tone.fg }}
-        >
-          Rank {party.rank}
-        </span>
+        {tone && (
+          <span
+            className="jc__rank"
+            style={{ backgroundColor: tone.bg, color: tone.fg }}
+          >
+            Rank {party.rank}
+          </span>
+        )}
       </div>
 
-      <div className="jc__rating">
-        <Stars value={party.rating} size={ICON_SIZES.SM} />
-        <span className="jc__rating-value">
-          {party.rating} ({party.reviewCount})
-        </span>
-      </div>
+      {party.rating !== null && party.rating !== undefined && (
+        <div className="jc__rating">
+          <Stars value={party.rating} size={ICON_SIZES.SM} />
+          <span className="jc__rating-value">
+            {party.rating} ({party.reviewCount ?? 0})
+          </span>
+        </div>
+      )}
 
-      {party.lookingFor.length > 0 && (
+      {lookingFor.length > 0 && (
         <>
           <p className="jc__label">{BROWSE.LOOKING_FOR}</p>
           <div className="jc__chips">
-            {party.lookingFor.map((r) => (
+            {lookingFor.map((r) => (
               <span key={r} className="jc__chip jc__chip--role">
                 {r}
               </span>
@@ -76,26 +81,32 @@ export default function PartyCard({ party, onView, onRequest }) {
         </>
       )}
 
-      <p className="jc__label">{BROWSE.SKILLS}</p>
-      <div className="jc__chips">
-        {party.skills.slice(0, 4).map((s) => (
-          <span key={s} className="jc__chip">
-            {s}
-          </span>
-        ))}
-      </div>
+      {skills.length > 0 && (
+        <>
+          <p className="jc__label">{BROWSE.SKILLS}</p>
+          <div className="jc__chips">
+            {skills.slice(0, 4).map((s) => (
+              <span key={s} className="jc__chip">
+                {s}
+              </span>
+            ))}
+          </div>
+        </>
+      )}
 
-      <p className="jc__about">{party.about}</p>
+      <p className="jc__about">{party.about || "No description provided."}</p>
 
       <div className="jc__stats">
         <span>
           <Icon name="Files" size={ICON_SIZES.XS} color={COLORS.slate400} stroke={COLORS.slate400} />
-          {party.activeQuests} Active Quests
+          {party.activeQuests ?? 0} Active Quests
         </span>
-        <span>
-          <Icon name="TrendingUp" size={ICON_SIZES.XS} color={COLORS.slate400} stroke={COLORS.slate400} />
-          {party.success}% Success Rate
-        </span>
+        {party.success !== null && party.success !== undefined && (
+          <span>
+            <Icon name="TrendingUp" size={ICON_SIZES.XS} color={COLORS.slate400} stroke={COLORS.slate400} />
+            {party.success}% Success Rate
+          </span>
+        )}
       </div>
 
       <div className="jc__actions">

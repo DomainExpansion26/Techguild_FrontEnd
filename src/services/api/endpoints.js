@@ -289,13 +289,20 @@ export const ENDPOINTS = {
 
   // 18. Party Formation & Task Management
   PARTIES: {
+    BASE: "/v1/parties",
+    MY: "/v1/parties/my",
     AVAILABLE: "/v1/parties/available",
+    DETAIL: (partyId) => `/v1/parties/${partyId}`,
+    INVITE: (partyId) => `/v1/parties/${partyId}/invite`,
     INVITATIONS: (partyId) => `/v1/parties/${partyId}/invitations`,
     ACCEPT_INVITATION: (invitationId) => `/v1/parties/invitation/${invitationId}/accept`,
     REJECT_INVITATION: (invitationId) => `/v1/parties/invitation/${invitationId}/reject`,
     MEMBERS: (partyId) => `/v1/parties/${partyId}/members`,
+    MEMBER: (partyId, memberId) => `/v1/parties/${partyId}/member/${memberId}`,
     PORTFOLIO: (partyId) => `/v1/parties/${partyId}/portfolio`,
+    PORTFOLIO_DETAIL: (portfolioId) => `/v1/parties/portfolio/${portfolioId}`,
     SKILLS: (partyId) => `/v1/parties/${partyId}/skills`,
+    SKILLS_DETAIL: (skillId) => `/v1/parties/skills/${skillId}`,
     LEAVE: (partyId) => `/v1/parties/${partyId}/leave`,
     TASK_MANAGEMENT: {
       ACTIVE_QUESTS: "/v1/party/task-management/quests/active",

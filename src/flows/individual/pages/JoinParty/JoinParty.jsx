@@ -1,25 +1,20 @@
-// [TechGuild Update: 13-10-2026] Join Party — 4-step drill-down (Figma "1"-"4", nodes 197:5639/197:6224/197:6850/197:5476)
-import React, { useCallback, useEffect, useMemo, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+// [TechGuild Update: 13-10-2026] Join Party — discover & inspect parties
+import React, { useCallback, useEffect, useState } from "react";
+import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { useDispatch } from "react-redux";
-import { DashboardLayout } from "@/Components";
+import { Cards, DashboardLayout, Loader, PrimaryButton, SecondaryButton } from "@/Components";
 import BrowseParties from "./screens/BrowseParties";
 import PartyDetail from "./screens/PartyDetail";
 import RequestJoin from "./screens/RequestJoin";
-import JoinSuccess from "./screens/JoinSuccess";
 import { BrowseRail, DetailRail, RequestRail } from "./JoinRail";
-import { findParty } from "./partyData";
+import { normalizePartyRecord, normalizeSkillNames } from "./partyData";
+import { partyApi, getPartyApiError, isPartyUuid } from "@/services/api/modules/partyApi";
 import { APP_STRINGS } from "@/constants/string";
 import { showSnackbar } from "@/store";
 import { ScrollArea, BackLink } from "@/flows/shared/party/PartyUi";
-import {
-  PARTY_STATUS,
-  getPartyStatus,
-  setPartyStatus,
-} from "@/flows/shared/party/partyStatus";
 import "./joinparty.css";
 
-const { HEADER, VALIDATION } = APP_STRINGS.JOIN_PARTY;
+const { HEADER } = APP_STRINGS.JOIN_PARTY;
 
 const EMPTY_REQUEST = {
   role: null,
@@ -29,91 +24,138 @@ const EMPTY_REQUEST = {
   startDate: "",
 };
 
-/** Client-side submission id — no persistence endpoint yet. */
-function makeSubmissionId(tag) {
-  const now = new Date();
-  const y = now.getFullYear();
-  const m = String(now.getMonth() + 1).padStart(2, "0");
-  const d = String(now.getDate()).padStart(2, "0");
-  const rand = String(Math.floor(1000 + Math.random() * 9000));
-  const slug = String(tag || "pty").replace(/^@/, "").toUpperCase().slice(0, 3) || "PTY";
-  return `${slug}-${y}-${m}-${d}-${rand}`;
-}
-
 export default function JoinParty() {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const { partyId, step } = useParams();
+  const [searchParams] = useSearchParams();
+  const initialSearch = searchParams.get("search") || "";
 
   const [form, setForm] = useState(EMPTY_REQUEST);
   const [errors, setErrors] = useState({});
-  const [submissionId, setSubmissionId] = useState(null);
-
-  const party = useMemo(
-    () => (partyId ? findParty(partyId) : null),
-    [partyId],
-  );
+  const [party, setParty] = useState(null);
+  const [loadingParty, setLoadingParty] = useState(false);
+  const [partyError, setPartyError] = useState("");
+  const [reloadTick, setReloadTick] = useState(0);
+  const [matchedCount, setMatchedCount] = useState(0);
 
   const update = useCallback((key, value) => {
     setForm((f) => ({ ...f, [key]: value }));
     setErrors((e) => (e[key] ? { ...e, [key]: undefined } : e));
   }, []);
 
-  /**
-   * `success` is terminal — it must only render after an actual submit, so a
-   * hand-typed deep link cannot show a fake confirmation. Same guard as
-   * Create Party. Steps 2-4 also need a resolvable `:partyId`.
-   *
-   * NOTE: `step === undefined && party` is the *normal* detail-page state, not
-   * a bad one — do not add it here, or "View Party" bounces straight back to
-   * the browse list.
-   */
   useEffect(() => {
-    if (!party && step !== undefined) navigate("/party-formation/join", { replace: true });
-    else if (step === "success" && !submissionId && party) {
-      navigate(`/party-formation/join/${party.id}/request`, { replace: true });
+    if (!partyId) {
+      setParty(null);
+      setPartyError("");
+      setLoadingParty(false);
+      return;
     }
-  }, [party, step, submissionId, navigate]);
+
+    if (!isPartyUuid(partyId)) {
+      setParty(null);
+      setLoadingParty(false);
+      setPartyError("Invalid party ID. Please select a valid party from the directory.");
+      return;
+    }
+
+    let active = true;
+    setLoadingParty(true);
+    setPartyError("");
+
+    Promise.allSettled([
+      partyApi.getPartyById(partyId),
+      partyApi.getPartyMembers(partyId),
+      partyApi.getPartyPortfolio(partyId),
+      partyApi.getPartySkills(partyId),
+    ])
+      .then(([detailRes, membersRes, portfolioRes, skillsRes]) => {
+        if (!active) return;
+        if (detailRes.status === "rejected") {
+          const msg = getPartyApiError(detailRes.reason, "Failed to load party details.");
+          setParty(null);
+          setPartyError(msg);
+          dispatch(showSnackbar({ message: msg, type: "error" }));
+          return;
+        }
+
+        const base = normalizePartyRecord(detailRes.value);
+        if (!base || !base.id) {
+          setParty(null);
+          setPartyError("Party not found.");
+          return;
+        }
+
+        if (membersRes.status === "fulfilled") {
+          const mList =
+            membersRes.value?.data?.members ??
+            membersRes.value?.members ??
+            membersRes.value?.data ??
+            [];
+          if (Array.isArray(mList) && mList.length > 0) {
+            const normalizedMembers = normalizePartyRecord({ ...base, members: mList });
+            if (normalizedMembers?.roster?.length) {
+              base.roster = normalizedMembers.roster;
+              base.members = base.members || normalizedMembers.roster.length;
+            }
+          }
+        }
+
+        if (portfolioRes.status === "fulfilled") {
+          const pList =
+            portfolioRes.value?.data?.portfolio ??
+            portfolioRes.value?.portfolio ??
+            portfolioRes.value?.data ??
+            [];
+          if (Array.isArray(pList)) {
+            base.portfolio = pList;
+          }
+        }
+
+        if (skillsRes.status === "fulfilled") {
+          const sList =
+            skillsRes.value?.data?.skills ??
+            skillsRes.value?.skills ??
+            skillsRes.value?.data ??
+            [];
+          const names = normalizeSkillNames(sList);
+          if (names.length > 0) {
+            base.skills = names;
+          }
+        }
+
+        setParty(base);
+      })
+      .finally(() => {
+        if (active) setLoadingParty(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [partyId, reloadTick, dispatch]);
+
+  // No join-request submission API exists yet, so never allow a fake /success step.
+  useEffect(() => {
+    if (step === "success" && partyId && isPartyUuid(partyId)) {
+      navigate(`/party-formation/join/${partyId}`, { replace: true });
+    }
+  }, [step, partyId, navigate]);
 
   const goView = (p) => navigate(`/party-formation/join/${p.id}`);
   const goRequest = (p) => navigate(`/party-formation/join/${p.id}/request`);
 
-  const validate = () => {
-    const next = {};
-    if (!form.role) next.role = VALIDATION.ROLE_REQUIRED;
-    if (!form.intro.trim()) next.intro = VALIDATION.INTRO_REQUIRED;
-    else if (form.intro.length > 500) next.intro = VALIDATION.INTRO_TOO_LONG;
-    Object.entries(form.links).forEach(([key, value]) => {
-      // All four link fields are Optional — an empty value is valid, only a
-      // filled-in one has to look like a URL.
-      if (value.trim() && !/^https?:\/\/.+\..+/.test(value.trim())) {
-        next[key] = VALIDATION.URL_INVALID;
-      }
-    });
-    setErrors(next);
-    return Object.keys(next).length === 0;
-  };
-
   const handleSubmit = () => {
-    if (!validate()) {
-      dispatch(showSnackbar({ message: "Please fix the highlighted fields.", type: "error" }));
-      return;
-    }
     dispatch(
       showSnackbar({
-        message: "Join Request API is not integrated yet.",
+        message: "Join request submission is not available yet — backend API is not integrated.",
         type: "warning",
       }),
     );
   };
 
-  // Backend-computed skills-match score; mocked per party in partyData.js.
-  const matchPct = party?.skillsMatch ?? 0;
-
-  /* ---------------- Step 1: browse ----------------
-     Keyed off `party`, not `step` — the detail screen has a `:partyId` but no
-     `:step`, so testing `!step` here would render browse for step 2 as well. */
-  if (!party) {
+  /* ---------------- Step 1: browse ---------------- */
+  if (!partyId) {
     return (
       <DashboardLayout searchPlaceholder={HEADER.SEARCH_PLACEHOLDER}>
         <ScrollArea>
@@ -125,10 +167,15 @@ export default function JoinParty() {
             </div>
             <div className="jp-layout">
               <div className="jp-main">
-                <BrowseParties onView={goView} onRequest={goRequest} />
+                <BrowseParties
+                  onView={goView}
+                  onRequest={goRequest}
+                  initialSearch={initialSearch}
+                  onCountChange={setMatchedCount}
+                />
               </div>
               <aside className="jp-rail">
-                <BrowseRail />
+                <BrowseRail matchedCount={matchedCount} />
               </aside>
             </div>
           </div>
@@ -137,35 +184,51 @@ export default function JoinParty() {
     );
   }
 
-  /* ---------------- Step 4: success ---------------- */
-  if (step === "success") {
+  /* ---------------- Loading state for party lookup ---------------- */
+  if (loadingParty) {
+    return (
+      <DashboardLayout searchPlaceholder={HEADER.SEARCH_PLACEHOLDER}>
+        <ScrollArea>
+          <div className="jp-page">
+            <BackLink label={HEADER.BACK_TO_BROWSE} onClick={() => navigate("/party-formation/join")} />
+            <div className="tg-s-18o2k5">
+              <Loader size={68} />
+            </div>
+          </div>
+        </ScrollArea>
+      </DashboardLayout>
+    );
+  }
+
+  /* ---------------- Error / Not Found state ---------------- */
+  if (partyError || !party) {
     return (
       <DashboardLayout searchPlaceholder={HEADER.SEARCH_PLACEHOLDER}>
         <ScrollArea>
           <div className="jp-page jp-page--narrow">
-            <BackLink
-              label={HEADER.BACK_TO_PARTY.replace("{party}", party.name)}
-              onClick={() => navigate(`/party-formation/join/${party.id}`)}
-            />
-            <div className="jp-head">
-              <h1 className="jp-title">{HEADER.REQUEST_TITLE}</h1>
-            </div>
-            <JoinSuccess
-              party={party}
-              submissionId={submissionId}
-              onViewParty={() => navigate(`/party-formation/join/${party.id}`)}
-              // "Go to Party Management" lands on the applicant screen while
-              // the request is pending; once accepted (demo: ?accept=1) the
-              // joined-member screen takes over. The lead's own dashboard at
-              // /party-formation/lead is only for party owners.
-              onGoToManagement={() =>
-                navigate(
-                  getPartyStatus() === PARTY_STATUS.MEMBER
-                    ? "/party-formation/member"
-                    : "/party-formation/applied",
-                )
-              }
-            />
+            <BackLink label={HEADER.BACK_TO_BROWSE} onClick={() => navigate("/party-formation/join")} />
+            <Cards
+              variant="base"
+              radius="md"
+              bg="#ffffff"
+              border="1px solid #e7edf8"
+              padding="32px"
+            >
+              <h2 className="jd__title">Unable to load party</h2>
+              <p className="jd__p">{partyError || "The requested party could not be found."}</p>
+              <div className="jd-hero__actions" style={{ marginTop: "20px" }}>
+                <SecondaryButton
+                  text="Back to Browse Parties"
+                  onClick={() => navigate("/party-formation/join")}
+                />
+                {isPartyUuid(partyId) && (
+                  <PrimaryButton
+                    text="Retry"
+                    onClick={() => setReloadTick((t) => t + 1)}
+                  />
+                )}
+              </div>
+            </Cards>
           </div>
         </ScrollArea>
       </DashboardLayout>
@@ -191,6 +254,7 @@ export default function JoinParty() {
             <div className="jp-layout">
               <div className="jp-main">
                 <RequestJoin
+                  party={party}
                   form={form}
                   update={update}
                   errors={errors}
@@ -199,7 +263,7 @@ export default function JoinParty() {
                 />
               </div>
               <aside className="jp-rail">
-                <RequestRail party={party} matchPct={matchPct} />
+                <RequestRail party={party} />
               </aside>
             </div>
           </div>
@@ -222,11 +286,14 @@ export default function JoinParty() {
               />
             </div>
             <aside className="jp-rail">
-              <DetailRail party={party} onRequest={() => navigate(`/party-formation/join/${party.id}/request`)} />
+              <DetailRail
+                party={party}
+                onRequest={() => navigate(`/party-formation/join/${party.id}/request`)}
+              />
             </aside>
           </div>
         </div>
-        </ScrollArea>
-      </DashboardLayout>
-    );
-  }
+      </ScrollArea>
+    </DashboardLayout>
+  );
+}

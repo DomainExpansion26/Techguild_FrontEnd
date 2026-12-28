@@ -155,6 +155,7 @@
 
 .pl-slot--filled {
   border: 2px solid var(--color-white);
+  overflow: hidden;
 }
 
 .pl-slot--empty {
@@ -453,6 +454,7 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  overflow: hidden;
   font-size: 12px;
   font-weight: 700;
 }
