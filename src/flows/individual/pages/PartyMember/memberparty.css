@@ -527,6 +527,7 @@
   width: 40px;
   height: 40px;
   border-radius: 50%;
+  overflow: hidden;
   font-size: 13px;
   font-weight: 700;
   color: var(--color-white);

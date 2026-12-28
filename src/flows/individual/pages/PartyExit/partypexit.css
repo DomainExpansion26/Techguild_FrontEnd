@@ -42,6 +42,11 @@
   color: var(--color-slate-500);
 }
 
+.px-head__role {
+  color: var(--color-amber-dark);
+  font-weight: 600;
+}
+
 /* ==========================================================================
    Buttons
    Primary/SecondaryButton default to width:100% for stacked form rows; these
@@ -56,12 +61,41 @@
   font-size: 13px;
 }
 
-.px-btn--danger {
+.px-btn--cancel.secondary-btn {
+  border-color: var(--color-brand-blue);
+  color: var(--color-brand-blue);
+  background-color: var(--color-white);
+}
+
+.px-btn--cancel.secondary-btn:hover:not(:disabled) {
+  background-color: #f5f8ff;
+  border-color: var(--color-brand-blue-dark);
+  color: var(--color-brand-blue-dark);
+}
+
+.px-btn--danger,
+.primary-btn.px-btn--danger:disabled,
+.primary-btn.px-btn--danger:disabled:hover {
+  background: var(--color-red);
   background-color: var(--color-red);
 }
 
 .px-btn--danger:hover:not(:disabled) {
+  background: var(--color-red-dark);
   background-color: var(--color-red-dark);
+}
+
+.px-btn--danger-muted.primary-btn,
+.px-btn--danger-muted.primary-btn:disabled,
+.px-btn--danger-muted.primary-btn:disabled:hover {
+  background: #fca5a5;
+  background-color: #fca5a5;
+  color: var(--color-white);
+}
+
+.px-btn--danger-muted.primary-btn:hover:not(:disabled) {
+  background-color: #f87171;
+  color: var(--color-white);
 }
 
 /* ==========================================================================
@@ -122,13 +156,12 @@
 
 .px-party__meta {
   list-style: none;
-  margin: 0;
+  margin: 4px 0 0;
   padding: 0;
   display: flex;
   align-items: center;
   gap: 20px;
   flex-wrap: wrap;
-  flex-shrink: 0;
 }
 
 .px-party__meta li {
@@ -173,8 +206,8 @@
 }
 
 .px-chip--required {
-  background-color: var(--color-amber-pale);
-  color: var(--color-amber-dark);
+  background-color: var(--color-red-pale);
+  color: var(--color-red);
 }
 
 .px-chip--danger {
@@ -226,6 +259,10 @@
   font-size: 12px;
   line-height: 18px;
   color: #92400e;
+}
+
+.px-warn__list li::marker {
+  color: #f59e0b;
 }
 
 /* ==========================================================================
@@ -374,6 +411,7 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  overflow: hidden;
   font-size: 12px;
   font-weight: 700;
 }
@@ -403,8 +441,19 @@
 }
 
 .px-successor__meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 2px;
   font-size: 12px;
   color: var(--color-slate-400);
+}
+
+.px-successor__meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
 }
 
 /* ==========================================================================
@@ -471,6 +520,11 @@
   font-size: 12px;
   color: var(--color-slate-400);
   min-width: 0;
+}
+
+.px-footer__note--danger {
+  color: var(--color-red);
+  font-weight: 600;
 }
 
 .px-footer__actions {
@@ -730,6 +784,18 @@
   box-sizing: border-box;
 }
 
+.px-confirm__code {
+  display: inline-block;
+  margin: 0 4px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background-color: var(--color-red-pale);
+  color: var(--color-red-dark);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  font-weight: 700;
+}
+
 .px-confirm::placeholder {
   color: var(--color-slate-400);
 }
@@ -737,6 +803,17 @@
 .px-confirm:focus {
   outline: none;
   border-color: #93b4f5;
+}
+
+.px-confirm.is-error {
+  border-color: var(--color-red);
+}
+
+.px-confirm__error {
+  margin: 6px 0 0;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--color-red);
 }
 
 /* ==========================================================================

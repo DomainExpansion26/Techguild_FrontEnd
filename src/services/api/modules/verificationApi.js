@@ -72,9 +72,34 @@ export const verificationApi = {
   // 1. Overall verification status
   // ============================================
   getStatus: async () => {
-    return apiClient.get(
-      ENDPOINTS.VERIFICATION.STATUS
-    );
+    try {
+      return await apiClient.get(ENDPOINTS.VERIFICATION.STATUS);
+    } catch (err) {
+      const status = err?.status ?? err?.response?.status;
+      const rawDetail = [
+        err?.message,
+        err?.data?.detail,
+        err?.data?.message,
+        err?.response?.data?.detail,
+        err?.response?.data?.message,
+      ]
+        .filter((v) => typeof v === "string")
+        .join(" ")
+        .toLowerCase();
+
+      if (
+        (status === 400 || status === 404) &&
+        rawDetail.includes("verification record not found")
+      ) {
+        return {
+          status: "not_started",
+          verification_status: "not_started",
+          is_verified: false,
+          verified: false,
+        };
+      }
+      throw err;
+    }
   },
 
   // ============================================

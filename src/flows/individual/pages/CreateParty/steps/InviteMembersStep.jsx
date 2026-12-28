@@ -1,5 +1,5 @@
 // [TechGuild Update: 13-10-2026] Create Party wizard — Step 2 "Invite Members" (Figma "Party 2", node 193:3335)
-import React, { useMemo, useState } from "react";
+import React, { useState } from "react";
 import { Cards, TextInput, PrimaryButton, SecondaryButton } from "@/Components";
 import Icon from "@/Components/icons/Icon";
 import { MemberAvatar } from "@/flows/shared/party/PartyUi";
@@ -13,61 +13,46 @@ import { COLORS } from "@/constants";
 const { MEMBERS, LIMITS } = APP_STRINGS.CREATE_PARTY;
 
 const AVATAR_COLORS = ["#e7000b", "#0ea5e9", "#00a63e", "#db2777", "#f54900"];
+const SEARCH_UNAVAILABLE_MSG =
+  "User search is not available yet — the backend API isn't integrated.";
 
-/** Mock directory — the search/filter UI is real, the data is local until the API lands. */
-const DIRECTORY = [
-  { id: "u1", name: "Rahul Sharma", handle: "@rahul.dev", role: "Full Stack Developer", skills: ["React"] },
-  { id: "u2", name: "Sneha Patel", handle: "@snehaui", role: "UI/UX Designer", skills: ["Figma"] },
-  { id: "u3", name: "Arjun Nair", handle: "@arjun.backend", role: "Backend Developer", skills: ["Node.js"] },
-  { id: "u4", name: "Meera Iyer", handle: "@meeradesigns", role: "Graphic Designer", skills: ["Branding"] },
-  { id: "u5", name: "Vikram Singh", handle: "@vikram.code", role: "Mobile Developer", skills: ["Flutter"] },
-  { id: "u6", name: "Kavya Rao", handle: "@kavya.data", role: "Data Scientist", skills: ["Python", "ML"] },
-  { id: "u7", name: "Imran Qureshi", handle: "@imran.sec", role: "Security Engineer", skills: ["DevOps"] },
-];
-
-const VISIBLE = 5;
-
-export default function InviteMembersStep({ draft, update }) {
+export default function InviteMembersStep({
+  draft,
+  update,
+  leadName = "You",
+}) {
   const dispatch = useDispatch();
   const [tab, setTab] = useState("search");
   const [query, setQuery] = useState("");
-  const [showAll, setShowAll] = useState(false);
 
-  const results = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    if (!q) return DIRECTORY;
-    return DIRECTORY.filter(
-      (u) =>
-        u.name.toLowerCase().includes(q) ||
-        u.handle.toLowerCase().includes(q) ||
-        u.role.toLowerCase().includes(q) ||
-        u.skills.some((s) => s.toLowerCase().includes(q)),
-    );
-  }, [query]);
-
-  const invitedIds = draft.invited.map((m) => m.id);
-  const visible = showAll ? results : results.slice(0, VISIBLE);
   const remaining = Math.max(0, LIMITS.MEMBERS_MIN - (1 + draft.invited.length));
 
-  const invite = (user) => {
-    update("invited", (prev) =>
-      prev.some((m) => m.id === user.id) ? prev : [...prev, { ...user, status: "pending" }],
-    );
-    dispatch(showSnackbar({ message: `Invitation sent to ${user.name}.`, type: "success" }));
+  const notifySearchUnavailable = () => {
+    dispatch(showSnackbar({ message: SEARCH_UNAVAILABLE_MSG, type: "warning" }));
+  };
+
+  const handleSearchChange = (e) => {
+    setQuery(e.target.value);
+  };
+
+  const handleSearchSubmit = (e) => {
+    e.preventDefault();
+    notifySearchUnavailable();
   };
 
   const removeInvite = (id) => {
     update("invited", (prev) => prev.filter((m) => m.id !== id));
   };
 
+  const slug = String(draft.tag || "party").trim().replace(/^@/, "") || "party";
+  const inviteLinkUrl = `${window.location.origin}/party-formation/join/${slug}`;
+
   const copyInviteLink = async () => {
-    const slug = String(draft.tag || "party").replace(/^@/, "") || "party";
-    const link = `${window.location.origin}/party-formation/join/${slug}`;
     try {
-      await navigator.clipboard.writeText(link);
+      await navigator.clipboard.writeText(inviteLinkUrl);
       dispatch(showSnackbar({ message: MEMBERS.LINK_COPIED, type: "success" }));
     } catch {
-      dispatch(showSnackbar({ message: link, type: "info" }));
+      dispatch(showSnackbar({ message: inviteLinkUrl, type: "info" }));
     }
   };
 
@@ -95,15 +80,15 @@ export default function InviteMembersStep({ draft, update }) {
         </button>
       </div>
 
-      {/* ---------------- Search tab ---------------- */}
+      {/* ---------------- Search Users tab ---------------- */}
       {tab === "search" && (
         <>
-          <div className="cp-searchbar">
+          <form className="cp-searchbar" onSubmit={handleSearchSubmit}>
             <TextInput
               name="member-search"
               placeholder={MEMBERS.SEARCH_PLACEHOLDER}
               value={query}
-              onChange={(e) => setQuery(e.target.value)}
+              onChange={handleSearchChange}
               leftIcon={
                 <Icon name="Search" size={ICON_SIZES.MD} color={COLORS.gray400} stroke={COLORS.gray400} />
               }
@@ -114,55 +99,22 @@ export default function InviteMembersStep({ draft, update }) {
               text={MEMBERS.FILTERS}
               icon={<Icon name="Settings" size={ICON_SIZES.MD} color={COLORS.gray700} stroke={COLORS.gray700} />}
               iconPosition="left"
+              onClick={notifySearchUnavailable}
             />
-          </div>
+          </form>
 
           <div className="cp-userlist">
-            {visible.length === 0 && <p className="cp-empty">{MEMBERS.EMPTY_SEARCH}</p>}
-            {visible.map((u, i) => {
-              const already = invitedIds.includes(u.id);
-              return (
-                <div key={u.id} className="cp-user">
-                  <MemberAvatar
-                    name={u.name}
-                    size={40}
-                    color={AVATAR_COLORS[i % AVATAR_COLORS.length]}
-                  />
-                  <div className="cp-user__who">
-                    <p className="cp-user__name">{u.name}</p>
-                    <p className="cp-user__handle">{u.handle}</p>
-                  </div>
-                  <div className="cp-user__meta">
-                    <span className="cp-tagline">{u.role}</span>
-                    {u.skills.map((s) => (
-                      <span key={s} className="cp-token cp-token--sm">
-                        {s}
-                      </span>
-                    ))}
-                  </div>
-                  <SecondaryButton
-                    className={`cp-invite-btn ${already ? "is-invited" : ""}`}
-                    text={already ? MEMBERS.INVITED : MEMBERS.INVITE}
-                    disabled={already}
-                    onClick={() => invite(u)}
-                  />
-                </div>
-              );
-            })}
+            <p className="cp-empty">
+              {query.trim()
+                ? "User search is not available yet — backend API is not integrated."
+                : "Search by name, username, or email to find collaborators, or share your invite link."}
+            </p>
           </div>
 
-          {results.length > VISIBLE && (
-            <button type="button" className="cp-linkbtn" onClick={() => setShowAll((v) => !v)}>
-              {showAll ? "Show fewer results" : MEMBERS.VIEW_MORE}
-              <Icon
-                name={showAll ? "ChevronDown" : "ChevronRight"}
-                size={ICON_SIZES.SM}
-                color={COLORS.brandBlue}
-                stroke={COLORS.brandBlue}
-                style={{ transform: showAll ? "rotate(180deg)" : "none" }}
-              />
-            </button>
-          )}
+          <button type="button" className="cp-linkbtn" onClick={notifySearchUnavailable}>
+            {MEMBERS.VIEW_MORE}
+            <Icon name="ChevronDown" size={ICON_SIZES.SM} color={COLORS.brandBlue} stroke={COLORS.brandBlue} />
+          </button>
 
           {/* ---------------- Invited list ---------------- */}
           <div className="cp-invited">
@@ -186,10 +138,11 @@ export default function InviteMembersStep({ draft, update }) {
 
             <div className="cp-invited__list">
               <div className="cp-user cp-user--invited">
-                <MemberAvatar name="Arjun Mehta" size={40} color={COLORS.brandBlue} />
+                <MemberAvatar name={leadName} size={40} color={COLORS.brandBlue} />
                 <div className="cp-user__who">
                   <p className="cp-user__name">
-                    You (Arjun Mehta) <span className="cp-role-pill">{MEMBERS.ROLE_LEAD}</span>
+                    {leadName === "You" ? "You" : `You (${leadName})`}{" "}
+                    <span className="cp-role-pill">{MEMBERS.ROLE_LEAD}</span>
                   </p>
                 </div>
                 <span className="cp-lead-tag">
@@ -229,7 +182,7 @@ export default function InviteMembersStep({ draft, update }) {
                 <Icon name="Users" size={ICON_SIZES.LG} color={COLORS.gray400} stroke={COLORS.gray400} />
               </span>
               <p className="cp-minhint__title">
-                {MEMBERS.MIN_HINT_TITLE.replace("{n}", remaining)}
+                {MEMBERS.MIN_HINT_TITLE.replace("{n}", String(remaining))}
               </p>
               <p className="cp-minhint__body">
                 {MEMBERS.MIN_HINT_BODY.replace("{n}", LIMITS.MEMBERS_MIN)}
@@ -241,7 +194,7 @@ export default function InviteMembersStep({ draft, update }) {
                 <Icon name="CircleCheck" size={ICON_SIZES.LG} color={COLORS.greenBright} stroke={COLORS.greenBright} />
               </span>
               <p className="cp-minhint__title">
-                {LIMITS.MEMBERS_MIN} members reached — you can continue.
+                {LIMITS.MEMBERS_MIN} members queued — you can continue.
               </p>
             </div>
           )}
@@ -261,9 +214,7 @@ export default function InviteMembersStep({ draft, update }) {
           <h4 className="cp-linkcard__title">{MEMBERS.INVITE_LINK_TITLE}</h4>
           <p className="cp-linkcard__body">{MEMBERS.INVITE_LINK_BODY}</p>
           <div className="cp-linkcard__row">
-            <code className="cp-linkcard__url">
-              {window.location.origin}/join/{draft.tag || "party"}
-            </code>
+            <code className="cp-linkcard__url">{inviteLinkUrl}</code>
             <PrimaryButton
               className="cp-linkcard__copy"
               text={MEMBERS.COPY_LINK}

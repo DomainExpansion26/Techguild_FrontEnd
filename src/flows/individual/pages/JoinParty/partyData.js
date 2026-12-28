@@ -1,207 +1,14 @@
-// [TechGuild Update: 13-10-2026] Join Party — sample party directory.
-// Placeholder data until teamsApi exposes a public party search endpoint;
-// the search / filter / sort / paginate logic on top of it is real.
-
-export const PARTIES = [
-  {
-    id: "pixel-masters", skillsMatch: 94,
-    name: "Pixel Masters",
-    tag: "@pixelmasters",
-    category: "Design",
-    location: "Pune, Maharashtra, India",
-    rank: "E",
-    verified: true,
-    active: true,
-    rating: 4.8,
-    reviewCount: 32,
-    members: 5,
-    memberLimit: 5,
-    projects: 30,
-    success: 92,
-    activeQuests: 2,
-    trustPoints: 120,
-    guildId: "TG-IND-2026-001245",
-    since: "July 2026",
-    lookingFor: ["UI Designer", "React Developer", "UX Researcher"],
-    skills: ["React", "Next.js", "TypeScript", "Figma"],
-    about:
-      "We are a team of passionate developers, designers, and problem solvers building digital products that make a difference. Pixel Masters specialises in creating SaaS platforms, web apps, and design systems for startups and growing businesses.",
-    aboutMore:
-      "Our collaborative approach ensures high-quality delivery at every stage — from wireframes to production-ready code. We value clean design, scalable architecture, and clear communication with clients.",
-    visibility: "Public",
-    communication: "In-app Chat",
-    availability: "Open to Quests",
-    avatarColor: "#103ca4",
-    roster: [
-      { id: "m1", name: "Arjun Mehta", handle: "@arjun.mehta", role: "Full Stack Developer", lead: true, color: "#103ca4" },
-      { id: "m2", name: "Priya Verma", handle: "@priyadesign", role: "UI/UX Designer", color: "#db2777" },
-      { id: "m3", name: "Rahul Sharma", handle: "@rahul.dev", role: "React Developer", color: "#9810fa" },
-    ],
-    reviews: [
-      { id: "r1", name: "Karan S.", when: "June 2026", rating: 5, body: "Pixel Masters delivered beyond expectations. Clean code, great communication, and on-time delivery.", color: "#f59e0b" },
-      { id: "r2", name: "Neha R.", when: "May 2026", rating: 5, body: "Highly professional team. The UI they built was stunning and the UX was incredibly intuitive.", color: "#9810fa" },
-    ],
-  },
-  {
-    id: "creative-forge", skillsMatch: 61,
-    name: "Creative Forge",
-    tag: "@creativeforge",
-    category: "Design",
-    location: "Bengaluru, Karnataka, India",
-    rank: "D",
-    verified: true,
-    active: true,
-    rating: 4.6,
-    reviewCount: 51,
-    members: 7,
-    memberLimit: 8,
-    projects: 18,
-    success: 88,
-    activeQuests: 4,
-    trustPoints: 95,
-    guildId: "TG-IND-2026-001318",
-    since: "May 2026",
-    lookingFor: ["UX Researcher", "Brand Designer", "Motion Designer"],
-    skills: ["Figma", "Illustrator", "Blender", "After Effects"],
-    about: "We create meaningful designs that help brands connect with their audience and stand out in the market.",
-    aboutMore: "Brand-led studio work spanning identity, motion and product design.",
-    visibility: "Public",
-    communication: "In-app Chat",
-    availability: "Open to Quests",
-    avatarColor: "#ea580c",
-    roster: [{ id: "m1", name: "Nikhil Rao", handle: "@nikhil.brand", role: "Brand Designer", lead: true, color: "#ea580c" }],
-    reviews: [{ id: "r1", name: "Aisha K.", when: "June 2026", rating: 5, body: "Excellent brand work with a clear process.", color: "#0ea5e9" }],
-  },
-  {
-    id: "ai-collective", skillsMatch: 28,
-    name: "AI Collective",
-    tag: "@aicollective",
-    category: "AI / ML",
-    location: "Hyderabad, Telangana, India",
-    rank: "C",
-    verified: true,
-    active: true,
-    rating: 4.9,
-    reviewCount: 41,
-    members: 6,
-    memberLimit: 10,
-    projects: 24,
-    success: 95,
-    activeQuests: 3,
-    trustPoints: 210,
-    guildId: "TG-IND-2026-000974",
-    since: "April 2026",
-    lookingFor: ["ML Engineer", "Data Scientist", "DevOps Engineer"],
-    skills: ["Python", "Machine Learning", "LangChain", "AWS"],
-    about: "Building intelligent automation using AI and ML to solve complex real-world problems at scale.",
-    aboutMore: "Applied ML with a strong research-to-production pipeline.",
-    visibility: "Public",
-    communication: "In-app Chat",
-    availability: "Open to Quests",
-    avatarColor: "#0ea5e9",
-    roster: [{ id: "m1", name: "Sneha Iyer", handle: "@sneha.ml", role: "ML Engineer", lead: true, color: "#0ea5e9" }],
-    reviews: [{ id: "r1", name: "Tom W.", when: "July 2026", rating: 5, body: "Shipped a production ML pipeline ahead of schedule.", color: "#00a63e" }],
-  },
-  {
-    id: "code-crafters", skillsMatch: 33,
-    name: "Code Crafters",
-    tag: "@codecrafters",
-    category: "Development",
-    location: "Gurugram, Haryana, India",
-    rank: "E",
-    verified: true,
-    active: true,
-    rating: 4.3,
-    reviewCount: 18,
-    members: 4,
-    memberLimit: 8,
-    projects: 12,
-    success: 80,
-    activeQuests: 1,
-    trustPoints: 64,
-    guildId: "TG-IND-2026-001502",
-    since: "August 2026",
-    lookingFor: ["Backend Developer", "DevOps Engineer"],
-    skills: ["React", "AWS", "Docker", "PostgreSQL"],
-    about: "Full-stack development team specialising in scalable web apps, APIs, and cloud infrastructure.",
-    aboutMore: "We ship maintainable systems and pragmatic infrastructure.",
-    visibility: "Public",
-    communication: "In-app Chat",
-    availability: "Open to Quests",
-    avatarColor: "#00a63e",
-    roster: [{ id: "m1", name: "Vikram Singh", handle: "@vikram.code", role: "Backend Developer", lead: true, color: "#00a63e" }],
-    reviews: [{ id: "r1", name: "Priya M.", when: "June 2026", rating: 4, body: "Good delivery and solid code quality.", color: "#db2777" }],
-  },
-  {
-    id: "northbound-labs", skillsMatch: 47,
-    name: "Northbound Labs",
-    tag: "@northbound",
-    category: "Development",
-    location: "Chandigarh, Punjab, India",
-    rank: "D",
-    verified: false,
-    active: true,
-    rating: 4.5,
-    reviewCount: 22,
-    members: 5,
-    memberLimit: 9,
-    projects: 15,
-    success: 86,
-    activeQuests: 2,
-    trustPoints: 88,
-    guildId: "TG-IND-2026-001677",
-    since: "June 2026",
-    lookingFor: ["Product Designer", "QA Engineer"],
-    skills: ["Node.js", "PostgreSQL", "Figma"],
-    about: "A product-minded engineering crew building tools for small businesses.",
-    aboutMore: "",
-    visibility: "Public",
-    communication: "In-app Chat",
-    availability: "Open to Quests",
-    avatarColor: "#9810fa",
-    roster: [{ id: "m1", name: "Ritika J.", handle: "@ritika.nb", role: "Product Designer", lead: true, color: "#9810fa" }],
-    reviews: [],
-  },
-  {
-    id: "studio-verde", skillsMatch: 12,
-    name: "Studio Verde",
-    tag: "@studioverde",
-    category: "Writing",
-    location: "Goa, India",
-    rank: "F",
-    verified: false,
-    active: false,
-    rating: 4.1,
-    reviewCount: 9,
-    members: 3,
-    memberLimit: 6,
-    projects: 6,
-    success: 72,
-    activeQuests: 0,
-    trustPoints: 28,
-    guildId: "TG-IND-2026-001811",
-    since: "September 2026",
-    lookingFor: ["Copywriter"],
-    skills: ["SEO", "Content Strategy", "Brand Voice"],
-    about: "Words that travel — content and brand voice for sustainable brands.",
-    aboutMore: "",
-    visibility: "Public",
-    communication: "In-app Chat",
-    availability: "Open to Quests",
-    avatarColor: "#10b981",
-    roster: [{ id: "m1", name: "Isha L.", handle: "@isha.verde", role: "Copywriter", lead: true, color: "#10b981" }],
-    reviews: [],
-  },
-];
-
-export const findParty = (id) => PARTIES.find((p) => p.id === id) || PARTIES[0];
+// [TechGuild Update: 13-10-2026] Join Party — shared formatting helpers & normalizers (no mock data).
 
 /**
- * "Pune, Maharashtra, India" -> "Pune, India" (what the design's Location rows show).
+ * "Pune, Maharashtra, India" -> "Pune, India"
  */
 export function shortLocation(location = "") {
-  const parts = location.split(",").map((s) => s.trim()).filter(Boolean);
-  if (parts.length < 2) return location;
+  const parts = String(location || "")
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean);
+  if (parts.length < 2) return location || "";
   return `${parts[0]}, ${parts[parts.length - 1]}`;
 }
 
@@ -215,3 +22,444 @@ export const RANK_TONES = {
   E: { bg: "#fef3c7", fg: "#d97706" },
   F: { bg: "#f1f5f9", fg: "#64748b" },
 };
+
+export function getInitials(name = "", fallback = "PT") {
+  const letters = String(name || "")
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean)
+    .map((n) => n[0])
+    .join("")
+    .slice(0, 2)
+    .toUpperCase();
+  return letters || fallback;
+}
+
+const PARTY_UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const LEADER_ROLES = new Set(["leader", "lead", "team_lead", "owner", "party_lead"]);
+
+function looksLikeUuid(value) {
+  return PARTY_UUID_RE.test(String(value || "").trim());
+}
+
+function cleanString(value) {
+  return typeof value === "string" ? value.trim() : "";
+}
+
+export function isLeaderRole(role, memberObj = null) {
+  if (memberObj && (memberObj.isLead || memberObj.lead || memberObj.is_lead)) {
+    return true;
+  }
+  const normalized = String(role || "").trim().toLowerCase();
+  return LEADER_ROLES.has(normalized);
+}
+
+export function formatPartyRole(role) {
+  const raw = cleanString(role);
+  if (!raw) return "Member";
+  const lower = raw.toLowerCase();
+  if (LEADER_ROLES.has(lower)) return "Party Lead";
+  if (lower === "member") return "Member";
+  return raw
+    .replace(/[_-]+/g, " ")
+    .replace(/\b\w/g, (ch) => ch.toUpperCase());
+}
+
+export function getJwtUserId(token) {
+  try {
+    const raw = cleanString(token) || (typeof window !== "undefined" ? localStorage.getItem("techguild_token") : "");
+    if (!raw || raw === "mock-jwt-token") return "";
+    const parts = raw.split(".");
+    if (parts.length < 2) return "";
+    const base64 = parts[1].replace(/-/g, "+").replace(/_/g, "/");
+    const padded = base64.padEnd(base64.length + ((4 - (base64.length % 4)) % 4), "=");
+    const payload = JSON.parse(atob(padded));
+    return cleanString(payload?.user_id || payload?.sub || payload?.id || "");
+  } catch {
+    return "";
+  }
+}
+
+export function extractSelfIdentity({ user, token, profileResponse } = {}) {
+  const raw = profileResponse?.data &&
+    typeof profileResponse.data === "object" &&
+    ("account_type" in profileResponse.data ||
+      "individual" in profileResponse.data ||
+      "client" in profileResponse.data ||
+      "agency" in profileResponse.data)
+    ? profileResponse.data
+    : (profileResponse?.data ?? profileResponse ?? {});
+
+  const individual = raw?.individual && typeof raw.individual === "object" ? raw.individual : null;
+  const nestedUser = raw?.user && typeof raw.user === "object" ? raw.user : null;
+  const jwtUserId = getJwtUserId(token);
+
+  const userId =
+    cleanString(user?.user_id) ||
+    cleanString(user?.id) ||
+    cleanString(raw?.user_id) ||
+    cleanString(nestedUser?.user_id) ||
+    cleanString(nestedUser?.id) ||
+    cleanString(individual?.user_id) ||
+    jwtUserId ||
+    cleanString(raw?.id) ||
+    cleanString(individual?.id);
+
+  const selfIds = Array.from(
+    new Set(
+      [
+        user?.user_id,
+        user?.id,
+        raw?.user_id,
+        nestedUser?.user_id,
+        nestedUser?.id,
+        individual?.user_id,
+        jwtUserId,
+        raw?.id,
+        individual?.id,
+      ]
+        .map(cleanString)
+        .filter(Boolean),
+    ),
+  );
+
+  const email = cleanString(nestedUser?.email || raw?.email || user?.email).toLowerCase();
+
+  const name =
+    cleanString(individual?.full_name) ||
+    cleanString(individual?.display_name) ||
+    cleanString(individual?.name) ||
+    cleanString(nestedUser?.full_name) ||
+    cleanString(nestedUser?.display_name) ||
+    cleanString(nestedUser?.name) ||
+    cleanString(raw?.full_name) ||
+    cleanString(raw?.display_name) ||
+    cleanString(raw?.name) ||
+    cleanString(user?.full_name) ||
+    cleanString(user?.display_name) ||
+    cleanString(user?.name) ||
+    (email ? email.split("@")[0] : "");
+
+  const rawSlug =
+    cleanString(individual?.public_url_slug) ||
+    cleanString(individual?.slug) ||
+    cleanString(individual?.username) ||
+    cleanString(nestedUser?.public_url_slug) ||
+    cleanString(nestedUser?.slug) ||
+    cleanString(nestedUser?.username) ||
+    cleanString(raw?.public_url_slug) ||
+    cleanString(raw?.slug) ||
+    cleanString(raw?.username) ||
+    cleanString(user?.public_url_slug) ||
+    cleanString(user?.slug) ||
+    cleanString(user?.username);
+
+  const safeSlug = rawSlug && !looksLikeUuid(rawSlug) && !rawSlug.includes("@") ? rawSlug.replace(/^@/, "") : "";
+  const handle = safeSlug ? `@${safeSlug}` : cleanString(nestedUser?.email || raw?.email || user?.email);
+
+  const title =
+    cleanString(individual?.title) ||
+    cleanString(individual?.headline) ||
+    cleanString(nestedUser?.title) ||
+    cleanString(nestedUser?.headline) ||
+    cleanString(raw?.title) ||
+    cleanString(raw?.headline) ||
+    cleanString(user?.title) ||
+    cleanString(user?.headline);
+
+  const avatarUrl =
+    cleanString(individual?.avatar_url) ||
+    cleanString(nestedUser?.avatar_url) ||
+    cleanString(raw?.avatar_url) ||
+    cleanString(user?.avatar_url) ||
+    cleanString(user?.avatar);
+
+  return {
+    userId,
+    selfIds,
+    email,
+    name,
+    slug: safeSlug,
+    handle,
+    title,
+    avatarUrl,
+  };
+}
+
+function extractRawMemberFields(m) {
+  const userObj = m?.user && typeof m.user === "object" ? m.user : null;
+  const profileObj = m?.profile && typeof m.profile === "object" ? m.profile : null;
+
+  const uid = cleanString(m?.user_id || userObj?.id || userObj?.user_id || m?.id);
+  const rawRole = cleanString(m?.role || "member") || "member";
+  const isLead = isLeaderRole(rawRole, m);
+
+  const rawNameCandidates = [
+    m?.full_name,
+    m?.display_name,
+    m?.name,
+    userObj?.full_name,
+    userObj?.display_name,
+    userObj?.name,
+    profileObj?.full_name,
+    profileObj?.display_name,
+    profileObj?.name,
+  ];
+  const rawName = rawNameCandidates.map(cleanString).find((val) => val && !looksLikeUuid(val)) || "";
+
+  const slugCandidates = [
+    m?.public_url_slug,
+    m?.slug,
+    m?.username,
+    userObj?.public_url_slug,
+    userObj?.slug,
+    userObj?.username,
+    profileObj?.public_url_slug,
+    profileObj?.slug,
+    profileObj?.username,
+  ];
+  const rawSlug =
+    slugCandidates
+      .map(cleanString)
+      .find((val) => val && !looksLikeUuid(val) && !val.includes("@")) || "";
+
+  const rawHandleField = cleanString(m?.handle);
+  const safeHandleField =
+    rawHandleField && !looksLikeUuid(rawHandleField) ? rawHandleField : "";
+
+  const rawEmail = cleanString(m?.email || userObj?.email || profileObj?.email);
+  const rawHandle =
+    safeHandleField ||
+    (rawSlug ? `@${rawSlug.replace(/^@/, "")}` : rawEmail && !looksLikeUuid(rawEmail) ? rawEmail : "");
+
+  const rawPosition =
+    cleanString(
+      m?.position ||
+        m?.title ||
+        m?.headline ||
+        userObj?.title ||
+        userObj?.headline ||
+        profileObj?.title ||
+        profileObj?.headline,
+    ) || "";
+
+  const rawAvatar =
+    cleanString(
+      m?.avatar_url ||
+        m?.avatar ||
+        userObj?.avatar_url ||
+        profileObj?.avatar_url,
+    ) || "";
+
+  return {
+    id: cleanString(m?.id) || uid,
+    user_id: uid,
+    rawEmail: rawEmail.toLowerCase(),
+    rawRole,
+    isLead,
+    rawName,
+    rawSlug: rawSlug.replace(/^@/, ""),
+    rawHandle,
+    rawPosition,
+    rawAvatar,
+    questsCount:
+      typeof m?.quests_count === "number"
+        ? m.quests_count
+        : typeof m?.active_quests === "number"
+          ? m.active_quests
+          : null,
+    joined_at: m?.joined_at || "",
+  };
+}
+
+/**
+ * Resolves party members with self profile data, optional GET /v1/u/{slug}
+ * enrichment (only when a real slug is returned), and clean non-UUID fallbacks.
+ */
+export async function resolvePartyMembers({ rawMembers = [], selfIdentity = null, fetchPublicProfile = null } = {}) {
+  const list = Array.isArray(rawMembers) ? rawMembers : [];
+  const selfIdSet = new Set(
+    Array.isArray(selfIdentity?.selfIds)
+      ? selfIdentity.selfIds.map(String)
+      : selfIdentity?.userId
+        ? [String(selfIdentity.userId)]
+        : [],
+  );
+  const extracted = list.map((m) => {
+    const fields = extractRawMemberFields(m);
+    const matchedById = Boolean(fields.user_id && selfIdSet.has(String(fields.user_id)));
+    const matchedByEmail = Boolean(
+      selfIdentity?.email && fields.rawEmail && fields.rawEmail === selfIdentity.email,
+    );
+    const isYou = matchedById || matchedByEmail;
+    return { ...fields, isYou };
+  });
+
+  const enrichedBySlug = new Map();
+  if (typeof fetchPublicProfile === "function") {
+    const slugsToFetch = Array.from(
+      new Set(
+        extracted
+          .filter((item) => !item.isYou && item.rawSlug && (!item.rawName || !item.rawPosition))
+          .map((item) => item.rawSlug),
+      ),
+    );
+
+    if (slugsToFetch.length > 0) {
+      const results = await Promise.allSettled(slugsToFetch.map((slug) => fetchPublicProfile(slug)));
+      results.forEach((res, idx) => {
+        if (res.status === "fulfilled" && res.value) {
+          const payload = res.value?.data ?? res.value;
+          if (payload && typeof payload === "object") {
+            enrichedBySlug.set(slugsToFetch[idx], payload);
+          }
+        }
+      });
+    }
+  }
+
+  return extracted.map((item) => {
+    const pub = item.rawSlug ? enrichedBySlug.get(item.rawSlug) : null;
+    const pubName = cleanString(pub?.full_name || pub?.display_name || pub?.name);
+    const pubPosition = cleanString(pub?.title || pub?.headline);
+    const pubAvatar = cleanString(pub?.avatar_url);
+    const pubSlug = cleanString(pub?.public_url_slug || pub?.slug || pub?.username).replace(/^@/, "");
+
+    const formattedRole = formatPartyRole(item.rawRole);
+    const defaultLabel = item.isLead ? "Party Lead" : "Party Member";
+
+    const name = item.isYou
+      ? selfIdentity?.name || item.rawName || defaultLabel
+      : item.rawName || pubName || defaultLabel;
+
+    const handle = item.isYou
+      ? selfIdentity?.handle || item.rawHandle || ""
+      : item.rawHandle || (pubSlug ? `@${pubSlug}` : "");
+
+    const position = item.isYou
+      ? item.rawPosition || selfIdentity?.title || formattedRole
+      : item.rawPosition || pubPosition || formattedRole;
+
+    const avatarUrl = item.isYou
+      ? selfIdentity?.avatarUrl || item.rawAvatar || ""
+      : item.rawAvatar || pubAvatar || "";
+
+    return {
+      id: item.id,
+      user_id: item.user_id,
+      name,
+      initials: getInitials(name, item.isLead ? "PL" : "PM"),
+      handle,
+      role: formattedRole,
+      position,
+      avatarUrl,
+      isLead: item.isLead,
+      isYou: item.isYou,
+      questsCount: item.questsCount,
+      joined_at: item.joined_at,
+    };
+  });
+}
+
+export function normalizeSkillNames(skills) {
+  if (!Array.isArray(skills)) return [];
+  return skills
+    .map((s) => (typeof s === "string" ? s : s?.skill_name || s?.name || ""))
+    .filter(Boolean);
+}
+
+export function normalizePartyRecord(raw) {
+  if (!raw || typeof raw !== "object") return null;
+  const partyObj = raw.party && typeof raw.party === "object" ? raw.party : raw;
+  const id = partyObj.id || partyObj._id || "";
+  const name = partyObj.name || "Untitled Party";
+  const slug = partyObj.slug || "";
+  const rawMembers = Array.isArray(raw.members)
+    ? raw.members
+    : Array.isArray(partyObj.members)
+      ? partyObj.members
+      : [];
+  const rawPortfolio = Array.isArray(raw.portfolio)
+    ? raw.portfolio
+    : Array.isArray(partyObj.portfolio)
+      ? partyObj.portfolio
+      : [];
+  const rawSkills = Array.isArray(raw.skills)
+    ? raw.skills
+    : Array.isArray(partyObj.skills)
+      ? partyObj.skills
+      : [];
+
+  const roster = rawMembers.map((m) => {
+    const fields = extractRawMemberFields(m);
+    const formattedRole = formatPartyRole(fields.rawRole);
+    const memberName = fields.rawName || (fields.isLead ? "Party Lead" : "Party Member");
+    return {
+      id: fields.id || memberName,
+      user_id: fields.user_id,
+      name: memberName,
+      handle: fields.rawHandle,
+      slug: fields.rawSlug,
+      role: formattedRole,
+      position: fields.rawPosition || formattedRole,
+      avatarUrl: fields.rawAvatar,
+      lead: fields.isLead,
+      isLead: fields.isLead,
+      joined_at: fields.joined_at,
+      color: "#103ca4",
+    };
+  });
+
+  const membersCount =
+    partyObj.members_count ??
+    partyObj.member_count ??
+    raw.members_count ??
+    raw.member_count ??
+    (roster.length > 0 ? roster.length : 0);
+
+  return {
+    id,
+    name,
+    initials: getInitials(name),
+    slug,
+    tag: partyObj.tag || (slug ? `@${String(slug).replace(/^@/, "")}` : ""),
+    category: partyObj.category || "",
+    location: partyObj.location || "",
+    rank: partyObj.rank || "",
+    verified: Boolean(partyObj.verified),
+    active: partyObj.is_active !== undefined ? Boolean(partyObj.is_active) : partyObj.active !== undefined ? Boolean(partyObj.active) : true,
+    isHiring: Boolean(partyObj.is_hiring ?? partyObj.isHiring),
+    rating: partyObj.rating ?? null,
+    reviewCount: partyObj.review_count ?? 0,
+    members: membersCount,
+    memberLimit: partyObj.member_limit ?? 5,
+    projects: partyObj.projects_count ?? 0,
+    success: partyObj.success_rate ?? null,
+    activeQuests: partyObj.active_quests ?? 0,
+    trustPoints: partyObj.trust_points ?? null,
+    guildId: partyObj.guild_id || id || "",
+    since: partyObj.created_at
+      ? new Date(partyObj.created_at).toLocaleDateString(undefined, { month: "short", year: "numeric" })
+      : "",
+    createdDate: partyObj.created_at
+      ? new Date(partyObj.created_at).toLocaleDateString("en-GB", {
+          day: "numeric",
+          month: "short",
+          year: "numeric",
+        })
+      : "",
+    lookingFor: Array.isArray(partyObj.looking_for) ? partyObj.looking_for : [],
+    skills: normalizeSkillNames(rawSkills),
+    portfolio: rawPortfolio,
+    roster,
+    reviews: Array.isArray(partyObj.reviews) ? partyObj.reviews : [],
+    about: partyObj.description || "",
+    aboutMore: "",
+    visibility: partyObj.visibility || "Public",
+    communication: partyObj.communication || "In-app Chat",
+    availability: partyObj.is_hiring ? "Hiring / Open to Quests" : "Open to Quests",
+    avatarColor: "#103ca4",
+    logoUrl: partyObj.logo_url || "",
+    bannerUrl: partyObj.banner_url || "",
+  };
+}

@@ -1,74 +1,101 @@
 // [TechGuild Update: 13-10-2026] Create Party wizard — Step 1 "Party Details" (Figma "Party 1", node 193:5035)
 import React, { useEffect, useRef, useState } from "react";
-import { useDispatch } from "react-redux";
-import { Cards, TextInput } from "@/Components";
+import { Cards, PrimaryButton, TextInput } from "@/Components";
 import Icon from "@/Components/icons/Icon";
 import { PartyTextarea, charCounter, FieldHint } from "@/flows/shared/party/PartyUi";
+import { profileApi } from "@/services/api/modules/profileApi";
 import { APP_STRINGS } from "@/constants/string";
 import { ICON_SIZES } from "@/constants/sizes";
-import { showSnackbar } from "@/store";
+import {
+  validateDescription,
+  validateName,
+  validateTag,
+} from "../partyValidators";
 import "./partydetails.css";
 import { COLORS } from "@/constants";
 
 const { DETAILS, CATEGORIES, LIMITS } = APP_STRINGS.CREATE_PARTY;
 
-const PARTY_TAG_RE = /^[a-zA-Z0-9_]+$/;
-const PARTY_NAME_RE = /^[a-zA-Z0-9\s&'\-.]+$/;
-const PARTY_DESC_ALLOWED_RE = /^[a-zA-Z0-9\s.,!?'"\-&():;/+#]+$/;
-
-function validateName(val) {
-  const trimmed = String(val || "").trim();
-  if (!trimmed) return "";
-  return PARTY_NAME_RE.test(trimmed)
-    ? ""
-    : "Only letters, numbers, spaces, and & ' - . allowed.";
-}
-
-function validateTag(val) {
-  const raw = String(val || "");
-  if (!raw) return "";
-  return PARTY_TAG_RE.test(raw)
-    ? ""
-    : "Use only letters, numbers, and underscores.";
-}
-
-function validateDescription(val) {
-  const trimmed = String(val || "").trim();
-  if (!trimmed) return "";
-  if (!/[a-zA-Z0-9]/.test(trimmed)) {
-    return "Description must include letters or numbers, not only symbols.";
-  }
-  return PARTY_DESC_ALLOWED_RE.test(trimmed)
-    ? ""
-    : "Unsupported symbols used.";
-}
-
-export default function PartyDetailsStep({ draft, update, errors }) {
-  const dispatch = useDispatch();
+export default function PartyDetailsStep({
+  draft,
+  update,
+  errors,
+  onContinue,
+  onTagAvailabilityChange,
+}) {
   const logoInputRef = useRef(null);
-  const tagNoticeShownRef = useRef(false);
   const [logoPreview, setLogoPreview] = useState(null);
-  const [logoName, setLogoName] = useState(null);
   const [logoError, setLogoError] = useState("");
-
-  const nameError = errors.name || validateName(draft.name);
-  const tagError = errors.tag || validateTag(draft.tag);
-  const descError = errors.description || validateDescription(draft.description);
+  const [tagCheck, setTagCheck] = useState({ status: "idle", message: "" });
 
   useEffect(() => {
-    const raw = String(draft.tag || "");
-    if (!raw || !PARTY_TAG_RE.test(raw) || tagNoticeShownRef.current) return;
-    const timer = setTimeout(() => {
-      tagNoticeShownRef.current = true;
-      dispatch(
-        showSnackbar({
-          message: "Username availability check API is not integrated yet.",
-          type: "warning",
-        }),
-      );
-    }, 400);
-    return () => clearTimeout(timer);
-  }, [draft.tag, dispatch]);
+    if (!draft.logo) {
+      setLogoPreview(null);
+      return;
+    }
+    if (typeof draft.logo === "string") {
+      setLogoPreview(draft.logo);
+      return;
+    }
+    const objectUrl = URL.createObjectURL(draft.logo);
+    setLogoPreview(objectUrl);
+    return () => URL.revokeObjectURL(objectUrl);
+  }, [draft.logo]);
+
+  const logoName = typeof draft.logo === "object" && draft.logo?.name ? draft.logo.name : null;
+
+  const nameError = errors.name || validateName(draft.name);
+  const tagFormatError = validateTag(draft.tag);
+  const tagError = errors.tag || tagFormatError;
+  const descError = errors.description || validateDescription(draft.description);
+  const rawTag = String(draft.tag || "").trim().replace(/^@/, "");
+
+  useEffect(() => {
+    if (!rawTag || tagFormatError) {
+      setTagCheck({ status: "idle", message: "" });
+      onTagAvailabilityChange?.(null);
+      return undefined;
+    }
+
+    let active = true;
+    setTagCheck({ status: "checking", message: "Checking party tag availability..." });
+    onTagAvailabilityChange?.("checking");
+
+    const timer = setTimeout(async () => {
+      try {
+        const res = await profileApi.checkSlug(rawTag);
+        if (!active) return;
+        const payload = res?.data ?? res;
+        if (typeof payload?.available !== "boolean") {
+          setTagCheck({ status: "idle", message: "" });
+          onTagAvailabilityChange?.(null);
+          return;
+        }
+        if (payload.available) {
+          setTagCheck({ status: "success", message: `@${rawTag} is available` });
+          onTagAvailabilityChange?.(true);
+        } else {
+          const alts = Array.isArray(payload.alternatives)
+            ? payload.alternatives.filter(Boolean).slice(0, 2)
+            : [];
+          const msg = alts.length
+            ? `@${rawTag} is already taken. Try ${alts.map((a) => `@${String(a).replace(/^@/, "")}`).join(" or ")}.`
+            : `@${rawTag} is already taken.`;
+          setTagCheck({ status: "error", message: msg });
+          onTagAvailabilityChange?.(false);
+        }
+      } catch {
+        if (!active) return;
+        setTagCheck({ status: "idle", message: "" });
+        onTagAvailabilityChange?.(null);
+      }
+    }, 450);
+
+    return () => {
+      active = false;
+      clearTimeout(timer);
+    };
+  }, [rawTag, tagFormatError, onTagAvailabilityChange]);
 
   const handleLogo = (e) => {
     const file = e.target.files?.[0];
@@ -76,11 +103,9 @@ export default function PartyDetailsStep({ draft, update, errors }) {
     setLogoError("");
     if (file.size > LIMITS.LOGO_MAX_MB * 1024 * 1024) {
       setLogoError(`Maximum file size: ${LIMITS.LOGO_MAX_MB}MB`);
-      setLogoPreview(null);
+      update("logo", null);
       return;
     }
-    setLogoName(file.name);
-    setLogoPreview(URL.createObjectURL(file));
     update("logo", file);
   };
 
@@ -97,7 +122,6 @@ export default function PartyDetailsStep({ draft, update, errors }) {
             onChange={(e) => update("name", e.target.value)}
             maxLength={LIMITS.NAME_MAX}
             error={nameError}
-            className="tg-s-hfglrz"
             rightIcon={charCounter(draft.name, LIMITS.NAME_MAX)}
           />
           <FieldHint>{DETAILS.NAME_HINT}</FieldHint>
@@ -115,22 +139,36 @@ export default function PartyDetailsStep({ draft, update, errors }) {
             error={tagError}
             rightIcon={charCounter(draft.tag, LIMITS.TAG_MAX)}
           />
-          <FieldHint>{DETAILS.TAG_HINT}</FieldHint>
+          <FieldHint
+            status={
+              tagError
+                ? undefined
+                : tagCheck.status === "success"
+                  ? "success"
+                  : tagCheck.status === "error"
+                    ? "error"
+                    : undefined
+            }
+          >
+            {tagError ? DETAILS.TAG_HINT : tagCheck.message || DETAILS.TAG_HINT}
+          </FieldHint>
         </div>
       </div>
 
-      <PartyTextarea
-        label={DETAILS.DESCRIPTION_LABEL}
-        name="party-description"
-        required
-        rows={3}
-        max={LIMITS.DESCRIPTION_MAX}
-        placeholder={DETAILS.DESCRIPTION_PLACEHOLDER}
-        value={draft.description}
-        onChange={(e) => update("description", e.target.value)}
-        hint={DETAILS.DESCRIPTION_HINT}
-        error={descError}
-      />
+      <div className="cp-desc-counter-wrap">
+        <PartyTextarea
+          label={DETAILS.DESCRIPTION_LABEL}
+          name="party-description"
+          required
+          rows={3}
+          max={LIMITS.DESCRIPTION_MAX}
+          placeholder={DETAILS.DESCRIPTION_PLACEHOLDER}
+          value={draft.description}
+          onChange={(e) => update("description", e.target.value)}
+          hint={DETAILS.DESCRIPTION_HINT}
+          error={descError}
+        />
+      </div>
 
       <div className="cp-fieldset">
         <div className="cp-fieldset__label">
@@ -221,6 +259,25 @@ export default function PartyDetailsStep({ draft, update, errors }) {
         </div>
         {logoError && <span className="text-input-error-msg">{logoError}</span>}
       </div>
+
+      {onContinue && (
+        <div style={{ display: "flex", justifyContent: "flex-end", marginTop: "4px" }}>
+          <PrimaryButton
+            className="cp-footer__next"
+            text={APP_STRINGS.CREATE_PARTY.ACTIONS.CONTINUE}
+            icon={
+              <Icon
+                name="ArrowRight"
+                size={ICON_SIZES.SM}
+                color={COLORS.white}
+                stroke={COLORS.white}
+              />
+            }
+            iconPosition="right"
+            onClick={onContinue}
+          />
+        </div>
+      )}
     </div>
   );
 }

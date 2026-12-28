@@ -204,42 +204,44 @@ export default function PositionsStep({ draft, update }) {
         <label className="cp-addpos-modal__label cp-addpos-modal__label--gap" htmlFor="cp-addpos-skill">
           {P.POPUP.SKILLS_LABEL}
         </label>
-        <TextInput
-          id="cp-addpos-skill"
-          name="position-skill"
-          placeholder={P.POPUP.SKILLS_PLACEHOLDER}
-          value={skillInput}
-          onChange={(e) => setSkillInput(e.target.value)}
-          onKeyDown={(e) => {
-            if (e.key === "Enter") {
-              e.preventDefault();
-              addSkillInForm();
-            }
-          }}
-        />
+        <div className="cp-addpos-modal__skillsbox">
+          <TextInput
+            id="cp-addpos-skill"
+            name="position-skill"
+            placeholder={P.POPUP.SKILLS_PLACEHOLDER}
+            value={skillInput}
+            onChange={(e) => setSkillInput(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter") {
+                e.preventDefault();
+                addSkillInForm();
+              }
+            }}
+          />
 
-        {form.skills.length > 0 && (
-          <div className="cp-addpos-modal__chips">
-            {form.skills.map((s) => (
-              <span key={s} className="cp-skillchip">
-                {s}
-                <button
-                  type="button"
-                  className="cp-skillchip__x"
-                  aria-label={P.REMOVE_SKILL.replace("{skill}", s)}
-                  onClick={() => removeSkillInForm(s)}
-                >
-                  <Icon name="X" size={10} color="#6a717d" stroke="#6a717d" strokeWidth={2.4} />
-                </button>
-              </span>
-            ))}
-          </div>
-        )}
+          {form.skills.length > 0 && (
+            <div className="cp-addpos-modal__chips">
+              {form.skills.map((s) => (
+                <span key={s} className="cp-skillchip">
+                  {s}
+                  <button
+                    type="button"
+                    className="cp-skillchip__x"
+                    aria-label={P.REMOVE_SKILL.replace("{skill}", s)}
+                    onClick={() => removeSkillInForm(s)}
+                  >
+                    <Icon name="X" size={10} color="#6a717d" stroke="#6a717d" strokeWidth={2.4} />
+                  </button>
+                </span>
+              ))}
+            </div>
+          )}
 
-        <button type="button" className="cp-addpos-modal__addskill" onClick={addSkillInForm}>
-          <Icon name="Plus" size={ICON_SIZES.SM} color={COLORS.brandBlue} stroke={COLORS.brandBlue} strokeWidth={2.2} />
-          {P.ADD_SKILL}
-        </button>
+          <button type="button" className="cp-addpos-modal__addskill" onClick={addSkillInForm}>
+            <Icon name="Plus" size={ICON_SIZES.SM} color={COLORS.brandBlue} stroke={COLORS.brandBlue} strokeWidth={2.2} />
+            {P.ADD_SKILL}
+          </button>
+        </div>
       </Popup>
     </div>
   );
