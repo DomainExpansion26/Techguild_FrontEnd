@@ -4,75 +4,75 @@ import { useDispatch } from "react-redux";
 import { Cards, TextInput, SecondaryButton, Loader } from "@/Components";
 import Icon from "@/Components/icons/Icon";
 import PartyCard from "../PartyCard";
-import { partyApi, getPartyApiError, getMissingFieldsMessage } from "@/services/api/modules/partyApi";
+import { normalizePartyRecord } from "../partyData";
+import { partyApi, getPartyApiError } from "@/services/api/modules/partyApi";
 import { showSnackbar } from "@/store";
 import { APP_STRINGS } from "@/constants/string";
 import { ICON_SIZES } from "@/constants/sizes";
 import "./browse.css";
 import { COLORS } from "@/constants";
 
-const { BROWSE, MOCK } = APP_STRINGS.JOIN_PARTY;
+const { BROWSE } = APP_STRINGS.JOIN_PARTY;
+const PAGE_SIZE = 4;
 
-export default function BrowseParties({ onView, onRequest }) {
+function buildPaginationItems(currentPage, totalPages, hasNext) {
+  if (totalPages !== null) {
+    if (totalPages <= 5) {
+      return Array.from({ length: totalPages }, (_, i) => i + 1);
+    }
+    const items = [1];
+    if (currentPage > 3) items.push("ellipsis-left");
+    const start = Math.max(2, currentPage - 1);
+    const end = Math.min(totalPages - 1, currentPage + 1);
+    for (let p = start; p <= end; p += 1) {
+      items.push(p);
+    }
+    if (currentPage < totalPages - 2) items.push("ellipsis-right");
+    items.push(totalPages);
+    return items;
+  }
+
+  const maxVisible = hasNext ? currentPage + 1 : currentPage;
+  if (maxVisible <= 4) {
+    return Array.from({ length: maxVisible }, (_, i) => i + 1);
+  }
+  return [1, "ellipsis-left", currentPage - 1, currentPage, ...(hasNext ? [currentPage + 1] : [])];
+}
+
+export default function BrowseParties({ onView, onRequest, initialSearch = "", onCountChange }) {
   const dispatch = useDispatch();
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useState(initialSearch);
   const [category, setCategory] = useState(BROWSE.CATEGORIES[0]);
   const [sort, setSort] = useState(BROWSE.SORTS[0]);
   const [page, setPage] = useState(1);
   const [listView, setListView] = useState(false);
+  const [showFilters, setShowFilters] = useState(true);
+  const [showMoreCats, setShowMoreCats] = useState(false);
   const [apiParties, setApiParties] = useState([]);
-  const [loading, setLoading] = useState(false);
+  const [totalCount, setTotalCount] = useState(null);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     let active = true;
     const timer = setTimeout(() => {
       setLoading(true);
       partyApi
-        .getAvailableParties({ search: query.trim(), page, limit: MOCK.PAGE_SIZE })
+        .getAvailableParties({ search: query.trim(), page, limit: PAGE_SIZE })
         .then((res) => {
           if (!active) return;
-          const list = res?.data?.parties ?? res?.parties;
-          if (Array.isArray(list) && list.length > 0) {
-            const missingMsg = getMissingFieldsMessage(
-              list,
-              ["name", "tag", "category", "rating", "skills"],
-              "GET /v1/parties/available",
-            );
-            if (missingMsg) {
-              dispatch(showSnackbar({ message: missingMsg, type: "warning" }));
-            }
-            setApiParties(
-              list.map((p) => ({
-                id: p.id,
-                name: p.name ?? "",
-                tag: p.tag ?? "",
-                category: p.category ?? "",
-                location: p.location ?? "",
-                rank: p.rank ?? "",
-                verified: Boolean(p.verified),
-                active: Boolean(p.active),
-                rating: p.rating ?? null,
-                reviewCount: p.review_count ?? 0,
-                members: p.members_count ?? 0,
-                memberLimit: p.member_limit ?? 0,
-                projects: p.projects_count ?? 0,
-                success: p.success_rate ?? 0,
-                activeQuests: p.active_quests ?? 0,
-                lookingFor: p.looking_for || [],
-                skills: p.skills || [],
-                about: p.description ?? "",
-                avatarColor: "#103ca4",
-                bannerUrl: p.banner_url ?? "",
-              })),
-            );
-          } else {
-            setApiParties([]);
-          }
+          const list = res?.data?.parties ?? res?.parties ?? res?.data ?? [];
+          const normalized = Array.isArray(list)
+            ? list.map(normalizePartyRecord).filter(Boolean)
+            : [];
+          setApiParties(normalized);
+          const total = res?.data?.total ?? res?.total ?? res?.pagination?.total ?? null;
+          setTotalCount(typeof total === "number" ? total : null);
         })
         .catch((err) => {
           if (!active) return;
           setApiParties([]);
-          dispatch(showSnackbar({ message: getPartyApiError(err), type: "error" }));
+          setTotalCount(null);
+          dispatch(showSnackbar({ message: getPartyApiError(err, "Failed to load available parties."), type: "error" }));
         })
         .finally(() => {
           if (active) setLoading(false);
@@ -85,34 +85,33 @@ export default function BrowseParties({ onView, onRequest }) {
     };
   }, [query, page, dispatch]);
 
-  const sourceParties = apiParties;
-
   const results = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    let list = sourceParties.filter((p) => {
-      if (category !== BROWSE.CATEGORIES[0] && p.category !== category) return false;
-      if (!q) return true;
-      return (
-        p.name.toLowerCase().includes(q) ||
-        p.tag.toLowerCase().includes(q) ||
-        p.category.toLowerCase().includes(q) ||
-        p.skills.some((s) => s.toLowerCase().includes(q)) ||
-        p.lookingFor.some((r) => r.toLowerCase().includes(q))
-      );
+    let list = apiParties.filter((p) => {
+      if (category !== BROWSE.CATEGORIES[0] && p.category && p.category !== category) return false;
+      if (category !== BROWSE.CATEGORIES[0] && !p.category) return false;
+      return true;
     });
 
     list = [...list].sort((a, b) => {
-      if (sort === BROWSE.SORTS[1]) return b.rating - a.rating;
-      if (sort === BROWSE.SORTS[2]) return b.members - a.members;
-      if (sort === BROWSE.SORTS[3]) return b.projects - a.projects;
+      if (sort === BROWSE.SORTS[1]) return (b.rating ?? 0) - (a.rating ?? 0);
+      if (sort === BROWSE.SORTS[2]) return (b.members ?? 0) - (a.members ?? 0);
+      if (sort === BROWSE.SORTS[3]) return (b.projects ?? 0) - (a.projects ?? 0);
       return a.name.localeCompare(b.name);
     });
 
     return list;
-  }, [query, category, sort, sourceParties]);
+  }, [category, sort, apiParties]);
 
-  const pages = Math.max(1, Math.ceil(results.length / MOCK.PAGE_SIZE));
-  const visible = results.slice((page - 1) * MOCK.PAGE_SIZE, page * MOCK.PAGE_SIZE);
+  const totalPages = totalCount !== null ? Math.max(1, Math.ceil(totalCount / PAGE_SIZE)) : null;
+  const hasPrev = page > 1;
+  const hasNext = totalPages !== null ? page < totalPages : apiParties.length >= PAGE_SIZE;
+  const pageItems = buildPaginationItems(page, totalPages, hasNext);
+
+  useEffect(() => {
+    if (typeof onCountChange === "function" && !loading) {
+      onCountChange(totalCount ?? results.length);
+    }
+  }, [onCountChange, loading, totalCount, results.length]);
 
   const resetTo = (fn) => (v) => {
     fn(v);
@@ -144,6 +143,7 @@ export default function BrowseParties({ onView, onRequest }) {
             text={BROWSE.FILTERS}
             icon={<Icon name="Settings" size={ICON_SIZES.MD} color={COLORS.slate700} stroke={COLORS.slate700} />}
             iconPosition="left"
+            onClick={() => setShowFilters((v) => !v)}
           />
           <label className="jb-sort">
             <span className="jb-visually-hidden">Sort</span>
@@ -158,31 +158,56 @@ export default function BrowseParties({ onView, onRequest }) {
           </label>
         </div>
 
-        <div className="jb-cats" role="group" aria-label="Category">
-          {BROWSE.CATEGORIES.map((c) => (
+        {showFilters && (
+          <div className="jb-cats" role="group" aria-label="Category">
+            {BROWSE.CATEGORIES.map((c) => (
+              <button
+                key={c}
+                type="button"
+                aria-pressed={category === c}
+                className={`jb-cat ${category === c ? "is-active" : ""}`}
+                onClick={() => resetTo(setCategory)(c)}
+              >
+                {c}
+              </button>
+            ))}
+            {showMoreCats &&
+              BROWSE.MORE_CATEGORIES.map((c) => (
+                <button
+                  key={c}
+                  type="button"
+                  aria-pressed={category === c}
+                  className={`jb-cat ${category === c ? "is-active" : ""}`}
+                  onClick={() => resetTo(setCategory)(c)}
+                >
+                  {c}
+                </button>
+              ))}
             <button
-              key={c}
               type="button"
-              aria-pressed={category === c}
-              className={`jb-cat ${category === c ? "is-active" : ""}`}
-              onClick={() => resetTo(setCategory)(c)}
+              aria-expanded={showMoreCats}
+              className={`jb-cat jb-cat--more ${showMoreCats ? "is-active" : ""}`}
+              onClick={() => setShowMoreCats((v) => !v)}
             >
-              {c}
+              {BROWSE.MORE_LABEL}
+              <Icon
+                name="ChevronDown"
+                size={ICON_SIZES.XS}
+                color={showMoreCats ? COLORS.brandBlue : COLORS.slate700}
+                stroke={showMoreCats ? COLORS.brandBlue : COLORS.slate700}
+              />
             </button>
-          ))}
-          <button
-            type="button"
-            className="jb-cat jb-cat--more"
-            onClick={() => resetTo(setCategory)(BROWSE.MORE_CATEGORIES[0])}
-          >
-            More
-            <Icon name="ChevronDown" size={ICON_SIZES.XS} color={COLORS.slate700} stroke={COLORS.slate700} />          </button>
-        </div>
+          </div>
+        )}
       </Cards>
 
       {/* ---------------- Result meta + view toggle ---------------- */}
       <div className="jb-meta">
-        <span className="jb-count">{BROWSE.FOUND.replace("{n}", results.length)}</span>
+        <span className="jb-count">
+          {loading
+            ? "Searching parties..."
+            : BROWSE.FOUND.replace("{n}", String(totalCount ?? results.length))}
+        </span>
         <div className="jb-views">
           <button
             type="button"
@@ -206,58 +231,54 @@ export default function BrowseParties({ onView, onRequest }) {
       </div>
 
       {/* ---------------- Results ---------------- */}
-      {visible.length === 0 ? (
+      {loading ? (
+        <div className="tg-s-18o2k5">
+          <Loader size={68} />
+        </div>
+      ) : results.length === 0 ? (
         <p className="jb-empty">{BROWSE.NO_RESULTS}</p>
       ) : (
         <div className={`jb-grid ${listView ? "is-list" : ""}`}>
-          {loading ? (
-            <div
-              className="tg-s-18o2k5"
-            >
-              <Loader size={68} />
-            </div>
-          ) : visible.length === 0 ? (
-            <div
-              className="tg-s-js2cg4"
-            >
-              No open parties available right now.
-            </div>
-          ) : (
-            visible.map((p) => (
+          {results.map((p) => (
             <PartyCard key={p.id} party={p} onView={onView} onRequest={onRequest} />
-            ))
-          )}
+          ))}
         </div>
       )}
 
       {/* ---------------- Pagination ---------------- */}
-      {results.length > MOCK.PAGE_SIZE && (
+      {(hasPrev || hasNext) && !loading && (
         <nav className="jb-pager" aria-label="Pagination">
           <button
             type="button"
             className="jb-page jb-page--nav"
-            disabled={page === 1}
+            disabled={!hasPrev}
             onClick={() => setPage((p) => Math.max(1, p - 1))}
           >
             <Icon name="ChevronRight" size={ICON_SIZES.SM} color={COLORS.slate700} stroke={COLORS.slate700} className="tg-s-1deyef" />
             {BROWSE.PREVIOUS}
           </button>
-          {Array.from({ length: pages }, (_, i) => i + 1).map((n) => (
-            <button
-              key={n}
-              type="button"
-              aria-current={page === n ? "page" : undefined}
-              className={`jb-page ${page === n ? "is-active" : ""}`}
-              onClick={() => setPage(n)}
-            >
-              {n}
-            </button>
-          ))}
+          {pageItems.map((item) =>
+            typeof item === "string" ? (
+              <span key={item} className="jb-page jb-page--dots" aria-hidden="true">
+                {BROWSE.MORE_PAGES}
+              </span>
+            ) : (
+              <button
+                key={item}
+                type="button"
+                aria-current={page === item ? "page" : undefined}
+                className={`jb-page ${page === item ? "is-active" : ""}`}
+                onClick={() => setPage(item)}
+              >
+                {item}
+              </button>
+            ),
+          )}
           <button
             type="button"
             className="jb-page jb-page--nav"
-            disabled={page === pages}
-            onClick={() => setPage((p) => Math.min(pages, p + 1))}
+            disabled={!hasNext}
+            onClick={() => setPage((p) => p + 1)}
           >
             {BROWSE.NEXT}
             <Icon name="ChevronRight" size={ICON_SIZES.SM} color={COLORS.slate700} stroke={COLORS.slate700} />

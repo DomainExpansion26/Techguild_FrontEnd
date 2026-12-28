@@ -4,8 +4,16 @@ import { useNavigate, useParams } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import { DashboardLayout, Stepper, Cards, PrimaryButton, SecondaryButton } from "@/Components";
 import Icon from "@/Components/icons/Icon";
+import { useAuth } from "@/context/AuthContext";
+import { partyApi, getPartyApiError, isPartyUuid } from "@/services/api/modules/partyApi";
+import { profileApi } from "@/services/api/modules/profileApi";
 import PartySummary from "./PartySummary";
 import PartyDetailsStep from "./steps/PartyDetailsStep";
+import {
+  validateDescription,
+  validateName,
+  validateTag,
+} from "./partyValidators";
 import InviteMembersStep from "./steps/InviteMembersStep";
 import PositionsStep from "./steps/PositionsStep";
 import ReviewStep from "./steps/ReviewStep";
@@ -17,7 +25,7 @@ import { ScrollArea, BackLink } from "@/flows/shared/party/PartyUi";
 import "./createparty.css";
 import { COLORS } from "@/constants";
 
-const { HEADER, STEPS, ACTIONS, LIMITS, VALIDATION } = APP_STRINGS.CREATE_PARTY;
+const { HEADER, STEPS, ACTIONS, VALIDATION } = APP_STRINGS.CREATE_PARTY;
 
 const PANEL_ICONS = {
   details: "Files",
@@ -42,17 +50,6 @@ const PANEL_SUBS = {
   review: APP_STRINGS.CREATE_PARTY.REVIEW.CARD_SUBTITLE,
   success: "",
 };
-
-/** Submission ID is derived from the draft so it is stable across re-renders. */
-function makeSubmissionId(tag) {
-  const stamp = new Date();
-  const y = stamp.getFullYear();
-  const m = String(stamp.getMonth() + 1).padStart(2, "0");
-  const d = String(stamp.getDate()).padStart(2, "0");
-  const rand = String(Math.floor(1000 + Math.random() * 9000));
-  const slug = String(tag || "party").replace(/^@/, "").toUpperCase().slice(0, 3) || "PTY";
-  return `${slug}-${y}-${m}-${d}-${rand}`;
-}
 
 const DRAFT_STORAGE_KEY = "techguild_party_draft";
 
@@ -81,10 +78,23 @@ export default function CreateParty() {
   const navigate = useNavigate();
   const { step: stepParam } = useParams();
   const dispatch = useDispatch();
+  const { user } = useAuth();
+
+  const leadName =
+    user?.full_name || user?.name || user?.username || user?.email || "You";
+  const leadHandle = user?.username
+    ? `@${String(user.username).replace(/^@/, "")}`
+    : user?.slug
+      ? `@${String(user.slug).replace(/^@/, "")}`
+      : user?.email || "";
+  const currentUserId = user?.id || user?.user_id || "";
 
   const [draft, setDraft] = useState(loadSavedDraft);
   const [errors, setErrors] = useState({});
+  const [tagAvailable, setTagAvailable] = useState(null);
   const [submissionId, setSubmissionId] = useState(null);
+  const [createdPartyId, setCreatedPartyId] = useState("");
+  const [submitting, setSubmitting] = useState(false);
 
   const goToStep = useCallback(
     (id) => navigate(`/party-formation/create/${id}`),
@@ -110,12 +120,6 @@ export default function CreateParty() {
     if (blocked) goToStep(STEPS[currentIndex].id);
   }, [blocked, currentIndex, goToStep]);
 
-  /**
-   * `value` may be a value OR a function of the current value.
-   * The function form matters for array fields: clicking several suggestion
-   * chips in one tick would otherwise compute each new value from the same
-   * stale `draft` closure and the last click would silently win.
-   */
   const update = (key, value) => {
     setDraft((d) => ({
       ...d,
@@ -130,25 +134,50 @@ export default function CreateParty() {
     if (id === "details") {
       if (!draft.name.trim()) {
         next.name = VALIDATION.NAME_REQUIRED;
-        firstError = firstError || "Enter a valid Party Name.";
+        firstError = firstError || VALIDATION.NAME_REQUIRED;
+      } else {
+        const nameErr = validateName(draft.name);
+        if (nameErr) {
+          next.name = nameErr;
+          firstError = firstError || nameErr;
+        }
       }
+
       if (!draft.tag.trim()) {
         next.tag = VALIDATION.TAG_REQUIRED;
-        firstError = firstError || "Enter a valid Party Tag.";
+        firstError = firstError || VALIDATION.TAG_REQUIRED;
+      } else {
+        const tagErr = validateTag(draft.tag);
+        if (tagErr) {
+          next.tag = tagErr;
+          firstError = firstError || tagErr;
+        } else if (tagAvailable === false) {
+          const takenErr = "This party tag is already taken.";
+          next.tag = takenErr;
+          firstError = firstError || takenErr;
+        }
       }
+
       if (!draft.description.trim()) {
         next.description = VALIDATION.DESCRIPTION_REQUIRED;
-        firstError = firstError || "Enter a valid Short Description.";
+        firstError = firstError || VALIDATION.DESCRIPTION_REQUIRED;
+      } else {
+        const descErr = validateDescription(draft.description);
+        if (descErr) {
+          next.description = descErr;
+          firstError = firstError || descErr;
+        }
       }
+
       if (!draft.categories.length) {
         next.category = VALIDATION.CATEGORY_REQUIRED;
-        firstError = firstError || "Select at least one category.";
+        firstError = firstError || VALIDATION.CATEGORY_REQUIRED;
       }
     }
     if (id === "members") {
-      const remaining = Math.max(0, LIMITS.MEMBERS_MIN - (1 + draft.invited.length));
-      if (remaining > 0) {
-        const msg = `Invite at least ${remaining} more member${remaining === 1 ? "" : "s"} to continue.`;
+      const invalidInvite = draft.invited.find((m) => !isPartyUuid(m.id));
+      if (invalidInvite) {
+        const msg = "One or more invited members do not have a valid User UUID.";
         next.members = msg;
         firstError = msg;
       }
@@ -170,35 +199,106 @@ export default function CreateParty() {
     if (currentIndex < STEPS.length - 2) goToStep(STEPS[currentIndex + 1].id);
   };
 
-  const handleSubmit = () => {
-    const skillsError = validateStep("skills");
-    if (skillsError) {
-      dispatch(showSnackbar({ message: skillsError, type: "error" }));
+  const handleSubmit = async () => {
+    const detailsError = validateStep("details");
+    if (detailsError) {
+      dispatch(showSnackbar({ message: detailsError, type: "error" }));
+      goToStep("details");
       return;
     }
     const membersError = validateStep("members");
     if (membersError) {
       dispatch(showSnackbar({ message: membersError, type: "error" }));
+      goToStep("members");
       return;
     }
-    setSubmissionId(makeSubmissionId(draft.tag));
-    try {
-      window.localStorage.removeItem(DRAFT_STORAGE_KEY);
-    } catch {
-      /* storage unavailable */
+    const skillsError = validateStep("skills");
+    if (skillsError) {
+      dispatch(showSnackbar({ message: skillsError, type: "error" }));
+      goToStep("skills");
+      return;
     }
-    goToStep("success");
+
+    setSubmitting(true);
+    try {
+      const slug = draft.tag.trim().replace(/^@/, "");
+      let resolvedLogoUrl = typeof draft.logo === "string" ? draft.logo : "";
+      if (draft.logo instanceof File) {
+        try {
+          const uploadRes = await profileApi.uploadLogo(draft.logo);
+          resolvedLogoUrl = uploadRes?.logo_url || uploadRes?.data?.logo_url || "";
+        } catch {
+          resolvedLogoUrl = "";
+        }
+      }
+
+      const res = await partyApi.createParty({
+        name: draft.name.trim(),
+        slug,
+        description: draft.description.trim(),
+        logo_url: resolvedLogoUrl || "",
+        banner_url: "",
+        is_hiring: true,
+      });
+
+      const created = res?.data?.party ?? res?.party ?? res?.data ?? res;
+      const partyId = created?.id || created?._id || "";
+
+      if (isPartyUuid(partyId)) {
+        const inviteCalls = draft.invited.map((m) =>
+          partyApi.inviteMember(partyId, {
+            user_id: m.id,
+            message: m.message || "",
+          }),
+        );
+        const uniqueSkills = Array.from(
+          new Set(
+            draft.positions
+              .flatMap((p) => (Array.isArray(p.skills) ? p.skills : []))
+              .map((s) => String(s).trim())
+              .filter(Boolean),
+          ),
+        );
+        const skillCalls = uniqueSkills.map((skill_name) =>
+          partyApi.addSkill(partyId, { skill_name, experience_level: "mid" }),
+        );
+
+        const followUps = await Promise.allSettled([...inviteCalls, ...skillCalls]);
+        const failedCount = followUps.filter((r) => r.status === "rejected").length;
+        if (failedCount > 0) {
+          dispatch(
+            showSnackbar({
+              message: `Party created, but ${failedCount} invite/skill request(s) could not be saved.`,
+              type: "warning",
+            }),
+          );
+        }
+      }
+
+      setCreatedPartyId(partyId);
+      setSubmissionId(partyId || slug);
+      try {
+        window.localStorage.removeItem(DRAFT_STORAGE_KEY);
+      } catch {
+        /* storage unavailable */
+      }
+      dispatch(showSnackbar({ message: "Party created successfully.", type: "success" }));
+      goToStep("success");
+    } catch (err) {
+      dispatch(showSnackbar({ message: getPartyApiError(err, "Failed to create party."), type: "error" }));
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const handleSaveDraft = () => {
-    // TODO: wire when backend API is ready (draft PATCH endpoint)
     try {
       const { logo: _logo, ...serializable } = draft;
       window.localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(serializable));
     } catch {
       /* storage unavailable */
     }
-    dispatch(showSnackbar({ message: "Draft saved.", type: "success" }));
+    dispatch(showSnackbar({ message: "Draft saved locally.", type: "success" }));
   };
 
   const handleCancel = () => navigate("/party-formation");
@@ -215,6 +315,9 @@ export default function CreateParty() {
   }, [submissionId]);
 
   const isSuccess = current.id === "success";
+  const leadRoute = createdPartyId
+    ? `/party-formation/lead?partyId=${encodeURIComponent(createdPartyId)}`
+    : "/party-formation/lead";
 
   return (
     <DashboardLayout searchPlaceholder={HEADER.SEARCH_PLACEHOLDER}>
@@ -252,7 +355,6 @@ export default function CreateParty() {
             currentStep={currentIndex + 1}
             allowClick
             onStepClick={(_, s) => {
-              // Completed steps are navigable; the success step is terminal.
               if (s.id === "success") return;
               const target = STEPS.findIndex((x) => x.id === s.id);
               if (target <= currentIndex) goToStep(s.id);
@@ -289,31 +391,44 @@ export default function CreateParty() {
 
                 <div className={isSuccess ? "cp-panel--flush" : "cp-panel__body"}>
                   {current.id === "details" && (
-                    <PartyDetailsStep draft={draft} update={update} errors={errors} />
+                    <PartyDetailsStep
+                      draft={draft}
+                      update={update}
+                      errors={errors}
+                      onContinue={handleNext}
+                      onTagAvailabilityChange={setTagAvailable}
+                    />
                   )}
                   {current.id === "members" && (
-                    <InviteMembersStep draft={draft} update={update} />
+                    <InviteMembersStep
+                      draft={draft}
+                      update={update}
+                      leadName={leadName}
+                      currentUserId={currentUserId}
+                    />
                   )}
                   {current.id === "skills" && <PositionsStep draft={draft} update={update} />}
                   {current.id === "review" && (
-                    <ReviewStep draft={draft} goToStep={goToStep} />
+                    <ReviewStep
+                      draft={draft}
+                      goToStep={goToStep}
+                      leadName={leadName}
+                      leadHandle={leadHandle}
+                    />
                   )}
                   {current.id === "success" && (
                     <SuccessStep
                       draft={draft}
-                      submissionId={submissionId || makeSubmissionId(draft.tag)}
-                      // Both actions land on the Party Management screen — the
-                      // new Figma flow has no verification wait, the lead goes
-                      // straight to managing the freshly created party.
-                      onViewParty={() => navigate("/party-formation/lead")}
-                      onGoToManagement={() => navigate("/party-formation/lead")}
+                      submissionId={submissionId}
+                      onViewParty={() => navigate(leadRoute)}
+                      onGoToManagement={() => navigate(leadRoute)}
                     />
                   )}
                 </div>
               </Cards>
 
               {/* ---------------- Footer ---------------- */}
-              {!isSuccess && (
+              {!isSuccess && current.id !== "details" && (
                 <div className="cp-footer">
                   <SecondaryButton
                     className="cp-footer__back"
@@ -322,7 +437,7 @@ export default function CreateParty() {
                       <Icon name="ArrowLeft" size={ICON_SIZES.SM} color={COLORS.gray700} stroke={COLORS.gray700} />
                     }
                     iconPosition="left"
-                    disabled={currentIndex === 0}
+                    disabled={currentIndex === 0 || submitting}
                     onClick={() => goToStep(STEPS[Math.max(0, currentIndex - 1)].id)}
                   />
 
@@ -330,12 +445,14 @@ export default function CreateParty() {
                     <SecondaryButton
                       className="cp-footer__draft"
                       text={HEADER.SAVE_DRAFT}
+                      disabled={submitting}
                       onClick={handleSaveDraft}
                     />
                     {current.id === "review" ? (
                       <PrimaryButton
                         className="cp-footer__next"
                         text={ACTIONS.SUBMIT}
+                        loading={submitting}
                         icon={
                           <Icon
                             name="ArrowRight"
@@ -373,6 +490,7 @@ export default function CreateParty() {
               <PartySummary
                 step={currentIndex + 1}
                 draft={draft}
+                leadName={leadName}
                 submissionId={{ submittedOn }}
               />
             </aside>

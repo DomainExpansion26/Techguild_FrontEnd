@@ -1480,7 +1480,7 @@ export const APP_STRINGS = {
     ACTIONS: {
       CONTINUE: "Continue",
       BACK: "Back",
-      SUBMIT: "Submit Party for Verification",
+      SUBMIT: "Submit Party",
       VIEW_PARTY: "View Party",
       GO_TO_MANAGEMENT: "Go to Party Management",
     },
@@ -1564,7 +1564,7 @@ export const APP_STRINGS = {
         TITLE: "Add Position",
         EDIT_TITLE: "Edit Position",
         NAME_LABEL: "Position Name *",
-        NAME_PLACEHOLDER: "Write milestone name here",
+        NAME_PLACEHOLDER: "e.g. Frontend Developer",
         SKILLS_LABEL: "Add Skills *",
         SKILLS_PLACEHOLDER: "Write Skill here..",
         SAVE: "Save Position",
@@ -1841,7 +1841,7 @@ export const APP_STRINGS = {
       FEEDBACK_LABEL: "Additional feedback",
       FEEDBACK_PLACEHOLDER: "Share your thoughts...",
       OPTIONAL: "(Optional)",
-      FOOTER_NOTE: "You can rejoin this party anytime if you've invited again.",
+      FOOTER_NOTE: "You can rejoin this party anytime if you're invited again.",
       ACTION: "Leave Party",
     },
     LEAD: {

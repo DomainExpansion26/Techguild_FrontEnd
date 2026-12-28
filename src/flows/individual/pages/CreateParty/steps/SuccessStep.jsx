@@ -1,7 +1,8 @@
 // [TechGuild Update: 14-10-2026] Create Party — Step 5 "Success" (Figma "party
 // created success" 225:28). No verification-waiting phase any more: the card is
 // title + one-line body + submission ID + the two action buttons that route to
-// the Party Management screen (/party-formation/lead).import React from "react";
+// the Party Management screen (/party-formation/lead).
+import React from "react";
 import { Cards, PrimaryButton, SecondaryButton } from "@/Components";
 import Icon from "@/Components/icons/Icon";
 import { APP_STRINGS } from "@/constants/string";
@@ -90,7 +91,7 @@ export default function SuccessStep({ draft, submissionId, onViewParty, onGoToMa
 
         <h2 className="cp-success__title">{SUCCESS.TITLE}</h2>
         <p className="cp-success__body">
-          {SUCCESS.BODY.replace("{name}", draft.name || "Pixel Masters")}
+          {SUCCESS.BODY.replace("{name}", draft.name?.trim() || "Your party")}
         </p>
 
         <div className="cp-success__id">
