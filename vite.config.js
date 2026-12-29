@@ -28,7 +28,7 @@ const universalSpaFallbackPlugin = () => ({
   },
 })
 
-const BACKEND_TARGET = 'https://api-preprod.techguild.in'
+const BACKEND_TARGET = 'https://api-qa.techguild.in'
 
 const createProxyRoute = ({ bypassHtml = true } = {}) => ({
   target: BACKEND_TARGET,
