@@ -55,6 +55,7 @@
    Multiline input — mirrors .text-input-wrapper but can grow
    ========================================================================== */
 .cp-textarea-wrap {
+  position: relative;
   height: auto !important;
   align-items: stretch !important;
   padding: 12px 0 0 !important;
@@ -64,14 +65,16 @@
   height: auto !important;
   min-height: 76px;
   resize: vertical;
-  padding: 0 14px !important;
+  padding: 0 14px 28px !important;
   line-height: 1.5;
   font-family: inherit;
 }
 
 .cp-textarea-count {
-  bottom: 12px;
+  position: absolute;
+  bottom: 10px;
   right: 14px;
+  pointer-events: none;
 }
 
 /* ==========================================================================

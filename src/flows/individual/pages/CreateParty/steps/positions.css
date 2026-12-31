@@ -227,6 +227,13 @@
   margin-top: 14px;
 }
 
+.cp-addpos-modal__skillsbox {
+  padding: 12px;
+  border: 1px solid var(--color-gray-200);
+  border-radius: 10px;
+  background-color: var(--color-white);
+}
+
 .cp-addpos-modal__chips {
   display: flex;
   flex-wrap: wrap;

@@ -3,6 +3,7 @@ import React from "react";
 import { Cards, TextInput, PrimaryButton, SecondaryButton } from "@/Components";
 import Icon from "@/Components/icons/Icon";
 import { PartyTextarea } from "@/flows/shared/party/PartyUi";
+import { useEligibilityData } from "../useEligibilityData";
 import { APP_STRINGS } from "@/constants/string";
 import { ICON_SIZES } from "@/constants/sizes";
 import { showSnackbar } from "@/store";
@@ -10,7 +11,7 @@ import { useDispatch } from "react-redux";
 import "./requestjoin.css";
 import { COLORS } from "@/constants";
 
-const { REQUEST, MOCK } = APP_STRINGS.JOIN_PARTY;
+const { REQUEST } = APP_STRINGS.JOIN_PARTY;
 const INTRO_MAX = 500;
 
 const URL_FIELDS = [
@@ -20,8 +21,12 @@ const URL_FIELDS = [
   { key: "linkedin", label: REQUEST.LINKS.LINKEDIN, placeholder: REQUEST.LINK_PLACEHOLDERS.LINKEDIN },
 ];
 
-export default function RequestJoin({ form, update, errors, onBack, onSubmit }) {
+export default function RequestJoin({ party, form, update, errors, onBack, onSubmit }) {
   const dispatch = useDispatch();
+  const { mySkills } = useEligibilityData();
+  const roles = Array.isArray(party?.lookingFor) ? party.lookingFor : [];
+  const partySkills = Array.isArray(party?.skills) ? party.skills : [];
+  const mineSet = new Set(mySkills.map((s) => String(s).toLowerCase()));
 
   const applySuggestion = (text) => {
     const prefix = form.intro.trim() ? `${form.intro.trim()}\n` : "";
@@ -33,46 +38,59 @@ export default function RequestJoin({ form, update, errors, onBack, onSubmit }) 
     <>
       <Cards variant="base" className="jq" radius="md" bg="rgba(255,255,255,0.6)" border="1px solid #e7edf8" padding="26px">
         <SectionHead n={1} title={REQUEST.STEP_ROLE} sub={REQUEST.STEP_ROLE_SUB} />
-        <div className="jq__roles" role="radiogroup" aria-label={REQUEST.STEP_ROLE}>
-          {REQUEST.ROLES.map((r) => {
-            const selected = form.role === r.key;
-            const pct = r.match;
-            return (
-              <button
-                key={r.key}
-                type="button"
-                role="radio"
-                aria-checked={selected}
-                className={`jq__role ${selected ? "is-selected" : ""}`}
-                onClick={() => update("role", selected ? null : r.key)}
-              >
-                <span className={`jq__radio ${selected ? "is-on" : ""}`} />
-                <span className="jq__role-body">
-                  <span className="jq__role-title">{r.title}</span>
-                  <span className="jq__role-chips">
-                    {r.skills.map((s) => (
-                      <span
-                        key={s}
-                        className={`jq__chip ${MOCK.MY_SKILLS.includes(s) ? "jq__chip--have" : ""}`}
-                      >
-                        {s}
-                      </span>
-                    ))}
-                  </span>
-                </span>
-                <span
-                  className={`jq__match ${pct >= 90 ? "jq__match--high" : pct >= 80 ? "jq__match--mid" : "jq__match--low"}`}
+        {roles.length === 0 ? (
+          <p className="jq__head-sub">
+            No open roles are listed by this party. You can still introduce yourself below once join requests are enabled.
+          </p>
+        ) : (
+          <div className="jq__roles" role="radiogroup" aria-label={REQUEST.STEP_ROLE}>
+            {roles.map((roleTitle) => {
+              const selected = form.role === roleTitle;
+              const matchedCount = partySkills.filter((s) => mineSet.has(String(s).toLowerCase())).length;
+              const matchPct = partySkills.length > 0 ? Math.round((matchedCount / partySkills.length) * 100) : null;
+              return (
+                <button
+                  key={roleTitle}
+                  type="button"
+                  role="radio"
+                  aria-checked={selected}
+                  className={`jq__role ${selected ? "is-selected" : ""}`}
+                  onClick={() => update("role", selected ? null : roleTitle)}
                 >
-                  {REQUEST.ROLE_MATCH.replace("{n}", pct)}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-        <p className="jq__legend">
-          <Icon name="CircleQuestionMark" size={ICON_SIZES.MD} color={COLORS.slate500} stroke={COLORS.slate500} />
+                  <span className={`jq__radio ${selected ? "is-on" : ""}`} />
+                  <span className="jq__role-body">
+                    <span className="jq__role-title">{roleTitle}</span>
+                    {partySkills.length > 0 && (
+                      <span className="jq__role-chips">
+                        {partySkills.slice(0, 4).map((s) => (
+                          <span
+                            key={s}
+                            className={`jq__chip ${mineSet.has(String(s).toLowerCase()) ? "jq__chip--have" : ""}`}
+                          >
+                            {s}
+                          </span>
+                        ))}
+                      </span>
+                    )}
+                  </span>
+                  {matchPct !== null && (
+                    <span
+                      className={`jq__match ${
+                        matchPct >= 80 ? "jq__match--high" : matchPct >= 50 ? "jq__match--mid" : "jq__match--low"
+                      }`}
+                    >
+                      {REQUEST.ROLE_MATCH.replace("{n}", String(matchPct))}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        )}
+        <div className="jq__legend">
+          <Icon name="CircleQuestionMark" size={ICON_SIZES.XS} color={COLORS.slate400} stroke={COLORS.slate400} />
           {REQUEST.CHIP_LEGEND}
-        </p>
+        </div>
         {errors.role && <span className="text-input-error-msg">{errors.role}</span>}
       </Cards>
 
@@ -83,7 +101,7 @@ export default function RequestJoin({ form, update, errors, onBack, onSubmit }) 
           required
           rows={6}
           max={INTRO_MAX}
-          placeholder={REQUEST.INTRO_PLACEHOLDER}
+          placeholder="Introduce yourself, your relevant experience, and what you can contribute..."
           value={form.intro}
           onChange={(e) => update("intro", e.target.value)}
           error={errors.intro}
@@ -154,7 +172,7 @@ export default function RequestJoin({ form, update, errors, onBack, onSubmit }) 
 
       <Cards variant="base" className="jq jq--footer" radius="md" bg="rgba(255,255,255,0.6)" border="1px solid #e7edf8" padding="22px">
         <div className="jq__warn">
-          <Icon name="CircleQuestionMark" size={ICON_SIZES.LG} color={COLORS.orangeBrown} stroke={COLORS.orangeBrown} />
+          <Icon name="TriangleAlert" size={ICON_SIZES.LG} color={COLORS.orangeBrown} stroke={COLORS.orangeBrown} />
           <p>{REQUEST.SUBMIT_WARNING}</p>
         </div>
         <div className="jq__actions">

@@ -37,12 +37,21 @@ function useLogoUrl(logo) {
   return url;
 }
 
-export default function PartySummary({ step, draft, leadName = "You (Arjun Mehta)", submissionId }) {
+export default function PartySummary({ step, draft, leadName = "You", submissionId }) {
   const dispatch = useDispatch();
   const logoUrl = useLogoUrl(draft.logo);
+  const [descExpanded, setDescExpanded] = useState(false);
   const total = LIMITS.MEMBERS_MIN;
   const memberCount = 1 + draft.invited.length;
   const metMinimum = memberCount >= total;
+  const uniqueSkillsCount = Array.from(
+    new Set(
+      (draft.positions || [])
+        .flatMap((p) => (Array.isArray(p.skills) ? p.skills : []))
+        .map((s) => String(s).trim())
+        .filter(Boolean),
+    ),
+  ).length;
 
   const formattedTag = draft.tag?.trim() ? `@${draft.tag.trim().replace(/^@/, "")}` : "";
 
@@ -89,6 +98,9 @@ export default function PartySummary({ step, draft, leadName = "You (Arjun Mehta
           </span>
           <div>
             <div className="cp-summary__name">{draft.name?.trim() || "Party Name"}</div>
+            {!draft.name?.trim() && (
+              <div className="cp-summary__value">{REVIEW.NOT_SET}</div>
+            )}
             <div className="cp-summary__muted">
               {formattedTag || "@username"}
               {formattedTag && (
@@ -108,7 +120,7 @@ export default function PartySummary({ step, draft, leadName = "You (Arjun Mehta
         <dl className="cp-summary__rows">
           <Row label={REVIEW.LABEL_DESCRIPTION} value={draft.description ? draft.description : REVIEW.NOT_SET} />
           <Row label={REVIEW.LABEL_CATEGORY} value={categoryText || REVIEW.NOT_SELECTED} />
-          <Row label={REVIEW.LABEL_SELECTED_SKILLS} value={draft.positions.length ? `${draft.positions.length} positions` : REVIEW.NOT_SELECTED} />
+          <Row label={REVIEW.LABEL_POSITIONS} value={draft.positions.length ? `${draft.positions.length} positions` : REVIEW.NOT_SELECTED} />
           <Row
             label={REVIEW.SEC_MEMBERS}
             value={
@@ -169,7 +181,7 @@ export default function PartySummary({ step, draft, leadName = "You (Arjun Mehta
               )}
             </span>
             <div>
-              <div className="cp-summary__name">{draft.name || "Pixel Masters"}</div>
+              <div className="cp-summary__name">{draft.name?.trim() || "Untitled Party"}</div>
               <div className="cp-summary__meta">
                 <span className="cp-summary__pill">Draft</span>
                 <span className="cp-summary__muted-inline">
@@ -200,7 +212,7 @@ export default function PartySummary({ step, draft, leadName = "You (Arjun Mehta
             <Row label={REVIEW.LABEL_VISIBILITY.toUpperCase()} value={REVIEW.VALUE_PUBLIC} />
             <Row
               label="SUBMITTED ON"
-              value={submissionId?.submittedOn || "20 May 2025, 11:30 AM"}
+              value={submissionId?.submittedOn || "—"}
             />
           </dl>
         </Cards>
@@ -225,9 +237,7 @@ export default function PartySummary({ step, draft, leadName = "You (Arjun Mehta
       current: !metMinimum,
     },
     {
-      // Figma step-3 frame (223:117): "Add Positions and Skills". Skills are no
-      // longer a party-level field, so completion is measured by positions.
-      label: "Add Positions and Skills",
+      label: "Positions added",
       done: draft.positions.length > 0,
       current: metMinimum && draft.positions.length === 0,
     },
@@ -246,7 +256,9 @@ export default function PartySummary({ step, draft, leadName = "You (Arjun Mehta
       padding="24px"
     >
       <h3 className="cp-summary__title">Party Summary</h3>
-      <p className="cp-summary__sub">This will update as you progress.</p>
+      <p className="cp-summary__sub">
+        {step === 4 ? "Quick overview of your party" : "This will update as you progress."}
+      </p>
 
       <div className="cp-summary__identity cp-summary__identity--compact">
         <span className="cp-summary__logo tg-s-58v48t">
@@ -261,7 +273,7 @@ export default function PartySummary({ step, draft, leadName = "You (Arjun Mehta
           )}
         </span>
         <div>
-          <div className="cp-summary__name">{draft.name || "Pixel Masters"}</div>
+          <div className="cp-summary__name">{draft.name?.trim() || "Untitled Party"}</div>
           <div className="cp-summary__meta">
             <span className="cp-summary__pill">Draft</span>
             <span className="cp-summary__muted-inline">
@@ -276,12 +288,18 @@ export default function PartySummary({ step, draft, leadName = "You (Arjun Mehta
         <>
           <div className="cp-summary__label">DESCRIPTION</div>
           <p className="cp-summary__desc">
-            {draft.description}
+            {draft.description.length > 90 && !descExpanded
+              ? `${draft.description.slice(0, 90)}...`
+              : draft.description}
             {draft.description.length > 90 && (
               <>
                 {" "}
-                <button type="button" className="cp-summary__link">
-                  See more
+                <button
+                  type="button"
+                  className="cp-summary__link"
+                  onClick={() => setDescExpanded((v) => !v)}
+                >
+                  {descExpanded ? "See less" : "See more"}
                 </button>
               </>
             )}
@@ -302,11 +320,16 @@ export default function PartySummary({ step, draft, leadName = "You (Arjun Mehta
 
       <dl className="cp-summary__rows cp-summary__rows--labels">
         <Row label="PARTY LEAD" value={leadName} />
-        {/* Figma keeps the party-skills row saying "Not added yet" even with
-            positions present — the wizard no longer collects a party-level
-            skills field, so the row mirrors positions instead. */}
-        <Row label="PARTY SKILLS" value={draft.positions.length ? `${draft.positions.length} positions` : "Not added yet"} />
-        <Row label="Status" value={<span className="cp-summary__dot">Draft</span>} />
+        <Row
+          label="SKILLS"
+          value={
+            uniqueSkillsCount > 0
+              ? `${uniqueSkillsCount} skill${uniqueSkillsCount === 1 ? "" : "s"} added`
+              : "Not added yet"
+          }
+        />
+        {step === 4 && <Row label="VISIBILITY" value={REVIEW.VALUE_PUBLIC} />}
+        <Row label="STATUS" value={<span className="cp-summary__dot">Draft</span>} />
       </dl>
 
       <div className="cp-summary__checklist">
